@@ -62,6 +62,12 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-s
 .hs{margin:0;color:#cfd3da;font-size:17px;max-width:520px}
 .hs b{color:#ffd200;font-weight:inherit}
 .hn{display:grid;gap:10px;margin-top:6px;width:min(100%,420px)}
+#nf{display:contents}
+.hin{min-height:56px;padding:0 18px;font:600 22px Barlow,sans-serif;border-radius:10px;background:rgba(20,24,34,.78);color:#f3f3f1;border:1px solid rgba(255,255,255,.3)}
+.hin:focus{outline:2px solid #ffd200;outline-offset:2px}
+.lb{list-style:none;margin:0 0 12px;padding:0;max-height:46vh;overflow:auto}
+.lb li{display:flex;justify-content:space-between;gap:12px;padding:7px 10px;border-bottom:1px solid #e8e8e4;font:600 17px Barlow,sans-serif}
+.lb li.me{background:#fff3b0}
 .hn button{min-height:56px;text-align:center;padding:0 22px;font-size:22px;border-radius:10px}
 .hn .hb2{background:rgba(20,24,34,.78);color:#f3f3f1;border:1px solid rgba(255,255,255,.16)}
 .hn .hb2:hover{border-color:#ffd200;background:rgba(30,36,50,.9)}
@@ -254,7 +260,8 @@ const TX={tr:{
  overH:'Vardiya durduruldu',overP:'{0} vardiyasında 5 valiz yanlış yere gitti. {1} valiz yerine ulaşmıştı.',retry:'Tekrar dene',
  pauseH:'Mola',pauseP:'Bantlar durdu. Hazır olduğunda devam et.',resume:'Devam et',quit:'Vardiyayı bırak',restart:'Baştan başla',newGame:'Yeni oyun',contBtn:'Devam',settings:'Ayarlar',homeStatsH:'<b>{0}</b> puan · <b>{1}</b>/{2} yıldız · Sıradaki Havaalanı: {3}',about:'Hakkında',annItem:'Anons: {0}',
  aboutTag:'Valizim nerede?',aboutLead:'Havalimanında bagaj rampasının ardındaki sır perdesi aralanıyor. Her valizi doğru uçağa yetiştirebilecek misin, yoksa sen de valizleri kaybedenlerden mi olacaksın?',series:'Ramp serisinin ilk oyunu.',fbLine:'Geri bildirimini istediğin yerden bırakmayı unutma.',by:'Tasarım ve geliştirme',ver:'Sürüm',verVal:'8 Aralık 2026',
- fonts:'Yazı tipleri: Barlow ve Barlow Condensed (SIL Open Font License).',privacy:'İlerlemen ve ayarların yalnızca bu tarayıcıda saklanır. Kişisel veri toplanmaz.',
+ fonts:'Yazı tipleri: Barlow ve Barlow Condensed (SIL Open Font License).',privacy:'İlerlemen ve ayarların bu tarayıcıda saklanır. Sıralama için sunucuda yalnızca seçtiğin kullanıcı adı ve vardiya puanların tutulur.',
+ lb:'Sıralama',lbInfo:'Her havalimanındaki en iyi vardiya puanının toplamı. Puanı tarayıcı değil sunucu hesaplar: vardiyayı senin dokunuşlarınla baştan oynatır.',lbEmpty:'Henüz kimse yok. İlk sen ol.',lbYou:'{0}: {1}. sıradasın, {2} puan.',lbNone:'{0}: sıralamaya girmek için bir vardiyayı bitir.',lbAnon:'Sıralamaya girmek için bir kullanıcı adı al.',lbName:'Kullanıcı adı al',nameP:'Sıralamada görünecek kullanıcı adını seç.',namePh:'Kullanıcı adı',nameGo:'Başla',nameSkip:'İsimsiz oyna',nameTaken:'Bu ad alınmış, başka bir ad dene.',nameBad:'Ad 3–16 karakter olmalı: harf, rakam ya da _ . -',offline:'Sunucuya ulaşılamadı. İsimsiz oynayabilir ya da biraz sonra tekrar deneyebilirsin.',wait:'Yükleniyor…',saving:'Puan sıralamaya gönderiliyor…',saved:'Sıralamaya kaydedildi. Kariyer puanın: {0}.',notSaved:'Bu vardiya sıralamaya kaydedilemedi.',
  feedback:'Öneri ya da hata bildirimi için Reddit:',thanks:'Oynadığın için teşekkürler.',rights:'© 2026 YAZ Games. Tüm hakları saklıdır.',
  aOpen:'Sayın yolcularımız, {0} sefer sayılı {1} uçuşunun bagajları {2} numaralı kapıda yükleniyor.',
  aLast:'Son çağrı. {0} sefer sayılı {1} uçuşunun bagaj yüklemesi {2} numaralı kapıda kapanmak üzere.',
@@ -282,7 +289,8 @@ const TX={tr:{
  overH:'Shift stopped',overP:'Five bags went astray on the {0} shift. {1} bags had made it.',retry:'Try again',
  pauseH:'Paused',pauseP:'The belts have stopped. Carry on when you are ready.',resume:'Resume',quit:'Leave the shift',restart:'Restart',newGame:'New game',contBtn:'Continue',settings:'Settings',homeStatsH:'<b>{0}</b> points · <b>{1}</b>/{2} stars · Next Airport: {3}',about:'About',annItem:'Announcements: {0}',
  aboutTag:'Where\u2019s my bag?',aboutLead:'The curtain lifts on what happens behind the baggage ramp. Can you get every bag onto the right plane, or will you be one more reason bags go missing?',series:'The first game in the Ramp series.',fbLine:'Don\u2019t forget to leave your feedback wherever you like.',by:'Design and development',ver:'Version',verVal:'8 December 2026',
- fonts:'Fonts: Barlow and Barlow Condensed (SIL Open Font License).',privacy:'Your progress and settings stay in this browser. No personal data is collected.',
+ fonts:'Fonts: Barlow and Barlow Condensed (SIL Open Font License).',privacy:'Your progress and settings stay in this browser. For the leaderboard the server keeps only the username you pick and your shift scores.',
+ lb:'Leaderboard',lbInfo:'The sum of your best shift score at each airport. The server works out the score, not your browser: it replays the shift with your taps.',lbEmpty:'Nobody here yet. Be the first.',lbYou:'{0}: you are #{1} with {2} points.',lbNone:'{0}: finish a shift to get on the board.',lbAnon:'Pick a username to get on the leaderboard.',lbName:'Pick a username',nameP:'Pick the username others will see on the leaderboard.',namePh:'Username',nameGo:'Start',nameSkip:'Play without a name',nameTaken:'That name is taken, try another.',nameBad:'Use 3–16 letters, digits or _ . -',offline:'Could not reach the server. Play without a name, or try again in a moment.',wait:'Loading…',saving:'Sending your score to the leaderboard…',saved:'Saved to the leaderboard. Career score: {0}.',notSaved:'This shift could not be saved to the leaderboard.',
  feedback:'Ideas or bugs? Reach me on Reddit:',thanks:'Thanks for playing.',rights:'© 2026 YAZ Games. All rights reserved.',
  aOpen:'Ladies and gentlemen, baggage for flight {0} to {1} is now loading at gate {2}.',
  aLast:'Final call. Baggage loading for flight {0} to {1} at gate {2} is about to close.',
@@ -335,6 +343,9 @@ function load(q){
 }
 // saves moved from the old 'bagaj-seviye' key when the game was renamed
 try{load(JSON.parse(localStorage.getItem('ramp-airport')||localStorage.getItem('bagaj-seviye')))}catch(e){}
+// leaderboard identity: the name and the secret token /api/claim gave this browser
+const MEKEY='ramp-airport-player';
+let ME=(()=>{try{const m=JSON.parse(localStorage.getItem(MEKEY));if(m&&m.name&&m.token)return m}catch(e){}return null})();
 const save=()=>{try{localStorage.setItem('ramp-airport',JSON.stringify(P))}catch(e){}};
 const stars=i=>Math.max(0,Math.min(3,P.st[LV[i].n]|0));
 const best=i=>Math.max(0,+P.best[LV[i].n]||0);
@@ -550,8 +561,11 @@ function levelDone(){
   show(`${head(t('doneH',nm(L)))}
   <p>${nx?`<b>${t('nextUp',nm(nx))}</b> ${nx.tip[lang==='tr'?0:1]}`:`<b>${t('allDone')}</b> ${t('allDone2')}`}</p>
   <div class="row">${nx?lvBtn(i+1,'go'):''}${actBtn('levels','alt',t('levels'))}</div>
-  <p class="small">${t('doneScore',S.score,total())}</p>${nx?'':badge()}`);
+  <p class="small">${t('doneScore',S.score,total())}</p><p class="small" id="net">${ME?t(S.run?'saving':'notSaved'):''}</p>${nx?'':badge()}`);
+  const run=S.run;S.run=null;
+  if(run)post('finish',{token:ME.token,run,log:S.log}).then(r=>note(r.total!=null?t('saved',r.total):t('notSaved')),()=>note(t('notSaved')));
 }
+const note=s=>{const e=$('net');if(e)e.textContent=s};
 function gameOverCard(){
   show(`<h2>${t('overH')}</h2><p>${t('overP',nm(S.L),S.ok)}</p>
   <div class="row"><button class="go" data-lv="${S.li}" type="button">${t('retry')}</button>${actBtn('levels','alt',t('levels'))}</div>`,false,gameOverCard);
@@ -563,9 +577,13 @@ function intro(){
   $('hStats').innerHTML=st?t('homeStatsH',total(),st,LV.length*3,`${i+1} · ${nm(LV[i])}`):t('sub');
   // one main button: New game for a first-time player, Continue once any shift is done
   $('hNav').innerHTML=`<button class="go" data-lv="${st?i:0}" type="button">${t(st?'contBtn':'newGame')}</button>`
-    +[['levels','levels'],['help','help'],['settings','settings'],['about','about']].map(([a,k])=>actBtn(a,hb,t(k))).join('');
+    +[['levels','levels'],['lb','lb'],['help','help'],['settings','settings'],['about','about']].map(([a,k])=>actBtn(a,hb,t(k))).join('');
+  if(!ME&&!anon){
+    $('hStats').textContent=t(nameMsg||'nameP');
+    $('hNav').innerHTML=`<form id="nf"><input id="nm" class="hin" maxlength="16" autocomplete="nickname" spellcheck="false" aria-label="${t('namePh')}" placeholder="${t('namePh')}" value="${esc(nameVal)}"><button class="go" data-act="claim" type="submit">${t('nameGo')}</button>${actBtn('anon','hb2',t('nameSkip'))}</form>`;
+  }
   $('hBadge').textContent=t('homeBadge');$('hLang').textContent=lang==='tr'?'EN':'TR';$('hLang').setAttribute('aria-label',t('langAria'));
-  const f=$('hNav').querySelector('button');if(f)f.focus({preventScroll:true});
+  const f=$('hNav').querySelector('input,button');if(f)f.focus({preventScroll:true});
 }
 // on the home screen Settings takes the place of the menu buttons; in a shift it is a card
 function settingsCard(){
@@ -596,8 +614,33 @@ function launch(L,seed){
   S.score=0;S.lives=5;S.mode='play';document.body.classList.remove('home');S.annLast=99;S.annNext=14+Math.random()*10;setup(L,seed);ov.hidden=true;hud();
 }
 function begin(i){
-  S.li=i;S.base=total()-best(i);launch(LV[i]);
-  banner(`${nm(LV[i])}: ${LV[i].tip[lang==='tr'?0:1]}`,6);
+  S.li=i;S.base=total()-best(i);S.run=null;
+  const go=seed=>{launch(LV[i],seed);banner(`${nm(LV[i])}: ${LV[i].tip[lang==='tr'?0:1]}`,6)};
+  if(!ME)return go();
+  // without a server seed the shift is still playable, just not ranked
+  post('start',{token:ME.token,level:i}).then(r=>{if(r.status===401)forget();S.run=r.run||null;go(r.seed)},()=>go());
+}
+const post=(path,body)=>fetch('/api/'+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(5000)}).then(r=>r.json());
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+function forget(){ME=null;try{localStorage.removeItem(MEKEY)}catch(e){}}
+let anon=false,nameMsg='',nameVal='';
+function claim(){
+  const v=$('nm').value.trim();nameVal=v;
+  if(!/^[\p{L}\p{N}_.-]{3,16}$/u.test(v)){nameMsg='nameBad';return intro()}
+  post('claim',{name:v}).then(r=>{
+    if(!r.token){nameMsg=r.error==='taken'?'nameTaken':'nameBad';return intro()}
+    ME={name:r.name,token:r.token};try{localStorage.setItem(MEKEY,JSON.stringify(ME))}catch(e){}
+    nameMsg='';hop(intro);
+  },()=>{nameMsg='offline';intro()});
+}
+function lbCard(){
+  show(`<h2>${t('lb')}</h2><p>${t('lbInfo')}</p><ol class="lb" id="lbl"><li>${t('wait')}</li></ol><p class="small" id="lbMe">${ME?'':t('lbAnon')}</p>
+  <div class="row">${ME?'':actBtn('name','go',t('lbName'))}${actBtn('intro',ME?'go':'alt',t('back'))}</div>`,false,lbCard);
+  fetch('/api/top'+(ME?'?me='+encodeURIComponent(ME.name):'')).then(r=>r.json()).then(d=>{
+    if(!$('lbl'))return;
+    $('lbl').innerHTML=d.top.map((p,k)=>`<li${ME&&p.name.toLowerCase()===ME.name.toLowerCase()?' class="me"':''}><span>${k+1}. ${esc(p.name)}</span><b>${p.total}</b></li>`).join('')||`<li>${t('lbEmpty')}</li>`;
+    if(ME)$('lbMe').textContent=d.me?t('lbYou',ME.name,d.me.rank,d.me.total):t('lbNone',ME.name);
+  },()=>{if($('lbl'))$('lbl').innerHTML=`<li>${t('offline')}</li>`});
 }
 // one menu for pausing, leaving the shift and the settings; opens from the HUD at any time
 const OPTS=()=>`${actBtn('lang','alt',t('langItem'))}<button class="alt" data-act="snd" type="button" aria-pressed="${!P.muted}">${t('snd',t(P.muted?'off':'on'))}</button><button class="alt" data-act="ann" type="button" aria-pressed="${P.ann}">${t('annItem',t(P.ann?'on':'off'))}</button><button class="alt" data-act="real" type="button" aria-pressed="${P.real}">${t('look',t(P.real?'lookReal':'lookCol'))}</button>`;
@@ -651,6 +694,10 @@ const onAct=e=>{
   else if(a==='snd')toggleMute();
   else if(a==='ann'){P.ann=!P.ann;save();if(!P.ann)hush();if(redraw)redraw()}
   else if(a==='about')hop(aboutCard);
+  else if(a==='lb')hop(lbCard);
+  else if(a==='claim')claim();
+  else if(a==='anon'){anon=true;hop(intro)}
+  else if(a==='name'){anon=false;nameMsg='';hop(intro)}
   else if(a==='settings')hop(settingsCard);
   else if(a==='lang')toggleLang();
   else if(a==='home')hop(goHome);
@@ -660,6 +707,7 @@ const onAct=e=>{
   else if(a==='resume')pause();
 };
 card.addEventListener('click',onAct);$('home').addEventListener('click',onAct);
+$('home').addEventListener('submit',e=>e.preventDefault()); // Enter in the name field clicks Start
 $('bPause').addEventListener('click',()=>{if(S.mode==='play'||S.mode==='pause')pause();else if(redraw===menuCard||redraw===helpCard)intro();else menuCard()});
 $('bSlow').addEventListener('click',slowDown);
 // back to the start card; a running shift is dropped, like leaving it
@@ -700,6 +748,7 @@ cv.addEventListener('pointerleave',()=>{S.hover=-1});
 addEventListener('blur',()=>{if(S.mode==='play')pause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.mode==='play')pause()});
 addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return; // typing a name, not playing
   if(e.target.closest&&e.target.closest('button')&&(e.key===' '||e.key==='Enter'))return;
   const k=e.key.toLowerCase();
   if(k===' '||k==='p'||k==='escape'){if(S.mode==='play'||S.mode==='pause'){e.preventDefault();pause()}}

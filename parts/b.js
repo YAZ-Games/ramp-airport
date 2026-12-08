@@ -22,8 +22,11 @@ function levelDone(){
   show(`${head(t('doneH',nm(L)))}
   <p>${nx?`<b>${t('nextUp',nm(nx))}</b> ${nx.tip[lang==='tr'?0:1]}`:`<b>${t('allDone')}</b> ${t('allDone2')}`}</p>
   <div class="row">${nx?lvBtn(i+1,'go'):''}${actBtn('levels','alt',t('levels'))}</div>
-  <p class="small">${t('doneScore',S.score,total())}</p>${nx?'':badge()}`);
+  <p class="small">${t('doneScore',S.score,total())}</p><p class="small" id="net">${ME?t(S.run?'saving':'notSaved'):''}</p>${nx?'':badge()}`);
+  const run=S.run;S.run=null;
+  if(run)post('finish',{token:ME.token,run,log:S.log}).then(r=>note(r.total!=null?t('saved',r.total):t('notSaved')),()=>note(t('notSaved')));
 }
+const note=s=>{const e=$('net');if(e)e.textContent=s};
 function gameOverCard(){
   show(`<h2>${t('overH')}</h2><p>${t('overP',nm(S.L),S.ok)}</p>
   <div class="row"><button class="go" data-lv="${S.li}" type="button">${t('retry')}</button>${actBtn('levels','alt',t('levels'))}</div>`,false,gameOverCard);
@@ -35,9 +38,13 @@ function intro(){
   $('hStats').innerHTML=st?t('homeStatsH',total(),st,LV.length*3,`${i+1} · ${nm(LV[i])}`):t('sub');
   // one main button: New game for a first-time player, Continue once any shift is done
   $('hNav').innerHTML=`<button class="go" data-lv="${st?i:0}" type="button">${t(st?'contBtn':'newGame')}</button>`
-    +[['levels','levels'],['help','help'],['settings','settings'],['about','about']].map(([a,k])=>actBtn(a,hb,t(k))).join('');
+    +[['levels','levels'],['lb','lb'],['help','help'],['settings','settings'],['about','about']].map(([a,k])=>actBtn(a,hb,t(k))).join('');
+  if(!ME&&!anon){
+    $('hStats').textContent=t(nameMsg||'nameP');
+    $('hNav').innerHTML=`<form id="nf"><input id="nm" class="hin" maxlength="16" autocomplete="nickname" spellcheck="false" aria-label="${t('namePh')}" placeholder="${t('namePh')}" value="${esc(nameVal)}"><button class="go" data-act="claim" type="submit">${t('nameGo')}</button>${actBtn('anon','hb2',t('nameSkip'))}</form>`;
+  }
   $('hBadge').textContent=t('homeBadge');$('hLang').textContent=lang==='tr'?'EN':'TR';$('hLang').setAttribute('aria-label',t('langAria'));
-  const f=$('hNav').querySelector('button');if(f)f.focus({preventScroll:true});
+  const f=$('hNav').querySelector('input,button');if(f)f.focus({preventScroll:true});
 }
 // on the home screen Settings takes the place of the menu buttons; in a shift it is a card
 function settingsCard(){
@@ -68,8 +75,33 @@ function launch(L,seed){
   S.score=0;S.lives=5;S.mode='play';document.body.classList.remove('home');S.annLast=99;S.annNext=14+Math.random()*10;setup(L,seed);ov.hidden=true;hud();
 }
 function begin(i){
-  S.li=i;S.base=total()-best(i);launch(LV[i]);
-  banner(`${nm(LV[i])}: ${LV[i].tip[lang==='tr'?0:1]}`,6);
+  S.li=i;S.base=total()-best(i);S.run=null;
+  const go=seed=>{launch(LV[i],seed);banner(`${nm(LV[i])}: ${LV[i].tip[lang==='tr'?0:1]}`,6)};
+  if(!ME)return go();
+  // without a server seed the shift is still playable, just not ranked
+  post('start',{token:ME.token,level:i}).then(r=>{if(r.status===401)forget();S.run=r.run||null;go(r.seed)},()=>go());
+}
+const post=(path,body)=>fetch('/api/'+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(5000)}).then(r=>r.json());
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+function forget(){ME=null;try{localStorage.removeItem(MEKEY)}catch(e){}}
+let anon=false,nameMsg='',nameVal='';
+function claim(){
+  const v=$('nm').value.trim();nameVal=v;
+  if(!/^[\p{L}\p{N}_.-]{3,16}$/u.test(v)){nameMsg='nameBad';return intro()}
+  post('claim',{name:v}).then(r=>{
+    if(!r.token){nameMsg=r.error==='taken'?'nameTaken':'nameBad';return intro()}
+    ME={name:r.name,token:r.token};try{localStorage.setItem(MEKEY,JSON.stringify(ME))}catch(e){}
+    nameMsg='';hop(intro);
+  },()=>{nameMsg='offline';intro()});
+}
+function lbCard(){
+  show(`<h2>${t('lb')}</h2><p>${t('lbInfo')}</p><ol class="lb" id="lbl"><li>${t('wait')}</li></ol><p class="small" id="lbMe">${ME?'':t('lbAnon')}</p>
+  <div class="row">${ME?'':actBtn('name','go',t('lbName'))}${actBtn('intro',ME?'go':'alt',t('back'))}</div>`,false,lbCard);
+  fetch('/api/top'+(ME?'?me='+encodeURIComponent(ME.name):'')).then(r=>r.json()).then(d=>{
+    if(!$('lbl'))return;
+    $('lbl').innerHTML=d.top.map((p,k)=>`<li${ME&&p.name.toLowerCase()===ME.name.toLowerCase()?' class="me"':''}><span>${k+1}. ${esc(p.name)}</span><b>${p.total}</b></li>`).join('')||`<li>${t('lbEmpty')}</li>`;
+    if(ME)$('lbMe').textContent=d.me?t('lbYou',ME.name,d.me.rank,d.me.total):t('lbNone',ME.name);
+  },()=>{if($('lbl'))$('lbl').innerHTML=`<li>${t('offline')}</li>`});
 }
 // one menu for pausing, leaving the shift and the settings; opens from the HUD at any time
 const OPTS=()=>`${actBtn('lang','alt',t('langItem'))}<button class="alt" data-act="snd" type="button" aria-pressed="${!P.muted}">${t('snd',t(P.muted?'off':'on'))}</button><button class="alt" data-act="ann" type="button" aria-pressed="${P.ann}">${t('annItem',t(P.ann?'on':'off'))}</button><button class="alt" data-act="real" type="button" aria-pressed="${P.real}">${t('look',t(P.real?'lookReal':'lookCol'))}</button>`;
@@ -123,6 +155,10 @@ const onAct=e=>{
   else if(a==='snd')toggleMute();
   else if(a==='ann'){P.ann=!P.ann;save();if(!P.ann)hush();if(redraw)redraw()}
   else if(a==='about')hop(aboutCard);
+  else if(a==='lb')hop(lbCard);
+  else if(a==='claim')claim();
+  else if(a==='anon'){anon=true;hop(intro)}
+  else if(a==='name'){anon=false;nameMsg='';hop(intro)}
   else if(a==='settings')hop(settingsCard);
   else if(a==='lang')toggleLang();
   else if(a==='home')hop(goHome);
@@ -132,6 +168,7 @@ const onAct=e=>{
   else if(a==='resume')pause();
 };
 card.addEventListener('click',onAct);$('home').addEventListener('click',onAct);
+$('home').addEventListener('submit',e=>e.preventDefault()); // Enter in the name field clicks Start
 $('bPause').addEventListener('click',()=>{if(S.mode==='play'||S.mode==='pause')pause();else if(redraw===menuCard||redraw===helpCard)intro();else menuCard()});
 $('bSlow').addEventListener('click',slowDown);
 // back to the start card; a running shift is dropped, like leaving it
@@ -172,6 +209,7 @@ cv.addEventListener('pointerleave',()=>{S.hover=-1});
 addEventListener('blur',()=>{if(S.mode==='play')pause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.mode==='play')pause()});
 addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return; // typing a name, not playing
   if(e.target.closest&&e.target.closest('button')&&(e.key===' '||e.key==='Enter'))return;
   const k=e.key.toLowerCase();
   if(k===' '||k==='p'||k==='escape'){if(S.mode==='play'||S.mode==='pause'){e.preventDefault();pause()}}

@@ -1,0 +1,27 @@
+// Shared by the score endpoints. Files starting with _ are not routes on Vercel.
+const crypto=require('crypto'),postgres=require('postgres');
+const url=new URL(process.env.POSTGRES_URL);
+url.search=''; // Supabase's pooled URL carries options postgres.js would pass on as server settings
+const sql=postgres(url.href,{prepare:false,max:1,onnotice:()=>{},ssl:url.hostname==='localhost'?false:'require'});
+
+const SCHEMA=`
+create table if not exists players(id bigserial primary key,name text not null,token text not null unique,created_at timestamptz not null default now());
+create unique index if not exists players_name on players(lower(name));
+create table if not exists runs(id uuid primary key default gen_random_uuid(),player bigint not null references players,level int not null,seed bigint not null,started_at timestamptz not null default now(),done_at timestamptz,score int);
+create index if not exists runs_player on runs(player,started_at);
+create table if not exists best(player bigint not null references players,level int not null,score int not null,stars int not null,primary key(player,level));
+alter table players enable row level security;alter table runs enable row level security;alter table best enable row level security;`;
+// RLS on with no policies: Supabase's public API keys can't read or write these tables; only this server can.
+let ready=null;
+const db=()=>ready??=sql.unsafe(SCHEMA).then(()=>sql,e=>{ready=null;throw e});
+
+const hash=t=>crypto.createHash('sha256').update(t).digest('hex');
+// the browser keeps the token; the database only has its hash
+const player=async(sql,token)=>typeof token==='string'&&/^[0-9a-f]{64}$/.test(token)?(await sql`select id,name from players where token=${hash(token)}`)[0]:null;
+
+// fn returns the JSON reply; {status, error} for a refusal
+const api=fn=>async(req,res)=>{
+  try{const out=await fn(req.body||{},await db(),req,res);res.status(out.status||200).json(out)}
+  catch(e){console.error(e);res.status(500).json({status:500,error:'server'})}
+};
+module.exports={api,player,hash,sql};

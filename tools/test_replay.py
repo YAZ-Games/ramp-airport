@@ -37,6 +37,7 @@ with sync_playwright() as p:
         ok=out and out['done']==(got['mode']=='done') and out['score']==got['score'] and out['stars']==got['stars']
         print('OK ' if ok else 'FAIL',f"level {li+1}: browser {got['mode']} {got['score']} pts {got['stars']}*, replay {out}, {len(got['log'])} events, {lays} layouts")
         fails+=not ok;pg.close()
+        if li==0:(root/'tools'/'fixture_run.json').write_text(json.dumps({'li':li,'seed':seed,'log':got['log'],'score':got['score'],'stars':got['stars'],'secs':out['secs']}))  # used by test_api.js
         if li==19:  # tampering: the score always follows from the taps, so dropping them or tapping a missing switch can't keep it
             bad=[e for e in got['log'] if e[1]<0]
             for log in (bad,got['log']+[[got['log'][-1][0],999]]):
