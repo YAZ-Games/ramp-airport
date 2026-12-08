@@ -2,7 +2,7 @@
 
 A baggage-hall game by YAZ Games. Bags come off the check-in desks; flip the switches so each one reaches its flight's cart before it leaves. 20 airports, from Sinop to Tokyo.
 
-Play: *(link after the first deploy)*
+Play: https://ramp-airport.vercel.app
 
 ## Fair leaderboard
 
