@@ -234,36 +234,6 @@ kbd{font:600 13px Barlow,sans-serif;border:1px solid var(--mut);border-radius:4p
 {
 const $=id=>document.getElementById(id);
 const cv=$('cv'),ctx=cv.getContext('2d'),board=$('board'),ov=$('ov'),card=$('card'),ban=$('ban');
-const DEST=[['LHR','Londra','London'],['JFK','New York','New York'],['DXB','Dubai','Dubai'],['FRA','Frankfurt','Frankfurt'],['CDG','Paris','Paris'],['NRT','Tokyo','Tokyo'],['AMS','Amsterdam','Amsterdam'],['BER','Berlin','Berlin'],['FCO','Roma','Rome'],['MAD','Madrid','Madrid'],['VIE','Viyana','Vienna'],['DOH','Doha','Doha'],['GYD','Bakü','Baku'],['BCN','Barselona','Barcelona'],['ATH','Atina','Athens'],['ZRH','Zürih','Zurich'],['CPH','Kopenhag','Copenhagen'],['IST','İstanbul','Istanbul'],['ESB','Ankara','Ankara'],['ADB','İzmir','Izmir'],['AYT','Antalya','Antalya']];
-const COLS=['#e63946','#2f6fe4','#ef8a00','#139a4b','#8a4fe0','#e2448a','#0a9ea5','#9a6a3a'];
-const LUG=['#2a2d34','#2c4268','#6b2530','#46553b','#7a6349','#666b73','#3a3555'];
-const F=1,X='S',O='O',BIGCOL='#3d4654';
-/* one row per shift: id (Turkish name, also the save key), English name, tree (nested pairs of chutes), desks, v belt px/s,
-   gap s between bags, acc s a flight accepts bags, rot flights per chute, odds of suspect / oversize / priority / unreadable-tag bags,
-   fault mean s between switch faults, wave s length of a rush cycle (0 = steady flow), tip in Turkish and English */
-const LV=[
- ['Sinop','Sinop',[F,F],1,78,3.4,28,1,0,0,0,0,0,0,'İki uçuş, tek bant. Her valizi kendi uçuşunun arabasına gönder.','Two flights, one belt. Send each bag to the cart of its flight.'],
- ['Kapadokya','Cappadocia',[F,[F,F]],2,80,3.2,32,1,0,0,0,0,0,0,'İki kontuar, üç uçuş.','Two desks, three flights.'],
- ['Kars','Kars',[[F,F],[F,F]],2,82,3.1,36,1,0,0,0,0,0,0,'Dört uçuş, üç makas.','Four flights, three switches.'],
- ['Trabzon','Trabzon',[[F,F],[F,X]],2,84,3,40,1,.2,0,0,0,0,0,"X-ray'de alarm veren valiz Kontrol odasına gider.",'A bag that sets off the X-ray alarm goes to Security.'],
- ['Mardin','Mardin',[X,[F,[F,F]]],2,85,3,20,2,.14,0,0,0,0,0,'Arabalar tabeladaki saatte kalkar, yerine yeni uçuş gelir.','Carts leave at the time on their sign and a new flight takes the gate.'],
- ['Bodrum','Bodrum',[X,[[F,F],[F,F]]],2,87,2.85,20,2,.13,0,.14,0,0,0,'Altın etiketli öncelikli valiz iki kat puan verir.','Gold-tagged priority bags score double.'],
- ['Dalaman','Dalaman',[[F,[F,F]],[[F,O],X]],2,90,2.65,20,2,.12,.12,.1,0,0,0,'Kayak, sörf, golf: uzun valizler Büyük boy bandına.','Skis, surfboards, golf bags: long items go to the Oversize belt.'],
- ['Adana','Adana',[[[F,F],F],[F,[X,O]]],3,93,2.45,22,2,.12,.1,.1,0,17,0,'Makaslar arıza yapabilir. Kırmızı makasa dokunup sıfırla.','Switches can get stuck. Tap a red switch to reset it.'],
- ['İzmir','Izmir',[[[F,F],[F,O]],[F,[F,X]]],3,96,2.3,22,2,.12,.1,.1,0,15,0,'Yedi çıkış, üç kontuar.','Seven exits, three desks.'],
- ['Antalya','Antalya',[[[F,F],[F,F]],[[F,O],[F,X]]],3,99,2.15,24,2,.12,.1,.12,0,14,0,'Yaz sezonu: sekiz çıkış dolu.','Summer season: all eight exits are busy.'],
- ['Ankara','Ankara',[[[F,X],[F,F]],[[F,F],[O,F]]],3,103,2,18,3,.12,.1,.12,0,13,0,'Akşam yoğunluğu: her çıkıştan üç uçuş kalkar.','Evening rush: three flights leave from every exit.'],
- ['İstanbul','Istanbul',[[[F,F],[F,O]],[[F,X],[F,F]]],3,107,1.9,18,3,.13,.1,.14,0,12,0,'Aktarma merkezi: Türkiye turunun son vardiyası.','The transfer hub: last shift of the Turkey tour.'],
- ['Atina','Athens',[[F,[F,[F,F]]],[X,[F,O]]],3,104,2,20,2,.12,.1,.12,.16,14,0,"Dünya turu başlıyor. Etiketi okunmayan gri valizlerin uçuşu ancak X-ray'de belli olur.",'The world tour begins. A grey bag with an unreadable tag only shows its flight at the X-ray.'],
- ['Viyana','Vienna',[[F,[[F,F],F]],[[F,X],[O,F]]],3,106,1.95,22,2,.12,.1,.12,.15,13,0,'Sekiz çıkış, dört kat makas.','Eight exits, switches four deep.'],
- ['Amsterdam','Amsterdam',[[[F,F],[F,F]],[[O,F],[X,F]]],3,106,2,18,3,.12,.1,.12,.1,13,15,'Aktarma dalgaları: valizler kısa aralıklarla, dalga dalga gelir.','Transfer waves: bags arrive in tight bursts.'],
- ['Frankfurt','Frankfurt',[[[F,[F,F]],F],[[F,X],[F,O]]],3,109,1.9,18,3,.12,.1,.13,.12,12,15,'Dalgalar sıklaşıyor, ağ derinleşiyor.','Waves come faster and the network runs deeper.'],
- ['Paris','Paris',[[[F,F],[X,F]],[[F,[F,F]],O]],3,112,1.85,18,3,.12,.1,.14,.14,11,14,'Okunmayan etiketler artıyor.','More unreadable tags.'],
- ['Londra','London',[[[F,O],[F,F]],[[F,F],[F,X]]],3,115,1.8,18,3,.13,.1,.15,.16,11,14,'Altı uçuş aynı anda açık.','Six flights open at once.'],
- ['Dubai','Dubai',[[F,[[F,F],[F,X]]],[[F,F],[O,F]]],3,118,1.7,18,3,.13,.1,.15,.16,10,13,'Gece aktarmaları: bantlar hiç boş kalmıyor.','Night transfers: the belts never run empty.'],
- ['Tokyo','Tokyo',[[[F,F],[F,X]],[[F,O],[F,F]]],3,122,1.6,18,3,.13,.1,.16,.18,9,12,'Dünyanın en yoğun rampası: son vardiya.',"The world's busiest ramp: the final shift."]
-].map(([n,en,tree,desks,v,gap,acc,rot,sus,big,rush,nr,fault,wave,tr,te],k)=>({n,en,tree,desks,v,gap,acc,rot,sus,big,rush,nr,fault,wave,tip:[tr,te],h:330+k*41}));
-const DEMO={...LV[9],n:'',v:95,gap:1.5,fault:0};
 
 const TX={tr:{
  title:'Ramp: Airport',sub:'Sarı makaslara dokun, her valizi kendi uçuşunun arabasına gönder.',
@@ -352,11 +322,10 @@ const RULES={tr:[
 const nm=o=>lang==='tr'?o.n:o.en;
 const badge=()=>`<p class="small"><span class="yaz">${t('badge')}</span></p>`;
 
+const BIGCOL='#3d4654';
 const coarse=matchMedia('(pointer:coarse)').matches;
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let G=null,scale=1,phase=0,last=0,banT=0,AC=null,redraw=null;
-const rand=Math.random;
-const S={mode:'demo',li:0,L:DEMO,score:0,base:0,lives:5,combo:0,sw:[],sinks:[],plan:[],si:0,bags:[],time:0,min:-1,wrong:0,ok:0,hover:-1,floats:[],scan:{t:0,bad:0},flt:null,ft:0,slow:0,slowN:0,muted:false};
+let scale=1,phase=0,last=0,banT=0,AC=null,redraw=null;
 const OLD=['Sinop','Kapadokya','Trabzon','Bodrum','Dalaman','Adana','İzmir','Antalya','Ankara','İstanbul'];
 let P={st:{},best:{},real:false,lang:'',muted:false,ann:true};
 function load(q){
@@ -372,11 +341,49 @@ const best=i=>Math.max(0,+P.best[LV[i].n]||0);
 const total=()=>LV.reduce((a,l,k)=>a+best(k),0);
 const nextLv=()=>{const i=LV.findIndex((l,k)=>!stars(k));return i<0?0:i};
 const starHtml=n=>'★'.repeat(n)+'<s>'+'★'.repeat(3-n)+'</s>';
-const rnd=n=>rand()*n|0;
-const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const clock=t=>{const m=S.L.h+Math.floor(t);return String(m/60%24|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 
 
+/* The shift simulation, shared by the game and the score server so both get the same result.
+   Nothing here touches the page: sounds, banners and the HUD go through fx, which the game fills in. */
+const DEST=[['LHR','Londra','London'],['JFK','New York','New York'],['DXB','Dubai','Dubai'],['FRA','Frankfurt','Frankfurt'],['CDG','Paris','Paris'],['NRT','Tokyo','Tokyo'],['AMS','Amsterdam','Amsterdam'],['BER','Berlin','Berlin'],['FCO','Roma','Rome'],['MAD','Madrid','Madrid'],['VIE','Viyana','Vienna'],['DOH','Doha','Doha'],['GYD','Bakü','Baku'],['BCN','Barselona','Barcelona'],['ATH','Atina','Athens'],['ZRH','Zürih','Zurich'],['CPH','Kopenhag','Copenhagen'],['IST','İstanbul','Istanbul'],['ESB','Ankara','Ankara'],['ADB','İzmir','Izmir'],['AYT','Antalya','Antalya']];
+const COLS=['#e63946','#2f6fe4','#ef8a00','#139a4b','#8a4fe0','#e2448a','#0a9ea5','#9a6a3a'];
+const LUG=['#2a2d34','#2c4268','#6b2530','#46553b','#7a6349','#666b73','#3a3555'];
+const F=1,X='S',O='O';
+/* one row per shift: id (Turkish name, also the save key), English name, tree (nested pairs of chutes), desks, v belt px/s,
+   gap s between bags, acc s a flight accepts bags, rot flights per chute, odds of suspect / oversize / priority / unreadable-tag bags,
+   fault mean s between switch faults, wave s length of a rush cycle (0 = steady flow), tip in Turkish and English */
+const LV=[
+ ['Sinop','Sinop',[F,F],1,78,3.4,28,1,0,0,0,0,0,0,'İki uçuş, tek bant. Her valizi kendi uçuşunun arabasına gönder.','Two flights, one belt. Send each bag to the cart of its flight.'],
+ ['Kapadokya','Cappadocia',[F,[F,F]],2,80,3.2,32,1,0,0,0,0,0,0,'İki kontuar, üç uçuş.','Two desks, three flights.'],
+ ['Kars','Kars',[[F,F],[F,F]],2,82,3.1,36,1,0,0,0,0,0,0,'Dört uçuş, üç makas.','Four flights, three switches.'],
+ ['Trabzon','Trabzon',[[F,F],[F,X]],2,84,3,40,1,.2,0,0,0,0,0,"X-ray'de alarm veren valiz Kontrol odasına gider.",'A bag that sets off the X-ray alarm goes to Security.'],
+ ['Mardin','Mardin',[X,[F,[F,F]]],2,85,3,20,2,.14,0,0,0,0,0,'Arabalar tabeladaki saatte kalkar, yerine yeni uçuş gelir.','Carts leave at the time on their sign and a new flight takes the gate.'],
+ ['Bodrum','Bodrum',[X,[[F,F],[F,F]]],2,87,2.85,20,2,.13,0,.14,0,0,0,'Altın etiketli öncelikli valiz iki kat puan verir.','Gold-tagged priority bags score double.'],
+ ['Dalaman','Dalaman',[[F,[F,F]],[[F,O],X]],2,90,2.65,20,2,.12,.12,.1,0,0,0,'Kayak, sörf, golf: uzun valizler Büyük boy bandına.','Skis, surfboards, golf bags: long items go to the Oversize belt.'],
+ ['Adana','Adana',[[[F,F],F],[F,[X,O]]],3,93,2.45,22,2,.12,.1,.1,0,17,0,'Makaslar arıza yapabilir. Kırmızı makasa dokunup sıfırla.','Switches can get stuck. Tap a red switch to reset it.'],
+ ['İzmir','Izmir',[[[F,F],[F,O]],[F,[F,X]]],3,96,2.3,22,2,.12,.1,.1,0,15,0,'Yedi çıkış, üç kontuar.','Seven exits, three desks.'],
+ ['Antalya','Antalya',[[[F,F],[F,F]],[[F,O],[F,X]]],3,99,2.15,24,2,.12,.1,.12,0,14,0,'Yaz sezonu: sekiz çıkış dolu.','Summer season: all eight exits are busy.'],
+ ['Ankara','Ankara',[[[F,X],[F,F]],[[F,F],[O,F]]],3,103,2,18,3,.12,.1,.12,0,13,0,'Akşam yoğunluğu: her çıkıştan üç uçuş kalkar.','Evening rush: three flights leave from every exit.'],
+ ['İstanbul','Istanbul',[[[F,F],[F,O]],[[F,X],[F,F]]],3,107,1.9,18,3,.13,.1,.14,0,12,0,'Aktarma merkezi: Türkiye turunun son vardiyası.','The transfer hub: last shift of the Turkey tour.'],
+ ['Atina','Athens',[[F,[F,[F,F]]],[X,[F,O]]],3,104,2,20,2,.12,.1,.12,.16,14,0,"Dünya turu başlıyor. Etiketi okunmayan gri valizlerin uçuşu ancak X-ray'de belli olur.",'The world tour begins. A grey bag with an unreadable tag only shows its flight at the X-ray.'],
+ ['Viyana','Vienna',[[F,[[F,F],F]],[[F,X],[O,F]]],3,106,1.95,22,2,.12,.1,.12,.15,13,0,'Sekiz çıkış, dört kat makas.','Eight exits, switches four deep.'],
+ ['Amsterdam','Amsterdam',[[[F,F],[F,F]],[[O,F],[X,F]]],3,106,2,18,3,.12,.1,.12,.1,13,15,'Aktarma dalgaları: valizler kısa aralıklarla, dalga dalga gelir.','Transfer waves: bags arrive in tight bursts.'],
+ ['Frankfurt','Frankfurt',[[[F,[F,F]],F],[[F,X],[F,O]]],3,109,1.9,18,3,.12,.1,.13,.12,12,15,'Dalgalar sıklaşıyor, ağ derinleşiyor.','Waves come faster and the network runs deeper.'],
+ ['Paris','Paris',[[[F,F],[X,F]],[[F,[F,F]],O]],3,112,1.85,18,3,.12,.1,.14,.14,11,14,'Okunmayan etiketler artıyor.','More unreadable tags.'],
+ ['Londra','London',[[[F,O],[F,F]],[[F,F],[F,X]]],3,115,1.8,18,3,.13,.1,.15,.16,11,14,'Altı uçuş aynı anda açık.','Six flights open at once.'],
+ ['Dubai','Dubai',[[F,[[F,F],[F,X]]],[[F,F],[O,F]]],3,118,1.7,18,3,.13,.1,.15,.16,10,13,'Gece aktarmaları: bantlar hiç boş kalmıyor.','Night transfers: the belts never run empty.'],
+ ['Tokyo','Tokyo',[[[F,F],[F,X]],[[F,O],[F,F]]],3,122,1.6,18,3,.13,.1,.16,.18,9,12,'Dünyanın en yoğun rampası: son vardiya.',"The world's busiest ramp: the final shift."]
+].map(([n,en,tree,desks,v,gap,acc,rot,sus,big,rush,nr,fault,wave,tr,te],k)=>({n,en,tree,desks,v,gap,acc,rot,sus,big,rush,nr,fault,wave,tip:[tr,te],h:330+k*41}));
+const DEMO={...LV[9],n:'',v:95,gap:1.5,fault:0};
+const S={mode:'demo',li:0,L:DEMO,score:0,base:0,lives:5,combo:0,sw:[],sinks:[],plan:[],si:0,bags:[],time:0,min:-1,wrong:0,ok:0,hover:-1,floats:[],scan:{t:0,bad:0},flt:null,ft:0,slow:0,slowN:0,tick:0,log:[],stars:0,muted:false};
+const DT=1/60,MAXT=20*60*60,MAXLOG=20000; // fixed step; a replay stops after 20 simulated minutes
+// mulberry32: the same seed gives the same shift in every browser and on the server
+const seeded=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+let rand=Math.random,G=null;
+const rnd=n=>rand()*n|0;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const nop=()=>{},fx={layout:nop,clock:nop,hud:nop,alarm:nop,gate:nop,fixed:nop,fault:nop,deliver:nop,over:nop,done:nop};
 function geo(L,pt,W=pt?480:1000,H=pt?740:600){
   const D0=.345,PS=.16,DL=pt||W<800?.8:.83,main=pt?H-24:W-28,cross=pt?W-24:H-36;
   const map=pt?(p,b)=>[12+b*cross,12+p*main]:(p,b)=>[14+p*main,18+b*cross];
@@ -388,24 +395,12 @@ function geo(L,pt,W=pt?480:1000,H=pt?740:600){
     else{o.leaf=leaves.length;o.p=DL;o.b=(leaves.length+.5)/NL;leaves.push(i)}
     return i};
   walk(L.tree,0,-1);
-  const poly=q=>{const pts=q.map(c=>map(c[0],c[1])),seg=[];let len=0;for(let k=1;k<pts.length;k++){const s=Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]);seg.push(s);len+=s}return{pts,seg,len}};
+  const poly=q=>{const pts=q.map(c=>map(c[0],c[1])),seg=[];let len=0;for(let k=1;k<pts.length;k++){const s=Math.abs(pts[k][0]-pts[k-1][0])+Math.abs(pts[k][1]-pts[k-1][1]);seg.push(s);len+=s}return{pts,seg,len}};
   nd.forEach((o,i)=>{[o.x,o.y]=map(o.p,o.b);if(i){const p=nd[o.par];o.edge=poly([[p.p,p.b],[p.p,o.b],[o.p,o.b]]);o.dist=p.dist+o.edge.len}});
   sw.sort((a,b)=>nd[a].p-nd[b].p||nd[a].b-nd[b].b);
   const rb=nd[0].b,desks=Array.from({length:L.desks},(_,i)=>{const b=rb+(i-(L.desks-1)/2)*.2;return poly([[.035,b],[.09,b],[.09,rb],[D0,rb]])});
   const deskMax=Math.max(...desks.map(e=>e.len));
   return{W,H,pt,nd,leaves,sw,desks,deskMax,scan:map(PS,rb),scanD:(D0-PS)*main+(pt?24:32),maxPath:deskMax+Math.max(...leaves.map(i=>nd[i].dist)),sp:cross/NL,belt:pt?18:22,sr:pt?15:18,bw:pt?34:40,bh:pt?22:26};
-}
-
-function fit(force){
-  // the board is laid out at real pixel size so labels stay readable; it only scales on very wide or very narrow screens
-  const w=board.clientWidth||800,portrait=w<640,cl=(v,a,b)=>Math.round(Math.max(a,Math.min(b,v)));
-  const maxH=innerHeight-(board.getBoundingClientRect().top+scrollY)-10;
-  const W=portrait?cl(w,330,480):cl(w,640,1000),H=portrait?cl(maxH,500,740):cl(maxH,480,600);
-  if(force||!G||G.pt!==portrait||G.W!==W||G.H!==H)G=geo(S.L,portrait,W,H);
-  const s=w<W?w/W:Math.max(1,Math.min(w/W,maxH/H)),cw=W*s,ch=H*s;
-  cv.style.width=cw+'px';cv.style.height=ch+'px';
-  const dpr=Math.min(2,devicePixelRatio||1);
-  cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);scale=cv.width/G.W;
 }
 
 /* Builds the whole shift up front: flights per chute with open/accept/close times, then the bag list.
@@ -434,14 +429,10 @@ function plan(L){
 }
 const cur=g=>g.sched.find(f=>S.time>=f.start&&S.time<f.end);
 
-function setup(L){
-  S.L=L;const pl=plan(L);S.sinks=pl.sinks;S.plan=pl.bags;S.si=0;S.time=0;S.min=-1;S.bags=[];S.wrong=0;S.ok=0;S.combo=0;S.floats=[];S.scan={t:0,bad:0};S.flt=null;S.ft=L.fault;S.slow=0;S.slowN=2;
-  fit(true);S.sw=G.nd.map(()=>rnd(2));
-}
-
-function beep(f,d,type){
-  if(P.muted)return;
-  try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}
+function setup(L,seed=Math.random()*2**32){
+  rand=seeded(seed>>>0);
+  S.L=L;const pl=plan(L);S.sinks=pl.sinks;S.plan=pl.bags;S.si=0;S.time=0;S.min=-1;S.bags=[];S.wrong=0;S.ok=0;S.combo=0;S.floats=[];S.scan={t:0,bad:0};S.flt=null;S.ft=L.fault;S.slow=0;S.slowN=2;S.tick=0;S.log=[];S.stars=0;
+  fx.layout();S.sw=G.nd.map(()=>rnd(2));
 }
 
 function at(e,t){
@@ -463,13 +454,13 @@ function route(n,b){
 }
 
 function step(dt){
-  const L=S.L,play=S.mode==='play';S.time+=dt;phase+=dt*L.v*.6;
-  const m=Math.floor(S.time);if(m!==S.min){S.min=m;$('hCl').textContent=clock(S.time)}
-  while(S.si<S.plan.length&&S.plan[S.si].t<=S.time){const q=S.plan[S.si++];S.bags.push({f:q.f,sus:q.sus,big:q.big,rush:q.rush,nr:q.nr,lc:q.lc,k:q.k,desk:q.desk,node:0,t:0,fl:0,sc:0,hold:(G.deskMax-G.desks[q.desk].len)/L.v});hud()}
+  const L=S.L,play=S.mode==='play';S.time+=dt;S.tick++;
+  const m=Math.floor(S.time);if(m!==S.min){S.min=m;fx.clock()}
+  while(S.si<S.plan.length&&S.plan[S.si].t<=S.time){const q=S.plan[S.si++];S.bags.push({f:q.f,sus:q.sus,big:q.big,rush:q.rush,nr:q.nr,lc:q.lc,k:q.k,desk:q.desk,node:0,t:0,fl:0,sc:0,hold:(G.deskMax-G.desks[q.desk].len)/L.v});fx.hud()}
   for(let i=S.bags.length-1;i>=0;i--){
     const b=S.bags[i];if(b.hold>0){b.hold-=dt;continue}
     let e=edgeOf(b);b.t+=dt*L.v/e.len;
-    if(b.desk>=0&&!b.sc&&(1-b.t)*e.len<=G.scanD){b.sc=1;b.fl=b.sus?1:0;S.scan={t:.7,bad:b.sus};if(b.sus&&play){beep(980,.09,'square');setTimeout(()=>beep(980,.09,'square'),130)}}
+    if(b.desk>=0&&!b.sc&&(1-b.t)*e.len<=G.scanD){b.sc=1;b.fl=b.sus?1:0;S.scan={t:.7,bad:b.sus};if(b.sus&&play)fx.alarm()}
     while(b.t>=1){
       const over=(b.t-1)*e.len,n=b.node,o=G.nd[n];
       if(o.kids){if(S.mode==='demo')route(n,b);b.desk=-1;b.node=o.kids[S.sw[n]];e=G.nd[b.node].edge;b.t=over/e.len}
@@ -479,34 +470,71 @@ function step(dt){
   S.sinks.forEach((g,k)=>{
     if(g.fl>0)g.fl-=dt;if(g.sp)return;
     const c=cur(g);if(c===g.last)return;
-    if(play){if(c&&c.start>0){banner(t('bGate',k+1,c.no,nm(c)));if(S.annLast>15)announce('aOpen',c.no,nm(c),k+1);else beep(880,.12)}else if(!c)beep(330,.15)}
+    if(play)fx.gate(c,k);
     g.last=c;
   });
-  if(play){S.annLast+=dt;if((S.annNext-=dt)<=0){S.annNext=35+Math.random()*25;ambient()}}
   if(play&&L.fault){
-    if(S.flt){if(S.flt.r>=0&&(S.flt.r+=dt)>=1){S.flt=null;beep(700,.1)}}
-    else if((S.ft-=dt)<=0){S.ft=L.fault*(.7+rand()*.6);const n=G.sw[rnd(G.sw.length)];S.flt={n,r:-1};banner(t('bFault',G.sw.indexOf(n)+1));beep(200,.25,'sawtooth')}
+    if(S.flt){if(S.flt.r>=0&&(S.flt.r+=dt)>=1){S.flt=null;fx.fixed()}}
+    else if((S.ft-=dt)<=0){S.ft=L.fault*(.7+rand()*.6);const n=G.sw[rnd(G.sw.length)];S.flt={n,r:-1};fx.fault(n)}
   }
   if(S.scan.t>0)S.scan.t-=dt;
   S.floats=S.floats.filter(f=>(f.t+=dt)<1);
-  if(S.si>=S.plan.length&&!S.bags.length){if(S.mode==='play')levelDone();else if(S.mode==='demo')setup(DEMO)}
+  if(S.si>=S.plan.length&&!S.bags.length){if(play)finish();else if(S.mode==='demo')setup(DEMO)}
 }
 
 function deliver(b,k){
-  const g=S.sinks[k],n=G.nd[G.leaves[k]],fx=G.pt?n.x:n.x+40,fy=G.pt?n.y+20:n.y-2,f=g.sp?null:cur(g),w=want(b);
-  const ok=w?g.sp===w:!g.sp&&f===b.f;
+  const g=S.sinks[k],f=g.sp?null:cur(g),w=want(b),ok=w?g.sp===w:!g.sp&&f===b.f;
   if(S.mode==='demo'){if(ok)(f||g).cnt++;g.fl=.35;g.fc='#3ddc84';return}
   if(S.mode!=='play')return;
-  if(ok){
-    S.combo++;S.ok++;(f||g).cnt++;const p=(w?20:10)*(b.rush?2:1)*(1+Math.floor(S.combo/5));
-    S.score+=p;g.fl=.45;g.fc='#3ddc84';S.floats.push({x:fx,y:fy,s:'+'+p,c:b.rush?'#ffd200':'#5cf29b',t:0});beep(620+Math.min(S.combo,10)*40,.12);
-  }else{
-    S.combo=0;S.wrong++;S.lives--;g.fl=.6;g.fc='#ff4d4d';
-    S.floats.push({x:fx,y:fy,s:t(b.fl?'fBreach':b.big?'fBig':g.sp?'fBelt':f?'fFlight':'fCart'),c:'#ff7a7a',t:0});beep(150,.3,'sawtooth');
-    if(S.lives<=0)gameOver();
-  }
-  hud();
+  let p=0;
+  if(ok){S.combo++;S.ok++;(f||g).cnt++;p=(w?20:10)*(b.rush?2:1)*(1+Math.floor(S.combo/5));S.score+=p;g.fl=.45;g.fc='#3ddc84'}
+  else{S.combo=0;S.wrong++;S.lives--;g.fl=.6;g.fc='#ff4d4d'}
+  fx.deliver(b,k,p,f);
+  if(S.lives<=0){S.mode='over';fx.over()}
 }
+function finish(){S.mode='done';S.stars=!S.wrong?3:S.wrong<=2?2:1;if(!S.wrong)S.score+=50;fx.done()}
+// a tap on a stuck switch starts its reset instead of flipping it; returns 0 when the tap did nothing
+function flip(n){const f=S.flt;if(f&&f.n===n){if(f.r<0){f.r=0;return 1}return 0}S.sw[n]^=1;return 2}
+
+// The server's score comes from here: the shift is played again from its seed and the recorded taps.
+// log: [tick,switch] taps and [tick,-1,portrait,W,H] layouts; the first entry is the starting layout.
+function replay(li,seed,log){
+  const L=LV[li];let k=0,last=0;
+  const lay=e=>{const[,,pt,W,H]=e;if(!(pt===0?W>=640&&W<=1000&&H>=480&&H<=600:pt===1&&W>=330&&W<=480&&H>=500&&H<=740))throw 0;G=geo(L,!!pt,W,H)};
+  if(!L||!Array.isArray(log)||!log.length||log.length>MAXLOG)return null;
+  for(const e of log){if(!Array.isArray(e)||!Number.isInteger(e[0])||!Number.isInteger(e[1])||e[0]<last||e[0]>MAXT)return null;last=e[0]}
+  if(log[0][0]!==0||log[0][1]!==-1)return null;
+  try{
+    fx.layout=()=>lay(log[k++]);S.mode='play';S.score=0;S.lives=5;setup(L,seed);
+    while(S.mode==='play'&&S.tick<MAXT){
+      for(;k<log.length&&log[k][0]===S.tick;k++){const e=log[k];if(e[1]===-1)lay(e);else if(!G.sw.includes(e[1])||!flip(e[1]))return null}
+      step(DT);
+    }
+  }catch(e){return null}
+  return{done:S.mode==='done',score:S.score,stars:S.stars,secs:S.tick*DT};
+}
+if(typeof module!=='undefined')module.exports={LV,replay,DT};
+function fit(force){
+  // the board is laid out at real pixel size so labels stay readable; it only scales on very wide or very narrow screens
+  const w=board.clientWidth||800,portrait=w<640,cl=(v,a,b)=>Math.round(Math.max(a,Math.min(b,v)));
+  const maxH=innerHeight-(board.getBoundingClientRect().top+scrollY)-10;
+  const W=portrait?cl(w,330,480):cl(w,640,1000),H=portrait?cl(maxH,500,740):cl(maxH,480,600);
+  if(force||!G||G.pt!==portrait||G.W!==W||G.H!==H){G=geo(S.L,portrait,W,H);if(S.mode==='play'||S.mode==='pause')S.log.push([S.tick,-1,+portrait,W,H])}
+  const s=w<W?w/W:Math.max(1,Math.min(w/W,maxH/H)),cw=W*s,ch=H*s;
+  cv.style.width=cw+'px';cv.style.height=ch+'px';
+  const dpr=Math.min(2,devicePixelRatio||1);
+  cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);scale=cv.width/G.W;
+}
+
+
+
+function beep(f,d,type){
+  if(P.muted)return;
+  try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}
+}
+
+
+
 
 function banner(s,sec){ban.textContent=s;ban.classList.remove('old');banT=sec||4}
 function show(html,wide,again){redraw=again||null;document.body.classList.toggle('home',S.mode==='demo');ban.classList.add('old');banT=0;card.className=wide?'card wide':'card';card.innerHTML=html;ov.hidden=false;const b=card.querySelector('button:not(:disabled)');if(b)b.focus({preventScroll:true})}
@@ -514,8 +542,7 @@ const lvBtn=(i,cls)=>`<button class="${cls}" data-lv="${i}" type="button">${t('l
 const actBtn=(act,cls,label)=>`<button class="${cls}" data-act="${act}" type="button">${label}</button>`;
 
 function levelDone(){
-  S.mode='done';const L=S.L,tot=S.plan.length,perfect=S.wrong===0,st=perfect?3:S.wrong<=2?2:1;
-  if(perfect)S.score+=50;
+  const L=S.L,tot=S.plan.length,perfect=S.wrong===0,st=S.stars;
   const head=h=>`<h2>${h}</h2><div class="stars" aria-label="${t('starsAria',st)}">${starHtml(st)}</div><p>${t('doneP',tot,S.ok,Math.round(S.ok/tot*100))}${perfect?t('perfect'):''}</p>`;
   beep(523,.12);setTimeout(()=>beep(784,.2),130);
   const i=S.li,nx=LV[i+1];
@@ -525,7 +552,6 @@ function levelDone(){
   <div class="row">${nx?lvBtn(i+1,'go'):''}${actBtn('levels','alt',t('levels'))}</div>
   <p class="small">${t('doneScore',S.score,total())}</p>${nx?'':badge()}`);
 }
-function gameOver(){S.mode='over';gameOverCard()}
 function gameOverCard(){
   show(`<h2>${t('overH')}</h2><p>${t('overP',nm(S.L),S.ok)}</p>
   <div class="row"><button class="go" data-lv="${S.li}" type="button">${t('retry')}</button>${actBtn('levels','alt',t('levels'))}</div>`,false,gameOverCard);
@@ -566,8 +592,8 @@ function levels(){
   <p class="small">${t('pickInfo',total(),tot,LV.length*3)}</p>
   <div class="row">${actBtn('home','alt',t('home'))}<button class="alt" data-act="real" type="button" aria-pressed="${P.real}">${t('look',t(P.real?'lookReal':'lookCol'))}</button></div>`,true,levels);
 }
-function launch(L){
-  S.score=0;S.lives=5;S.mode='play';document.body.classList.remove('home');S.annLast=99;S.annNext=14+Math.random()*10;setup(L);ov.hidden=true;hud();
+function launch(L,seed){
+  S.score=0;S.lives=5;S.mode='play';document.body.classList.remove('home');S.annLast=99;S.annNext=14+Math.random()*10;setup(L,seed);ov.hidden=true;hud();
 }
 function begin(i){
   S.li=i;S.base=total()-best(i);launch(LV[i]);
@@ -664,9 +690,8 @@ function hud(){
 function pos(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*G.W,(e.clientY-r.top)/r.height*G.H]}
 function hit(p){let best=-1,bd=G.sr+18/Math.min(1,cv.clientWidth/G.W);for(const n of G.sw){const d=Math.hypot(G.nd[n].x-p[0],G.nd[n].y-p[1]);if(d<bd){bd=d;best=n}}return best}
 function toggle(n){
-  const f=S.flt;
-  if(f&&f.n===n){if(f.r<0){f.r=0;beep(300,.08,'square')}return}
-  S.sw[n]^=1;beep(520,.04,'square');
+  const r=flip(n);if(!r)return;
+  S.log.push([S.tick,n]);r===1?beep(300,.08,'square'):beep(520,.04,'square');
 }
 cv.addEventListener('pointerdown',e=>{if(S.mode!=='play')return;const n=hit(pos(e));if(n>=0){toggle(n);e.preventDefault()}});
 cv.addEventListener('pointermove',e=>{const n=S.mode==='play'?hit(pos(e)):-1;S.hover=n;cv.style.cursor=n>=0?'pointer':'default'});
@@ -684,6 +709,19 @@ addEventListener('keydown',e=>{
 });
 
 /* drawing */
+
+// what the simulation's events look and sound like on this page
+Object.assign(fx,{
+  layout:()=>fit(true),clock:()=>{$('hCl').textContent=clock(S.time)},hud,over:gameOverCard,done:levelDone,fixed:()=>beep(700,.1),
+  alarm:()=>{beep(980,.09,'square');setTimeout(()=>beep(980,.09,'square'),130)},
+  gate:(c,k)=>{if(c&&c.start>0){banner(t('bGate',k+1,c.no,nm(c)));if(S.annLast>15)announce('aOpen',c.no,nm(c),k+1);else beep(880,.12)}else if(!c)beep(330,.15)},
+  fault:n=>{banner(t('bFault',G.sw.indexOf(n)+1));beep(200,.25,'sawtooth')},
+  deliver:(b,k,p,f)=>{
+    const g=S.sinks[k],n=G.nd[G.leaves[k]],x=G.pt?n.x:n.x+40,y=G.pt?n.y+20:n.y-2;
+    if(p){S.floats.push({x,y,s:'+'+p,c:b.rush?'#ffd200':'#5cf29b',t:0});beep(620+Math.min(S.combo,10)*40,.12)}
+    else{S.floats.push({x,y,s:t(b.fl?'fBreach':b.big?'fBig':g.sp?'fBelt':f?'fFlight':'fCart'),c:'#ff7a7a',t:0});beep(150,.3,'sawtooth')}
+    hud();
+  }});
 function rr(x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h)}
 function tx(s,x,y,size,col,wt,al,mw){ctx.font=`${wt||700} ${size}px "Barlow Condensed",Barlow,sans-serif`;ctx.fillStyle=col;ctx.textAlign=al||'center';ctx.textBaseline='middle';ctx.fillText(s,x,y,mw)}
 function stripes(x,y,w,h){ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.fillStyle='#ffd200';ctx.fillRect(x,y,w,h);ctx.fillStyle='#111';for(let k=-h;k<w+h;k+=14){ctx.beginPath();ctx.moveTo(x+k,y+h);ctx.lineTo(x+k+7,y+h);ctx.lineTo(x+k+7+h,y);ctx.lineTo(x+k+h,y);ctx.fill()}ctx.restore()}
@@ -805,10 +843,18 @@ function draw(){
   if(S.slow>0){ctx.lineWidth=6;ctx.strokeStyle='rgba(77,163,255,.8)';ctx.strokeRect(3,3,W-6,H-6)}
 }
 
+let acc=0;
 function loop(t){
   let dt=Math.min(.05,(t-last)/1000||0);last=t;
+  const run=()=>S.mode==='play'||S.mode==='demo';
   if(S.mode==='play'&&S.slow>0){S.slow-=dt;dt*=.45;if(S.slow<=0)hud()}
-  if(S.mode==='play'||S.mode==='demo'){step(dt);if(banT>0){banT-=dt;if(banT<=0)ban.classList.add('old')}}
+  if(run()){
+    phase+=dt*S.L.v*.6;
+    // whole fixed steps only, so the server can replay the shift tick for tick
+    for(acc+=dt;acc>=DT&&run();acc-=DT)step(DT);
+    if(S.mode==='play'){S.annLast+=dt;if((S.annNext-=dt)<=0){S.annNext=35+Math.random()*25;ambient()}}
+    if(banT>0){banT-=dt;if(banT<=0)ban.classList.add('old')}
+  }
   if(!document.body.classList.contains('home'))draw();requestAnimationFrame(loop);
 }
 

@@ -1,0 +1,170 @@
+/* The shift simulation, shared by the game and the score server so both get the same result.
+   Nothing here touches the page: sounds, banners and the HUD go through fx, which the game fills in. */
+const DEST=[['LHR','Londra','London'],['JFK','New York','New York'],['DXB','Dubai','Dubai'],['FRA','Frankfurt','Frankfurt'],['CDG','Paris','Paris'],['NRT','Tokyo','Tokyo'],['AMS','Amsterdam','Amsterdam'],['BER','Berlin','Berlin'],['FCO','Roma','Rome'],['MAD','Madrid','Madrid'],['VIE','Viyana','Vienna'],['DOH','Doha','Doha'],['GYD','Bakü','Baku'],['BCN','Barselona','Barcelona'],['ATH','Atina','Athens'],['ZRH','Zürih','Zurich'],['CPH','Kopenhag','Copenhagen'],['IST','İstanbul','Istanbul'],['ESB','Ankara','Ankara'],['ADB','İzmir','Izmir'],['AYT','Antalya','Antalya']];
+const COLS=['#e63946','#2f6fe4','#ef8a00','#139a4b','#8a4fe0','#e2448a','#0a9ea5','#9a6a3a'];
+const LUG=['#2a2d34','#2c4268','#6b2530','#46553b','#7a6349','#666b73','#3a3555'];
+const F=1,X='S',O='O';
+/* one row per shift: id (Turkish name, also the save key), English name, tree (nested pairs of chutes), desks, v belt px/s,
+   gap s between bags, acc s a flight accepts bags, rot flights per chute, odds of suspect / oversize / priority / unreadable-tag bags,
+   fault mean s between switch faults, wave s length of a rush cycle (0 = steady flow), tip in Turkish and English */
+const LV=[
+ ['Sinop','Sinop',[F,F],1,78,3.4,28,1,0,0,0,0,0,0,'İki uçuş, tek bant. Her valizi kendi uçuşunun arabasına gönder.','Two flights, one belt. Send each bag to the cart of its flight.'],
+ ['Kapadokya','Cappadocia',[F,[F,F]],2,80,3.2,32,1,0,0,0,0,0,0,'İki kontuar, üç uçuş.','Two desks, three flights.'],
+ ['Kars','Kars',[[F,F],[F,F]],2,82,3.1,36,1,0,0,0,0,0,0,'Dört uçuş, üç makas.','Four flights, three switches.'],
+ ['Trabzon','Trabzon',[[F,F],[F,X]],2,84,3,40,1,.2,0,0,0,0,0,"X-ray'de alarm veren valiz Kontrol odasına gider.",'A bag that sets off the X-ray alarm goes to Security.'],
+ ['Mardin','Mardin',[X,[F,[F,F]]],2,85,3,20,2,.14,0,0,0,0,0,'Arabalar tabeladaki saatte kalkar, yerine yeni uçuş gelir.','Carts leave at the time on their sign and a new flight takes the gate.'],
+ ['Bodrum','Bodrum',[X,[[F,F],[F,F]]],2,87,2.85,20,2,.13,0,.14,0,0,0,'Altın etiketli öncelikli valiz iki kat puan verir.','Gold-tagged priority bags score double.'],
+ ['Dalaman','Dalaman',[[F,[F,F]],[[F,O],X]],2,90,2.65,20,2,.12,.12,.1,0,0,0,'Kayak, sörf, golf: uzun valizler Büyük boy bandına.','Skis, surfboards, golf bags: long items go to the Oversize belt.'],
+ ['Adana','Adana',[[[F,F],F],[F,[X,O]]],3,93,2.45,22,2,.12,.1,.1,0,17,0,'Makaslar arıza yapabilir. Kırmızı makasa dokunup sıfırla.','Switches can get stuck. Tap a red switch to reset it.'],
+ ['İzmir','Izmir',[[[F,F],[F,O]],[F,[F,X]]],3,96,2.3,22,2,.12,.1,.1,0,15,0,'Yedi çıkış, üç kontuar.','Seven exits, three desks.'],
+ ['Antalya','Antalya',[[[F,F],[F,F]],[[F,O],[F,X]]],3,99,2.15,24,2,.12,.1,.12,0,14,0,'Yaz sezonu: sekiz çıkış dolu.','Summer season: all eight exits are busy.'],
+ ['Ankara','Ankara',[[[F,X],[F,F]],[[F,F],[O,F]]],3,103,2,18,3,.12,.1,.12,0,13,0,'Akşam yoğunluğu: her çıkıştan üç uçuş kalkar.','Evening rush: three flights leave from every exit.'],
+ ['İstanbul','Istanbul',[[[F,F],[F,O]],[[F,X],[F,F]]],3,107,1.9,18,3,.13,.1,.14,0,12,0,'Aktarma merkezi: Türkiye turunun son vardiyası.','The transfer hub: last shift of the Turkey tour.'],
+ ['Atina','Athens',[[F,[F,[F,F]]],[X,[F,O]]],3,104,2,20,2,.12,.1,.12,.16,14,0,"Dünya turu başlıyor. Etiketi okunmayan gri valizlerin uçuşu ancak X-ray'de belli olur.",'The world tour begins. A grey bag with an unreadable tag only shows its flight at the X-ray.'],
+ ['Viyana','Vienna',[[F,[[F,F],F]],[[F,X],[O,F]]],3,106,1.95,22,2,.12,.1,.12,.15,13,0,'Sekiz çıkış, dört kat makas.','Eight exits, switches four deep.'],
+ ['Amsterdam','Amsterdam',[[[F,F],[F,F]],[[O,F],[X,F]]],3,106,2,18,3,.12,.1,.12,.1,13,15,'Aktarma dalgaları: valizler kısa aralıklarla, dalga dalga gelir.','Transfer waves: bags arrive in tight bursts.'],
+ ['Frankfurt','Frankfurt',[[[F,[F,F]],F],[[F,X],[F,O]]],3,109,1.9,18,3,.12,.1,.13,.12,12,15,'Dalgalar sıklaşıyor, ağ derinleşiyor.','Waves come faster and the network runs deeper.'],
+ ['Paris','Paris',[[[F,F],[X,F]],[[F,[F,F]],O]],3,112,1.85,18,3,.12,.1,.14,.14,11,14,'Okunmayan etiketler artıyor.','More unreadable tags.'],
+ ['Londra','London',[[[F,O],[F,F]],[[F,F],[F,X]]],3,115,1.8,18,3,.13,.1,.15,.16,11,14,'Altı uçuş aynı anda açık.','Six flights open at once.'],
+ ['Dubai','Dubai',[[F,[[F,F],[F,X]]],[[F,F],[O,F]]],3,118,1.7,18,3,.13,.1,.15,.16,10,13,'Gece aktarmaları: bantlar hiç boş kalmıyor.','Night transfers: the belts never run empty.'],
+ ['Tokyo','Tokyo',[[[F,F],[F,X]],[[F,O],[F,F]]],3,122,1.6,18,3,.13,.1,.16,.18,9,12,'Dünyanın en yoğun rampası: son vardiya.',"The world's busiest ramp: the final shift."]
+].map(([n,en,tree,desks,v,gap,acc,rot,sus,big,rush,nr,fault,wave,tr,te],k)=>({n,en,tree,desks,v,gap,acc,rot,sus,big,rush,nr,fault,wave,tip:[tr,te],h:330+k*41}));
+const DEMO={...LV[9],n:'',v:95,gap:1.5,fault:0};
+const S={mode:'demo',li:0,L:DEMO,score:0,base:0,lives:5,combo:0,sw:[],sinks:[],plan:[],si:0,bags:[],time:0,min:-1,wrong:0,ok:0,hover:-1,floats:[],scan:{t:0,bad:0},flt:null,ft:0,slow:0,slowN:0,tick:0,log:[],stars:0,muted:false};
+const DT=1/60,MAXT=20*60*60,MAXLOG=20000; // fixed step; a replay stops after 20 simulated minutes
+// mulberry32: the same seed gives the same shift in every browser and on the server
+const seeded=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+let rand=Math.random,G=null;
+const rnd=n=>rand()*n|0;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const nop=()=>{},fx={layout:nop,clock:nop,hud:nop,alarm:nop,gate:nop,fixed:nop,fault:nop,deliver:nop,over:nop,done:nop};
+function geo(L,pt,W=pt?480:1000,H=pt?740:600){
+  const D0=.345,PS=.16,DL=pt||W<800?.8:.83,main=pt?H-24:W-28,cross=pt?W-24:H-36;
+  const map=pt?(p,b)=>[12+b*cross,12+p*main]:(p,b)=>[14+p*main,18+b*cross];
+  const cnt=t=>Array.isArray(t)?cnt(t[0])+cnt(t[1]):1,dep=t=>Array.isArray(t)?1+Math.max(dep(t[0]),dep(t[1])):0;
+  const NL=cnt(L.tree),MD=dep(L.tree),nd=[],leaves=[],sw=[];
+  const walk=(t,d,par)=>{
+    const i=nd.length,o={par,kids:null,leaf:-1,dist:0};nd.push(o);
+    if(Array.isArray(t)){sw.push(i);o.p=D0+(DL-D0)*d/MD;o.kids=[walk(t[0],d+1,i),walk(t[1],d+1,i)];o.b=(nd[o.kids[0]].b+nd[o.kids[1]].b)/2}
+    else{o.leaf=leaves.length;o.p=DL;o.b=(leaves.length+.5)/NL;leaves.push(i)}
+    return i};
+  walk(L.tree,0,-1);
+  const poly=q=>{const pts=q.map(c=>map(c[0],c[1])),seg=[];let len=0;for(let k=1;k<pts.length;k++){const s=Math.abs(pts[k][0]-pts[k-1][0])+Math.abs(pts[k][1]-pts[k-1][1]);seg.push(s);len+=s}return{pts,seg,len}};
+  nd.forEach((o,i)=>{[o.x,o.y]=map(o.p,o.b);if(i){const p=nd[o.par];o.edge=poly([[p.p,p.b],[p.p,o.b],[o.p,o.b]]);o.dist=p.dist+o.edge.len}});
+  sw.sort((a,b)=>nd[a].p-nd[b].p||nd[a].b-nd[b].b);
+  const rb=nd[0].b,desks=Array.from({length:L.desks},(_,i)=>{const b=rb+(i-(L.desks-1)/2)*.2;return poly([[.035,b],[.09,b],[.09,rb],[D0,rb]])});
+  const deskMax=Math.max(...desks.map(e=>e.len));
+  return{W,H,pt,nd,leaves,sw,desks,deskMax,scan:map(PS,rb),scanD:(D0-PS)*main+(pt?24:32),maxPath:deskMax+Math.max(...leaves.map(i=>nd[i].dist)),sp:cross/NL,belt:pt?18:22,sr:pt?15:18,bw:pt?34:40,bh:pt?22:26};
+}
+
+/* Builds the whole shift up front: flights per chute with open/accept/close times, then the bag list.
+   A flight stops receiving new bags T seconds before its cart leaves, T being the longest trip in either layout,
+   so a correctly routed bag always makes its flight. */
+function plan(L){
+  const kinds=[];(function fl(t){Array.isArray(t)?(fl(t[0]),fl(t[1])):kinds.push(t)})(L.tree);
+  const T=Math.max(geo(L,false).maxPath,geo(L,true).maxPath)/L.v+1.5;
+  const sinks=kinds.map(k=>({sp:k===F?0:k,sched:[],cnt:0,fl:0,fc:'',last:undefined}));
+  const fs=sinks.filter(g=>!g.sp);
+  shuffle(fs.slice()).forEach((g,i)=>{let s=-1;for(let r=0;r<L.rot;r++){const acc=Math.max(s,0)+L.acc*(r?1:.55+.45*(i+1)/fs.length);g.sched.push({k:sinks.indexOf(g),start:s,acc,end:acc+T,no:'YZ'+(100+rnd(900)),cnt:0});s=acc+T+3}});
+  const all=fs.flatMap(g=>g.sched).sort((a,b)=>a.start-b.start),ds=shuffle(DEST.filter(d=>d[1]!==L.n));
+  all.forEach((f,i)=>{
+    const g=sinks[f.k],pv=g.sched[g.sched.indexOf(f)-1],used=all.filter(o=>o.col&&o.end>f.start).map(o=>o.col);
+    if(pv)used.push(pv.col);
+    const free=COLS.filter(c=>!used.includes(c)),pool=free.length?free:COLS;
+    f.col=pool[rnd(pool.length)];[f.c,f.n,f.en]=ds[i%ds.length];
+  });
+  const hasX=kinds.includes(X),hasO=kinds.includes(O),tEnd=Math.max(...all.map(f=>f.acc)),bags=[];
+  for(let t=1.2;t<=tEnd;t+=L.gap*(!L.wave?1:t%L.wave<L.wave*.4?.6:1.25)){
+    const open=all.filter(f=>f.start<=t&&t<=f.acc);if(!open.length)continue;
+    const big=hasO&&rand()<L.big;
+    bags.push({t,f:open[rnd(open.length)],big,sus:!big&&hasX&&rand()<L.sus,rush:!big&&rand()<L.rush,nr:!big&&rand()<L.nr,desk:rnd(L.desks),k:rnd(3),lc:rnd(LUG.length)});
+  }
+  return{sinks,bags,all};
+}
+const cur=g=>g.sched.find(f=>S.time>=f.start&&S.time<f.end);
+
+function setup(L,seed=Math.random()*2**32){
+  rand=seeded(seed>>>0);
+  S.L=L;const pl=plan(L);S.sinks=pl.sinks;S.plan=pl.bags;S.si=0;S.time=0;S.min=-1;S.bags=[];S.wrong=0;S.ok=0;S.combo=0;S.floats=[];S.scan={t:0,bad:0};S.flt=null;S.ft=L.fault;S.slow=0;S.slowN=2;S.tick=0;S.log=[];S.stars=0;
+  fx.layout();S.sw=G.nd.map(()=>rnd(2));
+}
+
+function at(e,t){
+  let s=t*e.len;
+  for(let k=0;k<e.seg.length;k++){
+    if(s<=e.seg[k]||k===e.seg.length-1){const a=e.pts[k],b=e.pts[k+1],f=e.seg[k]?Math.min(1,s/e.seg[k]):0;return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
+    s-=e.seg[k];
+  }
+  return e.pts[e.pts.length-1];
+}
+const edgeOf=b=>b.desk>=0?G.desks[b.desk]:G.nd[b.node].edge;
+const active=i=>{const p=G.nd[G.nd[i].par];return p.kids[S.sw[G.nd[i].par]]===i};
+const want=b=>b.fl?X:b.big?O:0;
+
+function route(n,b){
+  const w=want(b),k=w?S.sinks.findIndex(g=>g.sp===w):b.f.k;let m=G.leaves[k];
+  while(m>0&&G.nd[m].par!==n)m=G.nd[m].par;
+  if(m>0)S.sw[n]=G.nd[n].kids.indexOf(m);
+}
+
+function step(dt){
+  const L=S.L,play=S.mode==='play';S.time+=dt;S.tick++;
+  const m=Math.floor(S.time);if(m!==S.min){S.min=m;fx.clock()}
+  while(S.si<S.plan.length&&S.plan[S.si].t<=S.time){const q=S.plan[S.si++];S.bags.push({f:q.f,sus:q.sus,big:q.big,rush:q.rush,nr:q.nr,lc:q.lc,k:q.k,desk:q.desk,node:0,t:0,fl:0,sc:0,hold:(G.deskMax-G.desks[q.desk].len)/L.v});fx.hud()}
+  for(let i=S.bags.length-1;i>=0;i--){
+    const b=S.bags[i];if(b.hold>0){b.hold-=dt;continue}
+    let e=edgeOf(b);b.t+=dt*L.v/e.len;
+    if(b.desk>=0&&!b.sc&&(1-b.t)*e.len<=G.scanD){b.sc=1;b.fl=b.sus?1:0;S.scan={t:.7,bad:b.sus};if(b.sus&&play)fx.alarm()}
+    while(b.t>=1){
+      const over=(b.t-1)*e.len,n=b.node,o=G.nd[n];
+      if(o.kids){if(S.mode==='demo')route(n,b);b.desk=-1;b.node=o.kids[S.sw[n]];e=G.nd[b.node].edge;b.t=over/e.len}
+      else{S.bags.splice(i,1);deliver(b,o.leaf);break}
+    }
+  }
+  S.sinks.forEach((g,k)=>{
+    if(g.fl>0)g.fl-=dt;if(g.sp)return;
+    const c=cur(g);if(c===g.last)return;
+    if(play)fx.gate(c,k);
+    g.last=c;
+  });
+  if(play&&L.fault){
+    if(S.flt){if(S.flt.r>=0&&(S.flt.r+=dt)>=1){S.flt=null;fx.fixed()}}
+    else if((S.ft-=dt)<=0){S.ft=L.fault*(.7+rand()*.6);const n=G.sw[rnd(G.sw.length)];S.flt={n,r:-1};fx.fault(n)}
+  }
+  if(S.scan.t>0)S.scan.t-=dt;
+  S.floats=S.floats.filter(f=>(f.t+=dt)<1);
+  if(S.si>=S.plan.length&&!S.bags.length){if(play)finish();else if(S.mode==='demo')setup(DEMO)}
+}
+
+function deliver(b,k){
+  const g=S.sinks[k],f=g.sp?null:cur(g),w=want(b),ok=w?g.sp===w:!g.sp&&f===b.f;
+  if(S.mode==='demo'){if(ok)(f||g).cnt++;g.fl=.35;g.fc='#3ddc84';return}
+  if(S.mode!=='play')return;
+  let p=0;
+  if(ok){S.combo++;S.ok++;(f||g).cnt++;p=(w?20:10)*(b.rush?2:1)*(1+Math.floor(S.combo/5));S.score+=p;g.fl=.45;g.fc='#3ddc84'}
+  else{S.combo=0;S.wrong++;S.lives--;g.fl=.6;g.fc='#ff4d4d'}
+  fx.deliver(b,k,p,f);
+  if(S.lives<=0){S.mode='over';fx.over()}
+}
+function finish(){S.mode='done';S.stars=!S.wrong?3:S.wrong<=2?2:1;if(!S.wrong)S.score+=50;fx.done()}
+// a tap on a stuck switch starts its reset instead of flipping it; returns 0 when the tap did nothing
+function flip(n){const f=S.flt;if(f&&f.n===n){if(f.r<0){f.r=0;return 1}return 0}S.sw[n]^=1;return 2}
+
+// The server's score comes from here: the shift is played again from its seed and the recorded taps.
+// log: [tick,switch] taps and [tick,-1,portrait,W,H] layouts; the first entry is the starting layout.
+function replay(li,seed,log){
+  const L=LV[li];let k=0,last=0;
+  const lay=e=>{const[,,pt,W,H]=e;if(!(pt===0?W>=640&&W<=1000&&H>=480&&H<=600:pt===1&&W>=330&&W<=480&&H>=500&&H<=740))throw 0;G=geo(L,!!pt,W,H)};
+  if(!L||!Array.isArray(log)||!log.length||log.length>MAXLOG)return null;
+  for(const e of log){if(!Array.isArray(e)||!Number.isInteger(e[0])||!Number.isInteger(e[1])||e[0]<last||e[0]>MAXT)return null;last=e[0]}
+  if(log[0][0]!==0||log[0][1]!==-1)return null;
+  try{
+    fx.layout=()=>lay(log[k++]);S.mode='play';S.score=0;S.lives=5;setup(L,seed);
+    while(S.mode==='play'&&S.tick<MAXT){
+      for(;k<log.length&&log[k][0]===S.tick;k++){const e=log[k];if(e[1]===-1)lay(e);else if(!G.sw.includes(e[1])||!flip(e[1]))return null}
+      step(DT);
+    }
+  }catch(e){return null}
+  return{done:S.mode==='done',score:S.score,stars:S.stars,secs:S.tick*DT};
+}
+if(typeof module!=='undefined')module.exports={LV,replay,DT};
