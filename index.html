@@ -26,6 +26,10 @@
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
+html{touch-action:manipulation} /* no double-tap zoom on fast taps */
+#cv{touch-action:none} /* two fingers on two switches is play, not a pinch-zoom */
+@media(max-width:640px),(max-height:560px){body:not(.home) .sign{display:none}} /* phones: the shift gets the whole screen */
+.hm{overflow-y:auto} /* a short landscape phone scrolls the home menu instead of cutting it off */
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
 .sign{background:var(--sign);color:#111;padding:12px max(4vw,16px);display:flex;align-items:center;gap:14px}
 .pict{width:48px;height:48px;flex:none;background:#111;border-radius:9px;display:grid;place-items:center}
@@ -99,7 +103,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-s
 @keyframes blink{50%{opacity:.25}}
 #home.go .hm,#home.go .shade,#home.go .hlang{opacity:0;transform:translateY(20px)}
 #home.go .scene{transform:scale(4.2);filter:brightness(.25)}
-@media(max-width:700px){#home{background:#1c1f25}#home .scene{height:40%}.hm{justify-content:flex-end;max-width:none;gap:10px;padding-bottom:20px}.hl{font-size:clamp(36px,11vw,60px)}.hs{font-size:15px}.hn{gap:8px}#home .shade{background:linear-gradient(0deg,rgba(8,12,22,.94) 0,rgba(8,12,22,.75) 46%,rgba(8,12,22,0) 70%)}.hn button{min-height:48px;font-size:19px}}
+@media(max-width:700px){#home{background:#1c1f25}#home .scene{height:40%}.hm{justify-content:flex-end;justify-content:safe flex-end;max-width:none;gap:10px;padding-bottom:20px}.hl{font-size:clamp(36px,11vw,60px)}.hs{font-size:15px}.hn{gap:8px}#home .shade{background:linear-gradient(0deg,rgba(8,12,22,.94) 0,rgba(8,12,22,.75) 46%,rgba(8,12,22,0) 70%)}.hn button{min-height:48px;font-size:19px}}
 @media(prefers-reduced-motion:reduce){.mv,.belt,.bl{animation:none}#home .scene{transition:none}}
 .card p.small+.row{margin-top:14px}
 button{font:700 17px "Barlow Condensed",sans-serif;white-space:nowrap;min-height:44px;padding:0 16px;border-radius:8px;border:0;cursor:pointer}
@@ -115,7 +119,7 @@ button{font:700 17px "Barlow Condensed",sans-serif;white-space:nowrap;min-height
 .alt:hover{background:#dcdcd6}
 button:focus-visible{outline:3px solid #4da3ff;outline-offset:2px}
 .board{position:relative;background:#26292e;border-radius:0 0 12px 12px;overflow:hidden}
-canvas{display:block;margin:0 auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+canvas{display:block;margin:0 auto;user-select:none;-webkit-user-select:none}
 .ov[hidden]{display:none}
 /* messages live in their own strip under the HUD, so they never cover belts or bags */
 .msg{background:#1b1d21;color:var(--sign);font:700 17px/1.25 "Barlow Condensed",sans-serif;padding:8px 14px;min-height:calc(1.25em + 16px);border-top:1px solid #2b2e34;transition:color .4s}
@@ -157,6 +161,17 @@ canvas{display:block;margin:0 auto;touch-action:manipulation;user-select:none;-w
 @media(pointer:coarse){.foot{display:none}}
 kbd{font:600 13px Barlow,sans-serif;border:1px solid var(--mut);border-radius:4px;padding:0 5px}
 @media(max-width:640px){.queue{margin-left:0}.ql{display:none}.chip{font-size:14px;padding:2px 5px;min-width:40px}.stat b{font-size:22px}.hud{gap:6px 16px}.sign{padding-block:8px}.sign p{display:none}.pict{width:40px;height:40px}.btns{width:100%}.btns button{flex:1;padding:0 8px}.lvs{grid-template-columns:repeat(3,minmax(0,1fr))}.lvb{font-size:14px;padding:6px 7px}.card{padding:18px}.card h2{font-size:28px}}
+/* phones: a slimmer HUD so the board gets the height */
+@media(max-width:640px),(max-height:560px){
+.wrap{padding:6px 6px 12px}
+.hud{padding:6px 10px;gap:2px 12px}
+.stat span,.qlab{font-size:11px}
+.stat b{font-size:18px}
+.lives{height:22px}
+.btns{width:auto;margin-left:auto}
+.btns button{flex:none;min-height:34px;padding:0 10px;font-size:15px}
+.msg{font-size:14px;padding:4px 10px;min-height:0;height:calc(2.5em + 8px);overflow:hidden}
+}
 </style>
 </head>
 <body>
@@ -536,10 +551,10 @@ if(typeof module!=='undefined')module.exports={LV,replay,DT};
 function fit(force){
   // the board is laid out at real pixel size so labels stay readable; it only scales on very wide or very narrow screens
   const w=board.clientWidth||800,portrait=w<640,cl=(v,a,b)=>Math.round(Math.max(a,Math.min(b,v)));
-  const maxH=innerHeight-(board.getBoundingClientRect().top+scrollY)-10;
+  const maxH=innerHeight-(board.getBoundingClientRect().top+scrollY)-24; // 24: the page's bottom padding
   const W=portrait?cl(w,330,480):cl(w,640,1000),H=portrait?cl(maxH,500,740):cl(maxH,480,600);
   if(force||!G||G.pt!==portrait||G.W!==W||G.H!==H){G=geo(S.L,portrait,W,H);if(S.mode==='play'||S.mode==='pause')S.log.push([S.tick,-1,+portrait,W,H])}
-  const s=w<W?w/W:Math.max(1,Math.min(w/W,maxH/H)),cw=W*s,ch=H*s;
+  const s=Math.min(w/W,maxH/H),cw=W*s,ch=H*s;
   cv.style.width=cw+'px';cv.style.height=ch+'px';
   const dpr=Math.min(2,devicePixelRatio||1);
   cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);scale=cv.width/G.W;
