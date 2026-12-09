@@ -123,8 +123,8 @@ Furkan'ın 9 Aralık 2026 listesinin planı. Bu güncellemenin adı **Kış Yama
 - **Web ve uygulama:** Yarış ve Co-op Bulut internetsizken girişte tek satırla internet istediğini söyler (Meydan Okuma'daki `chNet` gibi). Oyuncu verisi tutan yeni tablolar `api/delete.js`'e ve gizlilik sayfasına eklenir.
   - Supabase Realtime uygulamada `capacitor://localhost` kökeninden bağlanacak. Realtime'ın bu kökene izin verdiği kontrol edilmeli.
 
-## iOS uygulaması (Capacitor)
-Ayrıntılar `docs/ios.md`'de, Mac'te derleme README'de.
+## iOS uygulaması (Capacitor; web tarafı yayında, 9 Aralık, 23:29 TSİ)
+Ayrıntılar `docs/ios.md`'de, Mac'te derleme README'de. Sunucu, uçuş paketi, silme, taşıma ve gizlilik sayfası web'de canlı. Uygulama Xcode'da derlenince aynı sunucuyu kullanır.
 - [x] **Tek kaynak:** `build.py` aynı `index.html`'i `www/`'ye de yazar. `npm run ios` derler ve Xcode projesine kopyalar. `tools/test_app.js` uygulama dosyalarının web oyunuyla bayt bayt aynı olduğunu kontrol eder.
 - [x] **Capacitor 9, iOS:** `app.yazgames.rampairport`, "Ramp: Airport". Oyun dosyaları uygulamanın içinde. Barlow fontları depoda, Google Fonts yok. `ios/` depoda.
 - [x] **API:** Uygulamada `https://ramp-airport.yazgames.app/api`, web'de göreli. CORS yalnızca `capacitor://localhost`.

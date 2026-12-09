@@ -101,3 +101,4 @@ Reddit sürümünden çıkan dersler claude.ai'daki Ramp projesinde (`claude/ram
 - **`parts/` tek blokta birleştiği için `page.evaluate` global adları göremiyor.** Testte gereken her şey `window.T` üzerinden açılıyor (`FL`, `t`, `hop`).
 - **`hop()` ekranı yarım saniye sonra değiştiriyor.** Testte kart metni hemen okunmamalı, `wait_for_function` ile beklenmeli.
 - **Faz 4 paralel indi.** `b.js`, `a.js`, `test_api.js` ve `package.json` çakıştı. `index.html` ve `game.js` elle birleştirilmedi, `build.py` ile yeniden üretildi. Meydan okuma tabloları `players`'a bağlı, silme işlemi onları da kapsamak zorunda kaldı.
+- **Bulut oturumu canlı siteye artık hiç ulaşamıyor.** `curl` de WebFetch de `ramp-airport.yazgames.app` adını çözemedi (ENOTFOUND). Yayını GitHub'daki commit durumundan doğrulamak mümkün: `gh api repos/YAZ-Games/ramp-airport/commits/<sha>/status`, "Vercel | success".
