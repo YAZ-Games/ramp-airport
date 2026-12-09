@@ -314,10 +314,10 @@ const TX={tr:{
  
  
  
- market:'Market',shopPrim:'<b>{0}</b> primin var.',shopP:'Bitirdiğin her vardiyanın puanı kadar prim kazanırsın. Eşya kullandığın vardiya sıralamaya sayılmaz ama primini yine alırsın.',shopAnon:'İsimsiz oynadığın için primin ve eşyaların yalnızca bu tarayıcıda duruyor.',
+ market:'Market',pickSw:'Şimdi akıllı olacak makasa dokun.',shopPrim:'<b>{0}</b> primin var.',shopP:'Bitirdiğin her vardiyanın puanı kadar prim kazanırsın. Eşya kullandığın vardiya sıralamaya sayılmaz ama primini yine alırsın.',shopAnon:'İsimsiz oynadığın için primin ve eşyaların yalnızca bu tarayıcıda duruyor.',
  owned:'Sende {0} tane var',price:'{0} prim',pack:'{0} adet',primPlus:'Prim +{0}',unranked:'Eşya kullandığın için bu vardiya sıralamaya sayılmadı. Primin hesabına geçti.',surprise:'Sürpriz! {0} kazandın.',surpriseF:'Sürpriz!',
  it:{slow:['Yavaşlatma hakkı','Vardiyada bir Yavaşlat hakkı daha.'],long:['Uzun yavaşlatma','Yavaşlat bu vardiya boyunca 5 yerine 8 saniye sürer.'],fix:['Hızlı tamir','Kilitlenen makas beklemeden düzelir.'],xray:['X-ray bozma','15 saniye boyunca hiçbir valiz alarm vermez.'],
-  life:['Ekstra hak','Vardiyada bir hak daha.'],ins:['Kombo sigortası','Sıradaki yanlış valiz çarpanı sıfırlamaz.'],smart:['Akıllı makas','İlk makas 15 saniye boyunca valizleri kendisi yönlendirir.'],brk:['Kontuar molası','Kontuarlar 10 saniye valiz göndermez.']},
+  life:['Ekstra hak','Vardiyada bir hak daha.'],ins:['Kombo sigortası','Sıradaki yanlış valiz çarpanı sıfırlamaz.'],smart:['Akıllı makas','Dokunduğun makas 15 saniye boyunca valizleri kendisi yönlendirir.'],brk:['Kontuar molası','Kontuarlar 10 saniye valiz göndermez.']},
  playBtn:'Oyna',career:'Kariyer',chal:'Meydan Okuma',race:'Gerçek Zamanlı Yarış',coop:'Co-op Yerel',coopNet:'Co-op Bulut',soon:'{0} (yakında)',
  chPickP:'Bütün havalimanları açık. Bir vardiyayı bitir, sonra linkini paylaş.',chJoinP:'{0} seni {1} vardiyasına çağırıyor. Aynı valizler, aynı arızalar.',chGhost:'Oynarken onun puanı yanında canlı akar. Eşya ve sürpriz yok.',
  chTop:'Sonuçlar',chNameP:'Sonucun tabloya girsin diye bir kullanıcı adı seç.',chYou:'Senin puanın {0}.',chVs:'{0} {1} puan almıştı.',chReady:'Meydan okuman hazır. Linki paylaş, arkadaşların aynı vardiyayı oynasın.',
@@ -353,10 +353,10 @@ const TX={tr:{
  
  
  
- market:'Shop',shopPrim:'You have <b>{0}</b> bonus.',shopP:'Every shift you finish adds its score to your bonus. A shift where you use an item stays off the leaderboard, but you still get the bonus.',shopAnon:'You play without a name, so your bonus and items live only in this browser.',
+ market:'Shop',pickSw:'Now tap the switch you want to make smart.',shopPrim:'You have <b>{0}</b> bonus.',shopP:'Every shift you finish adds its score to your bonus. A shift where you use an item stays off the leaderboard, but you still get the bonus.',shopAnon:'You play without a name, so your bonus and items live only in this browser.',
  owned:'You have {0}',price:'{0} bonus',pack:'pack of {0}',primPlus:'Bonus +{0}',unranked:'You used an item, so this shift stays off the leaderboard. Your bonus is in.',surprise:'Surprise! You won {0}.',surpriseF:'Surprise!',
  it:{slow:['Extra slow','One more Slow in the shift.'],long:['Longer slow','Slow lasts 8 seconds instead of 5 for the shift.'],fix:['Quick repair','A stuck switch works again at once.'],xray:['X-ray jam','No bag sets off the alarm for 15 seconds.'],
-  life:['Extra life','One more life in the shift.'],ins:['Combo insurance','Your next wrong bag keeps the combo.'],smart:['Smart switch','The first switch routes the bags by itself for 15 seconds.'],brk:['Desk break','The desks send no bags for 10 seconds.']},
+  life:['Extra life','One more life in the shift.'],ins:['Combo insurance','Your next wrong bag keeps the combo.'],smart:['Smart switch','The switch you tap routes the bags by itself for 15 seconds.'],brk:['Desk break','The desks send no bags for 10 seconds.']},
  playBtn:'Play',career:'Career',chal:'Challenge',race:'Live Race',coop:'Local Co-op',coopNet:'Online Co-op',soon:'{0} (soon)',
  chPickP:'Every airport is open. Finish a shift, then share its link.',chJoinP:'{0} challenges you to the {1} shift. Same bags, same faults.',chGhost:'Their score runs live next to yours. No items, no surprises.',
  chTop:'Results',chNameP:'Pick a username to put your score on the board.',chYou:'Your score is {0}.',chVs:'{0} scored {1}.',chReady:'Your challenge is ready. Share the link and your friends play the same shift.',
@@ -382,7 +382,11 @@ const RULES={tr:[
  'Turuncu çerçeve bantların birkaç saniye hızlı aktığını gösterir.',
  "Tipide gelen valizlerin etiketi karla kaplıdır. Uçuşları X-ray'de belli olur.",
  'Yavaşlat, bantları 5 saniye yarı hıza indirir. Her vardiyada 2 hakkın var.',
- 'Art arda 10 valizi doğru gönderince sürpriz bir eşya kazanırsın. Eşyalar Market’te de satılıyor.',
+ 'Art arda 15 valizi doğru gönderince sürpriz bir eşya kazanırsın.',
+ 'Vardiyada bir eşyayı kullanmak için üst çubuktaki düğmesine dokun.',
+ 'Akıllı makas için önce eşyaya, sonra makasa dokun.',
+ 'Bitirdiğin her vardiyanın puanı kadar prim kazanır, primi Market’te harcarsın.',
+ 'Eşya kullandığın vardiya sıralamaya sayılmaz.',
  'Puan: doğru valiz 10, özel bant 20. Art arda 5 doğruda çarpan artar, kusursuz vardiya +50.',
  '5 valiz yanlış yere giderse vardiya durur.',
  'Meydan Okuma\'da bütün havalimanları açık. Bitirdiğin vardiyanın linkini paylaşabilirsin.',
@@ -403,7 +407,11 @@ const RULES={tr:[
  'An orange frame means the belts run fast for a few seconds.',
  'Bags that come in a blizzard have snowed-over tags. Their flight shows at the X-ray.',
  'Slow halves the belt speed for 5 seconds, twice per shift.',
- 'Ten right in a row wins a surprise item. The Shop sells items too.',
+ 'Fifteen right in a row wins a surprise item.',
+ 'To use an item in a shift, tap its button in the top bar.',
+ 'For the smart switch, tap the item first and then a switch.',
+ 'Every shift you finish adds its score to your bonus, and you spend it in the Shop.',
+ 'A shift where you use an item stays off the leaderboard.',
  'Scoring: 10 per bag, 20 for a special belt. Five right in a row raises the combo, a flawless shift adds 50.',
  'Five wrong bags end the shift.',
  'In Challenge every airport is open. Share the link of a shift you finish.',
@@ -566,7 +574,7 @@ const cur=g=>g.sched.find(f=>S.time>=f.start&&S.time<f.end);
 function setup(L,seed=Math.random()*2**32,inv={},bare=false){
   rand=seeded(seed>>>0);
   S.L=L;const pl=plan(L);S.sinks=pl.sinks;S.plan=pl.bags;S.si=0;S.time=0;S.min=-1;S.bags=[];S.wrong=0;S.ok=0;S.combo=0;S.floats=[];S.scan={t:0,bad:0};S.flt=null;S.ft=L.fault;S.slow=0;S.slowN=2;S.slowLen=5;S.fast=false;S.storm=false;S.tick=0;S.log=[];S.stars=0;
-  S.have=Object.fromEntries(ITEMS.map(([k])=>[k,Math.max(0,inv&&inv[k]|0)]));S.used=0;S.bare=bare;S.xr=0;S.sm=0;S.brk=0;S.ins=0;S.skip=0;
+  S.have=Object.fromEntries(ITEMS.map(([k])=>[k,Math.max(0,inv&&inv[k]|0)]));S.used=0;S.bare=bare;S.xr=0;S.sm=0;S.smN=-1;S.brk=0;S.ins=0;S.skip=0;
   fx.layout();S.sw=G.nd.map(()=>rnd(2));
 }
 
@@ -601,7 +609,7 @@ function step(dt){
     if(b.desk>=0&&!b.sc&&(1-b.t)*e.len<=G.scanD){b.sc=1;b.fl=b.sus&&!(S.xr>0)?1:0;S.scan={t:.7,bad:b.fl};if(b.fl&&play)fx.alarm()}
     while(b.t>=1){
       const over=(b.t-1)*e.len,n=b.node,o=G.nd[n];
-      if(o.kids){if(S.mode==='demo'||S.sm>0&&!n&&!(S.flt&&S.flt.n===0))route(n,b);b.desk=-1;b.node=o.kids[S.sw[n]];e=G.nd[b.node].edge;b.t=over/e.len}
+      if(o.kids){if(S.mode==='demo'||S.sm>0&&n===S.smN&&!(S.flt&&S.flt.n===n))route(n,b);b.desk=-1;b.node=o.kids[S.sw[n]];e=G.nd[b.node].edge;b.t=over/e.len}
       else{S.bags.splice(i,1);deliver(b,o.leaf);break}
     }
   }
@@ -633,8 +641,8 @@ function deliver(b,k){
   if(S.mode!=='play')return;
   let p=0;
   if(ok){S.combo++;S.ok++;
-    // surprise: every 10 right in a row wins a market pack, drawn with the shift's own rand() so a replay draws the same one
-    if(S.combo%10===0&&!S.bare){const[id,,n]=ITEMS[rnd(ITEMS.length)];S.have[id]+=n;fx.surprise(id)}
+    // surprise: every 15 right in a row wins a market pack, drawn with the shift's own rand() so a replay draws the same one
+    if(S.combo%15===0&&!S.bare){const[id,,n]=ITEMS[rnd(ITEMS.length)];S.have[id]+=n;fx.surprise(id)}
     (f||g).cnt++;p=(w?20:10)*(b.rush?2:1)*(1+Math.floor(S.combo/5));S.score+=p;g.fl=.45;g.fc='#3ddc84'}
   else{if(S.ins)S.ins=0;else S.combo=0;S.wrong++;S.lives--;g.fl=.6;g.fc='#ff4d4d'}
   fx.deliver(b,k,p,f);
@@ -645,10 +653,12 @@ function finish(){S.mode='done';S.stars=!S.wrong?3:S.wrong<=2?2:1;if(!S.wrong)S.
 function flip(n){const f=S.flt;if(f&&f.n===n){if(f.r<0){f.r=0;return 1}return 0}S.sw[n]^=1;return 2}
 
 // a market item from S.have; returns 0 when it can't be used right now. Slow and long only change real time, outside the simulation.
-const TIMED={xray:'xr',smart:'sm',brk:'brk'},SECS={xray:15,smart:15,brk:10};
-function use(id){
+// smart goes on switch n, the one the player tapped after the item
+const TIMED={xray:'xr',brk:'brk'},SECS={xray:15,brk:10};
+function use(id,n){
   if(!ITEMS.some(i=>i[0]===id)||!(S.have[id]>0))return 0;
   if(TIMED[id]){if(S[TIMED[id]]>0)return 0;S[TIMED[id]]=SECS[id]}
+  else if(id==='smart'){if(S.sm>0||!G.sw.includes(n)||S.flt&&S.flt.n===n)return 0;S.sm=15;S.smN=n}
   else if(id==='fix'){if(!S.flt)return 0;S.flt=null;fx.fixed()}
   else if(id==='ins'){if(S.ins)return 0;S.ins=1}
   else if(id==='long'){if(S.slowLen>5)return 0;S.slowLen=8}
@@ -658,7 +668,7 @@ function use(id){
 }
 
 // The server's score comes from here: the shift is played again from its seed and the recorded taps.
-// log: [tick,switch] taps, [tick,-1,portrait,W,H] layouts and [tick,-2,item] item uses; the first entry is the starting layout.
+// log: [tick,switch] taps, [tick,-1,portrait,W,H] layouts and [tick,-2,item] item uses ([tick,-2,'smart',switch] for the smart switch); the first entry is the starting layout.
 // inv: the player's items going in, bare: no items or surprise packs. have: what is left after the shift, surprise packs included.
 function replay(li,seed,log,inv,bare){
   const L=LV[li];let k=0,last=0;
@@ -669,7 +679,7 @@ function replay(li,seed,log,inv,bare){
   try{
     fx.layout=()=>lay(log[k++]);S.mode='play';S.score=0;S.lives=5;setup(L,seed,inv,bare);
     while(S.mode==='play'&&S.tick<MAXT){
-      for(;k<log.length&&log[k][0]===S.tick;k++){const e=log[k];if(e[1]===-1)lay(e);else if(e[1]===-2){if(!use(e[2]))return null}else if(!G.sw.includes(e[1])||!flip(e[1]))return null}
+      for(;k<log.length&&log[k][0]===S.tick;k++){const e=log[k];if(e[1]===-1)lay(e);else if(e[1]===-2){if(!use(e[2],e[3]))return null}else if(!G.sw.includes(e[1])||!flip(e[1]))return null}
       step(DT);
     }
   }catch(e){return null}
@@ -828,7 +838,7 @@ function levels(ch){
   card.classList.add('lvcard');const n=card.querySelector('.lvb.next');if(n){n.focus({preventScroll:true});n.scrollIntoView({block:'center'})}
 }
 function launch(L,seed,inv,bare){
-  S.score=0;S.lives=5;S.mode='play';S.cd=3;document.body.classList.remove('home');S.annLast=99;S.annNext=14+Math.random()*10;setup(L,seed,inv,bare);shown.clear();fx.clock();ov.hidden=true;hud();
+  S.score=0;S.lives=5;S.mode='play';S.cd=3;document.body.classList.remove('home');S.annLast=99;S.annNext=14+Math.random()*10;setup(L,seed,inv,bare);shown.clear();pick=false;fx.clock();ov.hidden=true;hud();
 }
 function begin(i){
   CH=CO=null;S.li=i;S.base=total()-best(i);S.run=null;S.loc=!ME;
@@ -1012,9 +1022,12 @@ $('home').addEventListener('submit',e=>e.preventDefault()); // Enter in the name
 $('bPause').addEventListener('click',()=>{if(S.mode==='play'||S.mode==='pause')pause();else if(redraw===menuCard||redraw===helpCard)intro();else menuCard()});
 $('bSlow').addEventListener('click',slowDown);
 // market items in a shift: logged like taps, so the server's replay applies them on the same tick
-function useItem(id){
-  if(S.mode!=='play'||S.cd>0||!use(id))return beep(150,.1);
-  S.log.push([S.tick,-2,id]);banner(itD(id));beep(880,.12,'triangle');hud();
+// the smart switch takes two taps: the item, then the switch, and that switch tap doesn't flip it
+let pick=false;
+function useItem(id,n){
+  if(id==='smart'&&n===undefined){pick=true;banner(t('pickSw'));return beep(660,.08)}
+  if(S.mode!=='play'||S.cd>0||!use(id,n))return beep(150,.1);
+  S.log.push(n===undefined?[S.tick,-2,id]:[S.tick,-2,id,n]);banner(itD(id));beep(880,.12,'triangle');hud();return 1;
 }
 $('hIt').addEventListener('click',e=>{const b=e.target.closest('button');if(b)useItem(b.dataset.it)});
 // back to the start card; a running shift is dropped, like leaving it
@@ -1053,6 +1066,7 @@ function pos(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.w
 function hit(p){let best=-1,bd=G.sr+18/Math.min(1,cv.clientWidth/G.W);for(const n of G.sw){const d=Math.hypot(G.nd[n].x-p[0],G.nd[n].y-p[1]);if(d<bd){bd=d;best=n}}return best}
 function toggle(n){
   if(S.cd>0)return; // no switching during the countdown
+  if(pick){pick=false;if(useItem('smart',n))return} // a switch the smart item can't take (stuck, or one already running) just flips
   const r=flip(n);if(!r)return;
   S.log.push([S.tick,n]);r===1?beep(300,.08,'square'):beep(520,.04,'square');
 }
@@ -1230,7 +1244,7 @@ function draw(){
   G.sw.forEach((n,i)=>{
     const o=G.nd[n],x=o.x,y=o.y,r=G.sr,bad=S.flt&&S.flt.n===n;
     ctx.beginPath();ctx.arc(x,y+3,r,0,7);ctx.fillStyle='rgba(0,0,0,.4)';ctx.fill();
-    ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=bad?'#ff3b30':S.sm>0&&!n?'#4da3ff':'#ffd200';ctx.fill();
+    ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=bad?'#ff3b30':S.sm>0&&n===S.smN?'#4da3ff':'#ffd200';ctx.fill();
     ctx.lineWidth=3;ctx.strokeStyle=S.hover===n||(bad&&Math.floor(S.time*5)%2)?'#fff':'#111';ctx.stroke();
     if(bad){tx('!',x,y+1,22,'#fff',800);if(S.flt.r>=0){ctx.beginPath();ctx.arc(x,y,r+5,-Math.PI/2,-Math.PI/2+S.flt.r*2*Math.PI);ctx.lineWidth=4;ctx.strokeStyle='#fff';ctx.stroke()}}
     else{

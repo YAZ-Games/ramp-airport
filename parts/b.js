@@ -138,7 +138,7 @@ function levels(ch){
   card.classList.add('lvcard');const n=card.querySelector('.lvb.next');if(n){n.focus({preventScroll:true});n.scrollIntoView({block:'center'})}
 }
 function launch(L,seed,inv,bare){
-  S.score=0;S.lives=5;S.mode='play';S.cd=3;document.body.classList.remove('home');S.annLast=99;S.annNext=14+Math.random()*10;setup(L,seed,inv,bare);shown.clear();fx.clock();ov.hidden=true;hud();
+  S.score=0;S.lives=5;S.mode='play';S.cd=3;document.body.classList.remove('home');S.annLast=99;S.annNext=14+Math.random()*10;setup(L,seed,inv,bare);shown.clear();pick=false;fx.clock();ov.hidden=true;hud();
 }
 function begin(i){
   CH=CO=null;S.li=i;S.base=total()-best(i);S.run=null;S.loc=!ME;
@@ -322,9 +322,12 @@ $('home').addEventListener('submit',e=>e.preventDefault()); // Enter in the name
 $('bPause').addEventListener('click',()=>{if(S.mode==='play'||S.mode==='pause')pause();else if(redraw===menuCard||redraw===helpCard)intro();else menuCard()});
 $('bSlow').addEventListener('click',slowDown);
 // market items in a shift: logged like taps, so the server's replay applies them on the same tick
-function useItem(id){
-  if(S.mode!=='play'||S.cd>0||!use(id))return beep(150,.1);
-  S.log.push([S.tick,-2,id]);banner(itD(id));beep(880,.12,'triangle');hud();
+// the smart switch takes two taps: the item, then the switch, and that switch tap doesn't flip it
+let pick=false;
+function useItem(id,n){
+  if(id==='smart'&&n===undefined){pick=true;banner(t('pickSw'));return beep(660,.08)}
+  if(S.mode!=='play'||S.cd>0||!use(id,n))return beep(150,.1);
+  S.log.push(n===undefined?[S.tick,-2,id]:[S.tick,-2,id,n]);banner(itD(id));beep(880,.12,'triangle');hud();return 1;
 }
 $('hIt').addEventListener('click',e=>{const b=e.target.closest('button');if(b)useItem(b.dataset.it)});
 // back to the start card; a running shift is dropped, like leaving it
@@ -363,6 +366,7 @@ function pos(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.w
 function hit(p){let best=-1,bd=G.sr+18/Math.min(1,cv.clientWidth/G.W);for(const n of G.sw){const d=Math.hypot(G.nd[n].x-p[0],G.nd[n].y-p[1]);if(d<bd){bd=d;best=n}}return best}
 function toggle(n){
   if(S.cd>0)return; // no switching during the countdown
+  if(pick){pick=false;if(useItem('smart',n))return} // a switch the smart item can't take (stuck, or one already running) just flips
   const r=flip(n);if(!r)return;
   S.log.push([S.tick,n]);r===1?beep(300,.08,'square'):beep(520,.04,'square');
 }

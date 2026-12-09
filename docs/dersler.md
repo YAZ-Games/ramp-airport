@@ -22,6 +22,7 @@ Reddit sürümünden çıkan dersler claude.ai'daki Ramp projesinde (`claude/ram
 - **Simülasyona eklenen her `rand()` çağrısı sonraki bütün rastgele olayları kaydırır.** Sürpriz eşya seçimi arızaların zamanını değiştiriyor. Sunucu aynısını ürettiği için sorun yok, ama eski log'lar yeni kurallarla geçersiz olur.
 - **HUD'un yüksekliği değişince pano yeniden boyutlanır** ve log'a yerleşim değişikliği girer. Bu yüzden eşya düğmeleri tek satır ve yana kayıyor, biten eşyanın düğmesi de silik kalıyor.
 - **Envanteri `start`'ta saklamaya gerek kalmadı.** `finish` oyuncunun satırını `for update` ile kilitleyip o anki envanterle oynatıyor. Kayıp güncelleme ve aynı eşyayı iki vardiyada harcama böylece kapanıyor.
+- **İki dokunuşlu eşya (akıllı makas):** Eşyaya dokunmak yalnızca tarayıcıda bir "seçim" açar. Sonraki makas dokunuşu log'a çevirme olarak değil, `[tick,-2,'smart',makas]` olarak girer. Seçilemeyen makasta (arızalı ya da biri zaten akıllıyken) dokunuş normal çevirmeye döner, oyuncunun dokunuşu boşa gitmez.
 - **Sınır:** Yavaşlatma ve vardiyayı yarıda bırakmak sunucuya hiç ulaşmıyor. Yarıda bırakılan vardiyada kullanılan eşya geri gelir, ama o vardiya da prim ya da puan kazandırmaz.
 
 ## Bulut oturumunda testler
