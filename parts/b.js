@@ -22,21 +22,21 @@ function levelDone(){
   show(`${head(t('doneH',nm(L)))}
   <p>${nx?`<b>${t('nextUp',nm(nx))}</b> ${nx.tip[lang==='tr'?0:1]}`:`<b>${t('allDone')}</b> ${t('allDone2')}`}</p>
   <div class="row">${nx?lvBtn(i+1,'go'):''}${actBtn('levels','alt',t('levels'))}${actBtn('shop','alt',t('market'))}${actBtn('share','alt',t('share'))}</div>
-  <p class="small">${t('doneScore',S.score,total())} · ${t('primPlus',S.score)}</p><p class="small" id="net">${S.loc?'':t(S.run?'saving':'notSaved')}</p>${nx?'':badge()}`);
+  <p class="small">${t('doneScore',S.score,total())} · ${t('primPlus',S.score)}</p><p class="small" id="net">${S.loc?'':t(S.run||S.fly?'saving':'notSaved')}</p>${nx?'':badge()}`);
   settle();
 }
-// prim and items: the server settles a named player's shift by replaying it, a nameless player's stay in this browser
+// prim and items: the server settles a named player's shift by replaying it (through the send queue, net.js), a nameless player's stay in this browser
 function settle(){
-  const run=S.run,done=S.mode==='done';S.run=null;
+  const run=S.run||S.fly&&S.fly.run,done=S.mode==='done';S.run=S.fly=null;
   if(S.loc){P.prim+=done?S.score:0;P.inv={...S.have};save()}
-  else if(run)post('finish',{token:ME.token,run,log:S.log}).then(r=>{if(r.inv)SHOP={prim:r.prim,inv:r.inv};note(r.total==null?t('notSaved'):r.ranked?t('saved',r.total):t('unranked'))},()=>note(t('notSaved')));
+  else if(run)queue(run,S.log);
 }
 // a nameless player's wallet is in this browser; a named one's comes from the server (null until it answers)
 let SHOP=null,shopErr=false;
 const wallet=()=>ME?SHOP:{prim:P.prim,inv:P.inv};
 function shopCard(){
   const w=wallet();
-  show(`<h2>${t('market')}</h2><p>${w?t('shopPrim',w.prim):t(shopErr?'offline':'wait')}</p>${w?`<div class="shop">${ITEMS.map(([id,pr,n])=>{const no=w.prim<pr;return`<div class="it${no?' poor':''}"><div><b>${itN(id)}</b><span>${itD(id)}</span><i>${t('owned',w.inv[id]|0)}</i></div><button class="go" data-buy="${id}" type="button"${no?' disabled':''}>${t('price',pr)}${n>1?' · '+t('pack',n):''}</button></div>`}).join('')}</div>`:''}
+  show(`<h2>${t('market')}</h2><p>${w?t('shopPrim',w.prim):t(shopErr?'shopOff':'wait')}</p>${w?`<div class="shop">${ITEMS.map(([id,pr,n])=>{const no=w.prim<pr;return`<div class="it${no?' poor':''}"><div><b>${itN(id)}</b><span>${itD(id)}</span><i>${t('owned',w.inv[id]|0)}</i></div><button class="go" data-buy="${id}" type="button"${no?' disabled':''}>${t('price',pr)}${n>1?' · '+t('pack',n):''}</button></div>`}).join('')}</div>`:''}
   <p class="small">${t('shopP')}${ME?'':' '+t('shopAnon')}</p><div class="row">${actBtn(S.mode==='demo'?'intro':'levels','alt',t('back'))}</div>`,true,shopCard);
 }
 function openShop(){shopErr=false;shopCard();if(ME)post('shop',{token:ME.token}).then(r=>{if(r.inv)SHOP=r;else shopErr=true},()=>{shopErr=true}).then(()=>{if(redraw===shopCard)shopCard()})}
@@ -47,6 +47,7 @@ function buy(id){
 }
 // Sharing: a story-sized picture of the player's career for Instagram and WhatsApp, and the game's link for LinkedIn
 const GAME='https://ramp-airport.yazgames.app';
+const API=(location.protocol==='capacitor:'?GAME:'')+'/api/'; // the iOS app's page is capacitor://localhost; the web game asks its own site
 let shot=null;
 const shFile=()=>new File([shot],'ramp-airport.png',{type:'image/png'});
 const canFiles=()=>{try{return!!navigator.canShare&&navigator.canShare({files:[new File([''],'x.png',{type:'image/png'})]})}catch(e){return false}};
@@ -55,7 +56,7 @@ function shareCard(){
   show(`<h2>${t('share')}</h2><img id="shImg" class="shimg" alt="${t('shAlt')}"><p class="small">${t(canFiles()?'shHint':'shHintPc')}</p>
   <div class="row">${canFiles()?actBtn('shGo','go',t('share')):''}${actBtn('shSave',canFiles()?'alt':'go',t('shSave'))}${actBtn('shIn','alt','LinkedIn')}${actBtn('lb','alt',t('back'))}</div>`,false,shareCard);
   // the rank comes from the server; without a name or a connection the picture shows the career total instead
-  (ME?fetch('/api/top?me='+encodeURIComponent(ME.name)).then(r=>r.json()).then(d=>d.me,()=>null):Promise.resolve(null))
+  (ME?fetch(API+'top?me='+encodeURIComponent(ME.name)).then(r=>r.json()).then(d=>d.me,()=>null):Promise.resolve(null))
     .then(drawShare).then(bl=>{shot=bl;if($('shImg'))$('shImg').src=URL.createObjectURL(bl)});
 }
 // 1080x1920: the size Instagram and WhatsApp stories use
@@ -99,7 +100,7 @@ function intro(){
     +[['levels','levels'],['shop','market'],['lb','lb'],['help','help'],['settings','settings'],['about','about']].map(([a,k])=>actBtn(a,hb,t(k))).join('');
   if(!ME&&!anon){
     $('hStats').textContent=t(nameMsg||'nameP');
-    $('hNav').innerHTML=nameForm(t('nameGo'),actBtn('anon','hb2',t('nameSkip')));
+    $('hNav').innerHTML=nameForm(t('nameGo'),actBtn('anon','hb2',t('nameSkip'))+actBtn('code','hb2',t('codeBtn')));
   }
   $('hBadge').textContent=t('homeBadge');$('hLang').textContent=lang==='tr'?'EN':'TR';$('hLang').setAttribute('aria-label',t('langAria'));
   const f=$('hNav').querySelector('input,button');if(f)f.focus({preventScroll:true});
@@ -113,7 +114,7 @@ function modesCard(){
 }
 // on the home screen Settings takes the place of the menu buttons; in a shift it is a card
 function settingsCard(){
-  if(S.mode==='demo'){intro();redraw=settingsCard;$('hNav').innerHTML=(OPTS()+actBtn('intro','go',t('back'))).replaceAll('class="alt"','class="hb2"');return}
+  if(S.mode==='demo'){intro();redraw=settingsCard;$('hNav').innerHTML=(OPTS()+ACC()+actBtn('intro','go',t('back'))).replaceAll('class="alt"','class="hb2"');return}
   show(`<div class="mc"><h2>${t('settings')}</h2><div class="mstack">${OPTS()}${actBtn(S.mode==='demo'?'intro':'menu','go',t('back'))}</div></div>`,false,settingsCard)}
 // from the home screen, starting a shift first zooms the camera into the belt loader
 // short YAZ loading bar between screens; the screen swaps under it halfway
@@ -141,11 +142,16 @@ function launch(L,seed,inv,bare){
   S.score=0;S.lives=5;S.mode='play';S.cd=3;document.body.classList.remove('home');S.annLast=99;S.annNext=14+Math.random()*10;setup(L,seed,inv,bare);shown.clear();pick=false;fx.clock();ov.hidden=true;hud();
 }
 function begin(i){
-  CH=CO=null;S.li=i;S.base=total()-best(i);S.run=null;S.loc=!ME;
-  const go=(seed,inv)=>{launch(LV[i],seed,inv);banner(tip(i),6)};
+  CH=CO=null;S.li=i;S.base=total()-best(i);S.run=S.fly=null;S.loc=!ME;
+  const go=(seed,inv)=>{
+    launch(LV[i],seed,inv);if(S.run||S.fly)return banner(tip(i),6);
+    // a shift that can't be ranked says so first, then gives the tip
+    banner(t(ME?'noSeed':'noName'),3);setTimeout(()=>{if(S.mode==='play'&&S.li===i&&!CH&&!CO)banner(tip(i),6)},3000);
+  };
   if(!ME)return go(undefined,P.inv);
-  // without a server seed the shift is still playable, just not ranked and without items
-  post('start',{token:ME.token,level:i}).then(r=>{if(r.status===401)forget();S.run=r.run||null;if(r.inv)SHOP={prim:r.prim,inv:r.inv};go(r.seed,r.inv)},()=>go());
+  // no answer in 2 s: the flight pack's next seed for this airport, played without items and ranked once it is sent; with none left it isn't ranked
+  const off=()=>{S.fly=flySeed(i);go(S.fly?S.fly.seed:undefined,{})};
+  post('start',{token:ME.token,level:i},2000).then(r=>{if(r.status===401)forget();if(!r.run)return off();S.run=r.run;SHOP={prim:r.prim,inv:r.inv};go(r.seed,r.inv)},off);
 }
 // Meydan Okuma and Co-op: no items, no surprise packs, nothing for the career, the stars or the prim
 let CH=null,CO=null;
@@ -156,7 +162,7 @@ const chBoard=top=>top&&top.length?`<p><b>${t('chTop')}</b></p><ol class="lb">${
 const chLevels=()=>levels(true);
 // every try needs a run of its own: the server closes a run once it is finished. A challenge's run also brings the ghost and the board.
 function chFetch(then){
-  post('challenge',CH.code?{code:CH.code}:{level:CH.level}).then(r=>{if(!r.run)return chErr(r.error==='code'?'chGone':'offline');Object.assign(CH,r);then()},()=>chErr('offline'));
+  post('challenge',CH.code?{code:CH.code}:{level:CH.level}).then(r=>{if(!r.run)return chErr(r.error==='code'?'chGone':'chNet');Object.assign(CH,r);then()},()=>chErr('chNet'));
 }
 function chErr(k){show(`<h2>${t('chal')}</h2><p>${t(k)}</p><div class="row">${actBtn('home','go',t('home'))}</div>`)}
 function chJoin(code){CO=null;CH={code};show(`<h2>${t('chal')}</h2><p>${t('wait')}</p>`);chFetch(chCard)}
@@ -215,9 +221,9 @@ function coEnd(){
   <ol class="lb"><li><span>${t('coPl',1)}</span><b>${a}</b></li><li><span>${t('coPl',2)}</span><b>${b}</b></li></ol><p><b>${a===b?t('coTie'):t('coWin',a>b?1:2)}</b></p>
   <div class="row">${actBtn('coop','go',t('coAgain'))}${actBtn('home','alt',t('coHome'))}</div>`,false,coEnd);
 }
-const post=(path,body)=>fetch('/api/'+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(5000)}).then(r=>r.json());
+const post=(path,body,ms=5000)=>fetch(API+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(ms)}).then(r=>r.json());
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-function forget(){ME=null;try{localStorage.removeItem(MEKEY)}catch(e){}}
+function forget(){ME=null;try{localStorage.removeItem(MEKEY)}catch(e){}flyClear()}
 let anon=false,nameMsg='',nameVal='';
 // the name box is read from the form that was sent: the home screen and a challenge's result card can both show one
 function claim(box){
@@ -225,16 +231,16 @@ function claim(box){
   if(!/^[\p{L}\p{N}_.-]{3,16}$/u.test(v)){nameMsg='nameBad';return redraw()}
   post('claim',{name:v}).then(r=>{
     if(!r.token){nameMsg=r.error==='taken'?'nameTaken':'nameBad';return redraw()}
-    ME={name:r.name,token:r.token};try{localStorage.setItem(MEKEY,JSON.stringify(ME))}catch(e){}
-    nameMsg='';redraw===chResult?chSend():hop(intro); // the form is on a challenge's result card or on the home screen
+    setMe(r);nameMsg='';redraw===chResult?chSend():hop(intro); // the form is on a challenge's result card or on the home screen
   },()=>{nameMsg='offline';redraw()});
 }
 function lbCard(){
   show(`<h2>${t('lb')}</h2><p>${t('lbInfo')}</p><ol class="lb" id="lbl"><li>${t('wait')}</li></ol><p class="small" id="lbMe">${ME?'':t('lbAnon')}</p>
   <div class="row">${ME?'':actBtn('name','go',t('lbName'))}${actBtn('share',ME?'go':'alt',t('share'))}${actBtn('intro','alt',t('back'))}</div>`,false,lbCard);
-  fetch('/api/top'+(ME?'?me='+encodeURIComponent(ME.name):'')).then(r=>r.json()).then(d=>{
+  fetch(API+'top'+(ME?'?me='+encodeURIComponent(ME.name):'')).then(r=>r.json()).then(d=>{
     if(!$('lbl'))return;
-    $('lbl').innerHTML=d.top.map((p,k)=>`<li${ME&&p.name.toLowerCase()===ME.name.toLowerCase()?' class="me"':''}><span>${k+1}. ${esc(p.name)}</span><b>${p.total}</b></li>`).join('')||`<li>${t('lbEmpty')}</li>`;
+    $('lbl').innerHTML=d.top.map((p,k)=>`<li${ME&&p.name.toLowerCase()===ME.name.toLowerCase()?' class="me"':''}><span>${k+1}. ${esc(p.name)}${p.pack?' ✈':''}</span><b>${p.total}</b></li>`).join('')||`<li>${t('lbEmpty')}</li>`;
+    if(d.top.some(p=>p.pack))$('lbl').insertAdjacentHTML('afterend',`<p class="small">${t('lbFly')}</p>`);
     if(ME)$('lbMe').textContent=d.me?t('lbYou',ME.name,d.me.rank,d.me.total):t('lbNone',ME.name);
   },()=>{if($('lbl'))$('lbl').innerHTML=`<li>${t('offline')}</li>`});
 }
@@ -250,7 +256,7 @@ function menuCard(){
 function helpCard(){show(`<h2>${t('help')}</h2><ul>${RULES[lang].map(r=>`<li>${r}</li>`).join('')}</ul><div class="row">${actBtn(S.mode==='demo'?'intro':'menu','go',t('back'))}</div>`,true,helpCard)}
 function aboutCard(){show(`<h2>${t('about')}</h2><p class="atag"><b>Ramp: Airport</b><br>${t('aboutTag')}</p><p>${t('aboutLead')}</p><p>${t('series')}</p>
   <dl class="about"><dt>${t('by')}</dt><dd>${AUTHOR}</dd>${REDDIT?`<dt>Reddit</dt><dd><a href="https://www.reddit.com/user/${REDDIT}" target="_blank" rel="noopener">u/${REDDIT}</a></dd>`:''}${LINKEDIN?`<dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/${LINKEDIN}/" target="_blank" rel="noopener">linkedin.com/in/${LINKEDIN}</a></dd>`:''}${GITHUB?`<dt>GitHub</dt><dd><a href="https://github.com/${GITHUB}" target="_blank" rel="noopener">github.com/${GITHUB}</a></dd>`:''}<dt>YAZ Games</dt><dd><a href="https://github.com/YAZ-Games" target="_blank" rel="noopener">github.com/YAZ-Games</a></dd></dl>
-  <p class="small">${t('privacy')}</p><p class="small">${t('thanks')} ${t('fbLine')}</p><p class="small">${t('rights')}</p>
+  <p class="small">${t('privacy')} <a href="${GAME}/gizlilik" target="_blank" rel="noopener">${t('privLink')}</a></p><p class="small">${t('thanks')} ${t('fbLine')}</p><p class="small">${t('rights')}</p>
   <div class="row">${actBtn(S.mode==='demo'?'intro':'menu','go',t('back'))}</div><div class="alogo">${LOGO}</div>`,false,aboutCard)}
 const onScreen=()=>redraw&&(!ov.hidden||document.body.classList.contains('home'));
 function toggleMute(){P.muted=!P.muted;save();if(P.muted)hush();if(onScreen())redraw()}
@@ -288,7 +294,7 @@ const onAct=e=>{
   else if(b.dataset.lv){const i=+b.dataset.lv;enter(()=>begin(i))}
   else if(b.dataset.ch){CO=null;CH={level:+b.dataset.ch};hop(()=>chFetch(chPlay))}
   else if(a==='modes')modesCard();
-  else if(a==='chal')hop(chLevels);
+  else if(a==='chal')hop(navigator.onLine?chLevels:()=>chErr('chNet'));
   else if(a==='chGo')enter(chPlay);
   else if(a==='chAgain')hop(()=>chFetch(chPlay));
   else if(a==='chLink')chShare();
@@ -315,6 +321,7 @@ const onAct=e=>{
   else if(a==='help')hop(helpCard);
   else if(a==='menu')hop(menuCard);
   else if(a==='resume')pause();
+  else if(NET[a])NET[a]();
 };
 const enter=go=>document.body.classList.contains('home')?fromHome(go):hop(go);
 card.addEventListener('click',onAct);card.addEventListener('submit',e=>e.preventDefault());$('home').addEventListener('click',onAct);
@@ -357,7 +364,7 @@ function hud(){
   for(const c of $('hQ').querySelectorAll('.chip'))c.style.background=c.dataset.c;
   $('bSlow').textContent=`${t('slow')} ×${demo?2:S.slowN}`;$('bSlow').disabled=S.mode!=='play'||!S.slowN||S.slow>0;
   // an item's button stays once it has shown up in the shift, so the board doesn't jump when the last one is used
-  for(const[k]of ITEMS)if(S.have[k]>0)shown.add(k);
+  for(const[k]of ITEMS)if(S.have[k]>0&&!S.fly)shown.add(k); // an offline shift has no items, not even a surprise pack won in it
   const h=ITEMS.filter(([k])=>shown.has(k)).map(([k])=>`<button class="ghost" data-it="${k}" type="button"${S.have[k]>0?'':' disabled'}>${itN(k)} ×${S.have[k]}</button>`).join('');
   if(h!==itHtml)$('hIt').innerHTML=itHtml=h;
 }

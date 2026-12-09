@@ -1,7 +1,7 @@
 function fit(force){
   // the board is laid out at real pixel size so labels stay readable; it only scales on very wide or very narrow screens
   const w=board.clientWidth||800,portrait=w<640,cl=(v,a,b)=>Math.round(Math.max(a,Math.min(b,v)));
-  const maxH=innerHeight-(board.getBoundingClientRect().top+scrollY)-24; // 24: the page's bottom padding
+  const maxH=innerHeight-(board.getBoundingClientRect().top+scrollY)-24-parseFloat(getComputedStyle(document.body).paddingBottom); // 24: the page's bottom padding; then the iPhone home bar (safe area)
   const W=portrait?cl(w,330,480):cl(w,640,1000),H=portrait?cl(maxH,500,740):cl(maxH,480,600);
   if(force||!G||G.pt!==portrait||G.W!==W||G.H!==H){G=geo(S.L,portrait,W,H);if(S.mode==='play'||S.mode==='pause')S.log.push([S.tick,-1,+portrait,W,H])}
   const s=Math.min(w/W,maxH/H),cw=W*s,ch=H*s;

@@ -40,6 +40,9 @@ const TX={tr:{
  chLink:'Linki paylaş',chCopied:'Link kopyalandı.',chText:'Ramp: Airport {0} vardiyasında {1} puan aldım. Geçebilir misin?',chGone:'Bu meydan okuma bulunamadı.',
  coH:'Sıra {0}. oyuncuda',coP:'{0} vardiyası. Önce 1. oyuncu oynar, sonra 2. oyuncu aynı vardiyayı oynar.',coSc:'1. oyuncunun {0}, 2. oyuncunun {1} puanı var.',coLast:'{0}. oyuncu bu vardiyada {1} puan aldı.',coRule:'Biri bir vardiyada bütün haklarını kaybedince oyun biter. Eşya ve sürpriz yok.',
  coGo:'Başla',nameSave:'Kaydet',coEndH:'Oyun bitti',coEndP:'{0}. oyuncu {1} vardiyasında bütün haklarını kaybetti.',coAll:'Bütün havalimanları bitti.',coPl:'{0}. oyuncu',coWin:'Kazanan {0}. oyuncu!',coTie:'Berabere!',coAgain:'Yeniden yarış',coHome:'Ana menüye dön',turn:'Oyuncu',
+ noName:'Adın olmadığı için bu vardiya sıralamaya sayılmaz.',noSeed:'Sunucuya ulaşılamadı, bu vardiya sıralamaya sayılmaz.',chNet:'Meydan Okuma internet ister. Bağlanınca tekrar dene.',flyWait:'Kayıt bu cihazda bekliyor. İnternet gelince sıralamaya gidecek.',shopOff:'Market internet ister. Bağlanınca tekrar dene.',lbFly:'✈ Bu puanda internetsiz oynanmış bir vardiya var.',privLink:'Gizlilik politikası',netErr:'Sunucuya ulaşılamadı. Biraz sonra tekrar dene.',cancel:'Vazgeç',
+ delBtn:'Adımı ve kayıtlarımı sil',delP:'{0} adın, sıralamadaki puanların, vardiya kayıtların, primin ve eşyaların sunucudan silinir. Ad başkası tarafından alınabilir hale gelir. Bu cihazdaki ilerlemen kalır. Bu geri alınamaz.',delGo:'Evet, sil',delDone:'Adın ve kayıtların silindi.',
+ moveBtn:'Adımı başka cihaza taşı',moveP:'Diğer cihazda ad ekranında ya da Ayarlar’da “Kodum var”a dokun ve bu kodu yaz. Kod {0} dakika geçerli ve bir kez çalışır.',moveNote:'Kod kullanılınca adın bu cihazdan çıkar.',codeBtn:'Kodum var',codeP:'Adını taşıdığın cihazda gördüğün kodu yaz.',codePh:'Kod',codeGo:'Taşı',codeBad:'Kod yanlış ya da süresi dolmuş.',moved:'{0} adın artık bu cihazda.',
  badge:'BİR YAZ GAMES OYUNU',homeBadge:'BİR YAZ GAMES OYUNUDUR',loading:'YÜKLENİYOR'
 },en:{
  title:'Ramp: Airport',sub:'Tap the yellow switches to send every bag to its own flight.',
@@ -79,6 +82,9 @@ const TX={tr:{
  chLink:'Share the link',chCopied:'Link copied.',chText:'I scored {1} on the {0} shift in Ramp: Airport. Can you beat it?',chGone:'This challenge could not be found.',
  coH:"Player {0}'s turn",coP:'The {0} shift. Player 1 plays it first, then player 2 plays the same shift.',coSc:'Player 1 has {0} points and player 2 has {1}.',coLast:'Player {0} scored {1} on this shift.',coRule:'The game ends when someone loses all their lives in a shift. No items, no surprises.',
  coGo:'Start',nameSave:'Save',coEndH:'Game over',coEndP:'Player {0} lost all their lives on the {1} shift.',coAll:'You finished every airport.',coPl:'Player {0}',coWin:'Player {0} wins!',coTie:"It's a tie!",coAgain:'Race again',coHome:'Back to the main menu',turn:'Player',
+ noName:'You play without a name, so this shift stays off the leaderboard.',noSeed:'Could not reach the server, so this shift stays off the leaderboard.',chNet:'Challenge needs the internet. Try again once you are online.',flyWait:'Saved on this device. It goes to the leaderboard once you are online.',shopOff:'The shop needs the internet. Try again once you are online.',lbFly:'✈ This score includes a shift played offline.',privLink:'Privacy policy',netErr:'Could not reach the server. Try again in a moment.',cancel:'Cancel',
+ delBtn:'Delete my name and records',delP:'Your name {0}, your leaderboard scores, shift records, bonus and items are deleted from the server. Anyone can take the name after that. Your progress on this device stays. This cannot be undone.',delGo:'Yes, delete',delDone:'Your name and records are deleted.',
+ moveBtn:'Move my name to another device',moveP:'On the other device, tap “I have a code” on the name screen or in Settings and type this code. It works once, for {0} minutes.',moveNote:'Once the code is used, your name leaves this device.',codeBtn:'I have a code',codeP:'Type the code shown on the device your name is on now.',codePh:'Code',codeGo:'Move',codeBad:'That code is wrong or has run out.',moved:'Your name {0} is on this device now.',
  badge:'A YAZ GAMES GAME',homeBadge:'A YAZ GAMES GAME',loading:'LOADING'
 }};
 let lang=(()=>{try{const v=localStorage.getItem('lang');if(v==='tr'||v==='en')return v}catch(e){}return''})();
@@ -103,13 +109,16 @@ const RULES={tr:[
  'Akıllı makas için önce eşyaya, sonra makasa dokun.',
  'Bitirdiğin her vardiyanın puanı kadar prim kazanır, primi Market’te harcarsın.',
  'Eşya kullandığın vardiya sıralamaya sayılmaz.',
+ 'İnternetsiz oynadığın vardiya, internet gelince sıralamaya gider ve yanında ✈ görünür.',
+ 'İnternetsiz vardiyada eşya kullanılmaz. Orada kazandığın sürpriz eşya, kayıt gidince eşyalarına eklenir.',
  'Puan: doğru valiz 10, özel bant 20. Art arda 5 doğruda çarpan artar, kusursuz vardiya +50.',
  '5 valiz yanlış yere giderse vardiya durur.',
  'Meydan Okuma\'da bütün havalimanları açık. Bitirdiğin vardiyanın linkini paylaşabilirsin.',
  'Linkle gelen arkadaşın aynı vardiyayı oynar ve senin puanını canlı görür.',
  'Co-op Yerel\'de iki kişi aynı cihazda aynı vardiyayı sırayla oynar.',
  'Co-op\'ta biri bütün haklarını kaybedince oyun biter.',
- 'Meydan Okuma ve Co-op\'ta eşya ve sürpriz yok, sıralamaya da sayılmaz.'
+ 'Meydan Okuma ve Co-op\'ta eşya ve sürpriz yok, sıralamaya da sayılmaz.',
+ 'Meydan Okuma internet ister, Co-op Yerel internetsiz de oynanır.'
 ],en:[
  'Bags leave the check-in desks and pass through the X-ray. Tap a yellow switch to flip its arrow.',
  'Each bag goes to the cart with the same code and colour. A cart leaves at the time on its sign, then a new flight takes the exit.',
@@ -128,13 +137,16 @@ const RULES={tr:[
  'For the smart switch, tap the item first and then a switch.',
  'Every shift you finish adds its score to your bonus, and you spend it in the Shop.',
  'A shift where you use an item stays off the leaderboard.',
+ 'A shift you play offline goes to the leaderboard once you are back online, marked with ✈.',
+ 'Items stay off in an offline shift. A surprise item you win there joins your items once the shift is sent.',
  'Scoring: 10 per bag, 20 for a special belt. Five right in a row raises the combo, a flawless shift adds 50.',
  'Five wrong bags end the shift.',
  'In Challenge every airport is open. Share the link of a shift you finish.',
  'A friend who opens the link plays the same shift and sees your score live.',
  'In Local Co-op two people take turns playing the same shift on one device.',
  'In Co-op the game ends when someone loses all their lives.',
- 'Challenge and Co-op have no items or surprises and stay off the leaderboard.'
+ 'Challenge and Co-op have no items or surprises and stay off the leaderboard.',
+ 'Challenge needs the internet, Local Co-op works offline too.'
 ]};
 const nm=o=>lang==='tr'?o.n:o.en;
 const itN=id=>(TX[lang]||TX.tr).it[id][0],itD=id=>(TX[lang]||TX.tr).it[id][1];

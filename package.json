@@ -5,9 +5,15 @@
   "scripts": {
     "make": "python3 build.py",
     "dev": "node tools/dev.js",
-    "test": "node tools/test_levels.js && python3 tools/test_replay.py && node tools/test_api.js && python3 tools/test_modes.py"
+    "ios": "python3 build.py && npx cap sync ios",
+    "test": "python3 build.py && node tools/test_app.js && node tools/test_levels.js && python3 tools/test_replay.py && node tools/test_api.js && python3 tools/test_modes.py && python3 tools/test_offline.py"
   },
   "dependencies": {
     "postgres": "^3.4.7"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/ios": "^9.1.1"
   }
 }

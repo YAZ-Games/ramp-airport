@@ -15,8 +15,12 @@ alter table players add column if not exists inv jsonb not null default '{}';
 create table if not exists challenges(code text primary key,level int not null,seed bigint not null,player bigint not null references players,log jsonb not null,created_at timestamptz not null default now());
 create table if not exists chruns(id uuid primary key default gen_random_uuid(),code text references challenges,level int not null,seed bigint not null,started_at timestamptz not null default now(),done_at timestamptz);
 create table if not exists chscores(code text not null references challenges,player bigint not null references players,score int not null,primary key(code,player));
-alter table players enable row level security;alter table runs enable row level security;alter table best enable row level security;
+alter table runs add column if not exists pack boolean not null default false;
+alter table best add column if not exists pack boolean not null default false;
+create table if not exists moves(code text primary key,player bigint not null references players,exp timestamptz not null);
+alter table players enable row level security;alter table runs enable row level security;alter table best enable row level security;alter table moves enable row level security;
 alter table challenges enable row level security;alter table chruns enable row level security;alter table chscores enable row level security;`;
+// runs.pack: a seed handed out ahead for a shift played offline (flight pack); best.pack: that best score came from one. moves: name transfer codes.
 // RLS on with no policies: Supabase's public API keys can't read or write these tables; only this server can.
 let ready=null;
 const db=()=>ready??=sql.unsafe(SCHEMA).then(()=>sql,e=>{ready=null;throw e});
@@ -25,8 +29,12 @@ const hash=t=>crypto.createHash('sha256').update(t).digest('hex');
 // the browser keeps the token; the database only has its hash
 const player=async(sql,token)=>typeof token==='string'&&/^[0-9a-f]{64}$/.test(token)?(await sql`select id,name,prim,inv from players where token=${hash(token)}`)[0]:null;
 
-// fn returns the JSON reply; {status, error} for a refusal
+// fn returns the JSON reply; {status, error} for a refusal. The iOS app's page (capacitor://localhost) may call from its own origin; nothing else may.
+const APP='capacitor://localhost';
 const api=fn=>async(req,res)=>{
+  res.setHeader('Vary','Origin');
+  if(req.headers&&req.headers.origin===APP){res.setHeader('Access-Control-Allow-Origin',APP);res.setHeader('Access-Control-Allow-Headers','content-type')}
+  if(req.method==='OPTIONS')return res.status(204).end();
   try{const out=await fn(req.body||{},await db(),req,res);res.status(out.status||200).json(out)}
   catch(e){console.error(e);res.status(500).json({status:500,error:'server'})}
 };

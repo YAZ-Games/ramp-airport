@@ -2,10 +2,11 @@
 // Needs POSTGRES_URL (default postgres://postgres:pw@localhost/ramp) and tools/fixture_run.json from test_replay.py.
 process.env.POSTGRES_URL??='postgres://postgres:pw@localhost/ramp';
 const assert=require('assert'),fx=require('./fixture_run.json'),{sql}=require('../api/_db');
-const call=async(name,body,query={})=>{let code,out;const res={setHeader(){},status(c){code=c;return this},json(o){out=o}};
-  await require(`../api/${name}`)({body,query},res);return{code,...out}};
+let hdr; // the last reply's headers
+const call=async(name,body,query={},headers={},method='POST')=>{let code,out;hdr={};const res={setHeader(k,v){hdr[k.toLowerCase()]=v},status(c){code=c;return this},json(o){out=o},end(){}};
+  await require(`../api/${name}`)({body,query,headers,method},res);return{code,...out}};
 (async()=>{
-  await sql`drop table if exists chscores,chruns,challenges,best,runs,players`;
+  await sql`drop table if exists chscores,chruns,challenges,best,runs,moves,players`;
   const a=await call('claim',{name:' Furkan '});assert.equal(a.name,'Furkan');assert.match(a.token,/^[0-9a-f]{64}$/);
   assert.equal((await call('claim',{name:'furkan'})).code,409,'names are unique ignoring case');
   for(const bad of['ab','<script>','x'.repeat(17),42])assert.equal((await call('claim',{name:bad})).code,400,bad);
@@ -35,7 +36,7 @@ const call=async(name,body,query={})=>{let code,out;const res={setHeader(){},sta
   assert.equal((await call('finish',{token:b.token,run:'x',log:fx.log})).code,400);
 
   const t=await call('top',{},{me:'FURKAN'});
-  assert.deepEqual(t.top[0],{name:'Furkan',total:fx.score,stars:fx.stars});assert.deepEqual(t.me,{rank:1,total:fx.score});
+  assert.deepEqual(t.top[0],{name:'Furkan',total:fx.score,stars:fx.stars,pack:false});assert.deepEqual(t.me,{rank:1,total:fx.score});
   assert.equal((await call('top',{},{me:'nobody'})).me,null);
 
   // market: prim comes from finished shifts, a buy needs enough of it, and a shift that used an item earns prim but isn't ranked
@@ -79,7 +80,73 @@ const call=async(name,body,query={})=>{let code,out;const res={setHeader(){},sta
   assert.equal((await call('challenge',{level:50})).code,400);
   assert.deepEqual((await call('top',{},{me:'Ayşe_1'})).me.total,g.score,'a challenge never counts for the career');
 
+  {
+  // flight pack: seeds handed out ahead, so a shift played offline is ranked once it is sent
+  const d=await call('claim',{name:'pilot'}),[{id:did}]=await sql`select id from players where name='pilot'`;
+  const ago=(id,t)=>sql`update runs set started_at=now()-${t}::interval where id=${id}`,age=()=>sql`update runs set started_at=started_at-interval '2 minutes' where player=${did}`;
+  let k=await call('pack',{token:d.token});
+  assert.deepEqual(k.pack.map(s=>s.level),[0,0,0,1,1,1],'three seeds for the first airport and three for the next');
+  assert.ok(k.pack.every(s=>/^[0-9a-f-]{36}$/.test(s.run)&&Number.isInteger(s.seed)&&Date.parse(s.exp)>Date.now()+6.9*864e5),'seeds run out in 7 days');
+  await age();assert.equal((await call('pack',{token:d.token})).pack.length,6,'the stock is not filled past three');
+  assert.equal((await call('pack',{token:'f'.repeat(64)})).code,401);
+  const[s0,s1,s2]=k.pack;
+  await sql`update runs set seed=${fx.seed} where id in ${sql([s0.run,s1.run,s2.run])}`;
+  await ago(s0.run,'0 seconds');assert.equal((await call('finish',{token:d.token,run:s0.run,log:fx.log})).error,'fast','a seed handed out a moment ago cannot carry a whole shift');
+  assert.equal((await call('finish',{token:a.token,run:s1.run,log:fx.log})).code,404,"another player's seed is refused");
+  await ago(s1.run,'1 hour');
+  m=await call('finish',{token:d.token,run:s1.run,log:fx.log});
+  assert.deepEqual([m.code,m.done,m.score,m.ranked,m.total],[200,true,fx.score,true,fx.score],'the owner can still use it, and it counts');
+  assert.equal((await call('finish',{token:d.token,run:s1.run,log:fx.log})).code,404,'the same shift is not counted twice');
+  await ago(s2.run,'8 days');assert.equal((await call('finish',{token:d.token,run:s2.run,log:fx.log})).code,404,'an expired seed is refused');
+  assert.deepEqual((await call('top',{},{me:'pilot'})).top.find(p=>p.name==='pilot'),{name:'pilot',total:fx.score,stars:fx.stars,pack:true},'✈ on the leaderboard');
+  // the server opens airports from its own records: a finished Sinop opens the next two; a dropped seed (burn) makes room
+  k=await call('pack',{token:d.token,level:49});
+  assert.deepEqual(k.pack.map(s=>s.level),[1,1,1],'refilled at most once a minute');
+  const s3=k.pack[0].run;await age();k=await call('pack',{token:d.token,burn:[s3,'nope']});
+  assert.ok(!k.pack.some(s=>s.run===s3),'a burnt seed is closed');
+  assert.deepEqual(k.pack.map(s=>s.level).sort(),[0,0,0,1,1,1,2,2,2]);
+  assert.equal((await call('finish',{token:d.token,run:s3,log:fx.log})).code,404,'and cannot be sent');
+
+  // deleting a name takes its scores, shifts and seeds with it, and the name can be taken again
+  assert.equal((await call('delete',{token:'f'.repeat(64)})).code,401);
+  // with a challenge of their own that someone else played, and a score on someone else's challenge
+  const[{code:fc}]=await sql`select code from challenges limit 1`;
+  await sql`insert into challenges(code,level,seed,player,log) values('pilotch',0,1,${did},'[]')`;
+  await sql`insert into chscores(code,player,score) select 'pilotch',id,5 from players where name='Furkan'`;
+  await sql`insert into chscores(code,player,score) values(${fc},${did},5)`;await sql`insert into chruns(code,level,seed) values('pilotch',0,1)`;
+  assert.equal((await call('delete',{token:d.token})).ok,true);
+  assert.deepEqual((await sql`select (select count(*) from challenges where code='pilotch')+(select count(*) from chruns where code='pilotch')+(select count(*) from chscores where code='pilotch' or player=${did}) n`)[0].n,'0');
+  assert.equal((await sql`select count(*)::int n from chscores where code=${fc}`)[0].n,2,"other players' scores on other challenges stay");
+  assert.equal((await call('pack',{token:d.token})).code,401);
+  assert.deepEqual((await sql`select (select count(*) from runs where player=${did})+(select count(*) from best where player=${did})+(select count(*) from players where id=${did}) n`)[0].n,'0');
+  assert.ok(!(await call('top',{})).top.some(p=>p.name==='pilot'));
+  assert.equal((await call('claim',{name:'Pilot'})).code,200,'the name is free again');
+
+  // moving a name: a short single-use code, the old device's key stops working
+  const e=await call('claim',{name:'mover'}),mv=await call('move',{token:e.token});
+  assert.match(mv.code,/^[A-HJKMNP-Z2-9]{8}$/);assert.equal(mv.min,10);
+  assert.equal((await call('move',{code:'x'})).code,400);
+  assert.equal((await call('move',{code:'AAAAAAAA'})).code,404);
+  const got=await call('move',{code:mv.code.toLowerCase().replace(/^(....)/,'$1-')});
+  assert.equal(got.name,'mover');assert.match(got.token,/^[0-9a-f]{64}$/);assert.notEqual(got.token,e.token);
+  assert.equal((await call('move',{code:mv.code})).code,404,'a code works once');
+  assert.equal((await call('shop',{token:e.token})).code,401,"the old device's key stops working");
+  assert.equal((await call('shop',{token:got.token})).code,200);
+  const mv2=await call('move',{token:got.token});await sql`update moves set exp=now()-interval '1 second'`;
+  assert.equal((await call('move',{code:mv2.code})).code,404,'a code runs out');
+  await call('move',{token:got.token});assert.equal((await sql`select count(*)::int n from moves`)[0].n,1,'one live code per name');
+  assert.equal((await call('delete',{token:got.token})).ok,true,'a name with a code can be deleted');
+
+  // CORS: only the iOS app's page may call from another origin
+  await call('top',{},{},{origin:'capacitor://localhost'},'GET');assert.equal(hdr['access-control-allow-origin'],'capacitor://localhost');
+  await call('top',{},{},{origin:'https://example.com'},'GET');assert.equal(hdr['access-control-allow-origin'],undefined);
+  assert.equal((await call('finish',{},{},{origin:'capacitor://localhost'},'OPTIONS')).code,204);
+  assert.deepEqual([hdr['access-control-allow-origin'],hdr['access-control-allow-headers'],hdr.vary],['capacitor://localhost','content-type','Origin']);
+  assert.equal((await call('finish',{},{},{origin:'https://example.com'},'OPTIONS')).code,204);assert.equal(hdr['access-control-allow-origin'],undefined);
+  }
+
   for(let i=0;i<10;i++)await call('start',{token:a.token,level:0});
   assert.equal((await call('start',{token:a.token,level:0})).code,429,'start is rate limited');
+  assert.ok((await call('pack',{token:a.token})).pack.length,'the pack does not care');
   console.log('api ok');await sql.end();
 })().catch(e=>{console.error(e);process.exit(1)});
