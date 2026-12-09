@@ -73,7 +73,7 @@ Furkan'ın 9 Aralık 2026 listesinin planı. Bu güncellemenin adı **Kış Yama
   - Oynarken meydan okuyanın puanı onun gerçek hamleleriyle canlı akar (hayalet rakip).
   - Market eşyaları kapalı. Kariyer sıralamasına sayılmaz.
   - Linkle gelen kişi önce oynar, adını sonra verir.
-- **Co-op Yerel:**
+- **Co-op Yerel:** (Furkan'ın ilk tarifi; Co-op Bulut gibi "bir o bir o" yapılıp yapılmayacağı soruldu)
   - Aynı cihazda sırayla oynanır. 1. oyuncu vardiyayı oynar, sonra 2. oyuncu aynı vardiyayı oynar, sonra sıradaki havalimanına geçilir.
   - Puanlar ayrı toplanır. Biri bir vardiyada bütün haklarını kaybedince oyun biter.
   - Bitişte iki puan, "Yeniden yarış" ve "Ana menüye dön" çıkar.
@@ -90,9 +90,15 @@ Furkan'ın 9 Aralık 2026 listesinin planı. Bu güncellemenin adı **Kış Yama
   - Art arda 5 valizi doğru gönderen, rakibine arızalı makas yollar.
   - Bütün haklarını kaybeden oyuncu kaybeder.
   - Market eşyaları kapalı.
-- **Co-op Bulut:**
-  - Co-op Yerel'in odalı hâli.
-  - Sırası gelmeyen oyuncu diğerinin vardiyasını canlı izler. Oyun belirlenimci olduğu için yalnızca dokunuşları göndermek yetiyor.
+- **Co-op Bulut (Furkan, 9 Aralık 21:17):** İki oyuncu aynı vardiyayı birlikte oynar.
+  - Ortak pano, ortak puan, ortak haklar.
+  - **Sıra:** 1. oyuncu bir makas değiştirir, sıra 2. oyuncuya geçer, o bir sonrakini değiştirir. Böyle bir o bir o devam eder. Hangi makasa dokunulacağı serbesttir. Arızalı makası sıfırlamak da bir hamle sayılır.
+  - Kimin sırası olduğu ekranda belli olur: oyuncunun adı ve rengi panonun çevresinde görünür.
+  - Sırası olmayan oyuncunun dokunuşu yok sayılır.
+  - **Senkron:** Odayı kuran tarafın simülasyonu esastır. Misafir, hamlesini odayı kurana gönderir. Odayı kuran, hamleyi kendi tick'inde uygular ve `[tick, makas, oyuncu]` olarak yayınlar. Misafir birkaç tick geriden gelerek her hamleyi tam o tick'te uygular. Böylece iki ekran birebir aynı kalır.
+  - **Doğrulama:** Sunucu ortak log'u yeniden oynatır, hamlelerin sırayla geldiğini de kontrol eder.
+  - **Co-op sıralaması:** Ayrı ve herkese açık. Satırda iki oyuncunun adı birlikte yazar ("furkan + ayse"). Puan, o ikilinin her havalimanındaki en iyi ortak puanlarının toplamıdır. Sıralamaya girmek için iki oyuncunun da adı olmalı.
+  - Market eşyaları kapalı.
 - **Doğrulama:** Sonuçlar yine sunucuda yeniden oynatılarak doğrulanır. Gönderilen arızalar da log'a girer.
 
 ## Sezon 1
