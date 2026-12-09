@@ -1,0 +1,41 @@
+# Ramp: Airport: rules for Claude Code sessions
+
+Game by YAZ Games (Necati Furkan Koçak). Live at https://ramp-airport.yazgames.app. Every push to `main` deploys on Vercel.
+
+Read these first:
+- `docs/yol-haritasi.md`: the plan, the decisions already made, and what each phase must do.
+- `docs/dersler.md`: lessons learned and the traps already hit.
+
+## How Furkan works
+- **Language:** Reply in Turkish. Game texts are always in both Turkish and English (the `TX` table in `parts/a.js`).
+- **Coding style:** Write code with the **ponytail** skill at full level. Make the smallest complete change: no features nobody asked for, no "for later" code. Any non-trivial logic gets a small test. End each reply with a line or two on what was skipped and any risks.
+- **Decisions:** Make the decisions yourself, then report back with a list of decisions and any questions. Ask first only when something can't be undone.
+- **User-facing texts:** Short, and they should read as if a person wrote them. No semicolon chains and no "X: Y" constructions.
+- **Name:** The name is "Ramp: Airport" everywhere. Where a colon can't be used, write `ramp-airport`.
+- **Releases:** When a release goes live, say the time in Turkey time (TSİ, UTC+3). Update `docs/yol-haritasi.md` (tick finished items) and `docs/dersler.md` (new lessons).
+
+## Code layout
+- `parts/sim.js`: **the shift simulation, shared by the browser and the server.** Every rule that affects a score goes here and nowhere else.
+- `parts/a.js` (texts, saves), `geo.js` (screen fit), `b.js` (screens, menus, network), `c.js` (drawing, main loop), `head.html` (CSS and markup).
+- `python3 build.py` builds `index.html` and `game.js` from `parts/`, then runs `node --check` on the result. Commit the built files too; Vercel does not build anything.
+- `api/*.js`: Vercel functions (`claim`, `start`, `finish`, `top`). `api/_db.js` holds the connection and creates the tables on the first request (`create table if not exists`). Schema changes must only add things, never drop or rename, because preview and production share one database.
+- `tools/`: tests and a local server (`node tools/dev.js`).
+
+## Fair-score invariant (do not break it)
+- The server hands out a one-time seed for each shift. The browser sends only the log of taps and layout changes. The server replays the shift with `parts/sim.js` and computes the score itself.
+- **Determinism:**
+  - Inside the simulation, use only `rand()` (seeded mulberry32). Never `Math.random()`.
+  - Use fixed `DT=1/60` steps.
+  - No float functions that can differ between engines (e.g. `Math.hypot`).
+- **Things that don't step the simulation must not affect the result:** the countdown, slow motion, pausing.
+- **Any new gameplay input** (a market item, sabotage from an opponent, …) goes into the log as an event, and `replay()` applies it at the same tick.
+
+## Tests (run them all before pushing)
+- `python3 tools/test_replay.py`: plays 5 shifts in a real browser and checks the server's replay matches. It also refreshes `tools/fixture_run.json`. Needs Playwright.
+- `node tools/test_api.js`: the API against a local Postgres. Set `POSTGRES_URL` or use the default `postgres://postgres:pw@localhost/ramp`.
+- When you change the UI: take screenshots on desktop, at 390×844 and 360×640, and with a landscape phone. Check that nothing overflows the screen.
+
+## Don't
+- Don't touch the Reddit version (Devvit). It is frozen until the hackathon results are out on 17 Dec 2026.
+- Don't put a `//` comment in the middle of a line. It swallows the rest of the line; this once broke the whole page.
+- Don't commit secrets. The only secret is `POSTGRES_URL`, and it lives only in Vercel.

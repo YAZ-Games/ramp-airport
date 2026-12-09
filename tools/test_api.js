@@ -27,7 +27,9 @@ const call=async(name,body,query={})=>{let code,out;const res={setHeader(){},sta
 
   // the same taps on a different seed give a different result, and a tap on a missing switch is refused
   s=await call('start',{token:b.token,level:fx.li});await sql`update runs set started_at=now()-interval '2 minutes' where id=${s.run}`;
-  const g=await call('finish',{token:b.token,run:s.run,log:fx.log});assert.equal(g.code,200);assert.notEqual(g.score,fx.score);
+  // the server plays the run's own seed, not the one the log was recorded on (scores can still coincide, so compare with a local replay)
+  const g=await call('finish',{token:b.token,run:s.run,log:fx.log}),[{seed}]=await sql`select seed from runs where id=${s.run}`;
+  assert.equal(g.code,200);assert.equal(g.score,require('../parts/sim.js').replay(fx.li,Number(seed),fx.log).score);
   s=await call('start',{token:b.token,level:fx.li});await sql`update runs set started_at=now()-interval '2 minutes' where id=${s.run}`;
   assert.equal((await call('finish',{token:b.token,run:s.run,log:[...fx.log,[1,999]]})).error,'log');
   assert.equal((await call('finish',{token:b.token,run:'x',log:fx.log})).code,400);
