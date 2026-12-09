@@ -17,6 +17,17 @@ Reddit sürümünden çıkan dersler claude.ai'daki Ramp projesinde (`claude/ram
 - **Testler `fixture_run.json`'u yeniliyor.** Simülasyon değişince (valiz aralığı, kontuar yeri) eski kayıt yeni kurallarla geçersiz olur. `test_replay.py` önce çalışmalı.
 - **Tablolar ilk istekte oluşturuluyor ve bu, sunucu süreci başına bir kez oluyor.** Yerelde tabloları silersen `tools/dev.js`'i yeniden başlat.
 
+## Market (Faz 2, 9 Aralık)
+- **postgres.js jsonb'yi kendisi kodluyor.** `${JSON.stringify(x)}::jsonb` yazınca değer iki kez kodlandı ve sütuna bir JSON *metni* yazıldı. Sonraki `inv||...` bunu diziye çevirdi. Doğrusu `${sql.json(x)}`.
+- **Simülasyona eklenen her `rand()` çağrısı sonraki bütün rastgele olayları kaydırır.** Sürpriz eşya seçimi arızaların zamanını değiştiriyor. Sunucu aynısını ürettiği için sorun yok, ama eski log'lar yeni kurallarla geçersiz olur.
+- **HUD'un yüksekliği değişince pano yeniden boyutlanır** ve log'a yerleşim değişikliği girer. Bu yüzden eşya düğmeleri tek satır ve yana kayıyor, biten eşyanın düğmesi de silik kalıyor.
+- **Envanteri `start`'ta saklamaya gerek kalmadı.** `finish` oyuncunun satırını `for update` ile kilitleyip o anki envanterle oynatıyor. Kayıp güncelleme ve aynı eşyayı iki vardiyada harcama böylece kapanıyor.
+- **Sınır:** Yavaşlatma ve vardiyayı yarıda bırakmak sunucuya hiç ulaşmıyor. Yarıda bırakılan vardiyada kullanılan eşya geri gelir, ama o vardiya da prim ya da puan kazandırmaz.
+
+## Bulut oturumunda testler
+- Python'daki Playwright, kurulu tarayıcıyla aynı sürüm olmalı: `pip install playwright==1.63.0` (Node'daki sürüm). Yoksa tarayıcıyı bulamıyor.
+- Yerel Postgres kapalı geliyor: `service postgresql start`, sonra `postgres` kullanıcısına `pw` şifresi ve `ramp` veritabanı.
+
 ## Telefon
 - **Taşma:** Pano yalnızca genişliğe göre ölçekleniyordu, yükseklik hesaba katılmıyordu. Şimdi ikisine birden sığıyor (`s=Math.min(w/W,maxH/H)`).
 - **Yer kazanmak için:**

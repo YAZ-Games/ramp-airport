@@ -172,6 +172,13 @@ kbd{font:600 13px Barlow,sans-serif;border:1px solid var(--mut);border-radius:4p
 .btns button{flex:none;min-height:34px;padding:0 10px;font-size:15px}
 .msg{font-size:14px;padding:4px 10px;min-height:0;height:calc(2.5em + 8px);overflow:hidden}
 }
+/* Market */
+.its{display:flex;gap:6px;flex-basis:100%;overflow-x:auto;scrollbar-width:none} /* one row that scrolls sideways, so items never take board height */.its:empty{display:none}
+.its button{flex:none;min-height:34px;padding:0 10px;font-size:15px;background:#1e3550}.its button:hover{background:#29486c}
+.shop{display:grid;gap:6px;margin:0 0 4px}
+.shop .it{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 10px;background:#f0f0ec;border-radius:8px}
+.shop .it div{display:grid;line-height:1.25}.shop .it span{font-size:14px;color:#33363b}.shop .it i{font-style:normal;font-size:13px;color:#5a5c61}
+.shop .poor{opacity:.45}.shop button{flex:none}.shop button:disabled{cursor:not-allowed}
 /* Kış Yaması */
 #home .snow{position:absolute;inset:0;pointer-events:none;opacity:.8;background-image:radial-gradient(2px 2px at 30px 40px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 130px 95px,#fff 50%,transparent 51%),radial-gradient(2.5px 2.5px at 210px 160px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 265px 25px,#fff 50%,transparent 51%),radial-gradient(2px 2px at 80px 190px,#fff 50%,transparent 51%);background-size:300px 220px;animation:snowfall 16s linear infinite}
 @keyframes snowfall{to{background-position:60px 220px}}
@@ -196,6 +203,7 @@ kbd{font:600 13px Barlow,sans-serif;border:1px solid var(--mut);border-radius:4p
     <div class="stat"><span data-t="lives">Hak</span><div class="lives" id="hLf"></div></div>
     <div class="queue" id="hQw" aria-label="Sıradaki valizler"><span class="qlab ql" data-t="next">Sıradaki</span><div id="hQ"></div></div>
     <div class="btns"><button class="ghost" id="bSlow" type="button" disabled>Yavaşlat ×2</button><button class="ghost" id="bPause" type="button" data-t="menu" aria-haspopup="dialog">Menü</button></div>
+    <div class="its" id="hIt"></div>
   </div>
   <div class="msg old" id="ban" role="status" aria-live="polite"></div>
   <div class="board" id="board">

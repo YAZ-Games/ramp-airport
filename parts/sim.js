@@ -30,6 +30,8 @@ const LV=[
  ['Tokyo','Tokyo',[[[F,F],[F,X]],[[F,O],[N,F]]],3,122,1.6,18,3,.13,.1,.16,.18,9,12,'Dünyanın en yoğun rampası: son vardiya.',"The world's busiest ramp: the final shift."]
 ].map(([n,en,tree,desks,v,gap,acc,rot,sus,big,rush,nr,fault,wave,tr,te],k)=>({n,en,tree,desks,v,gap,acc,rot,sus,big,rush,nr,fault,wave,tip:[tr,te],h:330+k*41}));
 const DEMO={...LV[9],n:'',v:95,gap:1.5,fault:0};
+// market items: id, price in prim, units per pack. The prices are balanced against shift scores (150 at Sinop, about 2300 at Tokyo).
+const ITEMS=[['slow',150,1],['long',200,1],['fix',250,3],['xray',400,1],['life',500,1],['ins',300,1],['smart',450,1],['brk',350,1]];
 const S={mode:'demo',li:0,L:DEMO,score:0,base:0,lives:5,combo:0,sw:[],sinks:[],plan:[],si:0,bags:[],time:0,min:-1,wrong:0,ok:0,hover:-1,floats:[],scan:{t:0,bad:0},flt:null,ft:0,slow:0,slowN:0,tick:0,log:[],stars:0,muted:false};
 const DT=1/60,MAXT=20*60*60,MAXLOG=20000; // fixed step; a replay stops after 20 simulated minutes
 // mulberry32: the same seed gives the same shift in every browser and on the server
@@ -37,7 +39,7 @@ const seeded=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imu
 let rand=Math.random,G=null;
 const rnd=n=>rand()*n|0;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-const nop=()=>{},fx={layout:nop,clock:nop,hud:nop,alarm:nop,gate:nop,fixed:nop,fault:nop,deliver:nop,over:nop,done:nop};
+const nop=()=>{},fx={surprise:nop,layout:nop,clock:nop,hud:nop,alarm:nop,gate:nop,fixed:nop,fault:nop,deliver:nop,over:nop,done:nop};
 function geo(L,pt,W=pt?480:1000,H=pt?740:600){
   const D0=.345,PS=.16,DL=pt||W<800?.8:.83,main=pt?H-24:W-28,cross=pt?W-24:H-36;
   const map=pt?(p,b)=>[12+b*cross,12+p*main]:(p,b)=>[14+p*main,18+b*cross];
@@ -84,9 +86,10 @@ function plan(L){
 }
 const cur=g=>g.sched.find(f=>S.time>=f.start&&S.time<f.end);
 
-function setup(L,seed=Math.random()*2**32){
+function setup(L,seed=Math.random()*2**32,inv={}){
   rand=seeded(seed>>>0);
-  S.L=L;const pl=plan(L);S.sinks=pl.sinks;S.plan=pl.bags;S.si=0;S.time=0;S.min=-1;S.bags=[];S.wrong=0;S.ok=0;S.combo=0;S.floats=[];S.scan={t:0,bad:0};S.flt=null;S.ft=L.fault;S.slow=0;S.slowN=2;S.tick=0;S.log=[];S.stars=0;
+  S.L=L;const pl=plan(L);S.sinks=pl.sinks;S.plan=pl.bags;S.si=0;S.time=0;S.min=-1;S.bags=[];S.wrong=0;S.ok=0;S.combo=0;S.floats=[];S.scan={t:0,bad:0};S.flt=null;S.ft=L.fault;S.slow=0;S.slowN=2;S.slowLen=5;S.tick=0;S.log=[];S.stars=0;
+  S.have=Object.fromEntries(ITEMS.map(([k])=>[k,Math.max(0,inv&&inv[k]|0)]));S.used=0;S.xr=0;S.sm=0;S.brk=0;S.ins=0;S.skip=0;
   fx.layout();S.sw=G.nd.map(()=>rnd(2));
 }
 
@@ -111,14 +114,14 @@ function route(n,b){
 function step(dt){
   const L=S.L,play=S.mode==='play';S.time+=dt;S.tick++;
   const m=Math.floor(S.time);if(m!==S.min){S.min=m;fx.clock()}
-  while(S.si<S.plan.length&&S.plan[S.si].t<=S.time){const q=S.plan[S.si++];S.bags.push({f:q.f,sus:q.sus,big:q.big,gift:q.gift,rush:q.rush,nr:q.nr,lc:q.lc,k:q.k,desk:q.desk,node:0,t:0,fl:0,sc:0,hold:(G.deskMax-G.desks[q.desk].len)/L.v});fx.hud()}
+  while(S.si<S.plan.length&&S.plan[S.si].t<=S.time){const q=S.plan[S.si++];if(S.brk>0){S.skip++;continue}S.bags.push({f:q.f,sus:q.sus,big:q.big,gift:q.gift,rush:q.rush,nr:q.nr,lc:q.lc,k:q.k,desk:q.desk,node:0,t:0,fl:0,sc:0,hold:(G.deskMax-G.desks[q.desk].len)/L.v});fx.hud()}
   for(let i=S.bags.length-1;i>=0;i--){
     const b=S.bags[i];if(b.hold>0){b.hold-=dt;continue}
     let e=edgeOf(b);b.t+=dt*L.v/e.len;
-    if(b.desk>=0&&!b.sc&&(1-b.t)*e.len<=G.scanD){b.sc=1;b.fl=b.sus?1:0;S.scan={t:.7,bad:b.sus};if(b.sus&&play)fx.alarm()}
+    if(b.desk>=0&&!b.sc&&(1-b.t)*e.len<=G.scanD){b.sc=1;b.fl=b.sus&&!(S.xr>0)?1:0;S.scan={t:.7,bad:b.fl};if(b.fl&&play)fx.alarm()}
     while(b.t>=1){
       const over=(b.t-1)*e.len,n=b.node,o=G.nd[n];
-      if(o.kids){if(S.mode==='demo')route(n,b);b.desk=-1;b.node=o.kids[S.sw[n]];e=G.nd[b.node].edge;b.t=over/e.len}
+      if(o.kids){if(S.mode==='demo'||S.sm>0&&!n&&!(S.flt&&S.flt.n===0))route(n,b);b.desk=-1;b.node=o.kids[S.sw[n]];e=G.nd[b.node].edge;b.t=over/e.len}
       else{S.bags.splice(i,1);deliver(b,o.leaf);break}
     }
   }
@@ -133,6 +136,7 @@ function step(dt){
     else if((S.ft-=dt)<=0){S.ft=L.fault*(.7+rand()*.6);const n=G.sw[rnd(G.sw.length)];S.flt={n,r:-1};fx.fault(n)}
   }
   if(S.scan.t>0)S.scan.t-=dt;
+  if(S.xr>0)S.xr-=dt;if(S.sm>0)S.sm-=dt;if(S.brk>0)S.brk-=dt;
   S.floats=S.floats.filter(f=>(f.t+=dt)<1);
   if(S.si>=S.plan.length&&!S.bags.length){if(play)finish();else if(S.mode==='demo')setup(DEMO)}
 }
@@ -142,8 +146,11 @@ function deliver(b,k){
   if(S.mode==='demo'){if(ok)(f||g).cnt++;g.fl=.35;g.fc='#3ddc84';return}
   if(S.mode!=='play')return;
   let p=0;
-  if(ok){S.combo++;S.ok++;(f||g).cnt++;p=(w?20:10)*(b.rush?2:1)*(1+Math.floor(S.combo/5));S.score+=p;g.fl=.45;g.fc='#3ddc84'}
-  else{S.combo=0;S.wrong++;S.lives--;g.fl=.6;g.fc='#ff4d4d'}
+  if(ok){S.combo++;S.ok++;
+    // surprise: every 10 right in a row wins a market pack, drawn with the shift's own rand() so a replay draws the same one
+    if(S.combo%10===0){const[id,,n]=ITEMS[rnd(ITEMS.length)];S.have[id]+=n;fx.surprise(id)}
+    (f||g).cnt++;p=(w?20:10)*(b.rush?2:1)*(1+Math.floor(S.combo/5));S.score+=p;g.fl=.45;g.fc='#3ddc84'}
+  else{if(S.ins)S.ins=0;else S.combo=0;S.wrong++;S.lives--;g.fl=.6;g.fc='#ff4d4d'}
   fx.deliver(b,k,p,f);
   if(S.lives<=0){S.mode='over';fx.over()}
 }
@@ -151,21 +158,35 @@ function finish(){S.mode='done';S.stars=!S.wrong?3:S.wrong<=2?2:1;if(!S.wrong)S.
 // a tap on a stuck switch starts its reset instead of flipping it; returns 0 when the tap did nothing
 function flip(n){const f=S.flt;if(f&&f.n===n){if(f.r<0){f.r=0;return 1}return 0}S.sw[n]^=1;return 2}
 
+// a market item from S.have; returns 0 when it can't be used right now. Slow and long only change real time, outside the simulation.
+const TIMED={xray:'xr',smart:'sm',brk:'brk'},SECS={xray:15,smart:15,brk:10};
+function use(id){
+  if(!ITEMS.some(i=>i[0]===id)||!(S.have[id]>0))return 0;
+  if(TIMED[id]){if(S[TIMED[id]]>0)return 0;S[TIMED[id]]=SECS[id]}
+  else if(id==='fix'){if(!S.flt)return 0;S.flt=null;fx.fixed()}
+  else if(id==='ins'){if(S.ins)return 0;S.ins=1}
+  else if(id==='long'){if(S.slowLen>5)return 0;S.slowLen=8}
+  else if(id==='life')S.lives++;
+  else S.slowN++;
+  S.have[id]--;S.used++;return 1;
+}
+
 // The server's score comes from here: the shift is played again from its seed and the recorded taps.
-// log: [tick,switch] taps and [tick,-1,portrait,W,H] layouts; the first entry is the starting layout.
-function replay(li,seed,log){
+// log: [tick,switch] taps, [tick,-1,portrait,W,H] layouts and [tick,-2,item] item uses; the first entry is the starting layout.
+// inv: the player's items going in. have: what is left after the shift, surprise packs included.
+function replay(li,seed,log,inv){
   const L=LV[li];let k=0,last=0;
   const lay=e=>{const[,,pt,W,H]=e;if(!(pt===0?W>=640&&W<=1000&&H>=480&&H<=600:pt===1&&W>=330&&W<=480&&H>=500&&H<=740))throw 0;G=geo(L,!!pt,W,H)};
   if(!L||!Array.isArray(log)||!log.length||log.length>MAXLOG)return null;
   for(const e of log){if(!Array.isArray(e)||!Number.isInteger(e[0])||!Number.isInteger(e[1])||e[0]<last||e[0]>MAXT)return null;last=e[0]}
   if(log[0][0]!==0||log[0][1]!==-1)return null;
   try{
-    fx.layout=()=>lay(log[k++]);S.mode='play';S.score=0;S.lives=5;setup(L,seed);
+    fx.layout=()=>lay(log[k++]);S.mode='play';S.score=0;S.lives=5;setup(L,seed,inv);
     while(S.mode==='play'&&S.tick<MAXT){
-      for(;k<log.length&&log[k][0]===S.tick;k++){const e=log[k];if(e[1]===-1)lay(e);else if(!G.sw.includes(e[1])||!flip(e[1]))return null}
+      for(;k<log.length&&log[k][0]===S.tick;k++){const e=log[k];if(e[1]===-1)lay(e);else if(e[1]===-2){if(!use(e[2]))return null}else if(!G.sw.includes(e[1])||!flip(e[1]))return null}
       step(DT);
     }
   }catch(e){return null}
-  return{done:S.mode==='done',score:S.score,stars:S.stars,secs:S.tick*DT};
+  return{done:S.mode==='done',score:S.score,stars:S.stars,secs:S.tick*DT,used:S.used,have:S.have};
 }
-if(typeof module!=='undefined')module.exports={LV,replay,DT};
+if(typeof module!=='undefined')module.exports={LV,ITEMS,replay,DT};

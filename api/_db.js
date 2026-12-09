@@ -10,6 +10,8 @@ create unique index if not exists players_name on players(lower(name));
 create table if not exists runs(id uuid primary key default gen_random_uuid(),player bigint not null references players,level int not null,seed bigint not null,started_at timestamptz not null default now(),done_at timestamptz,score int);
 create index if not exists runs_player on runs(player,started_at);
 create table if not exists best(player bigint not null references players,level int not null,score int not null,stars int not null,primary key(player,level));
+alter table players add column if not exists prim int not null default 0;
+alter table players add column if not exists inv jsonb not null default '{}';
 alter table players enable row level security;alter table runs enable row level security;alter table best enable row level security;`;
 // RLS on with no policies: Supabase's public API keys can't read or write these tables; only this server can.
 let ready=null;
@@ -17,7 +19,7 @@ const db=()=>ready??=sql.unsafe(SCHEMA).then(()=>sql,e=>{ready=null;throw e});
 
 const hash=t=>crypto.createHash('sha256').update(t).digest('hex');
 // the browser keeps the token; the database only has its hash
-const player=async(sql,token)=>typeof token==='string'&&/^[0-9a-f]{64}$/.test(token)?(await sql`select id,name from players where token=${hash(token)}`)[0]:null;
+const player=async(sql,token)=>typeof token==='string'&&/^[0-9a-f]{64}$/.test(token)?(await sql`select id,name,prim,inv from players where token=${hash(token)}`)[0]:null;
 
 // fn returns the JSON reply; {status, error} for a refusal
 const api=fn=>async(req,res)=>{

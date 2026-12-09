@@ -24,39 +24,43 @@ Furkan'ın 9 Aralık 2026 listesinin planı. Bu güncellemenin adı **Kış Yama
   - 1080×1920 hikâye görseli, Web Share ile Instagram ve WhatsApp'a paylaşılıyor.
   - LinkedIn'e linki paylaşıyor, önizleme `og.png`'den geliyor.
 
-## Faz 2: Market
-- **Nerede:** Vardiya sonu kartında bir "Market" düğmesi. Ana menüden de açılabilir.
-- **Para:** Ayrı bir **prim** bakiyesi.
-  - Bitirilen her vardiyanın puanı kadar prim eklenir.
-  - Satın alma primden düşer.
-  - Kariyer puanı ve sıralama hiç düşmez.
-- **Sıralama (Furkan'ın kararı):** Eşya kullanılan vardiyalar kariyer sıralamasına sayılmaz. Prim yine kazanılır.
-- **Yetmeyen eşya:** Silik görünür ve satın alınamaz.
-- **Taşınma:** Satın alınan eşyalar sonraki vardiyalara taşınır. Adetli eşya, adedi bitince tükenir.
-- **Hile koruması:**
-  - Bakiye ve envanter sunucuda tutulur.
-  - `start` vardiyaya götürülen eşyaları kaydeder.
-  - Eşya kullanımları log'a olay olarak girer, `replay()` bunları aynı tick'te uygular.
-  - Yavaşlatma simülasyonu etkilemez; yalnızca gerçek zamanı uzatır.
-- **İsimsiz oyuncular:** Market yalnızca kendi tarayıcılarında çalışır. Zaten sıralamaya girmiyorlar.
-- **Sürpriz eşya (Furkan, 9 Aralık 21:28):** Bir vardiyada art arda 10 valiz doğru gidince sürpriz bir eşya kazanılır. 20'de, 30'da da kazanılır.
-  - Eşya, market listesinden simülasyonun kendi `rand()`'ıyla seçilir. Böylece sunucu aynı eşyayı aynı anda yeniden üretir.
-  - Kazanılan eşya o vardiyada hemen kullanılabilir. Kullanılmayan eşya envantere geçer. Sunucu bunu `finish`'te vardiyayı yeniden oynatarak bulur; tarayıcının söylediğine güvenmez.
-  - Kullanılırsa o vardiya, satın alınan eşyalar gibi sıralamaya sayılmaz. Kullanılmazsa sayılır.
-  - Kazanılınca ekranda kısa bir "Sürpriz!" bildirimi çıkar ve bir ses çalar.
-  - Meydan Okuma, Yarış ve Co-op'ta eşyalar kapalı olduğu için sürpriz de yok.
-- **Eşyalar (fiyatları oturum dengeler):**
-  - **Yavaşlatma hakkı:** +1 hak.
-  - **Yavaşlatma süresi uzatma:** 5 saniyeden 8 saniyeye.
-  - **Hızlı makas tamiri:** 3 adet. Arızalı makas anında düzelir.
-  - **X-ray bozma:** Belli bir süre boyunca hiçbir valiz şüpheli işaretlenmez. Hepsi kontrolsüz geçer.
-  - **Ekstra hak:** +1 can.
-  - **Kombo sigortası:** Bir yanlış valiz çarpanı sıfırlamaz.
-  - **Akıllı makas:** Bir makas 15 saniye boyunca gelen valize göre kendini doğru yöne çevirir.
-  - **Kontuar molası:** Kontuarlar 10 saniye valiz göndermez.
+## Faz 2: Market (yayında, 9 Aralık, saat: YAYIN_SAATI TSİ)
+- [x] **Nerede:** Vardiya sonu kartında (bitirince de, haklar bitince de) bir "Market" düğmesi. Ana menüden de açılıyor.
+- [x] **Para:** Ayrı bir **prim** bakiyesi (İngilizcede "bonus").
+  - Bitirilen her vardiyanın puanı kadar prim eklenir. Haklar bitince prim yok.
+  - Satın alma primden düşer. Kariyer puanı ve sıralama hiç düşmez.
+  - Herkes 0 primle başladı; eski puanlar prime çevrilmedi.
+- [x] **Sıralama (Furkan'ın kararı):** Eşya kullanılan vardiya sıralamaya sayılmaz, prim yine kazanılır. Tarayıcıdaki "en iyi puan" da değişmez; yıldız ve sıradaki havalimanının kilidi açılır.
+- [x] **Yetmeyen eşya:** Silik görünür ve satın alınamaz.
+- [x] **Taşınma:** Eşyalar sonraki vardiyalara taşınır. Adetli eşya adedi bitince tükenir.
+- [x] **Hile koruması:**
+  - Bakiye (`players.prim`) ve envanter (`players.inv`, jsonb) sunucuda. Şema yalnızca sütun ekledi.
+  - `start` envanteri tarayıcıya verir. Ayrıca bir kayıt tutmuyor: `finish`, oyuncunun satırını kilitleyip vardiyayı **o anki** envanterle yeniden oynatıyor. Başka yerde harcanmış eşya log'da varsa log reddedilir.
+  - Kullanım log'a `[tick,-2,eşya]` olarak girer, `replay()` aynı tick'te uygular.
+  - Satın alma tek bir `update ... where prim>=fiyat` ile; aynı anda iki satın alma aynı primi harcayamaz.
+  - Haklar bitince de `finish` gönderiliyor, böylece kullanılan eşya düşülüyor. Vardiyayı yarıda bırakınca hiçbir şey gönderilmiyor; o vardiyada kullanılan eşya geri gelir ama o vardiya da hiçbir şey kazandırmaz.
+  - Yavaşlatma simülasyonu etkilemez, yalnızca gerçek zamanı uzatır.
+- [x] **İsimsiz oyuncular:** Prim ve eşyalar yalnızca tarayıcıda (`localStorage`). İsimli oyuncu sunucuya ulaşamazsa vardiya eşyasız oynanır.
+- [x] **Sürpriz eşya:** Art arda her 10 doğru valizde (10, 20, 30, …) bir eşya paketi kazanılır.
+  - Paket `ITEMS` listesinden simülasyonun `rand()`'ıyla seçilir. Bu, sonraki arıza zamanlarını da değiştirir ama sunucu aynısını üretir.
+  - O vardiyada hemen kullanılabilir. Kullanılmayan envantere geçer: `finish`'te replay'in bulduğu son envanter yazılır.
+  - Kullanılırsa vardiya sıralamaya sayılmaz.
+  - Ekranda "Sürpriz!" yazısı, şeritte kazanılan eşyanın adı ve dört notalı bir ses.
+- [x] **Eşyalar ve fiyatlar** (vardiya puanı Sinop'ta ~150, Tokyo'da ~2300):
+  - **Yavaşlatma hakkı** 150: +1 Yavaşlat.
+  - **Uzun yavaşlatma** 200: o vardiya boyunca Yavaşlat 8 saniye.
+  - **Hızlı tamir** 250, 3 adet: kilitli makas anında düzelir. Arıza yokken kullanılamaz.
+  - **X-ray bozma** 400: 15 saniye hiçbir valiz şüpheli işaretlenmez, şüpheliler de kendi uçuşuna gider.
+  - **Ekstra hak** 500: +1 hak (6. kilit görünür).
+  - **Kombo sigortası** 300: sıradaki bir yanlış valiz çarpanı sıfırlamaz. Hak yine gider.
+  - **Akıllı makas** 450: ilk makas (bütün valizlerin geçtiği) 15 saniye valizleri kendisi yönlendirir, mavi görünür. Arızalıyken çalışmaz.
+  - **Kontuar molası** 350: 10 saniye kontuarlardan valiz çıkmaz. O valizler hiç gelmez, "% doğru" hesabına da girmez.
+  - Süreli eşya (X-ray, akıllı makas, mola) etkisi sürerken ikinci kez kullanılamaz.
   - Elenenler:
     - Etiket okuyucu: Okunmayan etiketleri X-ray zaten ilk makastan önce okuyor.
     - Kalkış erteleme: Doğru gönderilen valiz zaten her zaman uçağına yetişiyor.
+- **Vardiyada:** Sahip olunan eşyalar HUD'da tek satır düğme olarak çıkar (telefonda yana kayar). Biten eşyanın düğmesi silik kalır ki pano zıplamasın.
+- **Meydan Okuma, Yarış ve Co-op'ta** eşyalar ve sürpriz kapalı olacak (Faz 4–5 bunu açıp kapatacak).
 
 ## Faz 3: 30 yeni havalimanı
 - **Toplam:** 50 havalimanı.

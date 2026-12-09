@@ -14,17 +14,36 @@ const lvBtn=(i,cls)=>`<button class="${cls}" data-lv="${i}" type="button">${t('l
 const actBtn=(act,cls,label)=>`<button class="${cls}" data-act="${act}" type="button">${label}</button>`;
 
 function levelDone(){
-  const L=S.L,tot=S.plan.length,perfect=S.wrong===0,st=S.stars;
+  const L=S.L,tot=S.plan.length-S.skip,perfect=S.wrong===0,st=S.stars;
   const head=h=>`<h2>${h}</h2><div class="stars" aria-label="${t('starsAria',st)}">${starHtml(st)}</div><p>${t('doneP',tot,S.ok,Math.round(S.ok/tot*100))}${perfect?t('perfect'):''}</p>`;
   beep(523,.12);setTimeout(()=>beep(784,.2),130);
   const i=S.li,nx=LV[i+1];
-  P.st[L.n]=Math.max(stars(i),st);P.best[L.n]=Math.max(best(i),S.score);save();hud();
+  P.st[L.n]=Math.max(stars(i),st);if(!S.used)P.best[L.n]=Math.max(best(i),S.score);save();hud();
   show(`${head(t('doneH',nm(L)))}
   <p>${nx?`<b>${t('nextUp',nm(nx))}</b> ${nx.tip[lang==='tr'?0:1]}`:`<b>${t('allDone')}</b> ${t('allDone2')}`}</p>
-  <div class="row">${nx?lvBtn(i+1,'go'):''}${actBtn('levels','alt',t('levels'))}${actBtn('share','alt',t('share'))}</div>
-  <p class="small">${t('doneScore',S.score,total())}</p><p class="small" id="net">${ME?t(S.run?'saving':'notSaved'):''}</p>${nx?'':badge()}`);
-  const run=S.run;S.run=null;
-  if(run)post('finish',{token:ME.token,run,log:S.log}).then(r=>note(r.total!=null?t('saved',r.total):t('notSaved')),()=>note(t('notSaved')));
+  <div class="row">${nx?lvBtn(i+1,'go'):''}${actBtn('levels','alt',t('levels'))}${actBtn('shop','alt',t('market'))}${actBtn('share','alt',t('share'))}</div>
+  <p class="small">${t('doneScore',S.score,total())} · ${t('primPlus',S.score)}</p><p class="small" id="net">${S.loc?'':t(S.run?'saving':'notSaved')}</p>${nx?'':badge()}`);
+  settle();
+}
+// prim and items: the server settles a named player's shift by replaying it, a nameless player's stay in this browser
+function settle(){
+  const run=S.run,done=S.mode==='done';S.run=null;
+  if(S.loc){P.prim+=done?S.score:0;P.inv={...S.have};save()}
+  else if(run)post('finish',{token:ME.token,run,log:S.log}).then(r=>{if(r.inv)SHOP={prim:r.prim,inv:r.inv};note(r.total==null?t('notSaved'):r.ranked?t('saved',r.total):t('unranked'))},()=>note(t('notSaved')));
+}
+// a nameless player's wallet is in this browser; a named one's comes from the server (null until it answers)
+let SHOP=null,shopErr=false;
+const wallet=()=>ME?SHOP:{prim:P.prim,inv:P.inv};
+function shopCard(){
+  const w=wallet();
+  show(`<h2>${t('market')}</h2><p>${w?t('shopPrim',w.prim):t(shopErr?'offline':'wait')}</p>${w?`<div class="shop">${ITEMS.map(([id,pr,n])=>{const no=w.prim<pr;return`<div class="it${no?' poor':''}"><div><b>${itN(id)}</b><span>${itD(id)}</span><i>${t('owned',w.inv[id]|0)}</i></div><button class="go" data-buy="${id}" type="button"${no?' disabled':''}>${t('price',pr)}${n>1?' · '+t('pack',n):''}</button></div>`}).join('')}</div>`:''}
+  <p class="small">${t('shopP')}${ME?'':' '+t('shopAnon')}</p><div class="row">${actBtn(S.mode==='demo'?'intro':'levels','alt',t('back'))}</div>`,true,shopCard);
+}
+function openShop(){shopErr=false;shopCard();if(ME)post('shop',{token:ME.token}).then(r=>{if(r.inv)SHOP=r;else shopErr=true},()=>{shopErr=true}).then(()=>{if(redraw===shopCard)shopCard()})}
+function buy(id){
+  const[,pr,n]=ITEMS.find(i=>i[0]===id),ok=()=>{beep(784,.15);if(redraw===shopCard)shopCard()};
+  if(!ME){if(P.prim<pr)return;P.prim-=pr;P.inv[id]=(P.inv[id]|0)+n;save();return ok()}
+  post('shop',{token:ME.token,buy:id}).then(r=>{if(r.inv){SHOP=r;ok()}},()=>{});
 }
 // Sharing: a story-sized picture of the player's career for Instagram and WhatsApp, and the game's link for LinkedIn
 const GAME='https://ramp-airport.yazgames.app';
@@ -69,7 +88,7 @@ function shareSave(){if(!shot)return;const l=document.createElement('a');l.href=
 const note=s=>{const e=$('net');if(e)e.textContent=s};
 function gameOverCard(){
   show(`<h2>${t('overH')}</h2><p>${t('overP',nm(S.L),S.ok)}</p>
-  <div class="row"><button class="go" data-lv="${S.li}" type="button">${t('retry')}</button>${actBtn('levels','alt',t('levels'))}</div>`,false,gameOverCard);
+  <div class="row"><button class="go" data-lv="${S.li}" type="button">${t('retry')}</button>${actBtn('levels','alt',t('levels'))}${actBtn('shop','alt',t('market'))}</div>`,false,gameOverCard);
 }
 // home: a full-screen airport scene; sub-screens (levels, help, settings, about) open as cards above it
 function intro(){
@@ -78,7 +97,7 @@ function intro(){
   $('hStats').innerHTML=st?t('homeStatsH',total(),st,LV.length*3,`${i+1} · ${nm(LV[i])}`):t('sub');
   // one main button: New game for a first-time player, Continue once any shift is done
   $('hNav').innerHTML=`<button class="go" data-lv="${st?i:0}" type="button">${t(st?'contBtn':'newGame')}</button>`
-    +[['levels','levels'],['lb','lb'],['help','help'],['settings','settings'],['about','about']].map(([a,k])=>actBtn(a,hb,t(k))).join('');
+    +[['levels','levels'],['shop','market'],['lb','lb'],['help','help'],['settings','settings'],['about','about']].map(([a,k])=>actBtn(a,hb,t(k))).join('');
   if(!ME&&!anon){
     $('hStats').textContent=t(nameMsg||'nameP');
     $('hNav').innerHTML=`<form id="nf"><input id="nm" class="hin" maxlength="16" autocomplete="nickname" spellcheck="false" aria-label="${t('namePh')}" placeholder="${t('namePh')}" value="${esc(nameVal)}"><button class="go" data-act="claim" type="submit">${t('nameGo')}</button>${actBtn('anon','hb2',t('nameSkip'))}</form>`;
@@ -111,15 +130,15 @@ function levels(){
   <p class="small">${t('pickInfo',total(),tot,LV.length*3)}</p>
   <div class="row">${actBtn('home','alt',t('home'))}<button class="alt" data-act="real" type="button" aria-pressed="${P.real}">${t('look',t(P.real?'lookReal':'lookCol'))}</button></div>`,true,levels);
 }
-function launch(L,seed){
-  S.score=0;S.lives=5;S.mode='play';S.cd=3;document.body.classList.remove('home');S.annLast=99;S.annNext=14+Math.random()*10;setup(L,seed);fx.clock();ov.hidden=true;hud();
+function launch(L,seed,inv){
+  S.score=0;S.lives=5;S.mode='play';S.cd=3;document.body.classList.remove('home');S.annLast=99;S.annNext=14+Math.random()*10;setup(L,seed,inv);shown.clear();fx.clock();ov.hidden=true;hud();
 }
 function begin(i){
-  S.li=i;S.base=total()-best(i);S.run=null;
-  const go=seed=>{launch(LV[i],seed);banner(`${nm(LV[i])}: ${LV[i].tip[lang==='tr'?0:1]}`,6)};
-  if(!ME)return go();
-  // without a server seed the shift is still playable, just not ranked
-  post('start',{token:ME.token,level:i}).then(r=>{if(r.status===401)forget();S.run=r.run||null;go(r.seed)},()=>go());
+  S.li=i;S.base=total()-best(i);S.run=null;S.loc=!ME;
+  const go=(seed,inv)=>{launch(LV[i],seed,inv);banner(`${nm(LV[i])}: ${LV[i].tip[lang==='tr'?0:1]}`,6)};
+  if(!ME)return go(undefined,P.inv);
+  // without a server seed the shift is still playable, just not ranked and without items
+  post('start',{token:ME.token,level:i}).then(r=>{if(r.status===401)forget();S.run=r.run||null;if(r.inv)SHOP={prim:r.prim,inv:r.inv};go(r.seed,r.inv)},()=>go());
 }
 const post=(path,body)=>fetch('/api/'+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(5000)}).then(r=>r.json());
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -182,20 +201,22 @@ function pause(){
 }
 function slowDown(){
   if(S.mode!=='play'||S.cd>0||!S.slowN||S.slow>0)return;
-  S.slowN--;S.slow=5;banner(t('bSlow'));beep(260,.2);hud();
+  S.slowN--;S.slow=S.slowLen;banner(t('bSlow',S.slowLen));beep(260,.2);hud();
 }
 
 const onAct=e=>{
   const b=e.target.closest('button');if(!b||b.disabled)return;
   beep(440,.05);
   const a=b.dataset.act;
-  if(b.dataset.lv){const i=+b.dataset.lv;document.body.classList.contains('home')?fromHome(()=>begin(i)):hop(()=>begin(i))}
+  if(b.dataset.buy)buy(b.dataset.buy);
+  else if(b.dataset.lv){const i=+b.dataset.lv;document.body.classList.contains('home')?fromHome(()=>begin(i)):hop(()=>begin(i))}
   else if(a==='levels')hop(levels);
   else if(a==='real'){P.real=!P.real;save();if(redraw)redraw()}
   else if(a==='snd')toggleMute();
   else if(a==='ann'){P.ann=!P.ann;save();if(!P.ann)hush();if(redraw)redraw()}
   else if(a==='about')hop(aboutCard);
   else if(a==='lb')hop(lbCard);
+  else if(a==='shop')hop(openShop);
   else if(a==='share')hop(shareCard);
   else if(a==='shGo')shareGo();
   else if(a==='shSave')shareSave();
@@ -215,8 +236,14 @@ card.addEventListener('click',onAct);$('home').addEventListener('click',onAct);
 $('home').addEventListener('submit',e=>e.preventDefault()); // Enter in the name field clicks Start
 $('bPause').addEventListener('click',()=>{if(S.mode==='play'||S.mode==='pause')pause();else if(redraw===menuCard||redraw===helpCard)intro();else menuCard()});
 $('bSlow').addEventListener('click',slowDown);
+// market items in a shift: logged like taps, so the server's replay applies them on the same tick
+function useItem(id){
+  if(S.mode!=='play'||S.cd>0||!use(id))return beep(150,.1);
+  S.log.push([S.tick,-2,id]);banner(itD(id));beep(880,.12,'triangle');hud();
+}
+$('hIt').addEventListener('click',e=>{const b=e.target.closest('button');if(b)useItem(b.dataset.it)});
 // back to the start card; a running shift is dropped, like leaving it
-function goHome(){hush();S.mode='demo';S.lives=5;S.combo=0;setup(DEMO);hud();intro()}
+function goHome(){hush();shown.clear();S.mode='demo';S.lives=5;S.combo=0;setup(DEMO);hud();intro()}
 function toggleLang(){lang=lang==='tr'?'en':'tr';try{localStorage.setItem('lang',lang)}catch(e){}applyLang();if(onScreen())redraw()}
 $('bLang').addEventListener('click',toggleLang);
 
@@ -227,17 +254,22 @@ function applyLang(){
   $('bLang').textContent=lang==='tr'?'EN':'TR';$('bLang').setAttribute('aria-label',t('langAria'));
   hud();
 }
+const shown=new Set();let itHtml='';
 function hud(){
   const demo=S.mode==='demo',i=demo?nextLv():S.li;
   $('hLv').textContent=`${i+1} · ${nm(LV[i])}`;
   $('hSc').textContent=demo?total():S.base+S.score;
   $('hCb').textContent='×'+(1+Math.floor(S.combo/5));
   $('hBg').textContent=demo?'0':`${S.si}/${S.plan.length}`;
-  $('hLf').innerHTML=[0,1,2,3,4].map(k=>`<i class="${k<S.lives?'':'off'}"></i>`).join('');
+  $('hLf').innerHTML=Array.from({length:Math.max(5,S.lives)},(_,k)=>k).map(k=>`<i class="${k<S.lives?'':'off'}"></i>`).join('');
   $('hQ').innerHTML=demo?'':(S.plan.slice(S.si,S.si+3).map(q=>`<span class="chip" data-c="${q.gift?'#c62828':q.big?BIGCOL:q.nr?'#7b808a':q.f.col}">${q.gift?'🎁':q.big?t('bulky'):q.nr?'???':q.f.c}</span>`).join('')||`<span class="qlab">${t('done')}</span>`);
   // set through the style object, which works even where a strict content policy ignores inline style attributes
   for(const c of $('hQ').querySelectorAll('.chip'))c.style.background=c.dataset.c;
   $('bSlow').textContent=`${t('slow')} ×${demo?2:S.slowN}`;$('bSlow').disabled=S.mode!=='play'||!S.slowN||S.slow>0;
+  // an item's button stays once it has shown up in the shift, so the board doesn't jump when the last one is used
+  for(const[k]of ITEMS)if(S.have[k]>0)shown.add(k);
+  const h=ITEMS.filter(([k])=>shown.has(k)).map(([k])=>`<button class="ghost" data-it="${k}" type="button"${S.have[k]>0?'':' disabled'}>${itN(k)} ×${S.have[k]}</button>`).join('');
+  if(h!==itHtml)$('hIt').innerHTML=itHtml=h;
 }
 
 function pos(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*G.W,(e.clientY-r.top)/r.height*G.H]}
@@ -267,7 +299,8 @@ addEventListener('keydown',e=>{
 
 // what the simulation's events look and sound like on this page
 Object.assign(fx,{
-  layout:()=>fit(true),clock:()=>{$('hCl').textContent=clock(S.time)},hud,over:gameOverCard,done:levelDone,fixed:()=>beep(700,.1),
+  layout:()=>fit(true),clock:()=>{$('hCl').textContent=clock(S.time)},hud,over:()=>{settle();gameOverCard()},done:levelDone,
+  surprise:id=>{banner(t('surprise',itN(id)),5);S.floats.push({x:G.W/2,y:G.H*.45,s:t('surpriseF'),c:'#ffd200',t:0});[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.16,'triangle'),i*90));hud()},fixed:()=>beep(700,.1),
   alarm:()=>{beep(980,.09,'square');setTimeout(()=>beep(980,.09,'square'),130)},
   gate:(c,k)=>{if(c&&c.start>0){banner(t('bGate',k+1,c.no,nm(c)));if(S.annLast>15)announce('aOpen',c.no,nm(c),k+1);else beep(880,.12)}else if(!c)beep(330,.15)},
   fault:n=>{banner(t('bFault',G.sw.indexOf(n)+1));beep(200,.25,'sawtooth')},

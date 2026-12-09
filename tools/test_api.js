@@ -38,6 +38,23 @@ const call=async(name,body,query={})=>{let code,out;const res={setHeader(){},sta
   assert.deepEqual(t.top[0],{name:'Furkan',total:fx.score,stars:fx.stars});assert.deepEqual(t.me,{rank:1,total:fx.score});
   assert.equal((await call('top',{},{me:'nobody'})).me,null);
 
+  // market: prim comes from finished shifts, a buy needs enough of it, and a shift that used an item earns prim but isn't ranked
+  const c=await call('claim',{name:'market'}),run=async log=>{const s=await call('start',{token:c.token,level:fx.li});
+    await sql`update runs set seed=${fx.seed},started_at=now()-interval '2 minutes' where id=${s.run}`;return call('finish',{token:c.token,run:s.run,log})};
+  const life=[fx.log[0],[0,-2,'life'],...fx.log.slice(1)];
+  assert.deepEqual(await call('shop',{token:c.token}),{code:200,prim:0,inv:{}});
+  assert.equal((await run(life)).error,'log','an item the player does not have');
+  let m=await run(fx.log);assert.deepEqual([m.ranked,m.prim,m.total],[true,fx.score,fx.score],'a shift earns its score as prim');
+  assert.equal((await call('shop',{token:c.token,buy:'life'})).code,402,'not enough prim');
+  assert.equal((await call('shop',{token:c.token,buy:'toString'})).code,400);
+  await sql`update players set prim=1000 where name='market'`;
+  m=await call('shop',{token:c.token,buy:'fix'});assert.deepEqual([m.prim,m.inv.fix],[750,3],'a repair pack has three');
+  m=await call('shop',{token:c.token,buy:'life'});assert.deepEqual([m.prim,m.inv.fix,m.inv.life],[250,3,1]);
+  m=await run(life);
+  assert.deepEqual([m.code,m.score,m.ranked,m.prim,m.total,m.inv.life,m.inv.fix],[200,fx.score,false,250+fx.score,fx.score,0,3]);
+  assert.equal((await call('start',{token:c.token,level:fx.li})).inv.life,0,'start hands out what is left');
+  assert.equal((await call('shop',{token:'f'.repeat(64)})).code,401);
+
   for(let i=0;i<10;i++)await call('start',{token:a.token,level:0});
   assert.equal((await call('start',{token:a.token,level:0})).code,429,'start is rate limited');
   console.log('api ok');await sql.end();
