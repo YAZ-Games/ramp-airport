@@ -117,5 +117,12 @@ Furkan'ın 9 Aralık 2026 listesinin planı. Bu güncellemenin adı **Kış Yama
 - **Doğrulama:** Sonuçlar yine sunucuda yeniden oynatılarak doğrulanır. Gönderilen arızalar da log'a girer.
 
 ## Sezon 1
-Faz 2 ve 3 bitince sıralama sıfırlanır ve "Sezon 1" başlar. Sıfırlama Supabase SQL Editor'da yapılır:
-`truncate table best, runs, players restart identity;` (market tabloları da eklenir)
+Furkan'ın kararı (9 Aralık 22:06): Sıralama multiplayer modları (Faz 4 ve 5) çıktıktan sonra sıfırlanacak ve "Sezon 1" o zaman başlayacak.
+- Sıfırlama Supabase SQL Editor'da yapılır: `truncate table best, runs, players restart identity;`
+  - Market ayrı tablo açmadı. Prim ve envanter `players` tablosunda, onlar da sıfırlanır.
+  - Faz 4 ve 5'in açtığı tablolar (meydan okumalar, odalar, co-op puanları) bu komuta eklenecek.
+
+## Açık kararlar (9 Aralık)
+- **Adil arıza:** Arıza, 1,5 saniye içinde valiz gelecek bir makası seçmesin; uygun makas yoksa ertelensin. Böylece kaybedilen her valiz oyuncunun kendi hatası olur. Claude önerdi, uygulanacak.
+- **Kızak ve hediyeler:** Sezon 1 boyunca kalır. Kar ve ışıklar Ocak sonunda kapanabilir. Kızağın yerine ne geleceğine sonraki yamada karar verilir.
+- **Co-op Yerel:** Furkan'ın ilk tarifiyle yapılıyor: önce biri vardiyayı oynar, sonra öbürü. "Bir o bir o" makas istenirse sonra değişir.
