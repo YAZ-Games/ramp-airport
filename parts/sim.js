@@ -74,7 +74,7 @@ function plan(L){
     f.col=pool[rnd(pool.length)];[f.c,f.n,f.en]=ds[i%ds.length];
   });
   const hasX=kinds.includes(X),hasO=kinds.includes(O),tEnd=Math.max(...all.map(f=>f.acc)),bags=[];
-  for(let t=1.2;t<=tEnd;t+=L.gap*(!L.wave?1:t%L.wave<L.wave*.4?.6:1.25)){
+  for(let t=1.2;t<=tEnd;t+=L.gap*1.25*(!L.wave?1:t%L.wave<L.wave*.4?.6:1.25)){ // 1.25: bags 25% further apart (9 Dec 2026)
     const open=all.filter(f=>f.start<=t&&t<=f.acc);if(!open.length)continue;
     const big=hasO&&rand()<L.big;
     bags.push({t,f:open[rnd(open.length)],big,sus:!big&&hasX&&rand()<L.sus,rush:!big&&rand()<L.rush,nr:!big&&rand()<L.nr,desk:rnd(L.desks),k:rnd(3),lc:rnd(LUG.length)});

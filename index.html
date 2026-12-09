@@ -454,7 +454,7 @@ function plan(L){
     f.col=pool[rnd(pool.length)];[f.c,f.n,f.en]=ds[i%ds.length];
   });
   const hasX=kinds.includes(X),hasO=kinds.includes(O),tEnd=Math.max(...all.map(f=>f.acc)),bags=[];
-  for(let t=1.2;t<=tEnd;t+=L.gap*(!L.wave?1:t%L.wave<L.wave*.4?.6:1.25)){
+  for(let t=1.2;t<=tEnd;t+=L.gap*1.25*(!L.wave?1:t%L.wave<L.wave*.4?.6:1.25)){ // 1.25: bags 25% further apart (9 Dec 2026)
     const open=all.filter(f=>f.start<=t&&t<=f.acc);if(!open.length)continue;
     const big=hasO&&rand()<L.big;
     bags.push({t,f:open[rnd(open.length)],big,sus:!big&&hasX&&rand()<L.sus,rush:!big&&rand()<L.rush,nr:!big&&rand()<L.nr,desk:rnd(L.desks),k:rnd(3),lc:rnd(LUG.length)});
@@ -674,7 +674,7 @@ function levels(){
   <div class="row">${actBtn('home','alt',t('home'))}<button class="alt" data-act="real" type="button" aria-pressed="${P.real}">${t('look',t(P.real?'lookReal':'lookCol'))}</button></div>`,true,levels);
 }
 function launch(L,seed){
-  S.score=0;S.lives=5;S.mode='play';document.body.classList.remove('home');S.annLast=99;S.annNext=14+Math.random()*10;setup(L,seed);ov.hidden=true;hud();
+  S.score=0;S.lives=5;S.mode='play';S.cd=3;document.body.classList.remove('home');S.annLast=99;S.annNext=14+Math.random()*10;setup(L,seed);fx.clock();ov.hidden=true;hud();
 }
 function begin(i){
   S.li=i;S.base=total()-best(i);S.run=null;
@@ -743,7 +743,7 @@ function pause(){
   else if(S.mode==='pause'){S.mode='play';ov.hidden=true}
 }
 function slowDown(){
-  if(S.mode!=='play'||!S.slowN||S.slow>0)return;
+  if(S.mode!=='play'||S.cd>0||!S.slowN||S.slow>0)return;
   S.slowN--;S.slow=5;banner(t('bSlow'));beep(260,.2);hud();
 }
 
@@ -805,6 +805,7 @@ function hud(){
 function pos(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*G.W,(e.clientY-r.top)/r.height*G.H]}
 function hit(p){let best=-1,bd=G.sr+18/Math.min(1,cv.clientWidth/G.W);for(const n of G.sw){const d=Math.hypot(G.nd[n].x-p[0],G.nd[n].y-p[1]);if(d<bd){bd=d;best=n}}return best}
 function toggle(n){
+  if(S.cd>0)return; // no switching during the countdown
   const r=flip(n);if(!r)return;
   S.log.push([S.tick,n]);r===1?beep(300,.08,'square'):beep(520,.04,'square');
 }
@@ -957,6 +958,7 @@ function draw(){
   });
   for(const f of S.floats){ctx.globalAlpha=1-f.t;ctx.font='800 22px "Barlow Condensed",sans-serif';ctx.lineWidth=4;ctx.strokeStyle='#111';ctx.textAlign='center';ctx.textBaseline='middle';const fx=Math.max(60,Math.min(W-60,f.x));ctx.strokeText(f.s,fx,f.y-f.t*34);tx(f.s,fx,f.y-f.t*34,22,f.c,800);ctx.globalAlpha=1}
   if(S.slow>0){ctx.lineWidth=6;ctx.strokeStyle='rgba(77,163,255,.8)';ctx.strokeRect(3,3,W-6,H-6)}
+  if(S.mode!=='demo'&&S.cd>0){ctx.fillStyle='rgba(10,12,18,.45)';ctx.fillRect(0,0,W,H);tx(String(Math.ceil(S.cd)),W/2,H/2,Math.min(W,H)*.32,'#ffd200',800)}
 }
 
 let acc=0;
@@ -965,10 +967,14 @@ function loop(t){
   const run=()=>S.mode==='play'||S.mode==='demo';
   if(S.mode==='play'&&S.slow>0){S.slow-=dt;dt*=.45;if(S.slow<=0)hud()}
   if(run()){
-    phase+=dt*S.L.v*.6;
-    // whole fixed steps only, so the server can replay the shift tick for tick
-    for(acc+=dt;acc>=DT&&run();acc-=DT)step(DT);
-    if(S.mode==='play'){S.annLast+=dt;if((S.annNext-=dt)<=0){S.annNext=35+Math.random()*25;ambient()}}
+    // the countdown runs on the real clock and never steps the simulation, so replays don't see it
+    if(S.mode==='play'&&S.cd>0){const n=Math.ceil(S.cd);S.cd-=dt;if(Math.ceil(S.cd)<n)beep(S.cd>0?660:990,.12)}
+    else{
+      phase+=dt*S.L.v*.6;
+      // whole fixed steps only, so the server can replay the shift tick for tick
+      for(acc+=dt;acc>=DT&&run();acc-=DT)step(DT);
+      if(S.mode==='play'){S.annLast+=dt;if((S.annNext-=dt)<=0){S.annNext=35+Math.random()*25;ambient()}}
+    }
     if(banT>0){banT-=dt;if(banT<=0)ban.classList.add('old')}
   }
   if(!document.body.classList.contains('home'))draw();requestAnimationFrame(loop);

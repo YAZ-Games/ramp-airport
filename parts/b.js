@@ -112,7 +112,7 @@ function levels(){
   <div class="row">${actBtn('home','alt',t('home'))}<button class="alt" data-act="real" type="button" aria-pressed="${P.real}">${t('look',t(P.real?'lookReal':'lookCol'))}</button></div>`,true,levels);
 }
 function launch(L,seed){
-  S.score=0;S.lives=5;S.mode='play';document.body.classList.remove('home');S.annLast=99;S.annNext=14+Math.random()*10;setup(L,seed);ov.hidden=true;hud();
+  S.score=0;S.lives=5;S.mode='play';S.cd=3;document.body.classList.remove('home');S.annLast=99;S.annNext=14+Math.random()*10;setup(L,seed);fx.clock();ov.hidden=true;hud();
 }
 function begin(i){
   S.li=i;S.base=total()-best(i);S.run=null;
@@ -181,7 +181,7 @@ function pause(){
   else if(S.mode==='pause'){S.mode='play';ov.hidden=true}
 }
 function slowDown(){
-  if(S.mode!=='play'||!S.slowN||S.slow>0)return;
+  if(S.mode!=='play'||S.cd>0||!S.slowN||S.slow>0)return;
   S.slowN--;S.slow=5;banner(t('bSlow'));beep(260,.2);hud();
 }
 
@@ -243,6 +243,7 @@ function hud(){
 function pos(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*G.W,(e.clientY-r.top)/r.height*G.H]}
 function hit(p){let best=-1,bd=G.sr+18/Math.min(1,cv.clientWidth/G.W);for(const n of G.sw){const d=Math.hypot(G.nd[n].x-p[0],G.nd[n].y-p[1]);if(d<bd){bd=d;best=n}}return best}
 function toggle(n){
+  if(S.cd>0)return; // no switching during the countdown
   const r=flip(n);if(!r)return;
   S.log.push([S.tick,n]);r===1?beep(300,.08,'square'):beep(520,.04,'square');
 }

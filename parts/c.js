@@ -117,6 +117,7 @@ function draw(){
   });
   for(const f of S.floats){ctx.globalAlpha=1-f.t;ctx.font='800 22px "Barlow Condensed",sans-serif';ctx.lineWidth=4;ctx.strokeStyle='#111';ctx.textAlign='center';ctx.textBaseline='middle';const fx=Math.max(60,Math.min(W-60,f.x));ctx.strokeText(f.s,fx,f.y-f.t*34);tx(f.s,fx,f.y-f.t*34,22,f.c,800);ctx.globalAlpha=1}
   if(S.slow>0){ctx.lineWidth=6;ctx.strokeStyle='rgba(77,163,255,.8)';ctx.strokeRect(3,3,W-6,H-6)}
+  if(S.mode!=='demo'&&S.cd>0){ctx.fillStyle='rgba(10,12,18,.45)';ctx.fillRect(0,0,W,H);tx(String(Math.ceil(S.cd)),W/2,H/2,Math.min(W,H)*.32,'#ffd200',800)}
 }
 
 let acc=0;
@@ -125,10 +126,14 @@ function loop(t){
   const run=()=>S.mode==='play'||S.mode==='demo';
   if(S.mode==='play'&&S.slow>0){S.slow-=dt;dt*=.45;if(S.slow<=0)hud()}
   if(run()){
-    phase+=dt*S.L.v*.6;
-    // whole fixed steps only, so the server can replay the shift tick for tick
-    for(acc+=dt;acc>=DT&&run();acc-=DT)step(DT);
-    if(S.mode==='play'){S.annLast+=dt;if((S.annNext-=dt)<=0){S.annNext=35+Math.random()*25;ambient()}}
+    // the countdown runs on the real clock and never steps the simulation, so replays don't see it
+    if(S.mode==='play'&&S.cd>0){const n=Math.ceil(S.cd);S.cd-=dt;if(Math.ceil(S.cd)<n)beep(S.cd>0?660:990,.12)}
+    else{
+      phase+=dt*S.L.v*.6;
+      // whole fixed steps only, so the server can replay the shift tick for tick
+      for(acc+=dt;acc>=DT&&run();acc-=DT)step(DT);
+      if(S.mode==='play'){S.annLast+=dt;if((S.annNext-=dt)<=0){S.annNext=35+Math.random()*25;ambient()}}
+    }
     if(banT>0){banT-=dt;if(banT<=0)ban.classList.add('old')}
   }
   if(!document.body.classList.contains('home'))draw();requestAnimationFrame(loop);
