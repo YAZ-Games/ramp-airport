@@ -7,7 +7,7 @@ const TX={tr:{
  lv:'Seviye',time:'Saat',score:'Puan',combo:'Çarpan',bags:'Valiz',lives:'Hak',next:'Sıradaki',slow:'Yavaşlat',menu:'Menü',snd:'Ses: {0}',on:'açık',off:'kapalı',done:'Bitti',
  keys:'Klavye: <kbd>1</kbd>–<kbd>7</kbd> makasları çevirir, <kbd>Y</kbd> bantları yavaşlatır, <kbd>Boşluk</kbd> ya da <kbd>Esc</kbd> mola verir, <kbd>M</kbd> sesi kapatır.',
  aria:'Ramp: Airport — check-in kontuarları, X-ray, makaslar ve uçuş arabaları',langAria:'Switch to English',queueAria:'Sıradaki valizler',
- empty:'Boş',ctrl:'KONTROL',ctrlRoom:'Kontrol odası',bulky:'BÜYÜK',bulkyBelt:'Büyük boy',srch:'Arama',blk:'Boy',bagsL:'valiz',
+ empty:'Boş',ctrl:'KONTROL',ctrlRoom:'Kontrol odası',bulky:'BÜYÜK',bulkyBelt:'Büyük boy',santa:'Noel Baba',gifts:'Hediye',winter:'❄ Kış Yaması',srch:'Arama',blk:'Boy',bagsL:'valiz',
  fBreach:'Güvenlik ihlali!',fBig:'Sığmadı!',fBelt:'Yanlış bant!',fFlight:'Yanlış uçak!',fCart:'Araba yok!',
  bGate:'Kapı {0}: {1} {2} açıldı',bFault:'Arıza: {0} numaralı makas kilitlendi, dokunup sıfırla',bSlow:'Bantlar 5 saniye yavaşladı',
  introH:'Valizleri uçağa yetiştir',introP:"Valizler kontuardan banda çıkar ve X-ray'den geçer. Sarı makaslara dokunarak her valizi, kodu ve rengi aynı olan uçuşun arabasına gönder.",
@@ -36,7 +36,7 @@ const TX={tr:{
  lv:'Level',time:'Time',score:'Score',combo:'Combo',bags:'Bags',lives:'Lives',next:'Next',slow:'Slow',menu:'Menu',snd:'Sound: {0}',on:'on',off:'off',done:'Done',
  keys:'Keys: <kbd>1</kbd>–<kbd>7</kbd> flip switches, <kbd>Y</kbd> slows the belts, <kbd>Space</kbd> or <kbd>Esc</kbd> pauses, <kbd>M</kbd> mutes.',
  aria:'Ramp: Airport — check-in desks, X-ray, switches and flight carts',langAria:'Türkçeye geç',queueAria:'Next bags',
- empty:'Empty',ctrl:'SECURITY',ctrlRoom:'Security',bulky:'XL',bulkyBelt:'Oversize',srch:'Search',blk:'Oversize',bagsL:'bags',
+ empty:'Empty',ctrl:'SECURITY',ctrlRoom:'Security',bulky:'XL',bulkyBelt:'Oversize',santa:'Santa',gifts:'Gifts',winter:'❄ Winter Patch',srch:'Search',blk:'Oversize',bagsL:'bags',
  fBreach:'Security breach!',fBig:'Too big!',fBelt:'Wrong belt!',fFlight:'Wrong plane!',fCart:'No cart!',
  bGate:'Gate {0}: {1} to {2} is open',bFault:'Fault: switch {0} is stuck, tap it to reset',bSlow:'Belts slowed for 5 seconds',
  introH:'Get every bag on its flight',introP:'Bags leave the check-in desks and pass through the X-ray. Tap the yellow switches to send each bag to the cart with the same code and colour.',
@@ -69,6 +69,7 @@ const RULES={tr:[
  "Valizler kontuardan çıkıp X-ray'den geçer. Sarı makasa dokununca ok yön değiştirir.",
  'Her valiz, kodu ve rengi aynı olan uçuşun arabasına gider. Araba tabeladaki saatte kalkar, yerine yeni uçuş gelir.',
  "X-ray'de kırmızı yanıp sönen valiz Kontrol odasına gider.",
+ "Hediye paketleri Noel Baba'nın kızağına gider.",
  'Uzun valizler (BÜYÜK) Büyük boy bandına gider.',
  'Altın etiketli öncelikli valiz iki kat puan verir.',
  'Kırmızı makas arızalıdır. Dokun, bir saniyede düzelir.',
@@ -80,6 +81,7 @@ const RULES={tr:[
  'Bags leave the check-in desks and pass through the X-ray. Tap a yellow switch to flip its arrow.',
  'Each bag goes to the cart with the same code and colour. A cart leaves at the time on its sign, then a new flight takes the exit.',
  'A bag that flashes red at the X-ray goes to Security.',
+ "Gift boxes go to Santa's sleigh.",
  'Long bags (XL) go to the Oversize belt.',
  'Gold-tagged priority bags score double.',
  'A red switch is stuck. Tap it and it works again a second later.',
@@ -121,31 +123,31 @@ const clock=t=>{const m=S.L.h+Math.floor(t);return String(m/60%24|0).padStart(2,
 const DEST=[['LHR','Londra','London'],['JFK','New York','New York'],['DXB','Dubai','Dubai'],['FRA','Frankfurt','Frankfurt'],['CDG','Paris','Paris'],['NRT','Tokyo','Tokyo'],['AMS','Amsterdam','Amsterdam'],['BER','Berlin','Berlin'],['FCO','Roma','Rome'],['MAD','Madrid','Madrid'],['VIE','Viyana','Vienna'],['DOH','Doha','Doha'],['GYD','Bakü','Baku'],['BCN','Barselona','Barcelona'],['ATH','Atina','Athens'],['ZRH','Zürih','Zurich'],['CPH','Kopenhag','Copenhagen'],['IST','İstanbul','Istanbul'],['ESB','Ankara','Ankara'],['ADB','İzmir','Izmir'],['AYT','Antalya','Antalya']];
 const COLS=['#e63946','#2f6fe4','#ef8a00','#139a4b','#8a4fe0','#e2448a','#0a9ea5','#9a6a3a'];
 const LUG=['#2a2d34','#2c4268','#6b2530','#46553b','#7a6349','#666b73','#3a3555'];
-const F=1,X='S',O='O';
+const F=1,X='S',O='O',N='N',GIFT=.15; // N: Santa's sleigh; GIFT: share of gift boxes where a sleigh exists
 /* one row per shift: id (Turkish name, also the save key), English name, tree (nested pairs of chutes), desks, v belt px/s,
    gap s between bags, acc s a flight accepts bags, rot flights per chute, odds of suspect / oversize / priority / unreadable-tag bags,
    fault mean s between switch faults, wave s length of a rush cycle (0 = steady flow), tip in Turkish and English */
 const LV=[
  ['Sinop','Sinop',[F,F],1,78,3.4,28,1,0,0,0,0,0,0,'İki uçuş, tek bant. Her valizi kendi uçuşunun arabasına gönder.','Two flights, one belt. Send each bag to the cart of its flight.'],
  ['Kapadokya','Cappadocia',[F,[F,F]],2,80,3.2,32,1,0,0,0,0,0,0,'İki kontuar, üç uçuş.','Two desks, three flights.'],
- ['Kars','Kars',[[F,F],[F,F]],2,82,3.1,36,1,0,0,0,0,0,0,'Dört uçuş, üç makas.','Four flights, three switches.'],
+ ['Kars','Kars',[[F,F],[F,N]],2,82,3.1,36,1,0,0,0,0,0,0,"Üç uçuş ve Noel Baba'nın kızağı. Hediye paketleri kızağa gider.","Three flights and Santa's sleigh. Gift boxes go to the sleigh."],
  ['Trabzon','Trabzon',[[F,F],[F,X]],2,84,3,40,1,.2,0,0,0,0,0,"X-ray'de alarm veren valiz Kontrol odasına gider.",'A bag that sets off the X-ray alarm goes to Security.'],
  ['Mardin','Mardin',[X,[F,[F,F]]],2,85,3,20,2,.14,0,0,0,0,0,'Arabalar tabeladaki saatte kalkar, yerine yeni uçuş gelir.','Carts leave at the time on their sign and a new flight takes the gate.'],
  ['Bodrum','Bodrum',[X,[[F,F],[F,F]]],2,87,2.85,20,2,.13,0,.14,0,0,0,'Altın etiketli öncelikli valiz iki kat puan verir.','Gold-tagged priority bags score double.'],
  ['Dalaman','Dalaman',[[F,[F,F]],[[F,O],X]],2,90,2.65,20,2,.12,.12,.1,0,0,0,'Kayak, sörf, golf: uzun valizler Büyük boy bandına.','Skis, surfboards, golf bags: long items go to the Oversize belt.'],
  ['Adana','Adana',[[[F,F],F],[F,[X,O]]],3,93,2.45,22,2,.12,.1,.1,0,17,0,'Makaslar arıza yapabilir. Kırmızı makasa dokunup sıfırla.','Switches can get stuck. Tap a red switch to reset it.'],
- ['İzmir','Izmir',[[[F,F],[F,O]],[F,[F,X]]],3,96,2.3,22,2,.12,.1,.1,0,15,0,'Yedi çıkış, üç kontuar.','Seven exits, three desks.'],
- ['Antalya','Antalya',[[[F,F],[F,F]],[[F,O],[F,X]]],3,99,2.15,24,2,.12,.1,.12,0,14,0,'Yaz sezonu: sekiz çıkış dolu.','Summer season: all eight exits are busy.'],
- ['Ankara','Ankara',[[[F,X],[F,F]],[[F,F],[O,F]]],3,103,2,18,3,.12,.1,.12,0,13,0,'Akşam yoğunluğu: her çıkıştan üç uçuş kalkar.','Evening rush: three flights leave from every exit.'],
- ['İstanbul','Istanbul',[[[F,F],[F,O]],[[F,X],[F,F]]],3,107,1.9,18,3,.13,.1,.14,0,12,0,'Aktarma merkezi: Türkiye turunun son vardiyası.','The transfer hub: last shift of the Turkey tour.'],
- ['Atina','Athens',[[F,[F,[F,F]]],[X,[F,O]]],3,104,2,20,2,.12,.1,.12,.16,14,0,"Dünya turu başlıyor. Etiketi okunmayan gri valizlerin uçuşu ancak X-ray'de belli olur.",'The world tour begins. A grey bag with an unreadable tag only shows its flight at the X-ray.'],
- ['Viyana','Vienna',[[F,[[F,F],F]],[[F,X],[O,F]]],3,106,1.95,22,2,.12,.1,.12,.15,13,0,'Sekiz çıkış, dört kat makas.','Eight exits, switches four deep.'],
- ['Amsterdam','Amsterdam',[[[F,F],[F,F]],[[O,F],[X,F]]],3,106,2,18,3,.12,.1,.12,.1,13,15,'Aktarma dalgaları: valizler kısa aralıklarla, dalga dalga gelir.','Transfer waves: bags arrive in tight bursts.'],
- ['Frankfurt','Frankfurt',[[[F,[F,F]],F],[[F,X],[F,O]]],3,109,1.9,18,3,.12,.1,.13,.12,12,15,'Dalgalar sıklaşıyor, ağ derinleşiyor.','Waves come faster and the network runs deeper.'],
- ['Paris','Paris',[[[F,F],[X,F]],[[F,[F,F]],O]],3,112,1.85,18,3,.12,.1,.14,.14,11,14,'Okunmayan etiketler artıyor.','More unreadable tags.'],
- ['Londra','London',[[[F,O],[F,F]],[[F,F],[F,X]]],3,115,1.8,18,3,.13,.1,.15,.16,11,14,'Altı uçuş aynı anda açık.','Six flights open at once.'],
- ['Dubai','Dubai',[[F,[[F,F],[F,X]]],[[F,F],[O,F]]],3,118,1.7,18,3,.13,.1,.15,.16,10,13,'Gece aktarmaları: bantlar hiç boş kalmıyor.','Night transfers: the belts never run empty.'],
- ['Tokyo','Tokyo',[[[F,F],[F,X]],[[F,O],[F,F]]],3,122,1.6,18,3,.13,.1,.16,.18,9,12,'Dünyanın en yoğun rampası: son vardiya.',"The world's busiest ramp: the final shift."]
+ ['İzmir','Izmir',[[[F,N],[F,O]],[F,[F,X]]],3,96,2.3,22,2,.12,.1,.1,0,15,0,'Yedi çıkış, üç kontuar.','Seven exits, three desks.'],
+ ['Antalya','Antalya',[[[F,F],[F,N]],[[F,O],[F,X]]],3,99,2.15,24,2,.12,.1,.12,0,14,0,'Yaz sezonu: sekiz çıkış dolu.','Summer season: all eight exits are busy.'],
+ ['Ankara','Ankara',[[[F,X],[F,F]],[[F,N],[O,F]]],3,103,2,18,3,.12,.1,.12,0,13,0,'Akşam yoğunluğu: her çıkıştan üç uçuş kalkar.','Evening rush: three flights leave from every exit.'],
+ ['İstanbul','Istanbul',[[[F,F],[F,O]],[[F,X],[N,F]]],3,107,1.9,18,3,.13,.1,.14,0,12,0,'Aktarma merkezi: Türkiye turunun son vardiyası.','The transfer hub: last shift of the Turkey tour.'],
+ ['Atina','Athens',[[F,[F,[F,N]]],[X,[F,O]]],3,104,2,20,2,.12,.1,.12,.16,14,0,"Dünya turu başlıyor. Etiketi okunmayan gri valizlerin uçuşu ancak X-ray'de belli olur.",'The world tour begins. A grey bag with an unreadable tag only shows its flight at the X-ray.'],
+ ['Viyana','Vienna',[[F,[[F,N],F]],[[F,X],[O,F]]],3,106,1.95,22,2,.12,.1,.12,.15,13,0,'Sekiz çıkış, dört kat makas.','Eight exits, switches four deep.'],
+ ['Amsterdam','Amsterdam',[[[F,F],[N,F]],[[O,F],[X,F]]],3,106,2,18,3,.12,.1,.12,.1,13,15,'Aktarma dalgaları: valizler kısa aralıklarla, dalga dalga gelir.','Transfer waves: bags arrive in tight bursts.'],
+ ['Frankfurt','Frankfurt',[[[F,[F,N]],F],[[F,X],[F,O]]],3,109,1.9,18,3,.12,.1,.13,.12,12,15,'Dalgalar sıklaşıyor, ağ derinleşiyor.','Waves come faster and the network runs deeper.'],
+ ['Paris','Paris',[[[F,F],[X,F]],[[F,[N,F]],O]],3,112,1.85,18,3,.12,.1,.14,.14,11,14,'Okunmayan etiketler artıyor.','More unreadable tags.'],
+ ['Londra','London',[[[F,O],[F,N]],[[F,F],[F,X]]],3,115,1.8,18,3,.13,.1,.15,.16,11,14,'Altı uçuş aynı anda açık.','Six flights open at once.'],
+ ['Dubai','Dubai',[[F,[[F,F],[F,X]]],[[F,N],[O,F]]],3,118,1.7,18,3,.13,.1,.15,.16,10,13,'Gece aktarmaları: bantlar hiç boş kalmıyor.','Night transfers: the belts never run empty.'],
+ ['Tokyo','Tokyo',[[[F,F],[F,X]],[[F,O],[N,F]]],3,122,1.6,18,3,.13,.1,.16,.18,9,12,'Dünyanın en yoğun rampası: son vardiya.',"The world's busiest ramp: the final shift."]
 ].map(([n,en,tree,desks,v,gap,acc,rot,sus,big,rush,nr,fault,wave,tr,te],k)=>({n,en,tree,desks,v,gap,acc,rot,sus,big,rush,nr,fault,wave,tip:[tr,te],h:330+k*41}));
 const DEMO={...LV[9],n:'',v:95,gap:1.5,fault:0};
 const S={mode:'demo',li:0,L:DEMO,score:0,base:0,lives:5,combo:0,sw:[],sinks:[],plan:[],si:0,bags:[],time:0,min:-1,wrong:0,ok:0,hover:-1,floats:[],scan:{t:0,bad:0},flt:null,ft:0,slow:0,slowN:0,tick:0,log:[],stars:0,muted:false};
@@ -192,11 +194,11 @@ function plan(L){
     const free=COLS.filter(c=>!used.includes(c)),pool=free.length?free:COLS;
     f.col=pool[rnd(pool.length)];[f.c,f.n,f.en]=ds[i%ds.length];
   });
-  const hasX=kinds.includes(X),hasO=kinds.includes(O),tEnd=Math.max(...all.map(f=>f.acc)),bags=[];
+  const hasX=kinds.includes(X),hasO=kinds.includes(O),hasN=kinds.includes(N),tEnd=Math.max(...all.map(f=>f.acc)),bags=[];
   for(let t=1.2;t<=tEnd;t+=L.gap*1.25*(!L.wave?1:t%L.wave<L.wave*.4?.6:1.25)){ // 1.25: bags 25% further apart (9 Dec 2026)
     const open=all.filter(f=>f.start<=t&&t<=f.acc);if(!open.length)continue;
-    const big=hasO&&rand()<L.big;
-    bags.push({t,f:open[rnd(open.length)],big,sus:!big&&hasX&&rand()<L.sus,rush:!big&&rand()<L.rush,nr:!big&&rand()<L.nr,desk:rnd(L.desks),k:rnd(3),lc:rnd(LUG.length)});
+    const big=hasO&&rand()<L.big,gift=!big&&hasN&&rand()<GIFT,plain=!big&&!gift;
+    bags.push({t,f:open[rnd(open.length)],big,gift,sus:plain&&hasX&&rand()<L.sus,rush:plain&&rand()<L.rush,nr:plain&&rand()<L.nr,desk:rnd(L.desks),k:rnd(3),lc:rnd(LUG.length)});
   }
   return{sinks,bags,all};
 }
@@ -218,7 +220,7 @@ function at(e,t){
 }
 const edgeOf=b=>b.desk>=0?G.desks[b.desk]:G.nd[b.node].edge;
 const active=i=>{const p=G.nd[G.nd[i].par];return p.kids[S.sw[G.nd[i].par]]===i};
-const want=b=>b.fl?X:b.big?O:0;
+const want=b=>b.fl?X:b.big?O:b.gift?N:0;
 
 function route(n,b){
   const w=want(b),k=w?S.sinks.findIndex(g=>g.sp===w):b.f.k;let m=G.leaves[k];
@@ -229,7 +231,7 @@ function route(n,b){
 function step(dt){
   const L=S.L,play=S.mode==='play';S.time+=dt;S.tick++;
   const m=Math.floor(S.time);if(m!==S.min){S.min=m;fx.clock()}
-  while(S.si<S.plan.length&&S.plan[S.si].t<=S.time){const q=S.plan[S.si++];S.bags.push({f:q.f,sus:q.sus,big:q.big,rush:q.rush,nr:q.nr,lc:q.lc,k:q.k,desk:q.desk,node:0,t:0,fl:0,sc:0,hold:(G.deskMax-G.desks[q.desk].len)/L.v});fx.hud()}
+  while(S.si<S.plan.length&&S.plan[S.si].t<=S.time){const q=S.plan[S.si++];S.bags.push({f:q.f,sus:q.sus,big:q.big,gift:q.gift,rush:q.rush,nr:q.nr,lc:q.lc,k:q.k,desk:q.desk,node:0,t:0,fl:0,sc:0,hold:(G.deskMax-G.desks[q.desk].len)/L.v});fx.hud()}
   for(let i=S.bags.length-1;i>=0;i--){
     const b=S.bags[i];if(b.hold>0){b.hold-=dt;continue}
     let e=edgeOf(b);b.t+=dt*L.v/e.len;
@@ -535,7 +537,7 @@ function hud(){
   $('hCb').textContent='×'+(1+Math.floor(S.combo/5));
   $('hBg').textContent=demo?'0':`${S.si}/${S.plan.length}`;
   $('hLf').innerHTML=[0,1,2,3,4].map(k=>`<i class="${k<S.lives?'':'off'}"></i>`).join('');
-  $('hQ').innerHTML=demo?'':(S.plan.slice(S.si,S.si+3).map(q=>`<span class="chip" data-c="${q.big?BIGCOL:q.nr?'#7b808a':q.f.col}">${q.big?t('bulky'):q.nr?'???':q.f.c}</span>`).join('')||`<span class="qlab">${t('done')}</span>`);
+  $('hQ').innerHTML=demo?'':(S.plan.slice(S.si,S.si+3).map(q=>`<span class="chip" data-c="${q.gift?'#c62828':q.big?BIGCOL:q.nr?'#7b808a':q.f.col}">${q.gift?'🎁':q.big?t('bulky'):q.nr?'???':q.f.c}</span>`).join('')||`<span class="qlab">${t('done')}</span>`);
   // set through the style object, which works even where a strict content policy ignores inline style attributes
   for(const c of $('hQ').querySelectorAll('.chip'))c.style.background=c.dataset.c;
   $('bSlow').textContent=`${t('slow')} ×${demo?2:S.slowN}`;$('bSlow').disabled=S.mode!=='play'||!S.slowN||S.slow>0;
@@ -589,6 +591,11 @@ function belt(e,on){
 }
 
 function drawBag(b,x,y){
+  if(b.gift){const s=G.bh*1.05,l=x-s/2,tp=y-s/2;
+    rr(l+2,tp+4,s,s,4);ctx.fillStyle='rgba(0,0,0,.4)';ctx.fill();
+    rr(l,tp,s,s,4);ctx.fillStyle=b.k===1?'#1f8a4c':'#d62828';ctx.fill();
+    ctx.fillStyle='#ffd200';ctx.fillRect(x-2.5,tp,5,s);ctx.fillRect(l,y-2.5,s,5);
+    ctx.beginPath();ctx.ellipse(x-5,tp-2,5,3.5,-.5,0,7);ctx.ellipse(x+5,tp-2,5,3.5,.5,0,7);ctx.fill();return}
   const big=b.big,w=G.bw*(big?1.45:1),h=G.bh*(big?.7:1),l=x-w/2,tp=y-h/2,r=big||b.k===1?h/2:5,real=P.real&&!big,unk=b.nr&&!b.sc,code=big?t('bulky'):unk?'???':b.f.c;
   rr(l+2,tp+4,w,h,r);ctx.fillStyle='rgba(0,0,0,.4)';ctx.fill();
   if(!big&&b.k!==1){ctx.strokeStyle='#0b0c0e';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(x-6,tp+1);ctx.lineTo(x-6,tp-5);ctx.lineTo(x+6,tp-5);ctx.lineTo(x+6,tp+1);ctx.stroke()}
@@ -607,6 +614,12 @@ function drawBag(b,x,y){
   }
 }
 
+// Santa's sleigh in white: a seat with a high back on a runner that curls up at the front
+function sleigh(cx,cy,s){
+  ctx.fillStyle='#fff';rr(cx-s,cy-s*.45,s*1.7,s*.75,s*.2);ctx.fill();rr(cx-s,cy-s,s*.5,s*.7,s*.15);ctx.fill();
+  ctx.strokeStyle='#fff';ctx.lineWidth=Math.max(2,s*.16);ctx.beginPath();ctx.moveTo(cx-s*1.1,cy+s*.65);ctx.lineTo(cx+s*.85,cy+s*.65);ctx.quadraticCurveTo(cx+s*1.3,cy+s*.65,cx+s*1.2,cy+s*.15);ctx.stroke();
+  ctx.lineWidth=Math.max(1.5,s*.1);ctx.beginPath();ctx.moveTo(cx-s*.6,cy+s*.3);ctx.lineTo(cx-s*.6,cy+s*.65);ctx.moveTo(cx+s*.4,cy+s*.3);ctx.lineTo(cx+s*.4,cy+s*.65);ctx.stroke();
+}
 function drawSink(k){
   const g=S.sinks[k],n=G.nd[G.leaves[k]],P=G.pt;let x,y,w,h;
   if(P){w=Math.min(84,G.sp*.86);h=G.H-10-n.y;x=n.x-w/2;y=n.y}else{h=Math.min(92,G.sp*.84);w=G.W-12-n.x;x=n.x;y=n.y-h/2}
@@ -621,19 +634,20 @@ function drawSink(k){
   rr(x,y,w,h,7);ctx.fillStyle='#17191c';ctx.fill();
   const bw=P?w:Math.min(64,w*.42),bh=P?40:h,cx=x+bw/2,cy=y+bh/2,small=P&&w<56;
   ctx.save();rr(x,y,w,h,7);ctx.clip();
-  if(g.sp===X)stripes(x,y,bw,bh);else{ctx.fillStyle=g.sp?BIGCOL:f.col;ctx.fillRect(x,y,bw,bh)}
+  if(g.sp===X)stripes(x,y,bw,bh);else{ctx.fillStyle=g.sp===N?'#c62828':g.sp?BIGCOL:f.col;ctx.fillRect(x,y,bw,bh)}
   ctx.restore();
   if(g.sp===X){const pw=small?22:Math.min(58,bw-4);ctx.fillStyle='#111';rr(cx-pw/2,cy-10,pw,20,4);ctx.fill();tx(small?'!':t('ctrl'),cx,cy+1,small?16:13,'#ffd200',800,'center',pw-4)}
+  else if(g.sp===N)sleigh(cx,cy,Math.min(bw,bh)*.26);
   else tx(g.sp?t('bulky'):f.c,cx,cy+1,g.sp?(small?13:16):P?(small?16:19):(h>=70?25:22),'#fff',800,'center',bw-4);
   const left=g.sp?0:Math.max(0,(f.end-S.time)/(f.end-Math.max(f.start,0))),lastCall=!g.sp&&S.time>f.acc;
   const bar=(bx,by,bl)=>{if(g.sp)return;ctx.fillStyle='#34373d';ctx.fillRect(bx,by,bl,4);ctx.fillStyle=lastCall?(Math.floor(S.time*4)%2?'#ffd200':'#7a6500'):'#e9e9e4';ctx.fillRect(bx,by,bl*left,4)};
   if(P){
-    tx(g.sp===X?t('srch'):g.sp?t('blk'):clock(f.end),n.x,y+bh+16,14,'#c9cbd0',600,'center',w-4);bar(x+5,y+bh+28,w-10);
+    tx(g.sp===X?t('srch'):g.sp===N?t('gifts'):g.sp?t('blk'):clock(f.end),n.x,y+bh+16,14,'#c9cbd0',600,'center',w-4);bar(x+5,y+bh+28,w-10);
     tx(String(f.cnt),n.x,y+bh+50,22,'#f3f3f1',700);if(h>=bh+86)tx(t('bagsL'),n.x,y+bh+71,13,'#9a9ca2',600);
   }else{
     const lx=x+bw+9,mw=x+w-lx-7;
     ctx.font='600 15px Barlow,sans-serif';ctx.fillStyle='#ececE6';ctx.textAlign='left';ctx.textBaseline='middle';
-    ctx.fillText(g.sp?t(g.sp===X?'ctrlRoom':'bulkyBelt'):nm(f),lx,y+h/2-(g.sp?9:h<56?11:13),mw);
+    ctx.fillText(g.sp?t(g.sp===X?'ctrlRoom':g.sp===N?'santa':'bulkyBelt'):nm(f),lx,y+h/2-(g.sp?9:h<56?11:13),mw);
     ctx.font='600 13px Barlow,sans-serif';ctx.fillStyle='#a9abb0';
     ctx.fillText(g.sp?f.cnt+' '+t('bagsL'):mw<84?clock(f.end):`${f.no} · ${clock(f.end)}`,lx,y+h/2+(g.sp?10:h<56?5:6),mw);
     bar(lx,y+h-(h<56?8:10),mw);
@@ -668,6 +682,15 @@ function drawDesks(){
   else tx('Check-in',14,ps[0][1]-38,15,'#ffd200',700,'left');
 }
 
+// Kış Yaması: flakes in board fractions, drifting with Math.random (the simulation never sees them)
+const SNOW=Array.from({length:60},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*1.8,v:.0004+Math.random()*.0007,d:Math.random()*6}));
+function drawSnow(){
+  ctx.fillStyle='rgba(255,255,255,.55)';
+  for(const f of SNOW){
+    if(!calm&&S.mode!=='pause'){f.y+=f.v;f.x+=Math.sin(f.d+=.02)*.0005;if(f.y>1){f.y=0;f.x=Math.random()}}
+    ctx.beginPath();ctx.arc(f.x*G.W,f.y*G.H,f.r,0,7);ctx.fill();
+  }
+}
 function draw(){
   if(!G)return;
   ctx.setTransform(scale,0,0,scale,0,0);
@@ -697,6 +720,7 @@ function draw(){
     if(!coarse&&S.mode!=='demo'){const kx=x+r*.9,ky=y-r*.9;ctx.beginPath();ctx.arc(kx,ky,8,0,7);ctx.fillStyle='#111';ctx.fill();tx(String(i+1),kx,ky+1,12,'#fff',700)}
   });
   for(const f of S.floats){ctx.globalAlpha=1-f.t;ctx.font='800 22px "Barlow Condensed",sans-serif';ctx.lineWidth=4;ctx.strokeStyle='#111';ctx.textAlign='center';ctx.textBaseline='middle';const fx=Math.max(60,Math.min(W-60,f.x));ctx.strokeText(f.s,fx,f.y-f.t*34);tx(f.s,fx,f.y-f.t*34,22,f.c,800);ctx.globalAlpha=1}
+  drawSnow();
   if(S.slow>0){ctx.lineWidth=6;ctx.strokeStyle='rgba(77,163,255,.8)';ctx.strokeRect(3,3,W-6,H-6)}
   if(S.mode!=='demo'&&S.cd>0){ctx.fillStyle='rgba(10,12,18,.45)';ctx.fillRect(0,0,W,H);tx(String(Math.ceil(S.cd)),W/2,H/2,Math.min(W,H)*.32,'#ffd200',800)}
 }

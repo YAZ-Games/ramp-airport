@@ -1,6 +1,6 @@
-# Ramp: Airport — yol haritası
+# Ramp: Airport — yol haritası (Kış Yaması)
 
-Furkan'ın 9 Aralık 2026 listesinin planı. Biten maddeyi işaretle, yayın saatini (TSİ) yaz.
+Furkan'ın 9 Aralık 2026 listesinin planı. Bu güncellemenin adı **Kış Yaması**. Biten maddeyi işaretle, yayın saatini (TSİ) yaz.
 
 **Sıra (Furkan):** Önce düzeltmeler (Faz 1, 2, 3), sonra multiplayer (Faz 4, 5).
 **Nerede:** Claude Code bulut oturumlarında, bu depo üzerinde.
@@ -16,6 +16,10 @@ Furkan'ın 9 Aralık 2026 listesinin planı. Biten maddeyi işaretle, yayın saa
   - Pano artık taşmıyor.
   - Yakınlaşma kapalı: panoda `touch-action:none`, sayfada `manipulation`.
   - Telefonda üst çubuk ince.
+- [x] Kış Yaması teması:
+  - Ana sayfada kar, terminal çatısında kar ve yılbaşı ışıkları, başlığın altında "❄ Kış Yaması" yazısı. Panoda hafif kar yağıyor; bu yalnızca görüntü, simülasyon onu görmüyor.
+  - Hediye paketleri ve Noel Baba'nın kızağı (`N` çıkışı, `want()` içinde `b.gift`). Kızağı olan seviyede valizlerin %15'i hediye (`GIFT`).
+  - Kars kızakla tanıtıyor. 5'ten fazla uçuşu olan seviyelerde (İzmir ve sonrası) bir uçuş kızağa dönüştü. Kızağı olmayan seviyeler eskisiyle aynı rastgele sayıları çekiyor.
 - [x] Paylaşım:
   - 1080×1920 hikâye görseli, Web Share ile Instagram ve WhatsApp'a paylaşılıyor.
   - LinkedIn'e linki paylaşıyor, önizleme `og.png`'den geliyor.
@@ -51,6 +55,7 @@ Furkan'ın 9 Aralık 2026 listesinin planı. Biten maddeyi işaretle, yayın saa
 ## Faz 3: 30 yeni havalimanı
 - **Toplam:** 50 havalimanı.
 - **Rota:** Dünya turu Tokyo'dan sonra devam eder: Asya, Okyanusya, Amerika, Afrika. Araya Türkiye'den havalimanları da girebilir.
+- **Kış:** Hediye ve kızak kuralı yeni seviyelerde de kullanılır.
 - **Zorluk:** Yavaş yavaş artar. Mevcut kuralların daha zor karışımlarına 2–3 yeni kural eklenir. Kurallar market eşyalarıyla dengelenir.
 - **Çözülebilirlik:** Otomatik bir test (otopilot) her seviyenin iki yerleşimde de hatasız bitirilebildiğini doğrular.
 - **20'ye göre yazılmış yerler güncellenecek:**
