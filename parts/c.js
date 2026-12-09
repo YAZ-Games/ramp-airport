@@ -83,7 +83,8 @@ function drawDesks(){
     ctx.fillStyle='#ffd200';if(P)ctx.fillRect(l,t,w,5);else ctx.fillRect(l,t,5,h);
     tx(String(i+1),l+w/2+(P?0:2),t+h/2+(P?3:1),17,'#15171a',800);
   });
-  if(P){const right=G.W-ps[ps.length-1][0]>ps[0][0];tx('Check-in',right?G.W-14:14,22,15,'#ffd200',700,right?'right':'left')}
+  // portrait: the label goes beside the desk row, on the roomier side; with three wide-set desks there's no room, and the numbered desks speak for themselves
+  if(P){const right=G.W-ps[ps.length-1][0]>ps[0][0],room=(right?G.W-ps[ps.length-1][0]:ps[0][0])-24-14;if(room>=62)tx('Check-in',right?G.W-14:14,22,15,'#ffd200',700,right?'right':'left')}
   else tx('Check-in',14,ps[0][1]-38,15,'#ffd200',700,'left');
 }
 

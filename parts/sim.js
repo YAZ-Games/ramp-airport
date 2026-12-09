@@ -52,7 +52,8 @@ function geo(L,pt,W=pt?480:1000,H=pt?740:600){
   const poly=q=>{const pts=q.map(c=>map(c[0],c[1])),seg=[];let len=0;for(let k=1;k<pts.length;k++){const s=Math.abs(pts[k][0]-pts[k-1][0])+Math.abs(pts[k][1]-pts[k-1][1]);seg.push(s);len+=s}return{pts,seg,len}};
   nd.forEach((o,i)=>{[o.x,o.y]=map(o.p,o.b);if(i){const p=nd[o.par];o.edge=poly([[p.p,p.b],[p.p,o.b],[o.p,o.b]]);o.dist=p.dist+o.edge.len}});
   sw.sort((a,b)=>nd[a].p-nd[b].p||nd[a].b-nd[b].b);
-  const rb=nd[0].b,desks=Array.from({length:L.desks},(_,i)=>{const b=rb+(i-(L.desks-1)/2)*.2;return poly([[.035,b],[.09,b],[.09,rb],[D0,rb]])});
+  // desks .3 apart (was .2, 9 Dec 2026): a longer walk to the first switch
+  const rb=nd[0].b,desks=Array.from({length:L.desks},(_,i)=>{const b=rb+(i-(L.desks-1)/2)*.3;return poly([[.035,b],[.09,b],[.09,rb],[D0,rb]])});
   const deskMax=Math.max(...desks.map(e=>e.len));
   return{W,H,pt,nd,leaves,sw,desks,deskMax,scan:map(PS,rb),scanD:(D0-PS)*main+(pt?24:32),maxPath:deskMax+Math.max(...leaves.map(i=>nd[i].dist)),sp:cross/NL,belt:pt?18:22,sr:pt?15:18,bw:pt?34:40,bh:pt?22:26};
 }

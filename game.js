@@ -170,7 +170,8 @@ function geo(L,pt,W=pt?480:1000,H=pt?740:600){
   const poly=q=>{const pts=q.map(c=>map(c[0],c[1])),seg=[];let len=0;for(let k=1;k<pts.length;k++){const s=Math.abs(pts[k][0]-pts[k-1][0])+Math.abs(pts[k][1]-pts[k-1][1]);seg.push(s);len+=s}return{pts,seg,len}};
   nd.forEach((o,i)=>{[o.x,o.y]=map(o.p,o.b);if(i){const p=nd[o.par];o.edge=poly([[p.p,p.b],[p.p,o.b],[o.p,o.b]]);o.dist=p.dist+o.edge.len}});
   sw.sort((a,b)=>nd[a].p-nd[b].p||nd[a].b-nd[b].b);
-  const rb=nd[0].b,desks=Array.from({length:L.desks},(_,i)=>{const b=rb+(i-(L.desks-1)/2)*.2;return poly([[.035,b],[.09,b],[.09,rb],[D0,rb]])});
+  // desks .3 apart (was .2, 9 Dec 2026): a longer walk to the first switch
+  const rb=nd[0].b,desks=Array.from({length:L.desks},(_,i)=>{const b=rb+(i-(L.desks-1)/2)*.3;return poly([[.035,b],[.09,b],[.09,rb],[D0,rb]])});
   const deskMax=Math.max(...desks.map(e=>e.len));
   return{W,H,pt,nd,leaves,sw,desks,deskMax,scan:map(PS,rb),scanD:(D0-PS)*main+(pt?24:32),maxPath:deskMax+Math.max(...leaves.map(i=>nd[i].dist)),sp:cross/NL,belt:pt?18:22,sr:pt?15:18,bw:pt?34:40,bh:pt?22:26};
 }
@@ -662,7 +663,8 @@ function drawDesks(){
     ctx.fillStyle='#ffd200';if(P)ctx.fillRect(l,t,w,5);else ctx.fillRect(l,t,5,h);
     tx(String(i+1),l+w/2+(P?0:2),t+h/2+(P?3:1),17,'#15171a',800);
   });
-  if(P){const right=G.W-ps[ps.length-1][0]>ps[0][0];tx('Check-in',right?G.W-14:14,22,15,'#ffd200',700,right?'right':'left')}
+  // portrait: the label goes beside the desk row, on the roomier side; with three wide-set desks there's no room, and the numbered desks speak for themselves
+  if(P){const right=G.W-ps[ps.length-1][0]>ps[0][0],room=(right?G.W-ps[ps.length-1][0]:ps[0][0])-24-14;if(room>=62)tx('Check-in',right?G.W-14:14,22,15,'#ffd200',700,right?'right':'left')}
   else tx('Check-in',14,ps[0][1]-38,15,'#ffd200',700,'left');
 }
 
