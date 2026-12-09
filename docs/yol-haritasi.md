@@ -80,7 +80,7 @@ Furkan'ın 9 Aralık 2026 listesinin planı. Bu güncellemenin adı **Kış Yama
 - [x] **Çözülebilirlik:** `node tools/test_levels.js`. Otopilot yolu önceden kuruyor ve gri valizin uçuşunu X-ray'den önce bilmiyor. 50 seviye, iki yerleşim, 3 tohum arızalı, 20 tohum arızasız. Her koşu `replay()` ile de karşılaştırılıyor.
 - [x] **20'ye göre yazılmış yerler:** 5×10 paylaşım ızgarası, "/50" ve "/150" metinleri, meta description ve README. Seviye listesi masaüstünde 6 sütun, telefonda 3 sütun ve açılınca sıradaki havalimanına kayıyor.
 
-## Faz 4: Mod seçimi, Meydan Okuma, Co-op Yerel (yayında, 9 Aralık, SAAT TSİ)
+## Faz 4: Mod seçimi, Meydan Okuma, Co-op Yerel (yayında, 9 Aralık, 22:40 TSİ)
 - [x] **Mod seçimi:** Ana menüde tek "Oyna" düğmesi var. Altında Kariyer, Meydan Okuma, Gerçek Zamanlı Yarış, Co-op Yerel, Co-op Bulut.
   - Yarış ve Co-op Bulut silik ve "(yakında)" yazıyor. Faz 5 açacak.
   - Kariyer, eski "Devam" düğmesi gibi sıradaki havalimanını açar.
