@@ -14,6 +14,8 @@ Players pick a username and climb a career leaderboard (best score per airport, 
 
 A seed works once, a log with taps on switches that don't exist is refused, and a shift can't finish faster than real time. What this can't stop is a bot that actually plays.
 
+Challenges (`POST /api/challenge`) work the same way on a shared seed: anyone with the link plays the challenger's shift, sees their score run live from their recorded taps, and lands on that challenge's own board. A challenge seed is public by design, so its board is for fun, not for the career.
+
 ## Layout
 
 - `parts/` source: `sim.js` is the shared simulation (browser and server), the rest is the page.

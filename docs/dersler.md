@@ -75,3 +75,15 @@ Reddit sürümünden çıkan dersler claude.ai'daki Ramp projesinde (`claude/ram
 - **Otopilot Node'da `vm` ile koşuyor.** `sim.js`'in sonuna küçük bir ifade ekleniyor (`G` için bir getter). Böylece sim.js'e test için yeni bir export eklemek gerekmiyor. 50 seviye 12 saniyede bitiyor.
 - **Python Playwright, Node'unkiyle aynı sürüm olmalı.** Yoksa `/opt/pw-browsers` içindeki tarayıcıyı bulamıyor. `pip install playwright==<node sürümü>` ve `PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers`.
 - **Kutsal şehirlerde kızak yok.** Cidde ve Medine'de Noel Baba kızağı ve tipi kullanılmadı, ipuçları sade tutuldu.
+
+## Meydan Okuma ve Co-op Yerel (Faz 4, 9 Aralık)
+- **Hayalet rakip için ikinci bir simülasyon gerekmedi.** `sim.js` tek bir global `S` ve `G` kullanıyor, iki vardiya aynı anda koşamaz. Tarayıcı, vardiya başlamadan meydan okuyanın kaydını `replay()` ile bir kez oynatıyor ve her valizden sonra `[tick, puan]` yazıyor. Oynarken o tick'e kadarki son puan gösteriliyor.
+  - Bu sırada `fx`'teki bütün olaylar susturuluyor, yoksa hayaletin sesleri, şeritleri ve bitiş kartı ekrana çıkar. Sonra `fx` geri yükleniyor.
+  - `replay()` `fx.layout`'u kendisi değiştiriyor ve geri koymuyor. Sunucuda fark etmiyor, tarayıcıda `fx` kopyalanıp geri yüklenmezse pano bozulur.
+- **Sürpriz paket `rand()` çektiği için `bare` vardiya başka arızalar üretir.** Arızasız Sinop'ta fark görünmüyor. Test bu yüzden Adana'da: aynı log `bare` olmadan oynatılınca 10 tohumun 10'unda sonuç değişti.
+- **Meydan okumanın tohumu herkese açık.** Linki olan herkes aynı vardiyayı istediği kadar deneyebilir ve otopilotla mükemmel bir log hesaplayabilir. Bu yüzden meydan okuma tablosu kariyere hiç dokunmuyor. Sunucu yine her sonucu yeniden oynatıyor ve "gerçek süreden hızlı biten vardiya"yı reddediyor.
+- **Önce oyna, sonra ad ver.** Vardiya token'sız başlıyor (`chruns`), yalnızca bitirmek token istiyor. Sunucu token'ı vardiyayı kapatmadan önce kontrol ediyor; ad seçemeyen oyuncu ad alıp aynı vardiyayı yeniden gönderebiliyor.
+- **Aynı `id` iki yerde.** Linkle gelen isimsiz oyuncuda ana ekrandaki ad formu ile sonuç kartındaki ad formu aynı anda DOM'daydı. Ad artık gönderilen formun kendi kutusundan okunuyor, form ve kutunun `id`'si yok.
+- **`parts/` dosyaları tek bir blokta birleşiyor.** `b.js`'te `board` adlı bir fonksiyon `a.js`'teki pano elemanıyla çakıştı. `build.py`'deki `node --check` bunu yayından önce yakaladı.
+- **8 kat hızlı test botu sunucunun süre kontrolüne takılıyor.** `test_modes.py`, `/api/challenge`'a giden bitiş isteğini Playwright'ta yakalayıp önce o vardiyanın başlangıcını veritabanında geri alıyor. Oyunun koduna test için kapı açmak gerekmedi.
+- **Kaybetmeyi şansa bırakan test bir gün geçmez.** Co-op'ta oyunun bitişini rastgele dokunuşlarla 5 hak kaybettirerek test etmek bir koşuda tutmadı. Şimdi o vardiyada tek hak bırakılıyor, ilk yanlış valiz oyunu bitiriyor.

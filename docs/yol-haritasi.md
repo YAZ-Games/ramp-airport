@@ -79,20 +79,23 @@ Furkan'ın 9 Aralık 2026 listesinin planı. Bu güncellemenin adı **Kış Yama
 - [x] **Çözülebilirlik:** `node tools/test_levels.js`. Otopilot yolu önceden kuruyor ve gri valizin uçuşunu X-ray'den önce bilmiyor. 50 seviye, iki yerleşim, 3 tohum arızalı, 20 tohum arızasız. Her koşu `replay()` ile de karşılaştırılıyor.
 - [x] **20'ye göre yazılmış yerler:** 5×10 paylaşım ızgarası, "/50" ve "/150" metinleri, meta description ve README. Seviye listesi masaüstünde 6 sütun, telefonda 3 sütun ve açılınca sıradaki havalimanına kayıyor.
 
-## Faz 4: Mod seçimi, Meydan Okuma, Co-op Yerel
-- **Mod seçimi:** Ana menüde "Oyna" altında Kariyer, Meydan Okuma, Gerçek Zamanlı Yarış, Co-op Yerel, Co-op Bulut.
-- **Meydan Okuma:**
-  - Bütün seviyeler açık. Meydan okuma sayısı sınırsız.
-  - Oyuncu istediği seviyede oynar ve link paylaşır. Linkle gelen kişi aynı tohumla aynı vardiyayı oynar.
-  - Sonuç tablosu meydan okuma başına tutulur.
-  - Oynarken meydan okuyanın puanı onun gerçek hamleleriyle canlı akar (hayalet rakip).
-  - Market eşyaları kapalı. Kariyer sıralamasına sayılmaz.
-  - Linkle gelen kişi önce oynar, adını sonra verir.
-- **Co-op Yerel:** (Furkan'ın ilk tarifi; Co-op Bulut gibi "bir o bir o" yapılıp yapılmayacağı soruldu)
-  - Aynı cihazda sırayla oynanır. 1. oyuncu vardiyayı oynar, sonra 2. oyuncu aynı vardiyayı oynar, sonra sıradaki havalimanına geçilir.
-  - Puanlar ayrı toplanır. Biri bir vardiyada bütün haklarını kaybedince oyun biter.
-  - Bitişte iki puan, "Yeniden yarış" ve "Ana menüye dön" çıkar.
-  - Sıralamaya sayılmaz.
+## Faz 4: Mod seçimi, Meydan Okuma, Co-op Yerel (yayında, 9 Aralık, SAAT TSİ)
+- [x] **Mod seçimi:** Ana menüde tek "Oyna" düğmesi var. Altında Kariyer, Meydan Okuma, Gerçek Zamanlı Yarış, Co-op Yerel, Co-op Bulut.
+  - Yarış ve Co-op Bulut silik ve "(yakında)" yazıyor. Faz 5 açacak.
+  - Kariyer, eski "Devam" düğmesi gibi sıradaki havalimanını açar.
+- [x] **Meydan Okuma:**
+  - Bütün seviyeler açık. Meydan okuma sayısı sınırsız. Seviye listesinde kariyer yıldızları gösterilmiyor.
+  - Oyuncu bir vardiyayı bitirince sunucu meydan okumayı açar ve link verir (`?c=` ve 8 harflik kod). Linkle gelen aynı tohumla aynı vardiyayı oynar.
+  - Sonuç tablosu meydan okuma başına tutulur (`chscores`). Her oyuncunun en iyi puanı sayılır, ilk 20 gösterilir. Tekrar denemek serbest.
+  - Hayalet rakip: Tarayıcı, meydan okuyanın kaydını vardiya başlamadan sessizce yeniden oynatır ve her valizdeki puanını tick ile not eder. Oynarken HUD'da onun adı ve o tick'teki puanı akar.
+  - Market eşyaları ve sürpriz paket kapalı (`bare`). Kariyer puanına, yıldızlara, prime ve sıralamaya hiç dokunmaz.
+  - Linkle gelen (ve meydan okumayı açan) önce oynar. Adı yoksa sonuç kartında ad seçer, puan o zaman gönderilir.
+  - Sonuçlar sunucuda `replay(..., bare)` ile doğrulanır. Bitmemiş vardiya, eşyalı log ve gerçek süreden hızlı biten vardiya reddedilir.
+- [x] **Co-op Yerel:**
+  - Aynı cihazda sırayla. 1. oyuncu vardiyayı oynar, 2. oyuncu aynı tohumla aynı vardiyayı oynar, sonra sıradaki havalimanına geçilir. Sinop'tan başlar.
+  - Puanlar ayrı toplanır. Biri bir vardiyada bütün haklarını kaybedince oyun biter. O vardiyanın puanı sayılmaz.
+  - Bitişte iki puan, kazanan, "Yeniden yarış" ve "Ana menüye dön" çıkar.
+  - Sıralamaya sayılmaz, sunucuya hiçbir şey gitmez. Eşya ve sürpriz kapalı. Mola menüsünde "Baştan başla" yok, yoksa kaybedilen vardiya geri alınabilirdi.
 
 ## Faz 5: Odalar, Gerçek Zamanlı Yarış, Co-op Bulut
 - **Altyapı:** Supabase Realtime, her oda için bir kanal, en fazla 2 kişi.
@@ -118,9 +121,10 @@ Furkan'ın 9 Aralık 2026 listesinin planı. Bu güncellemenin adı **Kış Yama
 
 ## Sezon 1
 Furkan'ın kararı (9 Aralık 22:06): Sıralama multiplayer modları (Faz 4 ve 5) çıktıktan sonra sıfırlanacak ve "Sezon 1" o zaman başlayacak.
-- Sıfırlama Supabase SQL Editor'da yapılır: `truncate table best, runs, players restart identity;`
+- Sıfırlama Supabase SQL Editor'da yapılır: `truncate table chscores, chruns, challenges, best, runs, players restart identity;`
   - Market ayrı tablo açmadı. Prim ve envanter `players` tablosunda, onlar da sıfırlanır.
-  - Faz 4 ve 5'in açtığı tablolar (meydan okumalar, odalar, co-op puanları) bu komuta eklenecek.
+  - Faz 4'ün tabloları (`challenges`, `chruns`, `chscores`) eklendi. Meydan okumalar da sıfırlanır, eski linkler "bulunamadı" der.
+  - Faz 5'in açacağı tablolar (odalar, co-op puanları) da bu komuta eklenecek.
 
 ## Açık kararlar (9 Aralık)
 - [x] **Adil arıza (yayında, 9 Aralık, 22:08 TSİ):** Arıza, 1,5 saniye içinde valiz gelecek bir makası seçmiyor; uygun makas yoksa erteleniyor. Böylece kaybedilen her valiz oyuncunun kendi hatası oluyor.

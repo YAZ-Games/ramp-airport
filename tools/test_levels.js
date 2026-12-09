@@ -5,9 +5,9 @@ const fs=require('fs'),vm=require('vm'),path=require('path'),src=fs.readFileSync
 const sim=vm.runInNewContext(src+'\n;({LV,S,setup,step,flip,want,geo,fx,replay,DT,g:()=>G,set:v=>{G=v}})',{module:undefined,Math,Array,Object});
 const{LV,S,setup,step,flip,want,geo,fx,replay,DT}=sim;
 const LAY=[[0,640,480],[1,330,500]]; // the smallest boards: the shortest belts leave the least time
-function play(li,seed,[pt,W,H]){
+function play(li,seed,[pt,W,H],bare=false){
   const L=LV[li],log=[[0,-1,pt,W,H]];
-  fx.layout=()=>sim.set(geo(L,!!pt,W,H));S.mode='play';S.score=0;S.lives=5;setup(L,seed);
+  fx.layout=()=>sim.set(geo(L,!!pt,W,H));S.mode='play';S.score=0;S.lives=5;setup(L,seed,{},bare);
   const tap=n=>{if(flip(n))log.push([S.tick,n])};
   while(S.mode==='play'){
     const G=sim.g();
@@ -29,7 +29,7 @@ function play(li,seed,[pt,W,H]){
     for(const n in claim)if(claim[n].k!==S.sw[n])tap(+n);
     step(DT);
   }
-  const r={mode:S.mode,wrong:S.wrong,score:S.score,secs:S.tick*DT},rep=replay(li,seed,log);
+  const r={mode:S.mode,wrong:S.wrong,score:S.score,secs:S.tick*DT,log},rep=replay(li,seed,log,{},bare);
   r.replayOk=!!rep&&rep.done===(r.mode==='done')&&rep.score===r.score;
   return r;
 }

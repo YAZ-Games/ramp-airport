@@ -12,7 +12,11 @@ create index if not exists runs_player on runs(player,started_at);
 create table if not exists best(player bigint not null references players,level int not null,score int not null,stars int not null,primary key(player,level));
 alter table players add column if not exists prim int not null default 0;
 alter table players add column if not exists inv jsonb not null default '{}';
-alter table players enable row level security;alter table runs enable row level security;alter table best enable row level security;`;
+create table if not exists challenges(code text primary key,level int not null,seed bigint not null,player bigint not null references players,log jsonb not null,created_at timestamptz not null default now());
+create table if not exists chruns(id uuid primary key default gen_random_uuid(),code text references challenges,level int not null,seed bigint not null,started_at timestamptz not null default now(),done_at timestamptz);
+create table if not exists chscores(code text not null references challenges,player bigint not null references players,score int not null,primary key(code,player));
+alter table players enable row level security;alter table runs enable row level security;alter table best enable row level security;
+alter table challenges enable row level security;alter table chruns enable row level security;alter table chscores enable row level security;`;
 // RLS on with no policies: Supabase's public API keys can't read or write these tables; only this server can.
 let ready=null;
 const db=()=>ready??=sql.unsafe(SCHEMA).then(()=>sql,e=>{ready=null;throw e});

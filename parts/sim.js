@@ -119,10 +119,11 @@ function plan(L){
 }
 const cur=g=>g.sched.find(f=>S.time>=f.start&&S.time<f.end);
 
-function setup(L,seed=Math.random()*2**32,inv={}){
+// bare: a shift with no items and no surprise packs (Meydan Okuma, Co-op)
+function setup(L,seed=Math.random()*2**32,inv={},bare=false){
   rand=seeded(seed>>>0);
   S.L=L;const pl=plan(L);S.sinks=pl.sinks;S.plan=pl.bags;S.si=0;S.time=0;S.min=-1;S.bags=[];S.wrong=0;S.ok=0;S.combo=0;S.floats=[];S.scan={t:0,bad:0};S.flt=null;S.ft=L.fault;S.slow=0;S.slowN=2;S.slowLen=5;S.fast=false;S.storm=false;S.tick=0;S.log=[];S.stars=0;
-  S.have=Object.fromEntries(ITEMS.map(([k])=>[k,Math.max(0,inv&&inv[k]|0)]));S.used=0;S.xr=0;S.sm=0;S.brk=0;S.ins=0;S.skip=0;
+  S.have=Object.fromEntries(ITEMS.map(([k])=>[k,Math.max(0,inv&&inv[k]|0)]));S.used=0;S.bare=bare;S.xr=0;S.sm=0;S.brk=0;S.ins=0;S.skip=0;
   fx.layout();S.sw=G.nd.map(()=>rnd(2));
 }
 
@@ -190,7 +191,7 @@ function deliver(b,k){
   let p=0;
   if(ok){S.combo++;S.ok++;
     // surprise: every 10 right in a row wins a market pack, drawn with the shift's own rand() so a replay draws the same one
-    if(S.combo%10===0){const[id,,n]=ITEMS[rnd(ITEMS.length)];S.have[id]+=n;fx.surprise(id)}
+    if(S.combo%10===0&&!S.bare){const[id,,n]=ITEMS[rnd(ITEMS.length)];S.have[id]+=n;fx.surprise(id)}
     (f||g).cnt++;p=(w?20:10)*(b.rush?2:1)*(1+Math.floor(S.combo/5));S.score+=p;g.fl=.45;g.fc='#3ddc84'}
   else{if(S.ins)S.ins=0;else S.combo=0;S.wrong++;S.lives--;g.fl=.6;g.fc='#ff4d4d'}
   fx.deliver(b,k,p,f);
@@ -215,15 +216,15 @@ function use(id){
 
 // The server's score comes from here: the shift is played again from its seed and the recorded taps.
 // log: [tick,switch] taps, [tick,-1,portrait,W,H] layouts and [tick,-2,item] item uses; the first entry is the starting layout.
-// inv: the player's items going in. have: what is left after the shift, surprise packs included.
-function replay(li,seed,log,inv){
+// inv: the player's items going in, bare: no items or surprise packs. have: what is left after the shift, surprise packs included.
+function replay(li,seed,log,inv,bare){
   const L=LV[li];let k=0,last=0;
   const lay=e=>{const[,,pt,W,H]=e;if(!(pt===0?W>=640&&W<=1000&&H>=480&&H<=600:pt===1&&W>=330&&W<=480&&H>=500&&H<=740))throw 0;G=geo(L,!!pt,W,H)};
   if(!L||!Array.isArray(log)||!log.length||log.length>MAXLOG)return null;
   for(const e of log){if(!Array.isArray(e)||!Number.isInteger(e[0])||!Number.isInteger(e[1])||e[0]<last||e[0]>MAXT)return null;last=e[0]}
   if(log[0][0]!==0||log[0][1]!==-1)return null;
   try{
-    fx.layout=()=>lay(log[k++]);S.mode='play';S.score=0;S.lives=5;setup(L,seed,inv);
+    fx.layout=()=>lay(log[k++]);S.mode='play';S.score=0;S.lives=5;setup(L,seed,inv,bare);
     while(S.mode==='play'&&S.tick<MAXT){
       for(;k<log.length&&log[k][0]===S.tick;k++){const e=log[k];if(e[1]===-1)lay(e);else if(e[1]===-2){if(!use(e[2]))return null}else if(!G.sw.includes(e[1])||!flip(e[1]))return null}
       step(DT);

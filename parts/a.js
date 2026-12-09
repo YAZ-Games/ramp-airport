@@ -19,9 +19,9 @@ const TX={tr:{
  doneH:'{0} vardiyası tamam',starsAria:'{0} yıldız',doneP:'{0} valizden {1} tanesi doğru yere ulaştı (%{2}).',perfect:' Kusursuz vardiya: +50 puan.',
  nextUp:'Sırada {0}:',allDone:'Bütün havalimanları tamam.',allDone2:'Eksik yıldızlar için vardiyaları tekrar oynayabilirsin.',doneScore:'Vardiya puanı {0} · Toplam puan {1}',
  overH:'Vardiya durduruldu',overP:'{0} vardiyasında 5 valiz yanlış yere gitti. {1} valiz yerine ulaşmıştı.',retry:'Tekrar dene',
- pauseH:'Mola',pauseP:'Bantlar durdu. Hazır olduğunda devam et.',resume:'Devam et',quit:'Vardiyayı bırak',restart:'Baştan başla',newGame:'Yeni oyun',contBtn:'Devam',settings:'Ayarlar',homeStatsH:'<b>{0}</b> puan · <b>{1}</b>/{2} yıldız · Sıradaki Havaalanı: {3}',about:'Hakkında',annItem:'Anons: {0}',
+ pauseH:'Mola',pauseP:'Bantlar durdu. Hazır olduğunda devam et.',resume:'Devam et',quit:'Vardiyayı bırak',restart:'Baştan başla',settings:'Ayarlar',homeStatsH:'<b>{0}</b> puan · <b>{1}</b>/{2} yıldız · Sıradaki Havaalanı: {3}',about:'Hakkında',annItem:'Anons: {0}',
  aboutTag:'Valizim nerede?',aboutLead:'Havalimanında bagaj rampasının ardındaki sır perdesi aralanıyor. Her valizi doğru uçağa yetiştirebilecek misin, yoksa sen de valizleri kaybedenlerden mi olacaksın?',series:'Ramp serisinin ilk oyunu.',fbLine:'Geri bildirimini istediğin yerden bırakmayı unutma.',by:'Tasarım ve geliştirme',ver:'Sürüm',verVal:'8 Aralık 2026',
- fonts:'Yazı tipleri: Barlow ve Barlow Condensed (SIL Open Font License).',privacy:'İlerlemen ve ayarların bu tarayıcıda saklanır. Sıralama için sunucuda yalnızca seçtiğin kullanıcı adı, vardiya puanların, primin ve eşyaların tutulur.',
+ fonts:'Yazı tipleri: Barlow ve Barlow Condensed (SIL Open Font License).',privacy:'İlerlemen ve ayarların bu tarayıcıda saklanır. Sunucuda yalnızca seçtiğin kullanıcı adı, vardiya puanların, primin, eşyaların ve meydan okumalarındaki hamlelerin tutulur.',
  lb:'Sıralama',share:'Paylaş',shSave:'Görseli indir',shAlt:'Paylaşım görseli',shHint:'Paylaş’a bas, Instagram ya da WhatsApp’ı seç; hikâye ya da durum olarak paylaş. LinkedIn düğmesi oyunun linkini paylaşır.',shHintPc:'Görseli indirip telefonundan hikâye olarak paylaşabilirsin. LinkedIn düğmesi oyunun linkini paylaşır.',shRank:'SIRALAMADA',shPts:'{0} kariyer puanı',shPtsH:'KARİYER PUANI',shSum:'{0}/{2} havalimanı · {1}/{3} yıldız',shTry:'Sen de dene',shAnon:'Bir bagaj görevlisi',lbInfo:'Her havalimanındaki en iyi vardiya puanının toplamı.',lbEmpty:'Henüz kimse yok. İlk sen ol.',lbYou:'{0}: {1}. sıradasın, {2} puan.',lbNone:'{0}: sıralamaya girmek için bir vardiyayı bitir.',lbAnon:'Sıralamaya girmek için bir kullanıcı adı al.',lbName:'Kullanıcı adı al',nameP:'Sıralamada görünecek kullanıcı adını seç.',namePh:'Kullanıcı adı',nameGo:'Başla',nameSkip:'İsimsiz oyna',nameTaken:'Bu ad alınmış, başka bir ad dene.',nameBad:'Ad 3–16 karakter olmalı: harf, rakam ya da _ . -',offline:'Sunucuya ulaşılamadı. İsimsiz oynayabilir ya da biraz sonra tekrar deneyebilirsin.',wait:'Yükleniyor…',saving:'Puan sıralamaya gönderiliyor…',saved:'Sıralamaya kaydedildi. Kariyer puanın: {0}.',notSaved:'Bu vardiya sıralamaya kaydedilemedi.',
  feedback:'Öneri ya da hata bildirimi için Reddit:',thanks:'Oynadığın için teşekkürler.',rights:'© 2026 YAZ Games. Tüm hakları saklıdır.',
  aOpen:'Sayın yolcularımız, {0} sefer sayılı {1} uçuşunun bagajları {2} numaralı kapıda yükleniyor.',
@@ -34,6 +34,12 @@ const TX={tr:{
  owned:'Sende {0} tane var',price:'{0} prim',pack:'{0} adet',primPlus:'Prim +{0}',unranked:'Eşya kullandığın için bu vardiya sıralamaya sayılmadı. Primin hesabına geçti.',surprise:'Sürpriz! {0} kazandın.',surpriseF:'Sürpriz!',
  it:{slow:['Yavaşlatma hakkı','Vardiyada bir Yavaşlat hakkı daha.'],long:['Uzun yavaşlatma','Yavaşlat bu vardiya boyunca 5 yerine 8 saniye sürer.'],fix:['Hızlı tamir','Kilitlenen makas beklemeden düzelir.'],xray:['X-ray bozma','15 saniye boyunca hiçbir valiz alarm vermez.'],
   life:['Ekstra hak','Vardiyada bir hak daha.'],ins:['Kombo sigortası','Sıradaki yanlış valiz çarpanı sıfırlamaz.'],smart:['Akıllı makas','İlk makas 15 saniye boyunca valizleri kendisi yönlendirir.'],brk:['Kontuar molası','Kontuarlar 10 saniye valiz göndermez.']},
+ playBtn:'Oyna',career:'Kariyer',chal:'Meydan Okuma',race:'Gerçek Zamanlı Yarış',coop:'Co-op Yerel',coopNet:'Co-op Bulut',soon:'{0} (yakında)',
+ chPickP:'Bütün havalimanları açık. Bir vardiyayı bitir, sonra linkini paylaş.',chJoinP:'{0} seni {1} vardiyasına çağırıyor. Aynı valizler, aynı arızalar.',chGhost:'Oynarken onun puanı yanında canlı akar. Eşya ve sürpriz yok.',
+ chTop:'Sonuçlar',chNameP:'Sonucun tabloya girsin diye bir kullanıcı adı seç.',chYou:'Senin puanın {0}.',chVs:'{0} {1} puan almıştı.',chReady:'Meydan okuman hazır. Linki paylaş, arkadaşların aynı vardiyayı oynasın.',
+ chLink:'Linki paylaş',chCopied:'Link kopyalandı.',chText:'Ramp: Airport {0} vardiyasında {1} puan aldım. Geçebilir misin?',chGone:'Bu meydan okuma bulunamadı.',
+ coH:'Sıra {0}. oyuncuda',coP:'{0} vardiyası. Önce 1. oyuncu oynar, sonra 2. oyuncu aynı vardiyayı oynar.',coSc:'1. oyuncunun {0}, 2. oyuncunun {1} puanı var.',coLast:'{0}. oyuncu bu vardiyada {1} puan aldı.',coRule:'Biri bir vardiyada bütün haklarını kaybedince oyun biter. Eşya ve sürpriz yok.',
+ coGo:'Başla',nameSave:'Kaydet',coEndH:'Oyun bitti',coEndP:'{0}. oyuncu {1} vardiyasında bütün haklarını kaybetti.',coAll:'Bütün havalimanları bitti.',coPl:'{0}. oyuncu',coWin:'Kazanan {0}. oyuncu!',coTie:'Berabere!',coAgain:'Yeniden yarış',coHome:'Ana menüye dön',turn:'Oyuncu',
  badge:'BİR YAZ GAMES OYUNU',homeBadge:'BİR YAZ GAMES OYUNUDUR',loading:'YÜKLENİYOR'
 },en:{
  title:'Ramp: Airport',sub:'Tap the yellow switches to send every bag to its own flight.',
@@ -52,9 +58,9 @@ const TX={tr:{
  doneH:'{0} shift complete',starsAria:'{0} stars',doneP:'{1} of {0} bags reached the right place ({2}%).',perfect:' Flawless shift: +50 points.',
  nextUp:'Next up, {0}:',allDone:'Every airport is done.',allDone2:'Replay shifts to collect the stars you missed.',doneScore:'Shift score {0} · Total score {1}',
  overH:'Shift stopped',overP:'Five bags went astray on the {0} shift. {1} bags had made it.',retry:'Try again',
- pauseH:'Paused',pauseP:'The belts have stopped. Carry on when you are ready.',resume:'Resume',quit:'Leave the shift',restart:'Restart',newGame:'New game',contBtn:'Continue',settings:'Settings',homeStatsH:'<b>{0}</b> points · <b>{1}</b>/{2} stars · Next Airport: {3}',about:'About',annItem:'Announcements: {0}',
+ pauseH:'Paused',pauseP:'The belts have stopped. Carry on when you are ready.',resume:'Resume',quit:'Leave the shift',restart:'Restart',settings:'Settings',homeStatsH:'<b>{0}</b> points · <b>{1}</b>/{2} stars · Next Airport: {3}',about:'About',annItem:'Announcements: {0}',
  aboutTag:'Where\u2019s my bag?',aboutLead:'The curtain lifts on what happens behind the baggage ramp. Can you get every bag onto the right plane, or will you be one more reason bags go missing?',series:'The first game in the Ramp series.',fbLine:'Don\u2019t forget to leave your feedback wherever you like.',by:'Design and development',ver:'Version',verVal:'8 December 2026',
- fonts:'Fonts: Barlow and Barlow Condensed (SIL Open Font License).',privacy:'Your progress and settings stay in this browser. For the leaderboard the server keeps only the username you pick, your shift scores, your bonus and your items.',
+ fonts:'Fonts: Barlow and Barlow Condensed (SIL Open Font License).',privacy:'Your progress and settings stay in this browser. The server keeps only the username you pick, your shift scores, your bonus, your items and your moves in challenges.',
  lb:'Leaderboard',share:'Share',shSave:'Download image',shAlt:'Share image',shHint:'Tap Share, pick Instagram or WhatsApp and post it to your story or status. The LinkedIn button shares the game’s link.',shHintPc:'Download the image and post it to your story from your phone. The LinkedIn button shares the game’s link.',shRank:'LEADERBOARD',shPts:'{0} career points',shPtsH:'CAREER POINTS',shSum:'{0}/{2} airports · {1}/{3} stars',shTry:'Your turn',shAnon:'A baggage handler',lbInfo:'The sum of your best shift score at each airport.',lbEmpty:'Nobody here yet. Be the first.',lbYou:'{0}: you are #{1} with {2} points.',lbNone:'{0}: finish a shift to get on the board.',lbAnon:'Pick a username to get on the leaderboard.',lbName:'Pick a username',nameP:'Pick the username others will see on the leaderboard.',namePh:'Username',nameGo:'Start',nameSkip:'Play without a name',nameTaken:'That name is taken, try another.',nameBad:'Use 3–16 letters, digits or _ . -',offline:'Could not reach the server. Play without a name, or try again in a moment.',wait:'Loading…',saving:'Sending your score to the leaderboard…',saved:'Saved to the leaderboard. Career score: {0}.',notSaved:'This shift could not be saved to the leaderboard.',
  feedback:'Ideas or bugs? Reach me on Reddit:',thanks:'Thanks for playing.',rights:'© 2026 YAZ Games. All rights reserved.',
  aOpen:'Ladies and gentlemen, baggage for flight {0} to {1} is now loading at gate {2}.',
@@ -67,6 +73,12 @@ const TX={tr:{
  owned:'You have {0}',price:'{0} bonus',pack:'pack of {0}',primPlus:'Bonus +{0}',unranked:'You used an item, so this shift stays off the leaderboard. Your bonus is in.',surprise:'Surprise! You won {0}.',surpriseF:'Surprise!',
  it:{slow:['Extra slow','One more Slow in the shift.'],long:['Longer slow','Slow lasts 8 seconds instead of 5 for the shift.'],fix:['Quick repair','A stuck switch works again at once.'],xray:['X-ray jam','No bag sets off the alarm for 15 seconds.'],
   life:['Extra life','One more life in the shift.'],ins:['Combo insurance','Your next wrong bag keeps the combo.'],smart:['Smart switch','The first switch routes the bags by itself for 15 seconds.'],brk:['Desk break','The desks send no bags for 10 seconds.']},
+ playBtn:'Play',career:'Career',chal:'Challenge',race:'Live Race',coop:'Local Co-op',coopNet:'Online Co-op',soon:'{0} (soon)',
+ chPickP:'Every airport is open. Finish a shift, then share its link.',chJoinP:'{0} challenges you to the {1} shift. Same bags, same faults.',chGhost:'Their score runs live next to yours. No items, no surprises.',
+ chTop:'Results',chNameP:'Pick a username to put your score on the board.',chYou:'Your score is {0}.',chVs:'{0} scored {1}.',chReady:'Your challenge is ready. Share the link and your friends play the same shift.',
+ chLink:'Share the link',chCopied:'Link copied.',chText:'I scored {1} on the {0} shift in Ramp: Airport. Can you beat it?',chGone:'This challenge could not be found.',
+ coH:"Player {0}'s turn",coP:'The {0} shift. Player 1 plays it first, then player 2 plays the same shift.',coSc:'Player 1 has {0} points and player 2 has {1}.',coLast:'Player {0} scored {1} on this shift.',coRule:'The game ends when someone loses all their lives in a shift. No items, no surprises.',
+ coGo:'Start',nameSave:'Save',coEndH:'Game over',coEndP:'Player {0} lost all their lives on the {1} shift.',coAll:'You finished every airport.',coPl:'Player {0}',coWin:'Player {0} wins!',coTie:"It's a tie!",coAgain:'Race again',coHome:'Back to the main menu',turn:'Player',
  badge:'A YAZ GAMES GAME',homeBadge:'A YAZ GAMES GAME',loading:'LOADING'
 }};
 let lang=(()=>{try{const v=localStorage.getItem('lang');if(v==='tr'||v==='en')return v}catch(e){}return''})();
@@ -88,7 +100,12 @@ const RULES={tr:[
  'Yavaşlat, bantları 5 saniye yarı hıza indirir. Her vardiyada 2 hakkın var.',
  'Art arda 10 valizi doğru gönderince sürpriz bir eşya kazanırsın. Eşyalar Market’te de satılıyor.',
  'Puan: doğru valiz 10, özel bant 20. Art arda 5 doğruda çarpan artar, kusursuz vardiya +50.',
- '5 valiz yanlış yere giderse vardiya durur.'
+ '5 valiz yanlış yere giderse vardiya durur.',
+ 'Meydan Okuma\'da bütün havalimanları açık. Bitirdiğin vardiyanın linkini paylaşabilirsin.',
+ 'Linkle gelen arkadaşın aynı vardiyayı oynar ve senin puanını canlı görür.',
+ 'Co-op Yerel\'de iki kişi aynı cihazda aynı vardiyayı sırayla oynar.',
+ 'Co-op\'ta biri bütün haklarını kaybedince oyun biter.',
+ 'Meydan Okuma ve Co-op\'ta eşya ve sürpriz yok, sıralamaya da sayılmaz.'
 ],en:[
  'Bags leave the check-in desks and pass through the X-ray. Tap a yellow switch to flip its arrow.',
  'Each bag goes to the cart with the same code and colour. A cart leaves at the time on its sign, then a new flight takes the exit.',
@@ -104,7 +121,12 @@ const RULES={tr:[
  'Slow halves the belt speed for 5 seconds, twice per shift.',
  'Ten right in a row wins a surprise item. The Shop sells items too.',
  'Scoring: 10 per bag, 20 for a special belt. Five right in a row raises the combo, a flawless shift adds 50.',
- 'Five wrong bags end the shift.'
+ 'Five wrong bags end the shift.',
+ 'In Challenge every airport is open. Share the link of a shift you finish.',
+ 'A friend who opens the link plays the same shift and sees your score live.',
+ 'In Local Co-op two people take turns playing the same shift on one device.',
+ 'In Co-op the game ends when someone loses all their lives.',
+ 'Challenge and Co-op have no items or surprises and stay off the leaderboard.'
 ]};
 const nm=o=>lang==='tr'?o.n:o.en;
 const itN=id=>(TX[lang]||TX.tr).it[id][0],itD=id=>(TX[lang]||TX.tr).it[id][1];

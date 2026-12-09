@@ -167,6 +167,7 @@ function loop(t){
       phase+=dt*S.L.v*.6*(S.fast?1.4:1);
       // whole fixed steps only, so the server can replay the shift tick for tick
       for(acc+=dt;acc>=DT&&run();acc-=DT)step(DT);
+      if(CH&&CH.tl&&S.mode!=='demo'){const g=CH.gi;while(CH.gi<CH.tl.length&&CH.tl[CH.gi][0]<=S.tick)CH.gi++;if(CH.gi!==g)hud()}
       if(S.mode==='play'){S.annLast+=dt;if((S.annNext-=dt)<=0){S.annNext=35+Math.random()*25;ambient()}}
     }
     if(banT>0){banT-=dt;if(banT<=0)ban.classList.add('old')}
@@ -177,6 +178,8 @@ function loop(t){
 const ro=new ResizeObserver(()=>fit(false));ro.observe(board);ro.observe(document.querySelector('.hud'));
 addEventListener('resize',()=>fit(false));
 window.claude?.hot?.snapshot?.(()=>P);
-const start=d=>{load(d);lang=lang||P.lang||((navigator.language||'').toLowerCase().startsWith('tr')?'tr':'en');setup(DEMO);applyLang();intro();requestAnimationFrame(loop);setTimeout(()=>{const sp=$('splash');sp.classList.add('out');setTimeout(()=>sp.remove(),450)},calm?200:1350)};
+const start=d=>{load(d);lang=lang||P.lang||((navigator.language||'').toLowerCase().startsWith('tr')?'tr':'en');setup(DEMO);applyLang();intro();requestAnimationFrame(loop);
+  // a challenge link (?c=code) goes straight to the challenge: play first, name after
+  const code=new URLSearchParams(location.search).get('c');if(code){history.replaceState(null,'',location.pathname);chJoin(code)}setTimeout(()=>{const sp=$('splash');sp.classList.add('out');setTimeout(()=>sp.remove(),450)},calm?200:1350)};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }

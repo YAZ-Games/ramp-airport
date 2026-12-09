@@ -19,9 +19,9 @@ const TX={tr:{
  doneH:'{0} vardiyası tamam',starsAria:'{0} yıldız',doneP:'{0} valizden {1} tanesi doğru yere ulaştı (%{2}).',perfect:' Kusursuz vardiya: +50 puan.',
  nextUp:'Sırada {0}:',allDone:'Bütün havalimanları tamam.',allDone2:'Eksik yıldızlar için vardiyaları tekrar oynayabilirsin.',doneScore:'Vardiya puanı {0} · Toplam puan {1}',
  overH:'Vardiya durduruldu',overP:'{0} vardiyasında 5 valiz yanlış yere gitti. {1} valiz yerine ulaşmıştı.',retry:'Tekrar dene',
- pauseH:'Mola',pauseP:'Bantlar durdu. Hazır olduğunda devam et.',resume:'Devam et',quit:'Vardiyayı bırak',restart:'Baştan başla',newGame:'Yeni oyun',contBtn:'Devam',settings:'Ayarlar',homeStatsH:'<b>{0}</b> puan · <b>{1}</b>/{2} yıldız · Sıradaki Havaalanı: {3}',about:'Hakkında',annItem:'Anons: {0}',
+ pauseH:'Mola',pauseP:'Bantlar durdu. Hazır olduğunda devam et.',resume:'Devam et',quit:'Vardiyayı bırak',restart:'Baştan başla',settings:'Ayarlar',homeStatsH:'<b>{0}</b> puan · <b>{1}</b>/{2} yıldız · Sıradaki Havaalanı: {3}',about:'Hakkında',annItem:'Anons: {0}',
  aboutTag:'Valizim nerede?',aboutLead:'Havalimanında bagaj rampasının ardındaki sır perdesi aralanıyor. Her valizi doğru uçağa yetiştirebilecek misin, yoksa sen de valizleri kaybedenlerden mi olacaksın?',series:'Ramp serisinin ilk oyunu.',fbLine:'Geri bildirimini istediğin yerden bırakmayı unutma.',by:'Tasarım ve geliştirme',ver:'Sürüm',verVal:'8 Aralık 2026',
- fonts:'Yazı tipleri: Barlow ve Barlow Condensed (SIL Open Font License).',privacy:'İlerlemen ve ayarların bu tarayıcıda saklanır. Sıralama için sunucuda yalnızca seçtiğin kullanıcı adı, vardiya puanların, primin ve eşyaların tutulur.',
+ fonts:'Yazı tipleri: Barlow ve Barlow Condensed (SIL Open Font License).',privacy:'İlerlemen ve ayarların bu tarayıcıda saklanır. Sunucuda yalnızca seçtiğin kullanıcı adı, vardiya puanların, primin, eşyaların ve meydan okumalarındaki hamlelerin tutulur.',
  lb:'Sıralama',share:'Paylaş',shSave:'Görseli indir',shAlt:'Paylaşım görseli',shHint:'Paylaş’a bas, Instagram ya da WhatsApp’ı seç; hikâye ya da durum olarak paylaş. LinkedIn düğmesi oyunun linkini paylaşır.',shHintPc:'Görseli indirip telefonundan hikâye olarak paylaşabilirsin. LinkedIn düğmesi oyunun linkini paylaşır.',shRank:'SIRALAMADA',shPts:'{0} kariyer puanı',shPtsH:'KARİYER PUANI',shSum:'{0}/{2} havalimanı · {1}/{3} yıldız',shTry:'Sen de dene',shAnon:'Bir bagaj görevlisi',lbInfo:'Her havalimanındaki en iyi vardiya puanının toplamı.',lbEmpty:'Henüz kimse yok. İlk sen ol.',lbYou:'{0}: {1}. sıradasın, {2} puan.',lbNone:'{0}: sıralamaya girmek için bir vardiyayı bitir.',lbAnon:'Sıralamaya girmek için bir kullanıcı adı al.',lbName:'Kullanıcı adı al',nameP:'Sıralamada görünecek kullanıcı adını seç.',namePh:'Kullanıcı adı',nameGo:'Başla',nameSkip:'İsimsiz oyna',nameTaken:'Bu ad alınmış, başka bir ad dene.',nameBad:'Ad 3–16 karakter olmalı: harf, rakam ya da _ . -',offline:'Sunucuya ulaşılamadı. İsimsiz oynayabilir ya da biraz sonra tekrar deneyebilirsin.',wait:'Yükleniyor…',saving:'Puan sıralamaya gönderiliyor…',saved:'Sıralamaya kaydedildi. Kariyer puanın: {0}.',notSaved:'Bu vardiya sıralamaya kaydedilemedi.',
  feedback:'Öneri ya da hata bildirimi için Reddit:',thanks:'Oynadığın için teşekkürler.',rights:'© 2026 YAZ Games. Tüm hakları saklıdır.',
  aOpen:'Sayın yolcularımız, {0} sefer sayılı {1} uçuşunun bagajları {2} numaralı kapıda yükleniyor.',
@@ -34,6 +34,12 @@ const TX={tr:{
  owned:'Sende {0} tane var',price:'{0} prim',pack:'{0} adet',primPlus:'Prim +{0}',unranked:'Eşya kullandığın için bu vardiya sıralamaya sayılmadı. Primin hesabına geçti.',surprise:'Sürpriz! {0} kazandın.',surpriseF:'Sürpriz!',
  it:{slow:['Yavaşlatma hakkı','Vardiyada bir Yavaşlat hakkı daha.'],long:['Uzun yavaşlatma','Yavaşlat bu vardiya boyunca 5 yerine 8 saniye sürer.'],fix:['Hızlı tamir','Kilitlenen makas beklemeden düzelir.'],xray:['X-ray bozma','15 saniye boyunca hiçbir valiz alarm vermez.'],
   life:['Ekstra hak','Vardiyada bir hak daha.'],ins:['Kombo sigortası','Sıradaki yanlış valiz çarpanı sıfırlamaz.'],smart:['Akıllı makas','İlk makas 15 saniye boyunca valizleri kendisi yönlendirir.'],brk:['Kontuar molası','Kontuarlar 10 saniye valiz göndermez.']},
+ playBtn:'Oyna',career:'Kariyer',chal:'Meydan Okuma',race:'Gerçek Zamanlı Yarış',coop:'Co-op Yerel',coopNet:'Co-op Bulut',soon:'{0} (yakında)',
+ chPickP:'Bütün havalimanları açık. Bir vardiyayı bitir, sonra linkini paylaş.',chJoinP:'{0} seni {1} vardiyasına çağırıyor. Aynı valizler, aynı arızalar.',chGhost:'Oynarken onun puanı yanında canlı akar. Eşya ve sürpriz yok.',
+ chTop:'Sonuçlar',chNameP:'Sonucun tabloya girsin diye bir kullanıcı adı seç.',chYou:'Senin puanın {0}.',chVs:'{0} {1} puan almıştı.',chReady:'Meydan okuman hazır. Linki paylaş, arkadaşların aynı vardiyayı oynasın.',
+ chLink:'Linki paylaş',chCopied:'Link kopyalandı.',chText:'Ramp: Airport {0} vardiyasında {1} puan aldım. Geçebilir misin?',chGone:'Bu meydan okuma bulunamadı.',
+ coH:'Sıra {0}. oyuncuda',coP:'{0} vardiyası. Önce 1. oyuncu oynar, sonra 2. oyuncu aynı vardiyayı oynar.',coSc:'1. oyuncunun {0}, 2. oyuncunun {1} puanı var.',coLast:'{0}. oyuncu bu vardiyada {1} puan aldı.',coRule:'Biri bir vardiyada bütün haklarını kaybedince oyun biter. Eşya ve sürpriz yok.',
+ coGo:'Başla',nameSave:'Kaydet',coEndH:'Oyun bitti',coEndP:'{0}. oyuncu {1} vardiyasında bütün haklarını kaybetti.',coAll:'Bütün havalimanları bitti.',coPl:'{0}. oyuncu',coWin:'Kazanan {0}. oyuncu!',coTie:'Berabere!',coAgain:'Yeniden yarış',coHome:'Ana menüye dön',turn:'Oyuncu',
  badge:'BİR YAZ GAMES OYUNU',homeBadge:'BİR YAZ GAMES OYUNUDUR',loading:'YÜKLENİYOR'
 },en:{
  title:'Ramp: Airport',sub:'Tap the yellow switches to send every bag to its own flight.',
@@ -52,9 +58,9 @@ const TX={tr:{
  doneH:'{0} shift complete',starsAria:'{0} stars',doneP:'{1} of {0} bags reached the right place ({2}%).',perfect:' Flawless shift: +50 points.',
  nextUp:'Next up, {0}:',allDone:'Every airport is done.',allDone2:'Replay shifts to collect the stars you missed.',doneScore:'Shift score {0} · Total score {1}',
  overH:'Shift stopped',overP:'Five bags went astray on the {0} shift. {1} bags had made it.',retry:'Try again',
- pauseH:'Paused',pauseP:'The belts have stopped. Carry on when you are ready.',resume:'Resume',quit:'Leave the shift',restart:'Restart',newGame:'New game',contBtn:'Continue',settings:'Settings',homeStatsH:'<b>{0}</b> points · <b>{1}</b>/{2} stars · Next Airport: {3}',about:'About',annItem:'Announcements: {0}',
+ pauseH:'Paused',pauseP:'The belts have stopped. Carry on when you are ready.',resume:'Resume',quit:'Leave the shift',restart:'Restart',settings:'Settings',homeStatsH:'<b>{0}</b> points · <b>{1}</b>/{2} stars · Next Airport: {3}',about:'About',annItem:'Announcements: {0}',
  aboutTag:'Where\u2019s my bag?',aboutLead:'The curtain lifts on what happens behind the baggage ramp. Can you get every bag onto the right plane, or will you be one more reason bags go missing?',series:'The first game in the Ramp series.',fbLine:'Don\u2019t forget to leave your feedback wherever you like.',by:'Design and development',ver:'Version',verVal:'8 December 2026',
- fonts:'Fonts: Barlow and Barlow Condensed (SIL Open Font License).',privacy:'Your progress and settings stay in this browser. For the leaderboard the server keeps only the username you pick, your shift scores, your bonus and your items.',
+ fonts:'Fonts: Barlow and Barlow Condensed (SIL Open Font License).',privacy:'Your progress and settings stay in this browser. The server keeps only the username you pick, your shift scores, your bonus, your items and your moves in challenges.',
  lb:'Leaderboard',share:'Share',shSave:'Download image',shAlt:'Share image',shHint:'Tap Share, pick Instagram or WhatsApp and post it to your story or status. The LinkedIn button shares the game’s link.',shHintPc:'Download the image and post it to your story from your phone. The LinkedIn button shares the game’s link.',shRank:'LEADERBOARD',shPts:'{0} career points',shPtsH:'CAREER POINTS',shSum:'{0}/{2} airports · {1}/{3} stars',shTry:'Your turn',shAnon:'A baggage handler',lbInfo:'The sum of your best shift score at each airport.',lbEmpty:'Nobody here yet. Be the first.',lbYou:'{0}: you are #{1} with {2} points.',lbNone:'{0}: finish a shift to get on the board.',lbAnon:'Pick a username to get on the leaderboard.',lbName:'Pick a username',nameP:'Pick the username others will see on the leaderboard.',namePh:'Username',nameGo:'Start',nameSkip:'Play without a name',nameTaken:'That name is taken, try another.',nameBad:'Use 3–16 letters, digits or _ . -',offline:'Could not reach the server. Play without a name, or try again in a moment.',wait:'Loading…',saving:'Sending your score to the leaderboard…',saved:'Saved to the leaderboard. Career score: {0}.',notSaved:'This shift could not be saved to the leaderboard.',
  feedback:'Ideas or bugs? Reach me on Reddit:',thanks:'Thanks for playing.',rights:'© 2026 YAZ Games. All rights reserved.',
  aOpen:'Ladies and gentlemen, baggage for flight {0} to {1} is now loading at gate {2}.',
@@ -67,6 +73,12 @@ const TX={tr:{
  owned:'You have {0}',price:'{0} bonus',pack:'pack of {0}',primPlus:'Bonus +{0}',unranked:'You used an item, so this shift stays off the leaderboard. Your bonus is in.',surprise:'Surprise! You won {0}.',surpriseF:'Surprise!',
  it:{slow:['Extra slow','One more Slow in the shift.'],long:['Longer slow','Slow lasts 8 seconds instead of 5 for the shift.'],fix:['Quick repair','A stuck switch works again at once.'],xray:['X-ray jam','No bag sets off the alarm for 15 seconds.'],
   life:['Extra life','One more life in the shift.'],ins:['Combo insurance','Your next wrong bag keeps the combo.'],smart:['Smart switch','The first switch routes the bags by itself for 15 seconds.'],brk:['Desk break','The desks send no bags for 10 seconds.']},
+ playBtn:'Play',career:'Career',chal:'Challenge',race:'Live Race',coop:'Local Co-op',coopNet:'Online Co-op',soon:'{0} (soon)',
+ chPickP:'Every airport is open. Finish a shift, then share its link.',chJoinP:'{0} challenges you to the {1} shift. Same bags, same faults.',chGhost:'Their score runs live next to yours. No items, no surprises.',
+ chTop:'Results',chNameP:'Pick a username to put your score on the board.',chYou:'Your score is {0}.',chVs:'{0} scored {1}.',chReady:'Your challenge is ready. Share the link and your friends play the same shift.',
+ chLink:'Share the link',chCopied:'Link copied.',chText:'I scored {1} on the {0} shift in Ramp: Airport. Can you beat it?',chGone:'This challenge could not be found.',
+ coH:"Player {0}'s turn",coP:'The {0} shift. Player 1 plays it first, then player 2 plays the same shift.',coSc:'Player 1 has {0} points and player 2 has {1}.',coLast:'Player {0} scored {1} on this shift.',coRule:'The game ends when someone loses all their lives in a shift. No items, no surprises.',
+ coGo:'Start',nameSave:'Save',coEndH:'Game over',coEndP:'Player {0} lost all their lives on the {1} shift.',coAll:'You finished every airport.',coPl:'Player {0}',coWin:'Player {0} wins!',coTie:"It's a tie!",coAgain:'Race again',coHome:'Back to the main menu',turn:'Player',
  badge:'A YAZ GAMES GAME',homeBadge:'A YAZ GAMES GAME',loading:'LOADING'
 }};
 let lang=(()=>{try{const v=localStorage.getItem('lang');if(v==='tr'||v==='en')return v}catch(e){}return''})();
@@ -88,7 +100,12 @@ const RULES={tr:[
  'Yavaşlat, bantları 5 saniye yarı hıza indirir. Her vardiyada 2 hakkın var.',
  'Art arda 10 valizi doğru gönderince sürpriz bir eşya kazanırsın. Eşyalar Market’te de satılıyor.',
  'Puan: doğru valiz 10, özel bant 20. Art arda 5 doğruda çarpan artar, kusursuz vardiya +50.',
- '5 valiz yanlış yere giderse vardiya durur.'
+ '5 valiz yanlış yere giderse vardiya durur.',
+ 'Meydan Okuma\'da bütün havalimanları açık. Bitirdiğin vardiyanın linkini paylaşabilirsin.',
+ 'Linkle gelen arkadaşın aynı vardiyayı oynar ve senin puanını canlı görür.',
+ 'Co-op Yerel\'de iki kişi aynı cihazda aynı vardiyayı sırayla oynar.',
+ 'Co-op\'ta biri bütün haklarını kaybedince oyun biter.',
+ 'Meydan Okuma ve Co-op\'ta eşya ve sürpriz yok, sıralamaya da sayılmaz.'
 ],en:[
  'Bags leave the check-in desks and pass through the X-ray. Tap a yellow switch to flip its arrow.',
  'Each bag goes to the cart with the same code and colour. A cart leaves at the time on its sign, then a new flight takes the exit.',
@@ -104,7 +121,12 @@ const RULES={tr:[
  'Slow halves the belt speed for 5 seconds, twice per shift.',
  'Ten right in a row wins a surprise item. The Shop sells items too.',
  'Scoring: 10 per bag, 20 for a special belt. Five right in a row raises the combo, a flawless shift adds 50.',
- 'Five wrong bags end the shift.'
+ 'Five wrong bags end the shift.',
+ 'In Challenge every airport is open. Share the link of a shift you finish.',
+ 'A friend who opens the link plays the same shift and sees your score live.',
+ 'In Local Co-op two people take turns playing the same shift on one device.',
+ 'In Co-op the game ends when someone loses all their lives.',
+ 'Challenge and Co-op have no items or surprises and stay off the leaderboard.'
 ]};
 const nm=o=>lang==='tr'?o.n:o.en;
 const itN=id=>(TX[lang]||TX.tr).it[id][0],itD=id=>(TX[lang]||TX.tr).it[id][1];
@@ -256,10 +278,11 @@ function plan(L){
 }
 const cur=g=>g.sched.find(f=>S.time>=f.start&&S.time<f.end);
 
-function setup(L,seed=Math.random()*2**32,inv={}){
+// bare: a shift with no items and no surprise packs (Meydan Okuma, Co-op)
+function setup(L,seed=Math.random()*2**32,inv={},bare=false){
   rand=seeded(seed>>>0);
   S.L=L;const pl=plan(L);S.sinks=pl.sinks;S.plan=pl.bags;S.si=0;S.time=0;S.min=-1;S.bags=[];S.wrong=0;S.ok=0;S.combo=0;S.floats=[];S.scan={t:0,bad:0};S.flt=null;S.ft=L.fault;S.slow=0;S.slowN=2;S.slowLen=5;S.fast=false;S.storm=false;S.tick=0;S.log=[];S.stars=0;
-  S.have=Object.fromEntries(ITEMS.map(([k])=>[k,Math.max(0,inv&&inv[k]|0)]));S.used=0;S.xr=0;S.sm=0;S.brk=0;S.ins=0;S.skip=0;
+  S.have=Object.fromEntries(ITEMS.map(([k])=>[k,Math.max(0,inv&&inv[k]|0)]));S.used=0;S.bare=bare;S.xr=0;S.sm=0;S.brk=0;S.ins=0;S.skip=0;
   fx.layout();S.sw=G.nd.map(()=>rnd(2));
 }
 
@@ -327,7 +350,7 @@ function deliver(b,k){
   let p=0;
   if(ok){S.combo++;S.ok++;
     // surprise: every 10 right in a row wins a market pack, drawn with the shift's own rand() so a replay draws the same one
-    if(S.combo%10===0){const[id,,n]=ITEMS[rnd(ITEMS.length)];S.have[id]+=n;fx.surprise(id)}
+    if(S.combo%10===0&&!S.bare){const[id,,n]=ITEMS[rnd(ITEMS.length)];S.have[id]+=n;fx.surprise(id)}
     (f||g).cnt++;p=(w?20:10)*(b.rush?2:1)*(1+Math.floor(S.combo/5));S.score+=p;g.fl=.45;g.fc='#3ddc84'}
   else{if(S.ins)S.ins=0;else S.combo=0;S.wrong++;S.lives--;g.fl=.6;g.fc='#ff4d4d'}
   fx.deliver(b,k,p,f);
@@ -352,15 +375,15 @@ function use(id){
 
 // The server's score comes from here: the shift is played again from its seed and the recorded taps.
 // log: [tick,switch] taps, [tick,-1,portrait,W,H] layouts and [tick,-2,item] item uses; the first entry is the starting layout.
-// inv: the player's items going in. have: what is left after the shift, surprise packs included.
-function replay(li,seed,log,inv){
+// inv: the player's items going in, bare: no items or surprise packs. have: what is left after the shift, surprise packs included.
+function replay(li,seed,log,inv,bare){
   const L=LV[li];let k=0,last=0;
   const lay=e=>{const[,,pt,W,H]=e;if(!(pt===0?W>=640&&W<=1000&&H>=480&&H<=600:pt===1&&W>=330&&W<=480&&H>=500&&H<=740))throw 0;G=geo(L,!!pt,W,H)};
   if(!L||!Array.isArray(log)||!log.length||log.length>MAXLOG)return null;
   for(const e of log){if(!Array.isArray(e)||!Number.isInteger(e[0])||!Number.isInteger(e[1])||e[0]<last||e[0]>MAXT)return null;last=e[0]}
   if(log[0][0]!==0||log[0][1]!==-1)return null;
   try{
-    fx.layout=()=>lay(log[k++]);S.mode='play';S.score=0;S.lives=5;setup(L,seed,inv);
+    fx.layout=()=>lay(log[k++]);S.mode='play';S.score=0;S.lives=5;setup(L,seed,inv,bare);
     while(S.mode==='play'&&S.tick<MAXT){
       for(;k<log.length&&log[k][0]===S.tick;k++){const e=log[k];if(e[1]===-1)lay(e);else if(e[1]===-2){if(!use(e[2]))return null}else if(!G.sw.includes(e[1])||!flip(e[1]))return null}
       step(DT);
@@ -478,15 +501,21 @@ function intro(){
   redraw=intro;ov.hidden=true;document.body.classList.add('home');$('home').classList.remove('go');
   const i=nextLv(),st=LV.reduce((a,l,k)=>a+stars(k),0),hb='hb2';
   $('hStats').innerHTML=st?t('homeStatsH',total(),st,LV.length*3,`${i+1} · ${nm(LV[i])}`):t('sub');
-  // one main button: New game for a first-time player, Continue once any shift is done
-  $('hNav').innerHTML=`<button class="go" data-lv="${st?i:0}" type="button">${t(st?'contBtn':'newGame')}</button>`
+  $('hNav').innerHTML=actBtn('modes','go',t('playBtn'))
     +[['levels','levels'],['shop','market'],['lb','lb'],['help','help'],['settings','settings'],['about','about']].map(([a,k])=>actBtn(a,hb,t(k))).join('');
   if(!ME&&!anon){
     $('hStats').textContent=t(nameMsg||'nameP');
-    $('hNav').innerHTML=`<form id="nf"><input id="nm" class="hin" maxlength="16" autocomplete="nickname" spellcheck="false" aria-label="${t('namePh')}" placeholder="${t('namePh')}" value="${esc(nameVal)}"><button class="go" data-act="claim" type="submit">${t('nameGo')}</button>${actBtn('anon','hb2',t('nameSkip'))}</form>`;
+    $('hNav').innerHTML=nameForm(t('nameGo'),actBtn('anon','hb2',t('nameSkip')));
   }
   $('hBadge').textContent=t('homeBadge');$('hLang').textContent=lang==='tr'?'EN':'TR';$('hLang').setAttribute('aria-label',t('langAria'));
   const f=$('hNav').querySelector('input,button');if(f)f.focus({preventScroll:true});
+}
+const nameForm=(go,more='')=>`<form class="nf"><input class="hin" maxlength="16" autocomplete="nickname" spellcheck="false" aria-label="${t('namePh')}" placeholder="${t('namePh')}" value="${esc(nameVal)}"><button class="go" data-act="claim" type="submit">${go}</button>${more}</form>`;
+// Play opens the modes in place of the menu buttons; Live Race and Online Co-op come with the rooms (Faz 5)
+function modesCard(){
+  intro();redraw=modesCard;const soon=k=>`<button class="hb2" type="button" disabled>${t('soon',t(k))}</button>`;
+  $('hNav').innerHTML=`<button class="go" data-lv="${nextLv()}" type="button">${t('career')}</button>${actBtn('chal','hb2',t('chal'))}${soon('race')}${actBtn('coop','hb2',t('coop'))}${soon('coopNet')}${actBtn('intro','hb2',t('back'))}`;
+  $('hNav').querySelector('button').focus({preventScroll:true});
 }
 // on the home screen Settings takes the place of the menu buttons; in a shift it is a card
 function settingsCard(){
@@ -507,35 +536,104 @@ function fromHome(go){
   h.querySelector('.scene').style.transformOrigin=`${r.left+r.width*.62-sc.left}px ${r.top+r.height*.35-sc.top}px`;
   hush();chime();h.classList.add('go');setTimeout(go,950);
 }
-function levels(){
-  const nx=nextLv(),open=k=>k===0||stars(k-1)>0||stars(k)>0,tot=LV.reduce((a,l,k)=>a+stars(k),0);
-  show(`<h2>${t('pickH')}</h2><div class="lvs">${LV.map((l,k)=>`<button class="lvb${k===nx&&open(k)?' next':''}" data-lv="${k}" type="button"${open(k)?'':` disabled aria-label="${t('lockedAria',nm(l))}"`}><b>${k+1}</b><span>${nm(l)}</span>${open(k)?'<i>'+starHtml(stars(k))+'</i>':`<i class="lk"><svg class="lki" viewBox="0 0 12 14" aria-hidden="true"><path d="M3 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="1" y="6" width="10" height="8" rx="1.5" fill="currentColor"/></svg></i>`}</button>`).join('')}</div>
-  <p class="small">${t('pickInfo',total(),tot,LV.length*3)}</p>
-  <div class="row">${actBtn('home','alt',t('home'))}<button class="alt" data-act="real" type="button" aria-pressed="${P.real}">${t('look',t(P.real?'lookReal':'lookCol'))}</button></div>`,true,levels);
+function levels(ch){
+  const nx=nextLv(),open=k=>ch||k===0||stars(k-1)>0||stars(k)>0,tot=LV.reduce((a,l,k)=>a+stars(k),0);
+  show(`<h2>${t(ch?'chal':'pickH')}</h2><div class="lvs">${LV.map((l,k)=>`<button class="lvb${!ch&&k===nx&&open(k)?' next':''}" data-${ch?'ch':'lv'}="${k}" type="button"${open(k)?'':` disabled aria-label="${t('lockedAria',nm(l))}"`}><b>${k+1}</b><span>${nm(l)}</span>${ch?'':open(k)?'<i>'+starHtml(stars(k))+'</i>':`<i class="lk"><svg class="lki" viewBox="0 0 12 14" aria-hidden="true"><path d="M3 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="1" y="6" width="10" height="8" rx="1.5" fill="currentColor"/></svg></i>`}</button>`).join('')}</div>
+  <p class="small">${ch?t('chPickP'):t('pickInfo',total(),tot,LV.length*3)}</p>
+  <div class="row">${actBtn('home','alt',t('home'))}<button class="alt" data-act="real" type="button" aria-pressed="${P.real}">${t('look',t(P.real?'lookReal':'lookCol'))}</button></div>`,true,ch?chLevels:levels);
   card.classList.add('lvcard');const n=card.querySelector('.lvb.next');if(n){n.focus({preventScroll:true});n.scrollIntoView({block:'center'})}
 }
-function launch(L,seed,inv){
-  S.score=0;S.lives=5;S.mode='play';S.cd=3;document.body.classList.remove('home');S.annLast=99;S.annNext=14+Math.random()*10;setup(L,seed,inv);shown.clear();fx.clock();ov.hidden=true;hud();
+function launch(L,seed,inv,bare){
+  S.score=0;S.lives=5;S.mode='play';S.cd=3;document.body.classList.remove('home');S.annLast=99;S.annNext=14+Math.random()*10;setup(L,seed,inv,bare);shown.clear();fx.clock();ov.hidden=true;hud();
 }
 function begin(i){
-  S.li=i;S.base=total()-best(i);S.run=null;S.loc=!ME;
-  const go=(seed,inv)=>{launch(LV[i],seed,inv);banner(`${nm(LV[i])}: ${LV[i].tip[lang==='tr'?0:1]}`,6)};
+  CH=CO=null;S.li=i;S.base=total()-best(i);S.run=null;S.loc=!ME;
+  const go=(seed,inv)=>{launch(LV[i],seed,inv);banner(tip(i),6)};
   if(!ME)return go(undefined,P.inv);
   // without a server seed the shift is still playable, just not ranked and without items
   post('start',{token:ME.token,level:i}).then(r=>{if(r.status===401)forget();S.run=r.run||null;if(r.inv)SHOP={prim:r.prim,inv:r.inv};go(r.seed,r.inv)},()=>go());
+}
+// Meydan Okuma and Co-op: no items, no surprise packs, nothing for the career, the stars or the prim
+let CH=null,CO=null;
+const tip=i=>`${nm(LV[i])}: ${LV[i].tip[lang==='tr'?0:1]}`;
+function playBare(i,seed,line){S.li=i;S.base=CO?CO.sc[CO.p]:0;S.run=null;S.loc=false;launch(LV[i],seed,{},true);banner(line,6)}
+const fanfare=()=>{beep(523,.12);setTimeout(()=>beep(784,.2),130)};
+const chBoard=top=>top&&top.length?`<p><b>${t('chTop')}</b></p><ol class="lb">${top.map((p,k)=>`<li${ME&&p.name.toLowerCase()===ME.name.toLowerCase()?' class="me"':''}><span>${k+1}. ${esc(p.name)}</span><b>${p.score}</b></li>`).join('')}</ol>`:'';
+const chLevels=()=>levels(true);
+// every try needs a run of its own: the server closes a run once it is finished. A challenge's run also brings the ghost and the board.
+function chFetch(then){
+  post('challenge',CH.code?{code:CH.code}:{level:CH.level}).then(r=>{if(!r.run)return chErr(r.error==='code'?'chGone':'offline');Object.assign(CH,r);then()},()=>chErr('offline'));
+}
+function chErr(k){show(`<h2>${t('chal')}</h2><p>${t(k)}</p><div class="row">${actBtn('home','go',t('home'))}</div>`)}
+function chJoin(code){CO=null;CH={code};show(`<h2>${t('chal')}</h2><p>${t('wait')}</p>`);chFetch(chCard)}
+function chCard(){
+  show(`<h2>${t('chal')}</h2><p>${t('chJoinP',esc(CH.name),nm(LV[CH.level]))}</p><p class="small">${t('chGhost')}</p>${chBoard(CH.top)}
+  <div class="row">${actBtn('chGo','go',t('playBtn'))}${actBtn('home','alt',t('home'))}</div>`,false,chCard);
+}
+// the challenger's shift replayed in silence: [tick, score] after each of their bags, so their score runs next to yours
+function ghost(li,seed,log){
+  const keep={...fx},tl=[];
+  for(const k in fx)fx[k]=nop;
+  fx.deliver=fx.done=()=>tl.push([S.tick,S.score]);
+  replay(li,seed,log,{},true);Object.assign(fx,keep);return tl;
+}
+function chPlay(){
+  CO=null;if(CH.log&&!CH.tl)CH.tl=ghost(CH.level,CH.seed,CH.log);
+  CH.gi=0;CH.res=null;playBare(CH.level,CH.seed,tip(CH.level));
+}
+function chDone(){fanfare();CH.lg=S.log;ME?chSend():chResult()}
+function chSend(){
+  CH.err='';chResult();
+  post('challenge',{run:CH.run,log:CH.lg,token:ME.token}).then(r=>{
+    if(r.top)Object.assign(CH,{code:r.code,top:r.top,res:r});else{if(r.status===401)forget();CH.err='notSaved'}
+  },()=>{CH.err='notSaved'}).then(()=>{if(redraw===chResult)chResult()});
+}
+// play first, name after: a player without a name picks one here, and the score goes out once it is taken
+function chResult(){
+  const url=CH.code&&GAME+'/?c='+CH.code,tl=CH.tl||[];
+  show(`<h2>${t('doneH',nm(LV[CH.level]))}</h2><div class="stars" aria-label="${t('starsAria',S.stars)}">${starHtml(S.stars)}</div>
+  <p>${t('chYou',S.score)}${CH.name?' '+t('chVs',esc(CH.name),tl.length?tl[tl.length-1][1]:0):''}</p>
+  ${!ME?`<p>${t(nameMsg||'chNameP')}</p>${nameForm(t('nameSave'))}`:!CH.res?`<p class="small">${t(CH.err||'saving')}</p>`:CH.name?'':`<p>${t('chReady')}</p><p class="small"><a href="${url}">${url}</a></p>`}
+  ${chBoard(CH.res&&CH.top)}<p class="small" id="net"></p>
+  <div class="row">${CH.res?actBtn('chLink','go',t('chLink')):''}${actBtn('chAgain','alt',t('retry'))}${actBtn('home','alt',t('home'))}</div>`,false,chResult);
+}
+function chShare(){
+  const url=GAME+'/?c='+CH.code,text=t('chText',nm(LV[CH.level]),S.score);
+  if(navigator.share)navigator.share({text,url}).catch(()=>{});
+  else navigator.clipboard.writeText(url).then(()=>note(t('chCopied')),()=>{});
+}
+function chOver(){show(`<h2>${t('overH')}</h2><p>${t('overP',nm(S.L),S.ok)}</p><div class="row">${actBtn('chAgain','go',t('retry'))}${actBtn('home','alt',t('home'))}</div>`,false,chOver)}
+// Co-op Yerel: player 1 plays a shift, player 2 plays the same one, then both move on to the next airport
+function coStart(){CH=null;CO={li:0,p:0,sc:[0,0],last:null,lost:-1};coCard()}
+function coCard(){
+  show(`<h2>${t('coH',CO.p+1)}</h2>${CO.last?`<p>${t('coLast',CO.last[0]+1,CO.last[1])}</p>`:''}<p>${t('coP',nm(LV[CO.li]))}</p><p class="small">${t('coSc',...CO.sc)} ${t('coRule')}</p>
+  <div class="row">${actBtn('coGo','go',t('coGo'))}${actBtn('home','alt',t('coHome'))}</div>`,false,coCard);
+}
+function coPlay(){if(!CO.p)CO.seed=Math.random()*2**32>>>0;playBare(CO.li,CO.seed,`${t('coPl',CO.p+1)} · ${tip(CO.li)}`)}
+function coDone(){
+  fanfare();CO.sc[CO.p]+=S.score;CO.last=[CO.p,S.score];
+  CO.p=1-CO.p;if(!CO.p)CO.li++;
+  CO.li<LV.length?coCard():coEnd();
+}
+function coEnd(){
+  const[a,b]=CO.sc;
+  show(`<h2>${t('coEndH')}</h2><p>${CO.lost<0?t('coAll'):t('coEndP',CO.lost+1,nm(LV[CO.li]))}</p>
+  <ol class="lb"><li><span>${t('coPl',1)}</span><b>${a}</b></li><li><span>${t('coPl',2)}</span><b>${b}</b></li></ol><p><b>${a===b?t('coTie'):t('coWin',a>b?1:2)}</b></p>
+  <div class="row">${actBtn('coop','go',t('coAgain'))}${actBtn('home','alt',t('coHome'))}</div>`,false,coEnd);
 }
 const post=(path,body)=>fetch('/api/'+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(5000)}).then(r=>r.json());
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 function forget(){ME=null;try{localStorage.removeItem(MEKEY)}catch(e){}}
 let anon=false,nameMsg='',nameVal='';
-function claim(){
-  const v=$('nm').value.trim();nameVal=v;
-  if(!/^[\p{L}\p{N}_.-]{3,16}$/u.test(v)){nameMsg='nameBad';return intro()}
+// the name box is read from the form that was sent: the home screen and a challenge's result card can both show one
+function claim(box){
+  const v=box.value.trim();nameVal=v;
+  if(!/^[\p{L}\p{N}_.-]{3,16}$/u.test(v)){nameMsg='nameBad';return redraw()}
   post('claim',{name:v}).then(r=>{
-    if(!r.token){nameMsg=r.error==='taken'?'nameTaken':'nameBad';return intro()}
+    if(!r.token){nameMsg=r.error==='taken'?'nameTaken':'nameBad';return redraw()}
     ME={name:r.name,token:r.token};try{localStorage.setItem(MEKEY,JSON.stringify(ME))}catch(e){}
-    nameMsg='';hop(intro);
-  },()=>{nameMsg='offline';intro()});
+    nameMsg='';redraw===chResult?chSend():hop(intro); // the form is on a challenge's result card or on the home screen
+  },()=>{nameMsg='offline';redraw()});
 }
 function lbCard(){
   show(`<h2>${t('lb')}</h2><p>${t('lbInfo')}</p><ol class="lb" id="lbl"><li>${t('wait')}</li></ol><p class="small" id="lbMe">${ME?'':t('lbAnon')}</p>
@@ -552,7 +650,7 @@ const OPTS=()=>`${actBtn('lang','alt',t('langItem'))}<button class="alt" data-ac
 function menuCard(){
   const paused=S.mode==='pause';
   show(`<div class="mc"><h2>${t(paused?'pauseH':'menu')}</h2>${paused?`<p>${t('pauseP')}</p>`:''}
-  <div class="mstack">${paused?actBtn('resume','go',t('resume'))+`<button class="alt" data-lv="${S.li}" type="button">${t('restart')}</button>`:''}${actBtn('levels',paused?'alt':'go',t(paused?'quit':'levels'))}${actBtn('home','alt',t('home'))}${actBtn('help','alt',t('help'))}${actBtn('settings','alt',t('settings'))}${actBtn('about','alt',t('about'))}</div>
+  <div class="mstack">${paused?actBtn('resume','go',t('resume'))+(CO?'':CH?actBtn('chAgain','alt',t('restart')):`<button class="alt" data-lv="${S.li}" type="button">${t('restart')}</button>`):''}${actBtn(paused&&(CH||CO)?'home':'levels',paused?'alt':'go',t(paused?'quit':'levels'))}${actBtn('home','alt',t('home'))}${actBtn('help','alt',t('help'))}${actBtn('settings','alt',t('settings'))}${actBtn('about','alt',t('about'))}</div>
   <p class="mbadge"><span class="yaz">${t('homeBadge')}</span></p></div>`,false,menuCard);
 }
 function helpCard(){show(`<h2>${t('help')}</h2><ul>${RULES[lang].map(r=>`<li>${r}</li>`).join('')}</ul><div class="row">${actBtn(S.mode==='demo'?'intro':'menu','go',t('back'))}</div>`,true,helpCard)}
@@ -593,7 +691,15 @@ const onAct=e=>{
   beep(440,.05);
   const a=b.dataset.act;
   if(b.dataset.buy)buy(b.dataset.buy);
-  else if(b.dataset.lv){const i=+b.dataset.lv;document.body.classList.contains('home')?fromHome(()=>begin(i)):hop(()=>begin(i))}
+  else if(b.dataset.lv){const i=+b.dataset.lv;enter(()=>begin(i))}
+  else if(b.dataset.ch){CO=null;CH={level:+b.dataset.ch};hop(()=>chFetch(chPlay))}
+  else if(a==='modes')modesCard();
+  else if(a==='chal')hop(chLevels);
+  else if(a==='chGo')enter(chPlay);
+  else if(a==='chAgain')hop(()=>chFetch(chPlay));
+  else if(a==='chLink')chShare();
+  else if(a==='coop')hop(coStart);
+  else if(a==='coGo')enter(coPlay);
   else if(a==='levels')hop(levels);
   else if(a==='real'){P.real=!P.real;save();if(redraw)redraw()}
   else if(a==='snd')toggleMute();
@@ -605,7 +711,7 @@ const onAct=e=>{
   else if(a==='shGo')shareGo();
   else if(a==='shSave')shareSave();
   else if(a==='shIn')open('https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(GAME),'_blank','noopener');
-  else if(a==='claim')claim();
+  else if(a==='claim')claim(b.form.querySelector('input'));
   else if(a==='anon'){anon=true;hop(intro)}
   else if(a==='name'){anon=false;nameMsg='';hop(intro)}
   else if(a==='settings')hop(settingsCard);
@@ -616,7 +722,8 @@ const onAct=e=>{
   else if(a==='menu')hop(menuCard);
   else if(a==='resume')pause();
 };
-card.addEventListener('click',onAct);$('home').addEventListener('click',onAct);
+const enter=go=>document.body.classList.contains('home')?fromHome(go):hop(go);
+card.addEventListener('click',onAct);card.addEventListener('submit',e=>e.preventDefault());$('home').addEventListener('click',onAct);
 $('home').addEventListener('submit',e=>e.preventDefault()); // Enter in the name field clicks Start
 $('bPause').addEventListener('click',()=>{if(S.mode==='play'||S.mode==='pause')pause();else if(redraw===menuCard||redraw===helpCard)intro();else menuCard()});
 $('bSlow').addEventListener('click',slowDown);
@@ -627,7 +734,7 @@ function useItem(id){
 }
 $('hIt').addEventListener('click',e=>{const b=e.target.closest('button');if(b)useItem(b.dataset.it)});
 // back to the start card; a running shift is dropped, like leaving it
-function goHome(){hush();shown.clear();S.mode='demo';S.lives=5;S.combo=0;setup(DEMO);hud();intro()}
+function goHome(){CH=CO=null;hush();shown.clear();S.mode='demo';S.lives=5;S.combo=0;setup(DEMO);hud();intro()}
 function toggleLang(){lang=lang==='tr'?'en':'tr';try{localStorage.setItem('lang',lang)}catch(e){}applyLang();if(onScreen())redraw()}
 $('bLang').addEventListener('click',toggleLang);
 
@@ -645,6 +752,8 @@ function hud(){
   $('hSc').textContent=demo?total():S.base+S.score;
   $('hCb').textContent='×'+(1+Math.floor(S.combo/5));
   $('hBg').textContent=demo?'0':`${S.si}/${S.plan.length}`;
+  const rv=!demo&&(CO||CH&&CH.tl);$('hRvW').hidden=!rv;
+  if(rv){$('hRvL').textContent=CO?t('turn'):CH.name;$('hRv').textContent=CO?CO.p+1:CH.gi?CH.tl[CH.gi-1][1]:0}
   $('hLf').innerHTML=Array.from({length:Math.max(5,S.lives)},(_,k)=>k).map(k=>`<i class="${k<S.lives?'':'off'}"></i>`).join('');
   $('hQ').innerHTML=demo?'':(S.plan.slice(S.si,S.si+3).map(q=>`<span class="chip" data-c="${q.gift?'#c62828':q.pet?PETCOL:q.big?BIGCOL:q.nr?'#7b808a':q.f.col}">${q.gift?'🎁':q.pet?'🐾':q.big?t('bulky'):q.nr?'???':q.f.c}</span>`).join('')||`<span class="qlab">${t('done')}</span>`);
   // set through the style object, which works even where a strict content policy ignores inline style attributes
@@ -683,7 +792,8 @@ addEventListener('keydown',e=>{
 
 // what the simulation's events look and sound like on this page
 Object.assign(fx,{
-  layout:()=>fit(true),clock:()=>{$('hCl').textContent=clock(S.time)},hud,over:()=>{settle();gameOverCard()},done:levelDone,
+  layout:()=>fit(true),clock:()=>{$('hCl').textContent=clock(S.time)},hud,done:()=>{hud();CH?chDone():CO?coDone():levelDone()}, // hud: the +50 of a flawless shift
+  over:()=>{if(CH)chOver();else if(CO){CO.lost=CO.p;coEnd()}else{settle();gameOverCard()}},
   surprise:id=>{banner(t('surprise',itN(id)),5);S.floats.push({x:G.W/2,y:G.H*.45,s:t('surpriseF'),c:'#ffd200',t:0});[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.16,'triangle'),i*90));hud()},fixed:()=>beep(700,.1),
   alarm:()=>{beep(980,.09,'square');setTimeout(()=>beep(980,.09,'square'),130)},
   gate:(c,k)=>{if(c&&c.start>0){banner(t('bGate',k+1,c.no,nm(c)));if(S.annLast>15)announce('aOpen',c.no,nm(c),k+1);else beep(880,.12)}else if(!c)beep(330,.15)},
@@ -864,6 +974,7 @@ function loop(t){
       phase+=dt*S.L.v*.6*(S.fast?1.4:1);
       // whole fixed steps only, so the server can replay the shift tick for tick
       for(acc+=dt;acc>=DT&&run();acc-=DT)step(DT);
+      if(CH&&CH.tl&&S.mode!=='demo'){const g=CH.gi;while(CH.gi<CH.tl.length&&CH.tl[CH.gi][0]<=S.tick)CH.gi++;if(CH.gi!==g)hud()}
       if(S.mode==='play'){S.annLast+=dt;if((S.annNext-=dt)<=0){S.annNext=35+Math.random()*25;ambient()}}
     }
     if(banT>0){banT-=dt;if(banT<=0)ban.classList.add('old')}
@@ -874,6 +985,8 @@ function loop(t){
 const ro=new ResizeObserver(()=>fit(false));ro.observe(board);ro.observe(document.querySelector('.hud'));
 addEventListener('resize',()=>fit(false));
 window.claude?.hot?.snapshot?.(()=>P);
-const start=d=>{load(d);lang=lang||P.lang||((navigator.language||'').toLowerCase().startsWith('tr')?'tr':'en');setup(DEMO);applyLang();intro();requestAnimationFrame(loop);setTimeout(()=>{const sp=$('splash');sp.classList.add('out');setTimeout(()=>sp.remove(),450)},calm?200:1350)};
+const start=d=>{load(d);lang=lang||P.lang||((navigator.language||'').toLowerCase().startsWith('tr')?'tr':'en');setup(DEMO);applyLang();intro();requestAnimationFrame(loop);
+  // a challenge link (?c=code) goes straight to the challenge: play first, name after
+  const code=new URLSearchParams(location.search).get('c');if(code){history.replaceState(null,'',location.pathname);chJoin(code)}setTimeout(()=>{const sp=$('splash');sp.classList.add('out');setTimeout(()=>sp.remove(),450)},calm?200:1350)};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }

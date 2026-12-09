@@ -20,9 +20,10 @@ Read these first:
   - Chute kinds are `F` (flight), `X` (security), `O` (oversize), `N` (Santa's sleigh, for gift boxes; added in the Winter Patch), and `A` (live animals, for pet carriers; added in Faz 3).
   - Optional level columns after the tips: `fast` (belt speed-up cycle) and `storm` (blizzard cycle), in seconds.
   - Market items are `ITEMS` (id, price, pack size) and `use()`. A use is logged as `[tick,-2,id]`.
+  - `bare` (in `setup()` and `replay()`): no items and no surprise packs. Meydan Okuma and Co-op play bare shifts.
 - `parts/a.js` (texts, saves), `geo.js` (screen fit), `b.js` (screens, menus, network), `c.js` (drawing, main loop), `head.html` (CSS and markup).
 - `python3 build.py` builds `index.html` and `game.js` from `parts/`, then runs `node --check` on the result. Commit the built files too; Vercel does not build anything.
-- `api/*.js`: Vercel functions (`claim`, `start`, `finish`, `top`, `shop`). `api/_db.js` holds the connection and creates the tables on the first request (`create table if not exists`). Schema changes must only add things, never drop or rename, because preview and production share one database.
+- `api/*.js`: Vercel functions (`claim`, `start`, `finish`, `top`, `shop`, `challenge`). `challenge` never touches the career tables. `api/_db.js` holds the connection and creates the tables on the first request (`create table if not exists`). Schema changes must only add things, never drop or rename, because preview and production share one database.
 - `tools/`: tests and a local server (`node tools/dev.js`).
 
 ## Fair-score invariant (do not break it)
@@ -38,6 +39,7 @@ Read these first:
 - `python3 tools/test_replay.py`: plays 5 shifts in a real browser and checks the server's replay matches. It also refreshes `tools/fixture_run.json`. Needs Playwright.
 - `node tools/test_levels.js`: the autopilot. Every airport must finish without a wrong bag in both layouts on 20 seeds, faults included. Runs in Node in about 12 s.
 - `node tools/test_api.js`: the API against a local Postgres. Set `POSTGRES_URL` or use the default `postgres://postgres:pw@localhost/ramp`.
+- `python3 tools/test_modes.py`: Meydan Okuma (make, share, join, ghost, name after) and Co-op Yerel in a real browser against `tools/dev.js` and the same Postgres.
 - When you change the UI: take screenshots on desktop, at 390×844 and 360×640, and with a landscape phone. Check that nothing overflows the screen.
 
 ## Don't

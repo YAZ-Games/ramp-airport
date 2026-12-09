@@ -95,15 +95,21 @@ function intro(){
   redraw=intro;ov.hidden=true;document.body.classList.add('home');$('home').classList.remove('go');
   const i=nextLv(),st=LV.reduce((a,l,k)=>a+stars(k),0),hb='hb2';
   $('hStats').innerHTML=st?t('homeStatsH',total(),st,LV.length*3,`${i+1} · ${nm(LV[i])}`):t('sub');
-  // one main button: New game for a first-time player, Continue once any shift is done
-  $('hNav').innerHTML=`<button class="go" data-lv="${st?i:0}" type="button">${t(st?'contBtn':'newGame')}</button>`
+  $('hNav').innerHTML=actBtn('modes','go',t('playBtn'))
     +[['levels','levels'],['shop','market'],['lb','lb'],['help','help'],['settings','settings'],['about','about']].map(([a,k])=>actBtn(a,hb,t(k))).join('');
   if(!ME&&!anon){
     $('hStats').textContent=t(nameMsg||'nameP');
-    $('hNav').innerHTML=`<form id="nf"><input id="nm" class="hin" maxlength="16" autocomplete="nickname" spellcheck="false" aria-label="${t('namePh')}" placeholder="${t('namePh')}" value="${esc(nameVal)}"><button class="go" data-act="claim" type="submit">${t('nameGo')}</button>${actBtn('anon','hb2',t('nameSkip'))}</form>`;
+    $('hNav').innerHTML=nameForm(t('nameGo'),actBtn('anon','hb2',t('nameSkip')));
   }
   $('hBadge').textContent=t('homeBadge');$('hLang').textContent=lang==='tr'?'EN':'TR';$('hLang').setAttribute('aria-label',t('langAria'));
   const f=$('hNav').querySelector('input,button');if(f)f.focus({preventScroll:true});
+}
+const nameForm=(go,more='')=>`<form class="nf"><input class="hin" maxlength="16" autocomplete="nickname" spellcheck="false" aria-label="${t('namePh')}" placeholder="${t('namePh')}" value="${esc(nameVal)}"><button class="go" data-act="claim" type="submit">${go}</button>${more}</form>`;
+// Play opens the modes in place of the menu buttons; Live Race and Online Co-op come with the rooms (Faz 5)
+function modesCard(){
+  intro();redraw=modesCard;const soon=k=>`<button class="hb2" type="button" disabled>${t('soon',t(k))}</button>`;
+  $('hNav').innerHTML=`<button class="go" data-lv="${nextLv()}" type="button">${t('career')}</button>${actBtn('chal','hb2',t('chal'))}${soon('race')}${actBtn('coop','hb2',t('coop'))}${soon('coopNet')}${actBtn('intro','hb2',t('back'))}`;
+  $('hNav').querySelector('button').focus({preventScroll:true});
 }
 // on the home screen Settings takes the place of the menu buttons; in a shift it is a card
 function settingsCard(){
@@ -124,35 +130,104 @@ function fromHome(go){
   h.querySelector('.scene').style.transformOrigin=`${r.left+r.width*.62-sc.left}px ${r.top+r.height*.35-sc.top}px`;
   hush();chime();h.classList.add('go');setTimeout(go,950);
 }
-function levels(){
-  const nx=nextLv(),open=k=>k===0||stars(k-1)>0||stars(k)>0,tot=LV.reduce((a,l,k)=>a+stars(k),0);
-  show(`<h2>${t('pickH')}</h2><div class="lvs">${LV.map((l,k)=>`<button class="lvb${k===nx&&open(k)?' next':''}" data-lv="${k}" type="button"${open(k)?'':` disabled aria-label="${t('lockedAria',nm(l))}"`}><b>${k+1}</b><span>${nm(l)}</span>${open(k)?'<i>'+starHtml(stars(k))+'</i>':`<i class="lk"><svg class="lki" viewBox="0 0 12 14" aria-hidden="true"><path d="M3 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="1" y="6" width="10" height="8" rx="1.5" fill="currentColor"/></svg></i>`}</button>`).join('')}</div>
-  <p class="small">${t('pickInfo',total(),tot,LV.length*3)}</p>
-  <div class="row">${actBtn('home','alt',t('home'))}<button class="alt" data-act="real" type="button" aria-pressed="${P.real}">${t('look',t(P.real?'lookReal':'lookCol'))}</button></div>`,true,levels);
+function levels(ch){
+  const nx=nextLv(),open=k=>ch||k===0||stars(k-1)>0||stars(k)>0,tot=LV.reduce((a,l,k)=>a+stars(k),0);
+  show(`<h2>${t(ch?'chal':'pickH')}</h2><div class="lvs">${LV.map((l,k)=>`<button class="lvb${!ch&&k===nx&&open(k)?' next':''}" data-${ch?'ch':'lv'}="${k}" type="button"${open(k)?'':` disabled aria-label="${t('lockedAria',nm(l))}"`}><b>${k+1}</b><span>${nm(l)}</span>${ch?'':open(k)?'<i>'+starHtml(stars(k))+'</i>':`<i class="lk"><svg class="lki" viewBox="0 0 12 14" aria-hidden="true"><path d="M3 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="1" y="6" width="10" height="8" rx="1.5" fill="currentColor"/></svg></i>`}</button>`).join('')}</div>
+  <p class="small">${ch?t('chPickP'):t('pickInfo',total(),tot,LV.length*3)}</p>
+  <div class="row">${actBtn('home','alt',t('home'))}<button class="alt" data-act="real" type="button" aria-pressed="${P.real}">${t('look',t(P.real?'lookReal':'lookCol'))}</button></div>`,true,ch?chLevels:levels);
   card.classList.add('lvcard');const n=card.querySelector('.lvb.next');if(n){n.focus({preventScroll:true});n.scrollIntoView({block:'center'})}
 }
-function launch(L,seed,inv){
-  S.score=0;S.lives=5;S.mode='play';S.cd=3;document.body.classList.remove('home');S.annLast=99;S.annNext=14+Math.random()*10;setup(L,seed,inv);shown.clear();fx.clock();ov.hidden=true;hud();
+function launch(L,seed,inv,bare){
+  S.score=0;S.lives=5;S.mode='play';S.cd=3;document.body.classList.remove('home');S.annLast=99;S.annNext=14+Math.random()*10;setup(L,seed,inv,bare);shown.clear();fx.clock();ov.hidden=true;hud();
 }
 function begin(i){
-  S.li=i;S.base=total()-best(i);S.run=null;S.loc=!ME;
-  const go=(seed,inv)=>{launch(LV[i],seed,inv);banner(`${nm(LV[i])}: ${LV[i].tip[lang==='tr'?0:1]}`,6)};
+  CH=CO=null;S.li=i;S.base=total()-best(i);S.run=null;S.loc=!ME;
+  const go=(seed,inv)=>{launch(LV[i],seed,inv);banner(tip(i),6)};
   if(!ME)return go(undefined,P.inv);
   // without a server seed the shift is still playable, just not ranked and without items
   post('start',{token:ME.token,level:i}).then(r=>{if(r.status===401)forget();S.run=r.run||null;if(r.inv)SHOP={prim:r.prim,inv:r.inv};go(r.seed,r.inv)},()=>go());
+}
+// Meydan Okuma and Co-op: no items, no surprise packs, nothing for the career, the stars or the prim
+let CH=null,CO=null;
+const tip=i=>`${nm(LV[i])}: ${LV[i].tip[lang==='tr'?0:1]}`;
+function playBare(i,seed,line){S.li=i;S.base=CO?CO.sc[CO.p]:0;S.run=null;S.loc=false;launch(LV[i],seed,{},true);banner(line,6)}
+const fanfare=()=>{beep(523,.12);setTimeout(()=>beep(784,.2),130)};
+const chBoard=top=>top&&top.length?`<p><b>${t('chTop')}</b></p><ol class="lb">${top.map((p,k)=>`<li${ME&&p.name.toLowerCase()===ME.name.toLowerCase()?' class="me"':''}><span>${k+1}. ${esc(p.name)}</span><b>${p.score}</b></li>`).join('')}</ol>`:'';
+const chLevels=()=>levels(true);
+// every try needs a run of its own: the server closes a run once it is finished. A challenge's run also brings the ghost and the board.
+function chFetch(then){
+  post('challenge',CH.code?{code:CH.code}:{level:CH.level}).then(r=>{if(!r.run)return chErr(r.error==='code'?'chGone':'offline');Object.assign(CH,r);then()},()=>chErr('offline'));
+}
+function chErr(k){show(`<h2>${t('chal')}</h2><p>${t(k)}</p><div class="row">${actBtn('home','go',t('home'))}</div>`)}
+function chJoin(code){CO=null;CH={code};show(`<h2>${t('chal')}</h2><p>${t('wait')}</p>`);chFetch(chCard)}
+function chCard(){
+  show(`<h2>${t('chal')}</h2><p>${t('chJoinP',esc(CH.name),nm(LV[CH.level]))}</p><p class="small">${t('chGhost')}</p>${chBoard(CH.top)}
+  <div class="row">${actBtn('chGo','go',t('playBtn'))}${actBtn('home','alt',t('home'))}</div>`,false,chCard);
+}
+// the challenger's shift replayed in silence: [tick, score] after each of their bags, so their score runs next to yours
+function ghost(li,seed,log){
+  const keep={...fx},tl=[];
+  for(const k in fx)fx[k]=nop;
+  fx.deliver=fx.done=()=>tl.push([S.tick,S.score]);
+  replay(li,seed,log,{},true);Object.assign(fx,keep);return tl;
+}
+function chPlay(){
+  CO=null;if(CH.log&&!CH.tl)CH.tl=ghost(CH.level,CH.seed,CH.log);
+  CH.gi=0;CH.res=null;playBare(CH.level,CH.seed,tip(CH.level));
+}
+function chDone(){fanfare();CH.lg=S.log;ME?chSend():chResult()}
+function chSend(){
+  CH.err='';chResult();
+  post('challenge',{run:CH.run,log:CH.lg,token:ME.token}).then(r=>{
+    if(r.top)Object.assign(CH,{code:r.code,top:r.top,res:r});else{if(r.status===401)forget();CH.err='notSaved'}
+  },()=>{CH.err='notSaved'}).then(()=>{if(redraw===chResult)chResult()});
+}
+// play first, name after: a player without a name picks one here, and the score goes out once it is taken
+function chResult(){
+  const url=CH.code&&GAME+'/?c='+CH.code,tl=CH.tl||[];
+  show(`<h2>${t('doneH',nm(LV[CH.level]))}</h2><div class="stars" aria-label="${t('starsAria',S.stars)}">${starHtml(S.stars)}</div>
+  <p>${t('chYou',S.score)}${CH.name?' '+t('chVs',esc(CH.name),tl.length?tl[tl.length-1][1]:0):''}</p>
+  ${!ME?`<p>${t(nameMsg||'chNameP')}</p>${nameForm(t('nameSave'))}`:!CH.res?`<p class="small">${t(CH.err||'saving')}</p>`:CH.name?'':`<p>${t('chReady')}</p><p class="small"><a href="${url}">${url}</a></p>`}
+  ${chBoard(CH.res&&CH.top)}<p class="small" id="net"></p>
+  <div class="row">${CH.res?actBtn('chLink','go',t('chLink')):''}${actBtn('chAgain','alt',t('retry'))}${actBtn('home','alt',t('home'))}</div>`,false,chResult);
+}
+function chShare(){
+  const url=GAME+'/?c='+CH.code,text=t('chText',nm(LV[CH.level]),S.score);
+  if(navigator.share)navigator.share({text,url}).catch(()=>{});
+  else navigator.clipboard.writeText(url).then(()=>note(t('chCopied')),()=>{});
+}
+function chOver(){show(`<h2>${t('overH')}</h2><p>${t('overP',nm(S.L),S.ok)}</p><div class="row">${actBtn('chAgain','go',t('retry'))}${actBtn('home','alt',t('home'))}</div>`,false,chOver)}
+// Co-op Yerel: player 1 plays a shift, player 2 plays the same one, then both move on to the next airport
+function coStart(){CH=null;CO={li:0,p:0,sc:[0,0],last:null,lost:-1};coCard()}
+function coCard(){
+  show(`<h2>${t('coH',CO.p+1)}</h2>${CO.last?`<p>${t('coLast',CO.last[0]+1,CO.last[1])}</p>`:''}<p>${t('coP',nm(LV[CO.li]))}</p><p class="small">${t('coSc',...CO.sc)} ${t('coRule')}</p>
+  <div class="row">${actBtn('coGo','go',t('coGo'))}${actBtn('home','alt',t('coHome'))}</div>`,false,coCard);
+}
+function coPlay(){if(!CO.p)CO.seed=Math.random()*2**32>>>0;playBare(CO.li,CO.seed,`${t('coPl',CO.p+1)} · ${tip(CO.li)}`)}
+function coDone(){
+  fanfare();CO.sc[CO.p]+=S.score;CO.last=[CO.p,S.score];
+  CO.p=1-CO.p;if(!CO.p)CO.li++;
+  CO.li<LV.length?coCard():coEnd();
+}
+function coEnd(){
+  const[a,b]=CO.sc;
+  show(`<h2>${t('coEndH')}</h2><p>${CO.lost<0?t('coAll'):t('coEndP',CO.lost+1,nm(LV[CO.li]))}</p>
+  <ol class="lb"><li><span>${t('coPl',1)}</span><b>${a}</b></li><li><span>${t('coPl',2)}</span><b>${b}</b></li></ol><p><b>${a===b?t('coTie'):t('coWin',a>b?1:2)}</b></p>
+  <div class="row">${actBtn('coop','go',t('coAgain'))}${actBtn('home','alt',t('coHome'))}</div>`,false,coEnd);
 }
 const post=(path,body)=>fetch('/api/'+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(5000)}).then(r=>r.json());
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 function forget(){ME=null;try{localStorage.removeItem(MEKEY)}catch(e){}}
 let anon=false,nameMsg='',nameVal='';
-function claim(){
-  const v=$('nm').value.trim();nameVal=v;
-  if(!/^[\p{L}\p{N}_.-]{3,16}$/u.test(v)){nameMsg='nameBad';return intro()}
+// the name box is read from the form that was sent: the home screen and a challenge's result card can both show one
+function claim(box){
+  const v=box.value.trim();nameVal=v;
+  if(!/^[\p{L}\p{N}_.-]{3,16}$/u.test(v)){nameMsg='nameBad';return redraw()}
   post('claim',{name:v}).then(r=>{
-    if(!r.token){nameMsg=r.error==='taken'?'nameTaken':'nameBad';return intro()}
+    if(!r.token){nameMsg=r.error==='taken'?'nameTaken':'nameBad';return redraw()}
     ME={name:r.name,token:r.token};try{localStorage.setItem(MEKEY,JSON.stringify(ME))}catch(e){}
-    nameMsg='';hop(intro);
-  },()=>{nameMsg='offline';intro()});
+    nameMsg='';redraw===chResult?chSend():hop(intro); // the form is on a challenge's result card or on the home screen
+  },()=>{nameMsg='offline';redraw()});
 }
 function lbCard(){
   show(`<h2>${t('lb')}</h2><p>${t('lbInfo')}</p><ol class="lb" id="lbl"><li>${t('wait')}</li></ol><p class="small" id="lbMe">${ME?'':t('lbAnon')}</p>
@@ -169,7 +244,7 @@ const OPTS=()=>`${actBtn('lang','alt',t('langItem'))}<button class="alt" data-ac
 function menuCard(){
   const paused=S.mode==='pause';
   show(`<div class="mc"><h2>${t(paused?'pauseH':'menu')}</h2>${paused?`<p>${t('pauseP')}</p>`:''}
-  <div class="mstack">${paused?actBtn('resume','go',t('resume'))+`<button class="alt" data-lv="${S.li}" type="button">${t('restart')}</button>`:''}${actBtn('levels',paused?'alt':'go',t(paused?'quit':'levels'))}${actBtn('home','alt',t('home'))}${actBtn('help','alt',t('help'))}${actBtn('settings','alt',t('settings'))}${actBtn('about','alt',t('about'))}</div>
+  <div class="mstack">${paused?actBtn('resume','go',t('resume'))+(CO?'':CH?actBtn('chAgain','alt',t('restart')):`<button class="alt" data-lv="${S.li}" type="button">${t('restart')}</button>`):''}${actBtn(paused&&(CH||CO)?'home':'levels',paused?'alt':'go',t(paused?'quit':'levels'))}${actBtn('home','alt',t('home'))}${actBtn('help','alt',t('help'))}${actBtn('settings','alt',t('settings'))}${actBtn('about','alt',t('about'))}</div>
   <p class="mbadge"><span class="yaz">${t('homeBadge')}</span></p></div>`,false,menuCard);
 }
 function helpCard(){show(`<h2>${t('help')}</h2><ul>${RULES[lang].map(r=>`<li>${r}</li>`).join('')}</ul><div class="row">${actBtn(S.mode==='demo'?'intro':'menu','go',t('back'))}</div>`,true,helpCard)}
@@ -210,7 +285,15 @@ const onAct=e=>{
   beep(440,.05);
   const a=b.dataset.act;
   if(b.dataset.buy)buy(b.dataset.buy);
-  else if(b.dataset.lv){const i=+b.dataset.lv;document.body.classList.contains('home')?fromHome(()=>begin(i)):hop(()=>begin(i))}
+  else if(b.dataset.lv){const i=+b.dataset.lv;enter(()=>begin(i))}
+  else if(b.dataset.ch){CO=null;CH={level:+b.dataset.ch};hop(()=>chFetch(chPlay))}
+  else if(a==='modes')modesCard();
+  else if(a==='chal')hop(chLevels);
+  else if(a==='chGo')enter(chPlay);
+  else if(a==='chAgain')hop(()=>chFetch(chPlay));
+  else if(a==='chLink')chShare();
+  else if(a==='coop')hop(coStart);
+  else if(a==='coGo')enter(coPlay);
   else if(a==='levels')hop(levels);
   else if(a==='real'){P.real=!P.real;save();if(redraw)redraw()}
   else if(a==='snd')toggleMute();
@@ -222,7 +305,7 @@ const onAct=e=>{
   else if(a==='shGo')shareGo();
   else if(a==='shSave')shareSave();
   else if(a==='shIn')open('https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(GAME),'_blank','noopener');
-  else if(a==='claim')claim();
+  else if(a==='claim')claim(b.form.querySelector('input'));
   else if(a==='anon'){anon=true;hop(intro)}
   else if(a==='name'){anon=false;nameMsg='';hop(intro)}
   else if(a==='settings')hop(settingsCard);
@@ -233,7 +316,8 @@ const onAct=e=>{
   else if(a==='menu')hop(menuCard);
   else if(a==='resume')pause();
 };
-card.addEventListener('click',onAct);$('home').addEventListener('click',onAct);
+const enter=go=>document.body.classList.contains('home')?fromHome(go):hop(go);
+card.addEventListener('click',onAct);card.addEventListener('submit',e=>e.preventDefault());$('home').addEventListener('click',onAct);
 $('home').addEventListener('submit',e=>e.preventDefault()); // Enter in the name field clicks Start
 $('bPause').addEventListener('click',()=>{if(S.mode==='play'||S.mode==='pause')pause();else if(redraw===menuCard||redraw===helpCard)intro();else menuCard()});
 $('bSlow').addEventListener('click',slowDown);
@@ -244,7 +328,7 @@ function useItem(id){
 }
 $('hIt').addEventListener('click',e=>{const b=e.target.closest('button');if(b)useItem(b.dataset.it)});
 // back to the start card; a running shift is dropped, like leaving it
-function goHome(){hush();shown.clear();S.mode='demo';S.lives=5;S.combo=0;setup(DEMO);hud();intro()}
+function goHome(){CH=CO=null;hush();shown.clear();S.mode='demo';S.lives=5;S.combo=0;setup(DEMO);hud();intro()}
 function toggleLang(){lang=lang==='tr'?'en':'tr';try{localStorage.setItem('lang',lang)}catch(e){}applyLang();if(onScreen())redraw()}
 $('bLang').addEventListener('click',toggleLang);
 
@@ -262,6 +346,8 @@ function hud(){
   $('hSc').textContent=demo?total():S.base+S.score;
   $('hCb').textContent='×'+(1+Math.floor(S.combo/5));
   $('hBg').textContent=demo?'0':`${S.si}/${S.plan.length}`;
+  const rv=!demo&&(CO||CH&&CH.tl);$('hRvW').hidden=!rv;
+  if(rv){$('hRvL').textContent=CO?t('turn'):CH.name;$('hRv').textContent=CO?CO.p+1:CH.gi?CH.tl[CH.gi-1][1]:0}
   $('hLf').innerHTML=Array.from({length:Math.max(5,S.lives)},(_,k)=>k).map(k=>`<i class="${k<S.lives?'':'off'}"></i>`).join('');
   $('hQ').innerHTML=demo?'':(S.plan.slice(S.si,S.si+3).map(q=>`<span class="chip" data-c="${q.gift?'#c62828':q.pet?PETCOL:q.big?BIGCOL:q.nr?'#7b808a':q.f.col}">${q.gift?'🎁':q.pet?'🐾':q.big?t('bulky'):q.nr?'???':q.f.c}</span>`).join('')||`<span class="qlab">${t('done')}</span>`);
   // set through the style object, which works even where a strict content policy ignores inline style attributes
@@ -300,7 +386,8 @@ addEventListener('keydown',e=>{
 
 // what the simulation's events look and sound like on this page
 Object.assign(fx,{
-  layout:()=>fit(true),clock:()=>{$('hCl').textContent=clock(S.time)},hud,over:()=>{settle();gameOverCard()},done:levelDone,
+  layout:()=>fit(true),clock:()=>{$('hCl').textContent=clock(S.time)},hud,done:()=>{hud();CH?chDone():CO?coDone():levelDone()}, // hud: the +50 of a flawless shift
+  over:()=>{if(CH)chOver();else if(CO){CO.lost=CO.p;coEnd()}else{settle();gameOverCard()}},
   surprise:id=>{banner(t('surprise',itN(id)),5);S.floats.push({x:G.W/2,y:G.H*.45,s:t('surpriseF'),c:'#ffd200',t:0});[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.16,'triangle'),i*90));hud()},fixed:()=>beep(700,.1),
   alarm:()=>{beep(980,.09,'square');setTimeout(()=>beep(980,.09,'square'),130)},
   gate:(c,k)=>{if(c&&c.start>0){banner(t('bGate',k+1,c.no,nm(c)));if(S.annLast>15)announce('aOpen',c.no,nm(c),k+1);else beep(880,.12)}else if(!c)beep(330,.15)},

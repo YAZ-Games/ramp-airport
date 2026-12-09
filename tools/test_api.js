@@ -5,7 +5,7 @@ const assert=require('assert'),fx=require('./fixture_run.json'),{sql}=require('.
 const call=async(name,body,query={})=>{let code,out;const res={setHeader(){},status(c){code=c;return this},json(o){out=o}};
   await require(`../api/${name}`)({body,query},res);return{code,...out}};
 (async()=>{
-  await sql`drop table if exists best,runs,players`;
+  await sql`drop table if exists chscores,chruns,challenges,best,runs,players`;
   const a=await call('claim',{name:' Furkan '});assert.equal(a.name,'Furkan');assert.match(a.token,/^[0-9a-f]{64}$/);
   assert.equal((await call('claim',{name:'furkan'})).code,409,'names are unique ignoring case');
   for(const bad of['ab','<script>','x'.repeat(17),42])assert.equal((await call('claim',{name:bad})).code,400,bad);
@@ -54,6 +54,30 @@ const call=async(name,body,query={})=>{let code,out;const res={setHeader(){},sta
   assert.deepEqual([m.code,m.score,m.ranked,m.prim,m.total,m.inv.life,m.inv.fix],[200,fx.score,false,250+fx.score,fx.score,0,3]);
   assert.equal((await call('start',{token:c.token,level:fx.li})).inv.life,0,'start hands out what is left');
   assert.equal((await call('shop',{token:'f'.repeat(64)})).code,401);
+
+  // Meydan Okuma: play first, name after; every shift is replayed on the challenge's own seed with no items or surprise packs
+  const{play}=require('./test_levels.js'),LI=7; // Adana has faults: a surprise pack would move them, so a non-bare replay would differ
+  const ago=run=>sql`update chruns set started_at=now()-interval '5 minutes' where id=${run}`;
+  let h=await call('challenge',{level:LI});assert.equal(h.code,200);await ago(h.run);
+  const mine=play(LI,h.seed,[0,640,480],true);assert.equal(mine.mode,'done');
+  assert.equal((await call('challenge',{run:h.run,log:mine.log,token:'f'.repeat(64)})).code,401,'a name is needed to finish');
+  let d=await call('challenge',{run:h.run,log:mine.log,token:a.token});
+  assert.equal(d.score,mine.score,'the run was still open after the refused finish');assert.match(d.code,/^[a-z2-9]{8}$/);
+  assert.deepEqual(d.top,[{name:'Furkan',score:mine.score}]);
+  assert.equal((await call('challenge',{run:h.run,log:mine.log,token:a.token})).code,404,'a run is used once');
+  const j=await call('challenge',{code:d.code});
+  assert.deepEqual([j.seed,j.level,j.name,j.log],[h.seed,LI,'Furkan',mine.log],'a link plays the same shift and brings the ghost');
+  const theirs=play(LI,j.seed,[1,330,500],true);await ago(j.run);
+  assert.equal((await call('challenge',{run:j.run,log:theirs.log,token:b.token})).top.length,2);
+  const again=await call('challenge',{code:d.code});await ago(again.run);
+  assert.equal((await call('challenge',{run:again.run,log:[theirs.log[0]],token:b.token})).error,'over');
+  const z=await call('challenge',{code:d.code});await ago(z.run);
+  assert.equal((await call('challenge',{run:z.run,log:[theirs.log[0],[0,-2,'life'],...theirs.log.slice(1)],token:b.token})).error,'log','no items in a challenge');
+  const fresh=await call('challenge',{code:d.code});
+  assert.equal((await call('challenge',{run:fresh.run,log:theirs.log,token:b.token})).error,'fast');
+  assert.equal((await call('challenge',{code:'nope'})).code,404);assert.equal((await call('challenge',{code:7})).code,404);
+  assert.equal((await call('challenge',{level:50})).code,400);
+  assert.deepEqual((await call('top',{},{me:'Ayşe_1'})).me.total,g.score,'a challenge never counts for the career');
 
   for(let i=0;i<10;i++)await call('start',{token:a.token,level:0});
   assert.equal((await call('start',{token:a.token,level:0})).code,429,'start is rate limited');
