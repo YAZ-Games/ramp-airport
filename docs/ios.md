@@ -21,6 +21,7 @@ Ramp: Airport'un iPhone sürümü. Capacitor 9 ile yapıldı. Mac'te derleme ve 
 ## Sunucu
 - CORS yalnızca `capacitor://localhost` için açık (`api/_db.js`, `api()`). Başka kökene izin yok.
 - Uygulama da web ile aynı API'yi ve aynı veritabanını kullanır. Sıralama ortak.
+- Odalar Supabase Realtime'a doğrudan WebSocket ile bağlanır (`parts/room.js`). Realtime `capacitor://localhost` kökeniyle gelen bağlantıyı kabul ediyor (9 Aralık'ta denendi, 101). Uygulama arka plana geçince soket kopabilir, oda o zaman "Bağlantı koptu." der.
 
 ## Uçuş paketi (internetsiz sıralama)
 - Adı olan oyuncu internetteyken `POST /api/pack` her açık havalimanı ve bir sonraki için 3 tek kullanımlık tohum alır.
@@ -45,7 +46,7 @@ Ramp: Airport'un iPhone sürümü. Capacitor 9 ile yapıldı. Mac'te derleme ve 
 | Sürpriz eşya | İnternetsiz vardiyada kazanılırsa kayıt kabul edilince eşyalara eklenir, var olanların üstüne yazılmaz. |
 | Meydan Okuma | Girişte "internet ister" der. |
 | Co-op Yerel | Çalışır, sunucu gerekmez. |
-| Gerçek Zamanlı Yarış, Co-op Bulut (Faz 5) | Girişte "internet ister" demeli. |
+| Gerçek Zamanlı Yarış, Co-op Bulut | Girişte "Bu mod internet ister." der. Oyun sırasında bağlantı koparsa yarışçı kendi vardiyasını bitirir ve sonuç HTTP ile gider. Co-op o an biter. |
 | Sıralama | "Sunucuya ulaşılamadı" der. |
 | Ad alma, silme, taşıma | Sunucu ister, "Sunucuya ulaşılamadı" der. |
 

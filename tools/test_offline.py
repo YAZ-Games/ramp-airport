@@ -79,12 +79,16 @@ try:
         assert p2.inner_text('#ban')==p2.evaluate("T.t('noName')"),p2.inner_text('#ban');c2.close()
         print('ok  unranked shifts say so at the start')
 
-        # 4b. offline, Challenge says it needs the internet at its door; Local Co-op still plays
+        # 4b. offline, Challenge and the rooms say they need the internet at their door; Local Co-op still plays
         pg.evaluate("T.hop(T.intro)");pg.click('[data-act=modes]');pg.click('[data-act=chal]')
         pg.wait_for_function("document.getElementById('card').innerText.includes(T.t('chNet'))",timeout=5000)
-        pg.evaluate("T.hop(T.intro)");pg.click('[data-act=modes]');pg.click('[data-act=coop]');pg.click('[data-act=coGo]')
-        pg.wait_for_function("T.S.mode==='play'",timeout=10000);ctx.set_offline(False)
-        print('ok  offline: Challenge says it needs the internet, Local Co-op plays')
+        for m in ('race','coopNet'):
+            pg.evaluate("T.hop(T.intro)");pg.click('[data-act=modes]');pg.click(f'[data-act={m}]')
+            pg.wait_for_function("document.getElementById('card').innerText.includes(T.t('rmNet'))",timeout=5000)
+            assert pg.locator('#card p').count()==1,'one line'
+        pg.evaluate("T.hop(T.intro)");pg.click('[data-act=modes]');pg.click('[data-act=coop]');pg.click('[data-co="3"]');pg.click('[data-act=coGo]')
+        pg.wait_for_function("T.S.mode==='play'&&T.S.li===3",timeout=10000);ctx.set_offline(False)
+        print('ok  offline: Challenge and the rooms say they need the internet, Local Co-op plays from the airport picked')
 
         # 5. CORS: the app's origin gets in, another origin's page is blocked by the browser
         code,h,_=api('top',origin='capacitor://localhost');assert h.get('Access-Control-Allow-Origin')=='capacitor://localhost',h

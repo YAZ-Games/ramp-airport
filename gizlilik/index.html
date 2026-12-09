@@ -45,17 +45,20 @@ hr{border:0;border-top:1px solid var(--mut);opacity:.4;margin:40px 0 0}
 <li>İnternetsiz oyun için sana verilen tohumlar. Her biri 7 gün geçerlidir.</li>
 <li>Adını başka cihaza taşırken üretilen kısa kod. En fazla 10 dakika durur.</li>
 <li>Meydan okumalardaki puanın. Bir meydan okuma açtıysan o vardiyadaki dokunuşların da saklanır, çünkü linkle gelenler onlarla hayalet rakibine karşı oynar.</li>
+<li>Gerçek Zamanlı Yarış ve Co-op Bulut odaların. Odanın kodu, kimin açıp kimin katıldığı, oradaki vardiyaların tohumu, zamanı ve puanı tutulur. Dokunuşların saklanmaz.</li>
+<li>Co-op Bulut’ta adı olan bir arkadaşınla her havalimanında aldığınız en iyi ortak puan.</li>
 </ul>
+<p>Odalarda iki oyuncunun ekranı birbirine Supabase Realtime üzerinden bağlanır. Dokunuşlar, puan ve kullanıcı adı bu yoldan karşı tarafa gider, ama orada saklanmaz. Adın olmasa da odalarda oynayabilirsin.</p>
 <p>E-posta, telefon numarası, konum, rehber, reklam kimliği ya da analiz verisi toplanmaz. Oyunda reklam ve izleme yok.</p>
 
 <h2>Nerede</h2>
 <p>Sunucu Vercel üzerinde Frankfurt’ta çalışır. Veritabanı Supabase üzerinde, yine Frankfurt’ta (Avrupa Birliği) durur. Barındırma şirketi isteklerin teknik kayıtlarını, örneğin IP adresini, kısa bir süre tutabilir.</p>
 
 <h2>Kim görür</h2>
-<p>Sıralamada kullanıcı adın, toplam puanın ve yıldız sayın herkese açıktır. Bir meydan okumanın linki olan herkes onun tablosundaki adları ve puanları görür. Başka hiçbir şey paylaşılmaz ya da satılmaz.</p>
+<p>Sıralamada kullanıcı adın, toplam puanın ve yıldız sayın herkese açıktır. Co-op sıralamasında da ikilinin adları ve ortak puanı herkese açıktır. Bir meydan okumanın linki olan herkes onun tablosundaki adları ve puanları görür. Herkese açık bir oda açarsan, adın ve odanın kodu oda listesine bakan herkese görünür. Başka hiçbir şey paylaşılmaz ya da satılmaz.</p>
 
 <h2>Nasıl silinir</h2>
-<p>Oyunda Ayarlar’ı aç ve “Adımı ve kayıtlarımı sil”e dokun. Onaylayınca adın, puanların, vardiya kayıtların, primin, eşyaların, sana verilmiş tohumlar ve meydan okuma puanların sunucudan hemen silinir. Açtığın meydan okumalar da tablolarıyla birlikte silinir. Ad başkası tarafından alınabilir hale gelir. Cihazındaki ilerleme, uygulamayı ya da tarayıcı verisini silince gider.</p>
+<p>Oyunda Ayarlar’ı aç ve “Adımı ve kayıtlarımı sil”e dokun. Onaylayınca adın, puanların, vardiya kayıtların, primin, eşyaların, sana verilmiş tohumlar, meydan okuma puanların, odaların ve co-op puanların sunucudan hemen silinir. Açtığın meydan okumalar da tablolarıyla birlikte silinir. Ad başkası tarafından alınabilir hale gelir. Cihazındaki ilerleme, uygulamayı ya da tarayıcı verisini silince gider.</p>
 
 <h2>İletişim</h2>
 <p>Soruların için Reddit’te <a href="https://www.reddit.com/user/necatifurkankocak">u/necatifurkankocak</a> ya da GitHub’da <a href="https://github.com/YAZ-Games">YAZ-Games</a>.</p>
@@ -82,17 +85,20 @@ hr{border:0;border-top:1px solid var(--mut);opacity:.4;margin:40px 0 0}
 <li>Seeds handed out to you for playing offline. Each one is good for 7 days.</li>
 <li>The short code made when you move your name to another device. It lasts 10 minutes at most.</li>
 <li>Your scores in challenges. If you opened a challenge, your taps in that shift are kept too, because people with the link play against them as a ghost rival.</li>
+<li>Your Live Race and Online Co-op rooms. The room’s code, who opened it and who joined, and the seed, times and score of its shifts are kept. Your taps are not.</li>
+<li>Your best shared score at each airport with a named friend in Online Co-op.</li>
 </ul>
+<p>In a room the two players’ screens talk through Supabase Realtime. Taps, scores and usernames go to the other player that way, but nothing is kept there. You can play in rooms without a username.</p>
 <p>No email, phone number, location, contacts, advertising ID or analytics are collected. The game has no ads and no tracking.</p>
 
 <h2>Where</h2>
 <p>The server runs on Vercel in Frankfurt. The database is on Supabase, also in Frankfurt (European Union). The hosting company may keep technical logs of requests, such as your IP address, for a short time.</p>
 
 <h2>Who sees it</h2>
-<p>On the leaderboard your username, total score and star count are public. Anyone with a challenge’s link sees the names and scores on its board. Nothing else is shared or sold.</p>
+<p>On the leaderboard your username, total score and star count are public. On the co-op board a pair’s names and shared score are public too. Anyone with a challenge’s link sees the names and scores on its board. If you open a public room, your username and the room’s code show to anyone looking at the room list. Nothing else is shared or sold.</p>
 
 <h2>How to delete it</h2>
-<p>Open Settings in the game and tap “Delete my name and records”. Once you confirm, your name, scores, shift records, bonus, items, the seeds handed out to you and your challenge scores are deleted from the server at once. Challenges you opened go too, with their boards. Anyone can take the name after that. The progress on your device goes when you delete the app or your browser data.</p>
+<p>Open Settings in the game and tap “Delete my name and records”. Once you confirm, your name, scores, shift records, bonus, items, the seeds handed out to you, your challenge scores, your rooms and your co-op scores are deleted from the server at once. Challenges you opened go too, with their boards. Anyone can take the name after that. The progress on your device goes when you delete the app or your browser data.</p>
 
 <h2>Contact</h2>
 <p>Questions go to <a href="https://www.reddit.com/user/necatifurkankocak">u/necatifurkankocak</a> on Reddit or <a href="https://github.com/YAZ-Games">YAZ-Games</a> on GitHub.</p>

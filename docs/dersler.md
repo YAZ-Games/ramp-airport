@@ -102,3 +102,15 @@ Reddit sürümünden çıkan dersler claude.ai'daki Ramp projesinde (`claude/ram
 - **`hop()` ekranı yarım saniye sonra değiştiriyor.** Testte kart metni hemen okunmamalı, `wait_for_function` ile beklenmeli.
 - **Faz 4 paralel indi.** `b.js`, `a.js`, `test_api.js` ve `package.json` çakıştı. `index.html` ve `game.js` elle birleştirilmedi, `build.py` ile yeniden üretildi. Meydan okuma tabloları `players`'a bağlı, silme işlemi onları da kapsamak zorunda kaldı.
 - **Bulut oturumu canlı siteye artık hiç ulaşamıyor.** `curl` de WebFetch de `ramp-airport.yazgames.app` adını çözemedi (ENOTFOUND). Yayını GitHub'daki commit durumundan doğrulamak mümkün: `gh api repos/YAZ-Games/ramp-airport/commits/<sha>/status`, "Vercel | success".
+
+## Odalar (Faz 5, 10 Aralık)
+- **Realtime'a kütüphanesiz bağlanmak kısa sürdü.** WebSocket adresi `/realtime/v1/websocket?apikey=...&vsn=1.0.0`. Mesajlar `{topic, event, payload, ref, join_ref}`. Önce `phx_join`, cevap gelince `presence` ile `track`. Bağlantı 25 saniyede bir `heartbeat` ister.
+- **Geç katılana `presence_state` boş gelebiliyor.** Odadakiler hemen ardından `presence_diff` içinde `joins` olarak geliyor. İkisi tek listede birleştirilmeli, yoksa misafir odayı açanı hiç görmez.
+- **Simülasyon ekran yerleşimine bağlı, bu yüzden co-op misafiri iki geometri kullanıyor.** Adımlarken odayı açanınkini (log'daki `[tick,-1,...]`), çizerken kendininkini. Kayan "+10" yazıları bu yüzden nokta değil çıkış numarası tutuyor, yeri çizerken hesaplanıyor.
+- **Rakibin yolladığı arıza `rand()` çekmemeli.** Çekseydi havalimanının kendi arızaları ve bütün sonraki olaylar kayardı. Hangi makasın kilitleneceği tick'ten seçiliyor, arıza yine adil arıza kuralına uyuyor.
+- **Yarışı erken kazanan log göndermemeli.** `replay()` log bitince vardiyayı dokunuşsuz sonuna kadar oynatıyor. Yarım log haklarını bitirir ve sunucu "ikisi de kaybetti" der.
+- **Bitirmiş rakibin odadan çıkması kazanma sayılmamalı.** Önce `end` mesajı geliyor, sonra presence'tan çıkış. Aynı bağlantıda sıra korunuyor, bu yüzden `end` görülmüşse çıkış yok sayılıyor.
+- **Oyuna geçiş animasyonu sırasında eski log gidiyordu.** Odayı açan `go` gönderdikten sonra yarım saniye eski vardiyanın log'u yayınlanabiliyordu. Log ancak yeni vardiya başladıktan sonra gönderiliyor (`RM.live`).
+- **Bulut oturumunda Supabase'e çıkış izni gerekti.** Ortama `fbiclnctzehljwutfpnf.supabase.co` eklendi. Chromium proxy'yi kendisi kullanmıyor, testte `HTTPS_PROXY` verilmeli, `localhost` hariç.
+- **`test_api.js`'teki bir satır kırılgandı.** Ayşe'nin rastgele tohumlu kariyer vardiyası bitmeyince sıralamada yoktu ve test düşüyordu. Artık bitmediyse sıfır bekliyor.
+- **Bilinen sınır:** Kanallar herkese açık. Kodu bilen üçüncü biri kanala girip mesaj atabilir, örneğin yarışta sahte arıza yollayabilir. Bu yalnızca oyunu bozar, sunucudaki puanı değiştirmez, çünkü her log yine yeniden oynatılıyor. Gerçek çözüm Supabase'de giriş ve özel kanal ister.

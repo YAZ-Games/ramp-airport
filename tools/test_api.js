@@ -6,7 +6,7 @@ let hdr; // the last reply's headers
 const call=async(name,body,query={},headers={},method='POST')=>{let code,out;hdr={};const res={setHeader(k,v){hdr[k.toLowerCase()]=v},status(c){code=c;return this},json(o){out=o},end(){}};
   await require(`../api/${name}`)({body,query,headers,method},res);return{code,...out}};
 (async()=>{
-  await sql`drop table if exists chscores,chruns,challenges,best,runs,moves,players`;
+  await sql`drop table if exists cobest,rruns,rooms,chscores,chruns,challenges,best,runs,moves,players`;
   const a=await call('claim',{name:' Furkan '});assert.equal(a.name,'Furkan');assert.match(a.token,/^[0-9a-f]{64}$/);
   assert.equal((await call('claim',{name:'furkan'})).code,409,'names are unique ignoring case');
   for(const bad of['ab','<script>','x'.repeat(17),42])assert.equal((await call('claim',{name:bad})).code,400,bad);
@@ -78,7 +78,48 @@ const call=async(name,body,query={},headers={},method='POST')=>{let code,out;hdr
   assert.equal((await call('challenge',{run:fresh.run,log:theirs.log,token:b.token})).error,'fast');
   assert.equal((await call('challenge',{code:'nope'})).code,404);assert.equal((await call('challenge',{code:7})).code,404);
   assert.equal((await call('challenge',{level:50})).code,400);
-  assert.deepEqual((await call('top',{},{me:'Ayşe_1'})).me.total,g.score,'a challenge never counts for the career');
+  // her one career shift ran the fixture's taps on another seed, so it may not have finished
+  assert.equal(((await call('top',{},{me:'Ayşe_1'})).me||{total:0}).total,g.done?g.score:0,'a challenge never counts for the career');
+  assert.equal((await call('challenge',{run:(await call('challenge',{code:d.code})).run,log:play(LI,h.seed,[0,640,480],'race',[60]).log,token:a.token})).error,'log','a rival fault only in a race');
+
+  {
+  // Gerçek Zamanlı Yarış: the guest plays the host's seed; a player who loses every life loses, else the higher score with +100 for the first to finish
+  const ago=code=>sql`update rruns set started_at=now()-interval '5 minutes' where code=${code}`,lost=lay=>[[0,-1,...lay]]; // no taps: bags pile up on one cart
+  const room=async(host,guest)=>{const h=await call('room',{mode:'race',level:LI,token:host&&host.token});const j=await call('room',{code:h.code.toLowerCase(),token:guest&&guest.token});await ago(h.code);return[h,j]};
+  let[h,j]=await room(a,b);
+  assert.match(h.code,/^[A-HJKMNP-Z2-9]{6}$/);assert.deepEqual([j.mode,j.level,j.seed,j.host],['race',LI,h.seed,'Furkan']);assert.notEqual(j.run,h.run);
+  assert.equal((await call('room',{code:h.code})).code,404,'two players to a room');
+  const fast=play(LI,h.seed,[0,640,480],'race',[200,1500]);assert.equal(fast.log.filter(e=>e[1]===-3).length,2);
+  let r=await call('room',{run:h.run,log:fast.log});assert.equal(r.race.win,null,'the guest is still playing');
+  assert.deepEqual(r.race.rows,[{name:'Furkan',score:fast.score+100,done:true,first:true},{name:'Ayşe_1',score:0,done:null,first:false}]);
+  r=await call('room',{run:j.run,log:play(LI,h.seed,[1,330,500],'race').log});
+  assert.deepEqual([r.race.rows[1].name,r.race.rows[1].first],['Ayşe_1',false]);assert.equal(r.race.win,r.race.rows[0].score>=r.race.rows[1].score?(r.race.rows[0].score===r.race.rows[1].score?-1:0):1);
+  assert.equal((await call('room',{run:j.run,log:fast.log})).code,404,'a run is used once');
+  assert.deepEqual((await call('room',{run:j.run})).race,r.race);
+  [h,j]=await room(null,null);
+  r=await call('room',{run:j.run,log:lost([1,330,500])});assert.deepEqual([r.race.rows[1].done,r.race.win],[false,0],'the one who lost every life loses, even before the other finishes');
+  r=await call('room',{run:h.run,log:lost([0,640,480])});assert.equal(r.race.rows[0].name,null);assert.ok([0,1,-1].includes(r.race.win),'both lost: the higher score');
+  [h,j]=await room(a,null);
+  assert.equal((await call('room',{run:h.run,log:[...fast.log,[1,999]]})).error,'log');
+  assert.equal((await call('room',{mode:'race',level:50})).code,400);assert.equal((await call('room',{mode:'solo',level:0})).code,400);
+  assert.equal((await call('room',{code:'nope'})).code,404);assert.equal((await call('room',{run:'x'})).code,400);
+
+  // Co-op Bulut: one shared shift, moves take turns (the host first); the server opens the next airport after a done shift
+  const co=await call('room',{mode:'coop',level:30,token:b.token});assert.equal(co.level,0,'co-op always starts at Sinop');
+  const cj=await call('room',{code:co.code,token:a.token});assert.deepEqual([cj.mode,cj.run,cj.host,cj.seed],['coop',undefined,'Ayşe_1',co.seed]);
+  await ago(co.code);
+  const mv=play(0,co.seed,[0,640,480],'coop');assert.equal(mv.mode,'done');
+  assert.equal((await call('room',{run:co.run,next:true})).code,404,'no next shift before this one is done');
+  const swapped=mv.log.map(e=>e.length===3&&e[1]>=0?[e[0],e[1],1-e[2]]:e);
+  const c2=await call('room',{mode:'coop',token:b.token});await call('room',{code:c2.code});await ago(c2.code);
+  assert.equal((await call('room',{run:c2.run,log:swapped})).error,'log','moves out of turn');
+  assert.deepEqual(await call('room',{run:co.run,log:mv.log}),{code:200,score:mv.score,done:true});
+  const nx=await call('room',{run:co.run,next:true});assert.equal(nx.level,1);assert.notEqual(nx.run,co.run);
+  assert.equal((await call('room',{run:co.run,next:true})).code,404,'one next shift per done one');
+  let t=await call('top',{},{coop:'1'});
+  assert.deepEqual(t.top,[{a:'Furkan',b:'Ayşe_1',total:mv.score}],'one row per pair, whoever hosted');
+  assert.deepEqual((await call('top',{},{me:'Furkan'})).me.total,fx.score,'rooms never count for the career');
+  }
 
   {
   // flight pack: seeds handed out ahead, so a shift played offline is ranked once it is sent
@@ -114,7 +155,11 @@ const call=async(name,body,query={},headers={},method='POST')=>{let code,out;hdr
   await sql`insert into challenges(code,level,seed,player,log) values('pilotch',0,1,${did},'[]')`;
   await sql`insert into chscores(code,player,score) select 'pilotch',id,5 from players where name='Furkan'`;
   await sql`insert into chscores(code,player,score) values(${fc},${did},5)`;await sql`insert into chruns(code,level,seed) values('pilotch',0,1)`;
+  // with a room and a co-op pair of their own, the room joined by someone else
+  await sql`insert into rooms(code,mode,level,host,joined) values('PLTRM1','coop',1,${did},true)`;await sql`insert into rruns(code,side,level,seed) values('PLTRM1',0,0,1)`;
+  await sql`insert into cobest(a,b,level,score) select id,${did},0,9 from players where name='Furkan'`;
   assert.equal((await call('delete',{token:d.token})).ok,true);
+  assert.deepEqual((await sql`select (select count(*) from rooms where code='PLTRM1')+(select count(*) from rruns where code='PLTRM1')+(select count(*) from cobest where b=${did}) n`)[0].n,'0','rooms and co-op pairs go too');
   assert.deepEqual((await sql`select (select count(*) from challenges where code='pilotch')+(select count(*) from chruns where code='pilotch')+(select count(*) from chscores where code='pilotch' or player=${did}) n`)[0].n,'0');
   assert.equal((await sql`select count(*)::int n from chscores where code=${fc}`)[0].n,2,"other players' scores on other challenges stay");
   assert.equal((await call('pack',{token:d.token})).code,401);

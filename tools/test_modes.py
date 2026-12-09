@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Plays the Faz 4 modes in a real browser against the local API (tools/dev.js and Postgres), with the bot at 8x speed.
+"""Plays the multiplayer modes in a real browser against the local API (tools/dev.js and Postgres), with the bot at 8x speed.
 A player without a name makes a challenge and names themself after the shift; a second player opens the link, sees the
-ghost's score and joins the board; local co-op takes turns and ends when a player loses all lives. Usage: python3 tools/test_modes.py"""
+ghost's score and joins the board. The two then race in a private room and play Co-op Bulut in a public one, over the real
+Supabase Realtime (the browser goes through HTTPS_PROXY when it is set). Local co-op takes turns and ends when a player
+loses all lives. Usage: python3 tools/test_modes.py"""
 import json,os,pathlib,re,subprocess,time,urllib.request,pagebot
 from playwright.sync_api import sync_playwright
 root=pathlib.Path(__file__).resolve().parent.parent
 DB=os.environ.get('POSTGRES_URL','postgres://postgres:pw@localhost/ramp')
-html=pagebot.page((root/'index.html').read_text())
+# every chute delivery as [airport, tick, score, lives]: a Co-op Bulut guest's list must be the start of the host's
+html=pagebot.rep(pagebot.page((root/'index.html').read_text()),"deliver:(b,k,p,f)=>{","deliver:(b,k,p,f)=>{(window.TR=window.TR||[]).push([S.li,S.tick,S.score,S.lives]);")
 srv=subprocess.Popen(['node',str(root/'tools/dev.js'),'3917'],env={**os.environ,'POSTGRES_URL':DB},stdout=subprocess.DEVNULL)
 url='http://localhost:3917/'
 for _ in range(50):
@@ -19,9 +22,9 @@ def context(br):
     c.route(re.compile(r'^http://localhost:3917/(\?.*)?$'),lambda r:r.fulfill(body=html,content_type='text/html'))
     def api(r):  # the bot plays at 8x, faster than the server allows: move the run's start back before it is finished
         b=r.request.post_data_json or {}
-        if 'log' in b:subprocess.run(['psql',DB,'-qc',f"update chruns set started_at=now()-interval '10 minutes' where id='{b['run']}'"],check=True)
+        if 'log' in b:subprocess.run(['psql',DB,'-qc',f"update {'rruns' if r.request.url.endswith('/room') else 'chruns'} set started_at=now()-interval '10 minutes' where id='{b['run']}'"],check=True)
         r.continue_()
-    c.route('**/api/challenge',api)
+    c.route('**/api/challenge',api);c.route('**/api/room',api)
     return c
 def shift(pg):
     pg.wait_for_function("T.S.mode==='play'",timeout=20000);pg.wait_for_function("T.S.mode!=='play'",timeout=120000)
@@ -32,10 +35,10 @@ def card(pg):return pg.inner_text('#card')
 
 try:
   with sync_playwright() as p:
-    br=p.chromium.launch()
+    px=os.environ.get('HTTPS_PROXY');br=p.chromium.launch(**({'proxy':{'server':px,'bypass':'localhost'}} if px else {}))
     # a player without a name makes a challenge: every airport is open, the shift has no items, the name comes after
     a=context(br).new_page();home(a);a.click('[data-act=anon]');a.click('[data-act=modes]')
-    assert a.locator('#hNav button:disabled').count()==2,'Live Race and Online Co-op are not out yet'
+    assert a.locator('#hNav button').count()==6 and a.locator('#hNav button:disabled').count()==0,'every mode is out'
     a.click('[data-act=chal]');a.wait_for_selector('.lvs');assert a.locator('[data-ch]:disabled').count()==0
     a.click('[data-ch="0"]');mode,score=shift(a);assert mode=='done',mode
     assert not any(a.evaluate('T.S.have').values()),'no surprise packs in a challenge'
@@ -52,10 +55,45 @@ try:
     assert f'yaratan{tag} {score} puan' in card(b),card(b)  # the ghost ends on the challenger's own score
     b.fill('#card .hin','rakip'+tag);b.click('[data-act=claim]');b.wait_for_selector('[data-act=chLink]')
     assert b.locator('#card .lb li').count()==2,card(b)
+    # Gerçek Zamanlı Yarış in a private room: the code typed by hand, the same shift at once, the rival in the HUD, faults sent
+    for pg in (a,b):home(pg);pg.click('[data-act=modes]')
+    a.click('[data-act=race]');a.click('[data-act=rmPriv]');a.click('[data-rc="0"]');a.wait_for_selector('#card .code')
+    code=a.inner_text('#card .code');assert re.fullmatch('[A-HJKMNP-Z2-9]{6}',code),code
+    b.click('[data-act=race]');b.fill('#rc',code.lower());b.click('[data-act=rmJoin]')
+    for pg in (a,b):pg.wait_for_function("T.S.mode==='play'&&T.S.bare==='race'",timeout=20000)
+    assert a.evaluate('T.S.plan.map(b=>b.t+b.f.c).join()')==b.evaluate('T.S.plan.map(b=>b.t+b.f.c).join()'),'the same shift'
+    b.wait_for_function(f"document.getElementById('hRvL').textContent.startsWith('yaratan{tag} · ')",timeout=10000)
+    heads=[]
+    for pg in (a,b):pg.wait_for_function("['Kazandın!','Kaybettin','Berabere!'].includes(document.querySelector('#card h2').textContent)",timeout=150000);heads.append(pg.inner_text('#card h2'))
+    assert sorted(heads) in (['Kaybettin','Kazandın!'],['Berabere!','Berabere!']),heads
+    assert '+100' in card(a) and 'rakip'+tag in card(a) and 'yaratan'+tag in card(b),card(a)
+    assert any(e[1]==-3 for e in a.evaluate('T.S.log')+b.evaluate('T.S.log')),'five in a row sends the rival a fault'
+    # Co-op Bulut in a public room, picked from the list: one board, taking turns, the guest's taps logged by the host as player 1
+    for pg in (a,b):home(pg);pg.click('[data-act=modes]')
+    a.click('[data-act=coopNet]');a.click('[data-act=rmPub]');a.wait_for_selector('#card .code');code=a.inner_text('#card .code')
+    b.click('[data-act=coopNet]');b.wait_for_selector(f'[data-rj="{code}"]',timeout=15000);assert 'yaratan'+tag in b.inner_text('#rml')
+    b.click(f'[data-rj="{code}"]');done=0
+    for li in (0,1):
+        for pg in (a,b):pg.wait_for_function(f"T.S.mode==='play'&&T.S.bare==='coop'&&T.S.li==={li}",timeout=20000)
+        assert a.inner_text('#hRvL')=='Sıra' and a.inner_text('#hRv')=='Sen' and b.inner_text('#hRv')=='yaratan'+tag
+        a.wait_for_function("T.S.mode!=='play'",timeout=150000);b.wait_for_function("T.S.mode!=='play'",timeout=20000)
+        ta,tb=[[e for e in pg.evaluate('TR') if e[0]==li] for pg in (a,b)]
+        assert len(tb)>2 and tb==ta[:len(tb)],(ta,tb)
+        assert any(len(e)==3 and e[2]==1 for e in a.evaluate('T.S.log')),'the guest moved'
+        over=a.evaluate("T.S.mode")=='over';b.wait_for_function("document.querySelector('#card h2')",timeout=10000)
+        assert a.inner_text('#card h2')==b.inner_text('#card h2'),(card(a),card(b))
+        if over:break
+        done+=1;a.wait_for_selector('[data-act=cbNext]',timeout=10000);assert 'Odayı açan' in card(b)
+        if li==0:a.click('[data-act=cbNext]')
+    home(a);b.wait_for_function("document.getElementById('card').innerText.includes('Diğer oyuncu oyundan çıktı.')",timeout=15000)
+    if done:  # both have names: the pair is on the co-op board
+        a.click('[data-act=lb]');a.click('[data-act=coLb]');a.wait_for_function(f"document.getElementById('lbl').innerText.includes('yaratan{tag} + rakip{tag}')||document.getElementById('lbl').innerText.includes('rakip{tag} + yaratan{tag}')",timeout=10000)
+    print(f'rooms ok: race {heads}, co-op {done} shifts done')
     # local co-op: player 1, then player 2 on the same shift, then the next airport; a lost shift ends the game
     # (the home screen's name form still works the old way: a bad name is refused there, a good one opens the menu)
     c=context(br).new_page();home(c);c.fill('#hNav .hin','ab');c.click('[data-act=claim]');c.wait_for_function("document.getElementById('hStats').textContent.includes('3–16')")
     c.fill('#hNav .hin','coop'+tag);c.click('[data-act=claim]');c.wait_for_selector('[data-act=modes]');c.click('[data-act=modes]');c.click('[data-act=coop]')
+    c.wait_for_selector('.lvs');assert c.locator('[data-co]:disabled').count()==0;c.click('[data-co="0"]')
     sc=[]
     for turn in (1,2):
         c.wait_for_selector('[data-act=coGo]');c.click('[data-act=coGo]');c.wait_for_function("T.S.mode==='play'",timeout=20000)

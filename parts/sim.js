@@ -119,11 +119,11 @@ function plan(L){
 }
 const cur=g=>g.sched.find(f=>S.time>=f.start&&S.time<f.end);
 
-// bare: a shift with no items and no surprise packs (Meydan Okuma, Co-op)
+// bare: a shift with no items and no surprise packs. true for Meydan Okuma and Co-op Yerel, 'race' and 'coop' for the rooms (Faz 5)
 function setup(L,seed=Math.random()*2**32,inv={},bare=false){
   rand=seeded(seed>>>0);
   S.L=L;const pl=plan(L);S.sinks=pl.sinks;S.plan=pl.bags;S.si=0;S.time=0;S.min=-1;S.bags=[];S.wrong=0;S.ok=0;S.combo=0;S.floats=[];S.scan={t:0,bad:0};S.flt=null;S.ft=L.fault;S.slow=0;S.slowN=2;S.slowLen=5;S.fast=false;S.storm=false;S.tick=0;S.log=[];S.stars=0;
-  S.have=Object.fromEntries(ITEMS.map(([k])=>[k,Math.max(0,inv&&inv[k]|0)]));S.used=0;S.bare=bare;S.xr=0;S.sm=0;S.smN=-1;S.brk=0;S.ins=0;S.skip=0;
+  S.have=Object.fromEntries(ITEMS.map(([k])=>[k,Math.max(0,inv&&inv[k]|0)]));S.used=0;S.bare=bare;S.pend=0;S.turn=0;S.xr=0;S.sm=0;S.smN=-1;S.brk=0;S.ins=0;S.skip=0;
   fx.layout();S.sw=G.nd.map(()=>rnd(2));
 }
 
@@ -168,14 +168,15 @@ function step(dt){
     if(play)fx.gate(c,k);
     g.last=c;
   });
-  if(play&&L.fault){
+  if(play&&(L.fault||S.pend||S.flt)){
     if(S.flt){if(S.flt.r>=0&&(S.flt.r+=dt)>=1){S.flt=null;fx.fixed()}}
-    else if((S.ft-=dt)<=0){
+    else if(L.fault&&(S.ft-=dt)<=0||S.pend){
       // fair faults: never a switch any bag could reach within 1.5 s whichever way the switches point or a speed-up starts; with none free, wait a tick
       const R=L.v*1.4*1.5,near=new Set(),reach=(m,d)=>{if(d>=R||!G.nd[m].kids)return;near.add(m);for(const c of G.nd[m].kids)reach(c,d+G.nd[c].edge.len)};
       for(const b of S.bags)reach(b.node,(1-b.t)*edgeOf(b).len+Math.max(0,b.hold)*L.v);
       const free=G.sw.filter(n=>!near.has(n));
-      if(free.length){S.ft=L.fault*(.7+rand()*.6);const n=free[rnd(free.length)];S.flt={n,r:-1};fx.fault(n)}
+      // a fault the rival sent (S.pend, Gerçek Zamanlı Yarış) waits behind the airport's own and draws no rand(), so the shift's own events stay put
+      if(free.length){const own=L.fault&&S.ft<=0;if(own)S.ft=L.fault*(.7+rand()*.6);else S.pend--;const n=free[own?rnd(free.length):S.tick%free.length];S.flt={n,r:-1};fx.fault(n,!own)}
     }
   }
   if(S.scan.t>0)S.scan.t-=dt;
@@ -198,8 +199,13 @@ function deliver(b,k){
   if(S.lives<=0){S.mode='over';fx.over()}
 }
 function finish(){S.mode='done';S.stars=!S.wrong?3:S.wrong<=2?2:1;if(!S.wrong)S.score+=50;fx.done()}
-// a tap on a stuck switch starts its reset instead of flipping it; returns 0 when the tap did nothing
-function flip(n){const f=S.flt;if(f&&f.n===n){if(f.r<0){f.r=0;return 1}return 0}S.sw[n]^=1;return 2}
+// a tap on a stuck switch starts its reset instead of flipping it; returns 0 when the tap did nothing. In Co-op Bulut every move passes the turn.
+function flip(n){
+  const f=S.flt;let r=2;
+  if(f&&f.n===n){if(f.r>=0)return 0;f.r=0;r=1}else S.sw[n]^=1;
+  if(S.bare==='coop')S.turn^=1;
+  return r;
+}
 
 // a market item from S.have; returns 0 when it can't be used right now. Slow and long only change real time, outside the simulation.
 // smart goes on switch n, the one the player tapped after the item
@@ -219,6 +225,7 @@ function use(id,n){
 // The server's score comes from here: the shift is played again from its seed and the recorded taps.
 // log: [tick,switch] taps, [tick,-1,portrait,W,H] layouts and [tick,-2,item] item uses ([tick,-2,'smart',switch] for the smart switch); the first entry is the starting layout.
 // inv: the player's items going in, bare: no items or surprise packs. have: what is left after the shift, surprise packs included.
+// bare 'race' also takes [tick,-3], a fault the rival sent. bare 'coop' moves are [tick,switch,player] and take turns, the room's host (0) first.
 function replay(li,seed,log,inv,bare){
   const L=LV[li];let k=0,last=0;
   const lay=e=>{const[,,pt,W,H]=e;if(!(pt===0?W>=640&&W<=1000&&H>=480&&H<=600:pt===1&&W>=330&&W<=480&&H>=500&&H<=740))throw 0;G=geo(L,!!pt,W,H)};
@@ -228,7 +235,7 @@ function replay(li,seed,log,inv,bare){
   try{
     fx.layout=()=>lay(log[k++]);S.mode='play';S.score=0;S.lives=5;setup(L,seed,inv,bare);
     while(S.mode==='play'&&S.tick<MAXT){
-      for(;k<log.length&&log[k][0]===S.tick;k++){const e=log[k];if(e[1]===-1)lay(e);else if(e[1]===-2){if(!use(e[2],e[3]))return null}else if(!G.sw.includes(e[1])||!flip(e[1]))return null}
+      for(;k<log.length&&log[k][0]===S.tick;k++){const e=log[k];if(e[1]===-1)lay(e);else if(e[1]===-2){if(!use(e[2],e[3]))return null}else if(e[1]===-3){if(bare!=='race')return null;S.pend++}else if(!G.sw.includes(e[1])||bare==='coop'&&e[2]!==S.turn||!flip(e[1]))return null}
       step(DT);
     }
   }catch(e){return null}

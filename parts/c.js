@@ -129,6 +129,7 @@ function draw(){
   for(let x=40;x<W;x+=40){ctx.moveTo(x,0);ctx.lineTo(x,H)}for(let y=40;y<H;y+=40){ctx.moveTo(0,y);ctx.lineTo(W,y)}ctx.stroke();
   ctx.fillStyle='#202226';if(G.pt)ctx.fillRect(0,lf.y-10,W,H);else ctx.fillRect(lf.x-10,0,W,H);
   ctx.fillStyle='rgba(255,210,0,.55)';if(G.pt)ctx.fillRect(0,lf.y-10,W,2);else ctx.fillRect(lf.x-10,0,2,H);
+  if(S.bare==='coop'&&S.mode!=='demo'){ctx.lineWidth=6;ctx.strokeStyle=PC[S.turn];ctx.strokeRect(6,6,W-12,H-12)} // Co-op Bulut: the board wears the colour of whoever's turn it is, under the belts and desks
   ctx.lineJoin='round';ctx.lineCap='butt';
   G.desks.forEach(e=>belt(e,true));
   G.nd.map((o,i)=>i).filter(i=>i).sort((a,b)=>active(a)-active(b)).forEach(i=>belt(G.nd[i].edge,active(i)));
@@ -148,7 +149,9 @@ function draw(){
     }
     if(!coarse&&S.mode!=='demo'){const kx=x+r*.9,ky=y-r*.9;ctx.beginPath();ctx.arc(kx,ky,8,0,7);ctx.fillStyle='#111';ctx.fill();tx(String(i+1),kx,ky+1,12,'#fff',700)}
   });
-  for(const f of S.floats){ctx.globalAlpha=1-f.t;ctx.font='800 22px "Barlow Condensed",sans-serif';ctx.lineWidth=4;ctx.strokeStyle='#111';ctx.textAlign='center';ctx.textBaseline='middle';const fx=Math.max(60,Math.min(W-60,f.x));ctx.strokeText(f.s,fx,f.y-f.t*34);tx(f.s,fx,f.y-f.t*34,22,f.c,800);ctx.globalAlpha=1}
+  for(const f of S.floats){
+    const n=f.k>=0&&G.nd[G.leaves[f.k]],fx=Math.max(60,Math.min(W-60,n?G.pt?n.x:n.x+40:f.x)),fy=(n?G.pt?n.y+20:n.y-2:f.y)-f.t*34; // a chute's float sits by its cart
+    ctx.globalAlpha=1-f.t;ctx.font='800 22px "Barlow Condensed",sans-serif';ctx.lineWidth=4;ctx.strokeStyle='#111';ctx.textAlign='center';ctx.textBaseline='middle';ctx.strokeText(f.s,fx,fy);tx(f.s,fx,fy,22,f.c,800);ctx.globalAlpha=1}
   drawSnow();
   if(S.fast&&S.mode!=='demo'){ctx.lineWidth=6;ctx.strokeStyle='rgba(255,140,0,.9)';ctx.strokeRect(3,3,W-6,H-6)}
   if(S.slow>0){ctx.lineWidth=6;ctx.strokeStyle='rgba(77,163,255,.8)';ctx.strokeRect(9,9,W-18,H-18)}
@@ -166,10 +169,11 @@ function loop(t){
     else{
       phase+=dt*S.L.v*.6*(S.fast?1.4:1);
       // whole fixed steps only, so the server can replay the shift tick for tick
-      for(acc+=dt;acc>=DT&&run();acc-=DT)step(DT);
+      if(RM&&RM.side&&S.bare==='coop')follow(dt);else for(acc+=dt;acc>=DT&&run();acc-=DT)step(DT);
       if(CH&&CH.tl&&S.mode!=='demo'){const g=CH.gi;while(CH.gi<CH.tl.length&&CH.tl[CH.gi][0]<=S.tick)CH.gi++;if(CH.gi!==g)hud()}
       if(S.mode==='play'){S.annLast+=dt;if((S.annNext-=dt)<=0){S.annNext=35+Math.random()*25;ambient()}}
     }
+    rmTick();
     if(banT>0){banT-=dt;if(banT<=0)ban.classList.add('old')}
   }
   if(!document.body.classList.contains('home'))draw();requestAnimationFrame(loop);

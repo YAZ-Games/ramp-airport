@@ -19,7 +19,12 @@ alter table runs add column if not exists pack boolean not null default false;
 alter table best add column if not exists pack boolean not null default false;
 create table if not exists moves(code text primary key,player bigint not null references players,exp timestamptz not null);
 alter table players enable row level security;alter table runs enable row level security;alter table best enable row level security;alter table moves enable row level security;
-alter table challenges enable row level security;alter table chruns enable row level security;alter table chscores enable row level security;`;
+alter table challenges enable row level security;alter table chruns enable row level security;alter table chscores enable row level security;
+create table if not exists rooms(code text primary key,mode text not null,level int not null,host bigint references players,guest bigint references players,joined boolean not null default false,created_at timestamptz not null default now());
+create table if not exists rruns(id uuid primary key default gen_random_uuid(),code text not null references rooms,side int not null,level int not null,seed bigint not null,started_at timestamptz not null default now(),done_at timestamptz,score int,done boolean);
+create table if not exists cobest(a bigint not null references players,b bigint not null references players,level int not null,score int not null,primary key(a,b,level));
+alter table rooms enable row level security;alter table rruns enable row level security;alter table cobest enable row level security;`;
+// rooms, rruns: Faz 5's rooms and their shifts (side 0 is the host); rooms.level is a co-op room's next airport. cobest: a co-op pair's best per airport.
 // runs.pack: a seed handed out ahead for a shift played offline (flight pack); best.pack: that best score came from one. moves: name transfer codes.
 // RLS on with no policies: Supabase's public API keys can't read or write these tables; only this server can.
 let ready=null;

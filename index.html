@@ -87,7 +87,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-s
 .hin{min-height:56px;padding:0 18px;font:600 22px Barlow,sans-serif;border-radius:10px;background:rgba(20,24,34,.78);color:#f3f3f1;border:1px solid rgba(255,255,255,.3)}
 .hin:focus{outline:2px solid #ffd200;outline-offset:2px}
 .lb{list-style:none;margin:0 0 12px;padding:0;max-height:46vh;overflow:auto}
-.lb li{display:flex;justify-content:space-between;gap:12px;padding:7px 10px;border-bottom:1px solid #e8e8e4;font:600 17px Barlow,sans-serif}
+.lb li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 10px;border-bottom:1px solid #e8e8e4;font:600 17px Barlow,sans-serif}
 .lb li.me{background:#fff3b0}
 .shimg{display:block;width:min(100%,230px);aspect-ratio:9/16;margin:4px auto 12px;border-radius:12px;background:#15171d}
 .hn button{min-height:56px;text-align:center;padding:0 22px;font-size:22px;border-radius:10px}
@@ -325,7 +325,7 @@ const TX={tr:{
  overH:'Vardiya durduruldu',overP:'{0} vardiyasında 5 valiz yanlış yere gitti. {1} valiz yerine ulaşmıştı.',retry:'Tekrar dene',
  pauseH:'Mola',pauseP:'Bantlar durdu. Hazır olduğunda devam et.',resume:'Devam et',quit:'Vardiyayı bırak',restart:'Baştan başla',settings:'Ayarlar',homeStatsH:'<b>{0}</b> puan · <b>{1}</b>/{2} yıldız · sıradaki havalimanı {3}',about:'Hakkında',annItem:'Anons: {0}',
  aboutTag:'Valizim nerede?',aboutLead:'Havalimanında bagaj rampasının ardındaki sır perdesi aralanıyor. Her valizi doğru uçağa yetiştirebilecek misin, yoksa sen de valizleri kaybedenlerden mi olacaksın?',series:'Ramp serisinin ilk oyunu.',fbLine:'Geri bildirimini istediğin yerden bırakmayı unutma.',by:'Tasarım ve geliştirme',ver:'Sürüm',verVal:'8 Aralık 2026',
- fonts:'Yazı tipleri: Barlow ve Barlow Condensed (SIL Open Font License).',privacy:'İlerlemen ve ayarların bu tarayıcıda saklanır. Sunucuda yalnızca seçtiğin kullanıcı adı, vardiya puanların, primin, eşyaların ve meydan okumalarındaki hamlelerin tutulur.',
+ fonts:'Yazı tipleri: Barlow ve Barlow Condensed (SIL Open Font License).',privacy:'İlerlemen ve ayarların bu tarayıcıda saklanır. Sunucuda yalnızca seçtiğin kullanıcı adı, vardiya puanların, primin, eşyaların, meydan okumalarındaki hamlelerin ve oda puanların tutulur.',
  lb:'Sıralama',share:'Paylaş',shSave:'Görseli indir',shAlt:'Paylaşım görseli',shHint:'Paylaş’a bas, Instagram ya da WhatsApp’ı seç; hikâye ya da durum olarak paylaş. LinkedIn düğmesi oyunun linkini paylaşır.',shHintPc:'Görseli indirip telefonundan hikâye olarak paylaşabilirsin. LinkedIn düğmesi oyunun linkini paylaşır.',shRank:'SIRALAMADA',shPts:'{0} kariyer puanı',shPtsH:'KARİYER PUANI',shSum:'{0}/{2} havalimanı · {1}/{3} yıldız',shTry:'Sen de dene',shAnon:'Bir bagaj görevlisi',lbInfo:'Her havalimanındaki en iyi vardiya puanının toplamı.',lbEmpty:'Henüz kimse yok. İlk sen ol.',lbYou:'{0}: {1}. sıradasın, {2} puan.',lbNone:'{0}: sıralamaya girmek için bir vardiyayı bitir.',lbAnon:'Sıralamaya girmek için bir kullanıcı adı al.',lbName:'Kullanıcı adı al',nameP:'Sıralamada görünecek kullanıcı adını seç.',namePh:'Kullanıcı adı',nameGo:'Başla',nameSkip:'İsimsiz oyna',nameTaken:'Bu ad alınmış, başka bir ad dene.',nameBad:'Ad 3–16 karakter olmalı: harf, rakam ya da _ . -',offline:'Sunucuya ulaşılamadı. İsimsiz oynayabilir ya da biraz sonra tekrar deneyebilirsin.',wait:'Yükleniyor…',saving:'Puan sıralamaya gönderiliyor…',saved:'Sıralamaya kaydedildi. Kariyer puanın: {0}.',notSaved:'Bu vardiya sıralamaya kaydedilemedi.',
  feedback:'Öneri ya da hata bildirimi için Reddit:',thanks:'Oynadığın için teşekkürler.',rights:'© 2026 YAZ Games. Tüm hakları saklıdır.',
  aOpen:'Sayın yolcularımız, {0} sefer sayılı {1} uçuşunun bagajları {2} numaralı kapıda yükleniyor.',
@@ -338,15 +338,25 @@ const TX={tr:{
  owned:'Sende {0} tane var',price:'{0} prim',pack:'{0} adet',primPlus:'Prim +{0}',unranked:'Eşya kullandığın için bu vardiya sıralamaya sayılmadı. Primin hesabına geçti.',surprise:'Sürpriz! {0} kazandın.',surpriseF:'Sürpriz!',
  it:{slow:['Yavaşlatma hakkı','Vardiyada bir Yavaşlat hakkı daha.'],long:['Uzun yavaşlatma','Yavaşlat bu vardiya boyunca 5 yerine 8 saniye sürer.'],fix:['Hızlı tamir','Kilitlenen makas beklemeden düzelir.'],xray:['X-ray bozma','15 saniye boyunca hiçbir valiz alarm vermez.'],
   life:['Ekstra hak','Vardiyada bir hak daha.'],ins:['Kombo sigortası','Sıradaki yanlış valiz çarpanı sıfırlamaz.'],smart:['Akıllı makas','Dokunduğun makas 15 saniye boyunca valizleri kendisi yönlendirir.'],brk:['Kontuar molası','Kontuarlar 10 saniye valiz göndermez.']},
- playBtn:'Oyna',career:'Kariyer',chal:'Meydan Okuma',race:'Gerçek Zamanlı Yarış',coop:'Co-op Yerel',coopNet:'Co-op Bulut',soon:'{0} (yakında)',
+ playBtn:'Oyna',career:'Kariyer',chal:'Meydan Okuma',race:'Gerçek Zamanlı Yarış',coop:'Co-op Yerel',coopNet:'Co-op Bulut',
  chPickP:'Bütün havalimanları açık. Bir vardiyayı bitir, sonra linkini paylaş.',chJoinP:'{0} seni {1} vardiyasına çağırıyor. Aynı valizler, aynı arızalar.',chGhost:'Oynarken onun puanı yanında canlı akar. Eşya ve sürpriz yok.',
  chTop:'Sonuçlar',chNameP:'Sonucun tabloya girsin diye bir kullanıcı adı seç.',chYou:'Senin puanın {0}.',chVs:'{0} {1} puan almıştı.',chReady:'Meydan okuman hazır. Linki paylaş, arkadaşların aynı vardiyayı oynasın.',
  chLink:'Linki paylaş',chCopied:'Link kopyalandı.',chText:'Ramp: Airport {0} vardiyasında {1} puan aldım. Geçebilir misin?',chGone:'Bu meydan okuma bulunamadı.',
  coH:'Sıra {0}. oyuncuda',coP:'{0} vardiyası. Önce 1. oyuncu oynar, sonra 2. oyuncu aynı vardiyayı oynar.',coSc:'1. oyuncunun {0}, 2. oyuncunun {1} puanı var.',coLast:'{0}. oyuncu bu vardiyada {1} puan aldı.',coRule:'Biri bir vardiyada bütün haklarını kaybedince oyun biter. Eşya ve sürpriz yok.',
  coGo:'Başla',nameSave:'Kaydet',coEndH:'Oyun bitti',coEndP:'{0}. oyuncu {1} vardiyasında bütün haklarını kaybetti.',coAll:'Bütün havalimanları bitti.',coPl:'{0}. oyuncu',coWin:'Kazanan {0}. oyuncu!',coTie:'Berabere!',coAgain:'Yeniden yarış',coHome:'Ana menüye dön',turn:'Oyuncu',
  noName:'Adın olmadığı için bu vardiya sıralamaya sayılmaz.',noSeed:'Sunucuya ulaşılamadı, bu vardiya sıralamaya sayılmaz.',chNet:'Meydan Okuma internet ister. Bağlanınca tekrar dene.',flyWait:'Kayıt bu cihazda bekliyor. İnternet gelince sıralamaya gidecek.',shopOff:'Market internet ister. Bağlanınca tekrar dene.',lbFly:'✈ Bu puanda internetsiz oynanmış bir vardiya var.',privLink:'Gizlilik politikası',netErr:'Sunucuya ulaşılamadı. Biraz sonra tekrar dene.',cancel:'Vazgeç',
- delBtn:'Adımı ve kayıtlarımı sil',delP:'{0} adın, sıralamadaki puanların, vardiya kayıtların, meydan okumaların, primin ve eşyaların sunucudan silinir. Ad başkası tarafından alınabilir hale gelir. Bu cihazdaki ilerlemen kalır. Bu geri alınamaz.',delGo:'Evet, sil',delDone:'Adın ve kayıtların silindi.',
+ delBtn:'Adımı ve kayıtlarımı sil',delP:'{0} adın, sıralamadaki puanların, vardiya kayıtların, meydan okumaların, odaların, primin ve eşyaların sunucudan silinir. Ad başkası tarafından alınabilir hale gelir. Bu cihazdaki ilerlemen kalır. Bu geri alınamaz.',delGo:'Evet, sil',delDone:'Adın ve kayıtların silindi.',
  moveBtn:'Adımı başka cihaza taşı',moveP:'Diğer cihazda ad ekranında ya da Ayarlar’da “Kodum var”a dokun ve bu kodu yaz. Kod {0} dakika geçerli ve bir kez çalışır.',moveNote:'Kod kullanılınca adın bu cihazdan çıkar.',codeBtn:'Kodum var',codeP:'Adını taşıdığın cihazda gördüğün kodu yaz.',codePh:'Kod',codeGo:'Taşı',codeBad:'Kod yanlış ya da süresi dolmuş.',moved:'{0} adın artık bu cihazda.',
+ coPickP:'Bütün havalimanları açık. Başlayacağınız havalimanını seçin.',rcPickP:'Bütün havalimanları açık. Yarışacağınız havalimanını seç.',
+ rmNet:'Bu mod internet ister. Bağlanınca tekrar dene.',rcP:'İkiniz aynı vardiyayı aynı anda oynarsınız. Havalimanını odayı açan seçer.',cbP:'İkiniz aynı panoda sırayla birer makas çevirirsiniz. Sinop’tan başlarsınız.',
+ rmList:'Açık odalar',rmNone:'Şu an açık oda yok. Bir oda aç ya da kodla katıl.',rmAnon:'Bir oyuncu',rmCode:'Oda kodu',rmJoin:'Katıl',rmPub:'Oda aç',rmPriv:'Özel oda aç',
+ rmWaitPub:'Odan açık odalar listesinde. Biri katılınca vardiya başlar.',rmWaitPriv:'Arkadaşın bu kodu yazınca vardiya başlar.',rmJoining:'Odaya bağlanılıyor…',
+ rmGone:'Bu oda bulunamadı ya da dolu.',rmNoHost:'Odayı açan oyuncu ayrılmış.',rmLeft:'Diğer oyuncu oyundan çıktı.',rmLost:'Bağlantı koptu.',
+ rvL:'{0} · {1} valiz · {2} hak',rcRival:'Rakip',rcYou:'Sen',rcSent:'Art arda 5 doğru yaptın, rakibinin bir makası kilitlendi.',bFaultR:'Rakibin {0} numaralı makasını kilitledi, dokunup sıfırla',
+ rcDone:'Rakibin vardiyayı bitirdi.',rcWait:'Rakibin hâlâ oynuyor',rcWin:'Kazandın!',rcLose:'Kaybettin',rcOut:'hakları bitti',rcOn:'oynuyor',rcRule:'İlk bitiren +100 puan alır. Bütün haklarını kaybeden kaybeder.',
+ turnN:'Sıra',coWait:'Diğer oyuncu bekleniyor…',cbDone:'Bu vardiyada {0} puan aldınız. Toplam puanınız {1}.',cbOver:'Bir vardiyada bütün haklarınız bitti. Toplam puanınız {0}.',cbTot:'Toplam puanınız {0}.',
+ cbNext:'Sıradaki vardiya',cbWait:'Odayı açan sıradaki vardiyayı başlatınca devam edersiniz.',cbBoard:'İkinizin de adı olduğu için puanınız co-op sıralamasına sayılır.',cbNoBoard:'Co-op sıralamasına girmek için ikinizin de kullanıcı adı olmalı.',
+ coLb:'Co-op sıralaması',coLbInfo:'Bir ikilinin her havalimanındaki en iyi ortak puanlarının toplamı.',
  badge:'BİR YAZ GAMES OYUNU',homeBadge:'BİR YAZ GAMES OYUNUDUR',loading:'YÜKLENİYOR'
 },en:{
  title:'Ramp: Airport',sub:'Tap the yellow switches to send every bag to its own flight.',
@@ -367,7 +377,7 @@ const TX={tr:{
  overH:'Shift stopped',overP:'Five bags went astray on the {0} shift. {1} bags had made it.',retry:'Try again',
  pauseH:'Paused',pauseP:'The belts have stopped. Carry on when you are ready.',resume:'Resume',quit:'Leave the shift',restart:'Restart',settings:'Settings',homeStatsH:'<b>{0}</b> points · <b>{1}</b>/{2} stars · next airport {3}',about:'About',annItem:'Announcements: {0}',
  aboutTag:'Where\u2019s my bag?',aboutLead:'The curtain lifts on what happens behind the baggage ramp. Can you get every bag onto the right plane, or will you be one more reason bags go missing?',series:'The first game in the Ramp series.',fbLine:'Don\u2019t forget to leave your feedback wherever you like.',by:'Design and development',ver:'Version',verVal:'8 December 2026',
- fonts:'Fonts: Barlow and Barlow Condensed (SIL Open Font License).',privacy:'Your progress and settings stay in this browser. The server keeps only the username you pick, your shift scores, your bonus, your items and your moves in challenges.',
+ fonts:'Fonts: Barlow and Barlow Condensed (SIL Open Font License).',privacy:'Your progress and settings stay in this browser. The server keeps only the username you pick, your shift scores, your bonus, your items, your moves in challenges and your room scores.',
  lb:'Leaderboard',share:'Share',shSave:'Download image',shAlt:'Share image',shHint:'Tap Share, pick Instagram or WhatsApp and post it to your story or status. The LinkedIn button shares the game’s link.',shHintPc:'Download the image and post it to your story from your phone. The LinkedIn button shares the game’s link.',shRank:'LEADERBOARD',shPts:'{0} career points',shPtsH:'CAREER POINTS',shSum:'{0}/{2} airports · {1}/{3} stars',shTry:'Your turn',shAnon:'A baggage handler',lbInfo:'The sum of your best shift score at each airport.',lbEmpty:'Nobody here yet. Be the first.',lbYou:'{0}: you are #{1} with {2} points.',lbNone:'{0}: finish a shift to get on the board.',lbAnon:'Pick a username to get on the leaderboard.',lbName:'Pick a username',nameP:'Pick the username others will see on the leaderboard.',namePh:'Username',nameGo:'Start',nameSkip:'Play without a name',nameTaken:'That name is taken, try another.',nameBad:'Use 3–16 letters, digits or _ . -',offline:'Could not reach the server. Play without a name, or try again in a moment.',wait:'Loading…',saving:'Sending your score to the leaderboard…',saved:'Saved to the leaderboard. Career score: {0}.',notSaved:'This shift could not be saved to the leaderboard.',
  feedback:'Ideas or bugs? Reach me on Reddit:',thanks:'Thanks for playing.',rights:'© 2026 YAZ Games. All rights reserved.',
  aOpen:'Ladies and gentlemen, baggage for flight {0} to {1} is now loading at gate {2}.',
@@ -380,15 +390,25 @@ const TX={tr:{
  owned:'You have {0}',price:'{0} bonus',pack:'pack of {0}',primPlus:'Bonus +{0}',unranked:'You used an item, so this shift stays off the leaderboard. Your bonus is in.',surprise:'Surprise! You won {0}.',surpriseF:'Surprise!',
  it:{slow:['Extra slow','One more Slow in the shift.'],long:['Longer slow','Slow lasts 8 seconds instead of 5 for the shift.'],fix:['Quick repair','A stuck switch works again at once.'],xray:['X-ray jam','No bag sets off the alarm for 15 seconds.'],
   life:['Extra life','One more life in the shift.'],ins:['Combo insurance','Your next wrong bag keeps the combo.'],smart:['Smart switch','The switch you tap routes the bags by itself for 15 seconds.'],brk:['Desk break','The desks send no bags for 10 seconds.']},
- playBtn:'Play',career:'Career',chal:'Challenge',race:'Live Race',coop:'Local Co-op',coopNet:'Online Co-op',soon:'{0} (soon)',
+ playBtn:'Play',career:'Career',chal:'Challenge',race:'Live Race',coop:'Local Co-op',coopNet:'Online Co-op',
  chPickP:'Every airport is open. Finish a shift, then share its link.',chJoinP:'{0} challenges you to the {1} shift. Same bags, same faults.',chGhost:'Their score runs live next to yours. No items, no surprises.',
  chTop:'Results',chNameP:'Pick a username to put your score on the board.',chYou:'Your score is {0}.',chVs:'{0} scored {1}.',chReady:'Your challenge is ready. Share the link and your friends play the same shift.',
  chLink:'Share the link',chCopied:'Link copied.',chText:'I scored {1} on the {0} shift in Ramp: Airport. Can you beat it?',chGone:'This challenge could not be found.',
  coH:"Player {0}'s turn",coP:'The {0} shift. Player 1 plays it first, then player 2 plays the same shift.',coSc:'Player 1 has {0} points and player 2 has {1}.',coLast:'Player {0} scored {1} on this shift.',coRule:'The game ends when someone loses all their lives in a shift. No items, no surprises.',
  coGo:'Start',nameSave:'Save',coEndH:'Game over',coEndP:'Player {0} lost all their lives on the {1} shift.',coAll:'You finished every airport.',coPl:'Player {0}',coWin:'Player {0} wins!',coTie:"It's a tie!",coAgain:'Race again',coHome:'Back to the main menu',turn:'Player',
  noName:'You play without a name, so this shift stays off the leaderboard.',noSeed:'Could not reach the server, so this shift stays off the leaderboard.',chNet:'Challenge needs the internet. Try again once you are online.',flyWait:'Saved on this device. It goes to the leaderboard once you are online.',shopOff:'The shop needs the internet. Try again once you are online.',lbFly:'✈ This score includes a shift played offline.',privLink:'Privacy policy',netErr:'Could not reach the server. Try again in a moment.',cancel:'Cancel',
- delBtn:'Delete my name and records',delP:'Your name {0}, your leaderboard scores, shift records, challenges, bonus and items are deleted from the server. Anyone can take the name after that. Your progress on this device stays. This cannot be undone.',delGo:'Yes, delete',delDone:'Your name and records are deleted.',
+ delBtn:'Delete my name and records',delP:'Your name {0}, your leaderboard scores, shift records, challenges, rooms, bonus and items are deleted from the server. Anyone can take the name after that. Your progress on this device stays. This cannot be undone.',delGo:'Yes, delete',delDone:'Your name and records are deleted.',
  moveBtn:'Move my name to another device',moveP:'On the other device, tap “I have a code” on the name screen or in Settings and type this code. It works once, for {0} minutes.',moveNote:'Once the code is used, your name leaves this device.',codeBtn:'I have a code',codeP:'Type the code shown on the device your name is on now.',codePh:'Code',codeGo:'Move',codeBad:'That code is wrong or has run out.',moved:'Your name {0} is on this device now.',
+ coPickP:'Every airport is open. Pick the one you start from.',rcPickP:'Every airport is open. Pick the one you race at.',
+ rmNet:'This mode needs the internet. Try again once you are online.',rcP:'You both play the same shift at the same time. Whoever opens the room picks the airport.',cbP:'You take turns flipping switches on one board. You start at Sinop.',
+ rmList:'Open rooms',rmNone:'No open rooms right now. Open one or join with a code.',rmAnon:'A player',rmCode:'Room code',rmJoin:'Join',rmPub:'Open a room',rmPriv:'Open a private room',
+ rmWaitPub:'Your room is on the open list. The shift starts when someone joins.',rmWaitPriv:'The shift starts when your friend types this code.',rmJoining:'Joining the room…',
+ rmGone:'This room is full or could not be found.',rmNoHost:'The player who opened the room has left.',rmLeft:'The other player left the game.',rmLost:'The connection dropped.',
+ rvL:'{0} · {1} bags · {2} lives',rcRival:'Rival',rcYou:'You',rcSent:'Five in a row jammed one of your rival’s switches.',bFaultR:'Your rival jammed switch {0}, tap it to reset',
+ rcDone:'Your rival finished the shift.',rcWait:'Your rival is still playing',rcWin:'You win!',rcLose:'You lost',rcOut:'out of lives',rcOn:'playing',rcRule:'The first to finish gets +100. Losing every life loses the race.',
+ turnN:'Turn',coWait:'Waiting for the other player…',cbDone:'You scored {0} on this shift. Your total is {1}.',cbOver:'You lost every life on a shift. Your total is {0}.',cbTot:'Your total is {0}.',
+ cbNext:'Next shift',cbWait:'You carry on when the host starts the next shift.',cbBoard:'You both have names, so your score counts on the co-op board.',cbNoBoard:'You both need a username to get on the co-op board.',
+ coLb:'Co-op board',coLbInfo:'The sum of a pair’s best shared score at each airport.',
  badge:'A YAZ GAMES GAME',homeBadge:'A YAZ GAMES GAME',loading:'LOADING'
 }};
 let lang=(()=>{try{const v=localStorage.getItem('lang');if(v==='tr'||v==='en')return v}catch(e){}return''})();
@@ -419,10 +439,21 @@ const RULES={tr:[
  '5 valiz yanlış yere giderse vardiya durur.',
  'Meydan Okuma\'da bütün havalimanları açık. Bitirdiğin vardiyanın linkini paylaşabilirsin.',
  'Linkle gelen arkadaşın aynı vardiyayı oynar ve senin puanını canlı görür.',
- 'Co-op Yerel\'de iki kişi aynı cihazda aynı vardiyayı sırayla oynar.',
+ 'Co-op Yerel\'de iki kişi aynı cihazda, seçtikleri havalimanından başlayıp aynı vardiyayı sırayla oynar.',
  'Co-op\'ta biri bütün haklarını kaybedince oyun biter.',
- 'Meydan Okuma ve Co-op\'ta eşya ve sürpriz yok, sıralamaya da sayılmaz.',
- 'Meydan Okuma internet ister, Co-op Yerel internetsiz de oynanır.'
+ 'Yarış ve Co-op Bulut için bir oda açar ya da açık bir odaya katılırsın.',
+ 'Özel odaya 6 harfli koduyla girilir.',
+ 'Gerçek Zamanlı Yarış\'ta iki kişi aynı vardiyayı aynı anda oynar ve rakibin puanını, valizini ve haklarını görür.',
+ 'Yarışta art arda 5 valizi doğru gönderince rakibinin bir makası kilitlenir.',
+ 'Yarışta ilk bitiren +100 puan alır.',
+ 'Yarışta bütün haklarını kaybeden kaybeder.',
+ 'Co-op Bulut\'ta iki kişi aynı panoda, ortak puan ve haklarla, sırayla birer makas çevirir.',
+ 'Pano, sırası gelen oyuncunun renginde çerçevelenir.',
+ 'Arızalı makası sıfırlamak da bir hamle sayılır.',
+ 'Co-op Bulut her zaman Sinop\'tan başlar.',
+ 'İkinizin de kullanıcı adı varsa puanınız co-op sıralamasına girer.',
+ 'Meydan Okuma, Yarış ve Co-op\'ta eşya ve sürpriz yok, kariyer sıralamasına da sayılmaz.',
+ 'Meydan Okuma, Yarış ve Co-op Bulut internet ister, Co-op Yerel internetsiz de oynanır.'
 ],en:[
  'Bags leave the check-in desks and pass through the X-ray. Tap a yellow switch to flip its arrow.',
  'Each bag goes to the cart with the same code and colour. A cart leaves at the time on its sign, then a new flight takes the exit.',
@@ -447,10 +478,21 @@ const RULES={tr:[
  'Five wrong bags end the shift.',
  'In Challenge every airport is open. Share the link of a shift you finish.',
  'A friend who opens the link plays the same shift and sees your score live.',
- 'In Local Co-op two people take turns playing the same shift on one device.',
+ 'In Local Co-op two people on one device take turns playing the same shift, starting from the airport they pick.',
  'In Co-op the game ends when someone loses all their lives.',
- 'Challenge and Co-op have no items or surprises and stay off the leaderboard.',
- 'Challenge needs the internet, Local Co-op works offline too.'
+ 'For Live Race and Online Co-op you open a room or join an open one.',
+ 'A private room takes its 6-letter code.',
+ 'In Live Race two people play the same shift at the same time and see each other\'s score, bags and lives.',
+ 'Five right in a row in a race jams one of your rival\'s switches.',
+ 'The first to finish a race gets +100.',
+ 'Losing every life loses the race.',
+ 'In Online Co-op two people share one board, one score and one set of lives, and take turns flipping a switch.',
+ 'The board wears the colour of the player whose turn it is.',
+ 'Resetting a stuck switch counts as a move too.',
+ 'Online Co-op always starts at Sinop.',
+ 'If you both have usernames, your score goes on the co-op board.',
+ 'Challenge, Race and Co-op have no items or surprises and stay off the career leaderboard.',
+ 'Challenge, Race and Online Co-op need the internet, Local Co-op works offline too.'
 ]};
 const nm=o=>lang==='tr'?o.n:o.en;
 const itN=id=>(TX[lang]||TX.tr).it[id][0],itD=id=>(TX[lang]||TX.tr).it[id][1];
@@ -602,11 +644,11 @@ function plan(L){
 }
 const cur=g=>g.sched.find(f=>S.time>=f.start&&S.time<f.end);
 
-// bare: a shift with no items and no surprise packs (Meydan Okuma, Co-op)
+// bare: a shift with no items and no surprise packs. true for Meydan Okuma and Co-op Yerel, 'race' and 'coop' for the rooms (Faz 5)
 function setup(L,seed=Math.random()*2**32,inv={},bare=false){
   rand=seeded(seed>>>0);
   S.L=L;const pl=plan(L);S.sinks=pl.sinks;S.plan=pl.bags;S.si=0;S.time=0;S.min=-1;S.bags=[];S.wrong=0;S.ok=0;S.combo=0;S.floats=[];S.scan={t:0,bad:0};S.flt=null;S.ft=L.fault;S.slow=0;S.slowN=2;S.slowLen=5;S.fast=false;S.storm=false;S.tick=0;S.log=[];S.stars=0;
-  S.have=Object.fromEntries(ITEMS.map(([k])=>[k,Math.max(0,inv&&inv[k]|0)]));S.used=0;S.bare=bare;S.xr=0;S.sm=0;S.smN=-1;S.brk=0;S.ins=0;S.skip=0;
+  S.have=Object.fromEntries(ITEMS.map(([k])=>[k,Math.max(0,inv&&inv[k]|0)]));S.used=0;S.bare=bare;S.pend=0;S.turn=0;S.xr=0;S.sm=0;S.smN=-1;S.brk=0;S.ins=0;S.skip=0;
   fx.layout();S.sw=G.nd.map(()=>rnd(2));
 }
 
@@ -651,14 +693,15 @@ function step(dt){
     if(play)fx.gate(c,k);
     g.last=c;
   });
-  if(play&&L.fault){
+  if(play&&(L.fault||S.pend||S.flt)){
     if(S.flt){if(S.flt.r>=0&&(S.flt.r+=dt)>=1){S.flt=null;fx.fixed()}}
-    else if((S.ft-=dt)<=0){
+    else if(L.fault&&(S.ft-=dt)<=0||S.pend){
       // fair faults: never a switch any bag could reach within 1.5 s whichever way the switches point or a speed-up starts; with none free, wait a tick
       const R=L.v*1.4*1.5,near=new Set(),reach=(m,d)=>{if(d>=R||!G.nd[m].kids)return;near.add(m);for(const c of G.nd[m].kids)reach(c,d+G.nd[c].edge.len)};
       for(const b of S.bags)reach(b.node,(1-b.t)*edgeOf(b).len+Math.max(0,b.hold)*L.v);
       const free=G.sw.filter(n=>!near.has(n));
-      if(free.length){S.ft=L.fault*(.7+rand()*.6);const n=free[rnd(free.length)];S.flt={n,r:-1};fx.fault(n)}
+      // a fault the rival sent (S.pend, Gerçek Zamanlı Yarış) waits behind the airport's own and draws no rand(), so the shift's own events stay put
+      if(free.length){const own=L.fault&&S.ft<=0;if(own)S.ft=L.fault*(.7+rand()*.6);else S.pend--;const n=free[own?rnd(free.length):S.tick%free.length];S.flt={n,r:-1};fx.fault(n,!own)}
     }
   }
   if(S.scan.t>0)S.scan.t-=dt;
@@ -681,8 +724,13 @@ function deliver(b,k){
   if(S.lives<=0){S.mode='over';fx.over()}
 }
 function finish(){S.mode='done';S.stars=!S.wrong?3:S.wrong<=2?2:1;if(!S.wrong)S.score+=50;fx.done()}
-// a tap on a stuck switch starts its reset instead of flipping it; returns 0 when the tap did nothing
-function flip(n){const f=S.flt;if(f&&f.n===n){if(f.r<0){f.r=0;return 1}return 0}S.sw[n]^=1;return 2}
+// a tap on a stuck switch starts its reset instead of flipping it; returns 0 when the tap did nothing. In Co-op Bulut every move passes the turn.
+function flip(n){
+  const f=S.flt;let r=2;
+  if(f&&f.n===n){if(f.r>=0)return 0;f.r=0;r=1}else S.sw[n]^=1;
+  if(S.bare==='coop')S.turn^=1;
+  return r;
+}
 
 // a market item from S.have; returns 0 when it can't be used right now. Slow and long only change real time, outside the simulation.
 // smart goes on switch n, the one the player tapped after the item
@@ -702,6 +750,7 @@ function use(id,n){
 // The server's score comes from here: the shift is played again from its seed and the recorded taps.
 // log: [tick,switch] taps, [tick,-1,portrait,W,H] layouts and [tick,-2,item] item uses ([tick,-2,'smart',switch] for the smart switch); the first entry is the starting layout.
 // inv: the player's items going in, bare: no items or surprise packs. have: what is left after the shift, surprise packs included.
+// bare 'race' also takes [tick,-3], a fault the rival sent. bare 'coop' moves are [tick,switch,player] and take turns, the room's host (0) first.
 function replay(li,seed,log,inv,bare){
   const L=LV[li];let k=0,last=0;
   const lay=e=>{const[,,pt,W,H]=e;if(!(pt===0?W>=640&&W<=1000&&H>=480&&H<=600:pt===1&&W>=330&&W<=480&&H>=500&&H<=740))throw 0;G=geo(L,!!pt,W,H)};
@@ -711,7 +760,7 @@ function replay(li,seed,log,inv,bare){
   try{
     fx.layout=()=>lay(log[k++]);S.mode='play';S.score=0;S.lives=5;setup(L,seed,inv,bare);
     while(S.mode==='play'&&S.tick<MAXT){
-      for(;k<log.length&&log[k][0]===S.tick;k++){const e=log[k];if(e[1]===-1)lay(e);else if(e[1]===-2){if(!use(e[2],e[3]))return null}else if(!G.sw.includes(e[1])||!flip(e[1]))return null}
+      for(;k<log.length&&log[k][0]===S.tick;k++){const e=log[k];if(e[1]===-1)lay(e);else if(e[1]===-2){if(!use(e[2],e[3]))return null}else if(e[1]===-3){if(bare!=='race')return null;S.pend++}else if(!G.sw.includes(e[1])||bare==='coop'&&e[2]!==S.turn||!flip(e[1]))return null}
       step(DT);
     }
   }catch(e){return null}
@@ -825,7 +874,7 @@ function gameOverCard(){
 }
 // home: a full-screen airport scene; sub-screens (levels, help, settings, about) open as cards above it
 function intro(){
-  redraw=intro;ov.hidden=true;document.body.classList.add('home');$('home').classList.remove('go');
+  rmOff();redraw=intro;ov.hidden=true;document.body.classList.add('home');$('home').classList.remove('go');
   const i=nextLv(),st=LV.reduce((a,l,k)=>a+stars(k),0),hb='hb2';
   $('hStats').innerHTML=st?t('homeStatsH',total(),st,LV.length*3,`${i+1} · ${nm(LV[i])}`):t('sub');
   $('hNav').innerHTML=actBtn('modes','go',t('playBtn'))
@@ -838,10 +887,10 @@ function intro(){
   const f=$('hNav').querySelector('input,button');if(f)f.focus({preventScroll:true});
 }
 const nameForm=(go,more='')=>`<form class="nf"><input class="hin" maxlength="16" autocomplete="nickname" spellcheck="false" aria-label="${t('namePh')}" placeholder="${t('namePh')}" value="${esc(nameVal)}"><button class="go" data-act="claim" type="submit">${go}</button>${more}</form>`;
-// Play opens the modes in place of the menu buttons; Live Race and Online Co-op come with the rooms (Faz 5)
+// Play opens the modes in place of the menu buttons
 function modesCard(){
-  intro();redraw=modesCard;const soon=k=>`<button class="hb2" type="button" disabled>${t('soon',t(k))}</button>`;
-  $('hNav').innerHTML=`<button class="go" data-lv="${nextLv()}" type="button">${t('career')}</button>${actBtn('chal','hb2',t('chal'))}${soon('race')}${actBtn('coop','hb2',t('coop'))}${soon('coopNet')}${actBtn('intro','hb2',t('back'))}`;
+  intro();redraw=modesCard;
+  $('hNav').innerHTML=`<button class="go" data-lv="${nextLv()}" type="button">${t('career')}</button>${['chal','race','coop','coopNet'].map(k=>actBtn(k,'hb2',t(k))).join('')}${actBtn('intro','hb2',t('back'))}`;
   $('hNav').querySelector('button').focus({preventScroll:true});
 }
 // on the home screen Settings takes the place of the menu buttons; in a shift it is a card
@@ -863,18 +912,19 @@ function fromHome(go){
   h.querySelector('.scene').style.transformOrigin=`${r.left+r.width*.62-sc.left}px ${r.top+r.height*.35-sc.top}px`;
   hush();chime();h.classList.add('go');setTimeout(go,950);
 }
+// the airports: the career's, or all of them open for Meydan Okuma (ch), Co-op Yerel (co) and a race room (rc)
 function levels(ch){
   const nx=nextLv(),open=k=>ch||k===0||stars(k-1)>0||stars(k)>0,tot=LV.reduce((a,l,k)=>a+stars(k),0);
-  show(`<h2>${t(ch?'chal':'pickH')}</h2><div class="lvs">${LV.map((l,k)=>`<button class="lvb${!ch&&k===nx&&open(k)?' next':''}" data-${ch?'ch':'lv'}="${k}" type="button"${open(k)?'':` disabled aria-label="${t('lockedAria',nm(l))}"`}><b>${k+1}</b><span>${nm(l)}</span>${ch?'':open(k)?'<i>'+starHtml(stars(k))+'</i>':`<i class="lk"><svg class="lki" viewBox="0 0 12 14" aria-hidden="true"><path d="M3 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="1" y="6" width="10" height="8" rx="1.5" fill="currentColor"/></svg></i>`}</button>`).join('')}</div>
-  <p class="small">${ch?t('chPickP'):t('pickInfo',total(),tot,LV.length*3)}</p>
-  <div class="row">${actBtn('home','alt',t('home'))}<button class="alt" data-act="real" type="button" aria-pressed="${P.real}">${t('look',t(P.real?'lookReal':'lookCol'))}</button></div>`,true,ch?chLevels:levels);
+  show(`<h2>${t(ch?{ch:'chal',co:'coop',rc:'race'}[ch]:'pickH')}</h2><div class="lvs">${LV.map((l,k)=>`<button class="lvb${!ch&&k===nx&&open(k)?' next':''}" data-${ch||'lv'}="${k}" type="button"${open(k)?'':` disabled aria-label="${t('lockedAria',nm(l))}"`}><b>${k+1}</b><span>${nm(l)}</span>${ch?'':open(k)?'<i>'+starHtml(stars(k))+'</i>':`<i class="lk"><svg class="lki" viewBox="0 0 12 14" aria-hidden="true"><path d="M3 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="1" y="6" width="10" height="8" rx="1.5" fill="currentColor"/></svg></i>`}</button>`).join('')}</div>
+  <p class="small">${ch?t(ch+'PickP'):t('pickInfo',total(),tot,LV.length*3)}</p>
+  <div class="row">${actBtn('home','alt',t('home'))}<button class="alt" data-act="real" type="button" aria-pressed="${P.real}">${t('look',t(P.real?'lookReal':'lookCol'))}</button></div>`,true,()=>levels(ch));
   card.classList.add('lvcard');const n=card.querySelector('.lvb.next');if(n){n.focus({preventScroll:true});n.scrollIntoView({block:'center'})}
 }
 function launch(L,seed,inv,bare){
   S.score=0;S.lives=5;S.mode='play';S.cd=3;document.body.classList.remove('home');S.annLast=99;S.annNext=14+Math.random()*10;setup(L,seed,inv,bare);shown.clear();pick=false;fx.clock();ov.hidden=true;hud();
 }
 function begin(i){
-  CH=CO=null;S.li=i;S.base=total()-best(i);S.run=S.fly=null;S.loc=!ME;
+  CH=CO=null;rmOff();S.li=i;S.base=total()-best(i);S.run=S.fly=null;S.loc=!ME;
   const go=(seed,inv)=>{
     launch(LV[i],seed,inv);if(S.run||S.fly)return banner(tip(i),6);
     // a shift that can't be ranked says so first, then gives the tip
@@ -885,18 +935,18 @@ function begin(i){
   const off=()=>{S.fly=flySeed(i);go(S.fly?S.fly.seed:undefined,{})};
   post('start',{token:ME.token,level:i},2000).then(r=>{if(r.status===401)forget();if(!r.run)return off();S.run=r.run;SHOP={prim:r.prim,inv:r.inv};go(r.seed,r.inv)},off);
 }
-// Meydan Okuma and Co-op: no items, no surprise packs, nothing for the career, the stars or the prim
+// Meydan Okuma, Co-op and the rooms: no items, no surprise packs, nothing for the career, the stars or the prim
 let CH=null,CO=null;
 const tip=i=>`${nm(LV[i])}: ${LV[i].tip[lang==='tr'?0:1]}`;
-function playBare(i,seed,line){S.li=i;S.base=CO?CO.sc[CO.p]:0;S.run=null;S.loc=false;launch(LV[i],seed,{},true);banner(line,6)}
+function playBare(i,seed,line,bare=true){S.li=i;S.base=CO?CO.sc[CO.p]:RM?RM.total:0;S.run=null;S.loc=false;launch(LV[i],seed,{},bare);banner(line,6)}
 const fanfare=()=>{beep(523,.12);setTimeout(()=>beep(784,.2),130)};
 const chBoard=top=>top&&top.length?`<p><b>${t('chTop')}</b></p><ol class="lb">${top.map((p,k)=>`<li${ME&&p.name.toLowerCase()===ME.name.toLowerCase()?' class="me"':''}><span>${k+1}. ${esc(p.name)}</span><b>${p.score}</b></li>`).join('')}</ol>`:'';
-const chLevels=()=>levels(true);
+const chLevels=()=>levels('ch');
 // every try needs a run of its own: the server closes a run once it is finished. A challenge's run also brings the ghost and the board.
 function chFetch(then){
   post('challenge',CH.code?{code:CH.code}:{level:CH.level}).then(r=>{if(!r.run)return chErr(r.error==='code'?'chGone':'chNet');Object.assign(CH,r);then()},()=>chErr('chNet'));
 }
-function chErr(k){show(`<h2>${t('chal')}</h2><p>${t(k)}</p><div class="row">${actBtn('home','go',t('home'))}</div>`)}
+function chErr(k,h=t('chal')){show(`<h2>${h}</h2><p>${t(k)}</p><div class="row">${actBtn('home','go',t('home'))}</div>`)}
 function chJoin(code){CO=null;CH={code};show(`<h2>${t('chal')}</h2><p>${t('wait')}</p>`);chFetch(chCard)}
 function chCard(){
   show(`<h2>${t('chal')}</h2><p>${t('chJoinP',esc(CH.name),nm(LV[CH.level]))}</p><p class="small">${t('chGhost')}</p>${chBoard(CH.top)}
@@ -935,8 +985,8 @@ function chShare(){
   else navigator.clipboard.writeText(url).then(()=>note(t('chCopied')),()=>{});
 }
 function chOver(){show(`<h2>${t('overH')}</h2><p>${t('overP',nm(S.L),S.ok)}</p><div class="row">${actBtn('chAgain','go',t('retry'))}${actBtn('home','alt',t('home'))}</div>`,false,chOver)}
-// Co-op Yerel: player 1 plays a shift, player 2 plays the same one, then both move on to the next airport
-function coStart(){CH=null;CO={li:0,p:0,sc:[0,0],last:null,lost:-1};coCard()}
+// Co-op Yerel: player 1 plays a shift, player 2 plays the same one, then both move on to the next airport. They pick where to start.
+function coStart(li){CH=null;CO={li,p:0,sc:[0,0],last:null,lost:-1};coCard()}
 function coCard(){
   show(`<h2>${t('coH',CO.p+1)}</h2>${CO.last?`<p>${t('coLast',CO.last[0]+1,CO.last[1])}</p>`:''}<p>${t('coP',nm(LV[CO.li]))}</p><p class="small">${t('coSc',...CO.sc)} ${t('coRule')}</p>
   <div class="row">${actBtn('coGo','go',t('coGo'))}${actBtn('home','alt',t('coHome'))}</div>`,false,coCard);
@@ -968,7 +1018,7 @@ function claim(box){
 }
 function lbCard(){
   show(`<h2>${t('lb')}</h2><p>${t('lbInfo')}</p><ol class="lb" id="lbl"><li>${t('wait')}</li></ol><p class="small" id="lbMe">${ME?'':t('lbAnon')}</p>
-  <div class="row">${ME?'':actBtn('name','go',t('lbName'))}${actBtn('share',ME?'go':'alt',t('share'))}${actBtn('intro','alt',t('back'))}</div>`,false,lbCard);
+  <div class="row">${ME?'':actBtn('name','go',t('lbName'))}${actBtn('share',ME?'go':'alt',t('share'))}${actBtn('coLb','alt',t('coLb'))}${actBtn('intro','alt',t('back'))}</div>`,false,lbCard);
   fetch(API+'top'+(ME?'?me='+encodeURIComponent(ME.name):'')).then(r=>r.json()).then(d=>{
     if(!$('lbl'))return;
     $('lbl').innerHTML=d.top.map((p,k)=>`<li${ME&&p.name.toLowerCase()===ME.name.toLowerCase()?' class="me"':''}><span>${k+1}. ${esc(p.name)}${p.pack?' ✈':''}</span><b>${p.total}</b></li>`).join('')||`<li>${t('lbEmpty')}</li>`;
@@ -982,7 +1032,7 @@ const OPTS=()=>`${actBtn('lang','alt',t('langItem'))}<button class="alt" data-ac
 function menuCard(){
   const paused=S.mode==='pause';
   show(`<div class="mc"><h2>${t(paused?'pauseH':'menu')}</h2>${paused?`<p>${t('pauseP')}</p>`:''}
-  <div class="mstack">${paused?actBtn('resume','go',t('resume'))+(CO?'':CH?actBtn('chAgain','alt',t('restart')):`<button class="alt" data-lv="${S.li}" type="button">${t('restart')}</button>`):''}${actBtn(paused&&(CH||CO)?'home':'levels',paused?'alt':'go',t(paused?'quit':'levels'))}${actBtn('home','alt',t('home'))}${actBtn('help','alt',t('help'))}${actBtn('settings','alt',t('settings'))}${actBtn('about','alt',t('about'))}</div>
+  <div class="mstack">${paused?actBtn('resume','go',t('resume'))+(CO||RM?'':CH?actBtn('chAgain','alt',t('restart')):`<button class="alt" data-lv="${S.li}" type="button">${t('restart')}</button>`):''}${actBtn(paused&&(CH||CO||RM)?'home':'levels',paused?'alt':'go',t(paused?'quit':'levels'))}${actBtn('home','alt',t('home'))}${actBtn('help','alt',t('help'))}${actBtn('settings','alt',t('settings'))}${actBtn('about','alt',t('about'))}</div>
   <p class="mbadge"><span class="yaz">${t('homeBadge')}</span></p></div>`,false,menuCard);
 }
 function helpCard(){show(`<h2>${t('help')}</h2><ul>${RULES[lang].map(r=>`<li>${r}</li>`).join('')}</ul><div class="row">${actBtn(S.mode==='demo'?'intro':'menu','go',t('back'))}</div>`,true,helpCard)}
@@ -1013,8 +1063,9 @@ function pause(){
   if(S.mode==='play'){S.mode='pause';hush();menuCard()}
   else if(S.mode==='pause'){S.mode='play';ov.hidden=true}
 }
-function slowDown(){
+function slowDown(go){
   if(S.mode!=='play'||S.cd>0||!S.slowN||S.slow>0)return;
+  if(S.bare==='coop'&&RM&&RM.ch&&!go){RM.ch.send({e:'slow'});if(RM.side)return} // the pair shares Slow: the guest asks the host, the host tells the guest
   S.slowN--;S.slow=S.slowLen;banner(t('bSlow',S.slowLen));beep(260,.2);hud();
 }
 
@@ -1025,12 +1076,15 @@ const onAct=e=>{
   if(b.dataset.buy)buy(b.dataset.buy);
   else if(b.dataset.lv){const i=+b.dataset.lv;enter(()=>begin(i))}
   else if(b.dataset.ch){CO=null;CH={level:+b.dataset.ch};hop(()=>chFetch(chPlay))}
+  else if(b.dataset.co)hop(()=>coStart(+b.dataset.co));
+  else if(b.dataset.rc)rmMake(+b.dataset.rc);
+  else if(b.dataset.rj)rmJoin(b.dataset.rj);
   else if(a==='modes')modesCard();
   else if(a==='chal')hop(navigator.onLine?chLevels:()=>chErr('chNet'));
   else if(a==='chGo')enter(chPlay);
   else if(a==='chAgain')hop(()=>chFetch(chPlay));
   else if(a==='chLink')chShare();
-  else if(a==='coop')hop(coStart);
+  else if(a==='coop')hop(()=>levels('co'));
   else if(a==='coGo')enter(coPlay);
   else if(a==='levels')hop(levels);
   else if(a==='real'){P.real=!P.real;save();if(redraw)redraw()}
@@ -1054,12 +1108,13 @@ const onAct=e=>{
   else if(a==='menu')hop(menuCard);
   else if(a==='resume')pause();
   else if(NET[a])NET[a]();
+  else if(ROOM[a])ROOM[a]();
 };
 const enter=go=>document.body.classList.contains('home')?fromHome(go):hop(go);
 card.addEventListener('click',onAct);card.addEventListener('submit',e=>e.preventDefault());$('home').addEventListener('click',onAct);
 $('home').addEventListener('submit',e=>e.preventDefault()); // Enter in the name field clicks Start
 $('bPause').addEventListener('click',()=>{if(S.mode==='play'||S.mode==='pause')pause();else if(redraw===menuCard||redraw===helpCard)intro();else menuCard()});
-$('bSlow').addEventListener('click',slowDown);
+$('bSlow').addEventListener('click',()=>slowDown());
 // market items in a shift: logged like taps, so the server's replay applies them on the same tick
 // the smart switch takes two taps: the item, then the switch, and that switch tap doesn't flip it
 let pick=false;
@@ -1088,8 +1143,8 @@ function hud(){
   $('hSc').textContent=demo?total():S.base+S.score;
   $('hCb').textContent='×'+(1+Math.floor(S.combo/5));
   $('hBg').textContent=demo?'0':`${S.si}/${S.plan.length}`;
-  const rv=!demo&&(CO||CH&&CH.tl);$('hRvW').hidden=!rv;
-  if(rv){$('hRvL').textContent=CO?t('turn'):CH.name;$('hRv').textContent=CO?CO.p+1:CH.gi?CH.tl[CH.gi-1][1]:0}
+  const rv=!demo&&(CO||CH&&CH.tl||RM),co=S.bare==='coop'&&RM,v=RM&&RM.rv||{s:0,b:0,l:5};$('hRvW').hidden=!rv;
+  if(rv){$('hRvL').textContent=co?t('turnN'):RM?t('rvL',RM.rn||t('rcRival'),v.b,v.l):CO?t('turn'):CH.name;$('hRv').textContent=co?(S.turn===RM.side?t('rcYou'):RM.rn||t('coPl',S.turn+1)):RM?v.s:CO?CO.p+1:CH.gi?CH.tl[CH.gi-1][1]:0;$('hRv').style.color=co?PC[S.turn]:''}
   $('hLf').innerHTML=Array.from({length:Math.max(5,S.lives)},(_,k)=>k).map(k=>`<i class="${k<S.lives?'':'off'}"></i>`).join('');
   $('hQ').innerHTML=demo?'':(S.plan.slice(S.si,S.si+3).map(q=>`<span class="chip" data-c="${q.gift?'#c62828':q.pet?PETCOL:q.big?BIGCOL:q.nr?'#7b808a':q.f.col}">${q.gift?'🎁':q.pet?'🐾':q.big?t('bulky'):q.nr?'???':q.f.c}</span>`).join('')||`<span class="qlab">${t('done')}</span>`);
   // set through the style object, which works even where a strict content policy ignores inline style attributes
@@ -1105,9 +1160,10 @@ function pos(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.w
 function hit(p){let best=-1,bd=G.sr+18/Math.min(1,cv.clientWidth/G.W);for(const n of G.sw){const d=Math.hypot(G.nd[n].x-p[0],G.nd[n].y-p[1]);if(d<bd){bd=d;best=n}}return best}
 function toggle(n){
   if(S.cd>0)return; // no switching during the countdown
+  if(S.bare==='coop'){if(S.turn!==RM.side)return beep(150,.1);if(RM.side)return void(RM.ch&&RM.ch.send({e:'tap',n}),beep(520,.04,'square'))}
   if(pick){pick=false;if(useItem('smart',n))return} // a switch the smart item can't take (stuck, or one already running) just flips
   const r=flip(n);if(!r)return;
-  S.log.push([S.tick,n]);r===1?beep(300,.08,'square'):beep(520,.04,'square');
+  S.log.push(S.bare==='coop'?[S.tick,n,0]:[S.tick,n]);r===1?beep(300,.08,'square'):beep(520,.04,'square');
 }
 cv.addEventListener('pointerdown',e=>{if(S.mode!=='play')return;const n=hit(pos(e));if(n>=0){toggle(n);e.preventDefault()}});
 cv.addEventListener('pointermove',e=>{const n=S.mode==='play'?hit(pos(e)):-1;S.hover=n;cv.style.cursor=n>=0?'pointer':'default'});
@@ -1129,17 +1185,19 @@ addEventListener('keydown',e=>{
 
 // what the simulation's events look and sound like on this page
 Object.assign(fx,{
-  layout:()=>fit(true),clock:()=>{$('hCl').textContent=clock(S.time)},hud,done:()=>{hud();CH?chDone():CO?coDone():levelDone()}, // hud: the +50 of a flawless shift
-  over:()=>{if(CH)chOver();else if(CO){CO.lost=CO.p;coEnd()}else{settle();gameOverCard()}},
+  layout:()=>fit(true),clock:()=>{$('hCl').textContent=clock(S.time)},hud,done:()=>{hud();CH?chDone():CO?coDone():RM?rmEnd():levelDone()}, // hud: the +50 of a flawless shift
+  over:()=>{if(CH)chOver();else if(CO){CO.lost=CO.p;coEnd()}else if(RM)rmEnd();else{settle();gameOverCard()}},
   surprise:id=>{banner(t('surprise',itN(id)),5);S.floats.push({x:G.W/2,y:G.H*.45,s:t('surpriseF'),c:'#ffd200',t:0});[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.16,'triangle'),i*90));hud()},fixed:()=>beep(700,.1),
   alarm:()=>{beep(980,.09,'square');setTimeout(()=>beep(980,.09,'square'),130)},
   gate:(c,k)=>{if(c&&c.start>0){banner(t('bGate',k+1,c.no,nm(c)));if(S.annLast>15)announce('aOpen',c.no,nm(c),k+1);else beep(880,.12)}else if(!c)beep(330,.15)},
-  fault:n=>{banner(t('bFault',G.sw.indexOf(n)+1));beep(200,.25,'sawtooth')},
+  fault:(n,r)=>{banner(t(r?'bFaultR':'bFault',G.sw.indexOf(n)+1));beep(200,.25,'sawtooth')},
   fast:()=>{if(S.fast){banner(t('bFast'),3);beep(880,.08,'square')}},storm:()=>{if(S.storm)banner(t('bStorm'))},
   deliver:(b,k,p,f)=>{
-    const g=S.sinks[k],n=G.nd[G.leaves[k]],x=G.pt?n.x:n.x+40,y=G.pt?n.y+20:n.y-2;
-    if(p){S.floats.push({x,y,s:'+'+p,c:b.rush?'#ffd200':'#5cf29b',t:0});beep(620+Math.min(S.combo,10)*40,.12)}
-    else{S.floats.push({x,y,s:t(b.fl?'fBreach':b.big?'fBig':g.sp?'fBelt':f?'fFlight':'fCart'),c:'#ff7a7a',t:0});beep(150,.3,'sawtooth')}
+    const g=S.sinks[k];
+    if(p){S.floats.push({k,s:'+'+p,c:b.rush?'#ffd200':'#5cf29b',t:0});beep(620+Math.min(S.combo,10)*40,.12)}
+    else{S.floats.push({k,s:t(b.fl?'fBreach':b.big?'fBig':g.sp?'fBelt':f?'fFlight':'fCart'),c:'#ff7a7a',t:0});beep(150,.3,'sawtooth')}
+    // Gerçek Zamanlı Yarış: every five in a row jams one of the rival's switches
+    if(p&&!(S.combo%5)&&RM&&RM.ch&&S.bare==='race'){RM.ch.send({e:'f'});banner(t('rcSent'),3)}
     hud();
   }});
 // Offline play for a named player, the same on the web and in the iOS app. The server hands out single-use seeds ahead
@@ -1217,6 +1275,190 @@ const NET={del:()=>hop(delCard),delGo,move:()=>hop(moveGo),code:()=>hop(codeCard
 addEventListener('online',sync);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 sync();
+// Odalar (Faz 5): Gerçek Zamanlı Yarış and Co-op Bulut. The two pages talk over Supabase Realtime, spoken straight on a WebSocket
+// (Phoenix channels), so the game loads no library. api/room.js hands out the seeds and replays the shifts.
+const RT='wss://fbiclnctzehljwutfpnf.supabase.co/realtime/v1/websocket?apikey=sb_publishable_6-lRZa3ctQfliUjzvTrn6w_sR-HJZW0&vsn=1.0.0'; // a publishable key: made for pages, it opens public channels only
+const KEY=Math.random().toString(36).slice(2),PC=['#ff4fa3','#33d6c8']; // this page's presence key; player 1's and player 2's colours in Co-op Bulut
+let ws=null,wsRef=0,hb=0,LOB=null,RM=null,rmMode='race',rmPub=true,rmList=[],rmEr='';
+const CHS={};
+// closes the socket: the free plan counts open connections (200), so nothing stays open outside the rooms
+function rmOff(){for(const k in CHS)delete CHS[k];clearInterval(hb);if(ws){ws.onclose=null;ws.close();ws=null}RM=LOB=null}
+// a channel: h.msg gets the other page's broadcasts, h.who the other members' presence after every change, h.fail a lost connection
+function chan(name,meta,h){
+  if(!ws){
+    ws=new WebSocket(RT);ws.onmessage=e=>{try{const m=JSON.parse(e.data),c=CHS[m.topic];if(c)c.on(m)}catch(x){console.error(x)}};
+    ws.onopen=()=>{hb=setInterval(()=>ws&&ws.send('{"topic":"phoenix","event":"heartbeat","payload":{},"ref":"0"}'),25000)};
+    ws.onclose=()=>{ws=null;clearInterval(hb);for(const k in CHS){const c=CHS[k];delete CHS[k];c.h.fail()}};
+  }
+  const topic='realtime:ramp-airport-'+name,jr=String(++wsRef),w=ws,mem={};
+  const out=(event,payload,ref=String(++wsRef))=>{if(w.readyState===1)w.send(JSON.stringify({topic,event,payload,ref,join_ref:jr}))};
+  const c=CHS[topic]={h,
+    on(m){
+      if(m.event==='phx_reply'&&m.ref===jr){if(m.payload.status!=='ok'){delete CHS[topic];return h.fail()}c.ok=1;if(meta)c.track(meta)}
+      else if(m.event==='presence_state'||m.event==='presence_diff'){
+        // a late joiner can get an empty state and the others as joins: both are merged into one list
+        const d=m.event==='presence_state'?{joins:m.payload}:m.payload;for(const k in d.leaves)delete mem[k];Object.assign(mem,d.joins);
+        if(h.who)h.who(Object.keys(mem).filter(k=>k!==KEY).map(k=>mem[k].metas[0]))}
+      else if(m.event==='broadcast'){if(h.msg&&m.payload&&m.payload.payload)h.msg(m.payload.payload)}
+      else if(m.event==='phx_error'||m.event==='phx_close'){delete CHS[topic];h.fail()}
+    },
+    track(m){meta=m;if(c.ok)out('presence',{type:'presence',event:'track',payload:m})},
+    send:p=>out('broadcast',{type:'broadcast',event:'m',payload:p}),
+    leave(){out('phx_leave',{});delete CHS[topic]}};
+  const join=()=>out('phx_join',{config:{broadcast:{self:false,ack:false},presence:{key:KEY,enabled:true},postgres_changes:[],private:false}},jr);
+  w.readyState===1?join():w.addEventListener('open',join);
+  return c;
+}
+
+// the rooms screen of a mode: the open rooms (their hosts' presence in the lobby channel), a code box and two ways to open a room
+const rmT=()=>t(rmMode==='race'?'race':'coopNet');
+function rooms(mode){
+  rmMode=mode;
+  if(!navigator.onLine)return chErr('rmNet',rmT());
+  rmOff();rmEr='';rmList=[];
+  LOB=chan('lobby',null,{who:l=>{rmList=l;rmRows()},fail:()=>{rmEr='netErr';rmRows()}});
+  roomsCard();
+}
+function roomsCard(){
+  show(`<h2>${rmT()}</h2><p>${t(rmMode==='race'?'rcP':'cbP')}</p><p><b>${t('rmList')}</b></p><ol class="lb" id="rml"></ol>
+  <form class="row"><input id="rc" class="cin" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="${t('rmCode')}" placeholder="${t('rmCode')}"><button class="go" data-act="rmJoin" type="submit">${t('rmJoin')}</button></form>
+  <div class="row">${actBtn('rmPub','go',t('rmPub'))}${actBtn('rmPriv','alt',t('rmPriv'))}${actBtn('home','alt',t('home'))}</div>`,true,roomsCard);
+  rmRows();
+}
+function rmRows(){
+  const e=$('rml'),l=rmList.filter(m=>m&&m.m===rmMode&&/^[A-Z0-9]{6}$/.test(m.c));if(!e||redraw!==roomsCard)return;
+  e.innerHTML=l.map(m=>`<li><span>${esc(m.n||t('rmAnon'))}${m.m==='race'&&Number.isInteger(m.l)&&LV[m.l]?' · '+nm(LV[m.l]):''}</span><button class="go" data-rj="${m.c}" type="button">${t('rmJoin')}</button></li>`).join('')||`<li>${t(rmEr||'rmNone')}</li>`;
+}
+function rmErr(k){
+  const m=rmMode;rmOff();
+  show(`<h2>${rmT()}</h2><p>${t(k)}</p><div class="row">${actBtn(m==='race'?'race':'coopNet','go',t('back'))}${actBtn('home','alt',t('home'))}</div>`);
+}
+const rmWait=k=>show(`<h2>${rmT()}</h2><p>${t(k)}</p><div class="row">${actBtn('home','alt',t('cancel'))}</div>`);
+const myName=()=>ME?ME.name:'';
+// the host: a race at the airport they picked, co-op at Sinop. A public room shows in the lobby until someone joins.
+function rmMake(li){
+  rmWait('wait');
+  post('room',{mode:rmMode,level:li,token:ME&&ME.token}).then(r=>{
+    if(!r.code)return rmErr('netErr');
+    RM={mode:rmMode,side:0,code:r.code,run:r.run,li:r.level,seed:r.seed,total:0,n:0};
+    if(rmPub&&LOB)LOB.track({c:r.code,m:rmMode,n:myName(),l:r.level});
+    rmChan();rmHostCard();
+  },()=>rmErr('netErr'));
+}
+function rmHostCard(){show(`<h2>${rmT()}</h2><p class="code">${RM.code}</p><p>${t(rmPub?'rmWaitPub':'rmWaitPriv')}</p><p class="small">${RM.mode==='race'?tip(RM.li):t('cbP')}</p><div class="row">${actBtn('home','alt',t('cancel'))}</div>`,false,rmHostCard)}
+function rmJoin(v){
+  const c=String(v).toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(c.length!==6)return rmErr('rmGone');
+  rmWait('rmJoining');
+  post('room',{code:c,token:ME&&ME.token}).then(r=>{
+    if(!r.mode)return rmErr(r.error==='room'?'rmGone':'netErr');
+    if(LOB){LOB.leave();LOB=null}
+    rmMode=r.mode;RM={mode:r.mode,side:1,code:c,run:r.run,li:r.level,seed:r.seed,rn:r.host||'',total:0,n:0};
+    rmChan();RM.wait=setTimeout(()=>{if(RM&&!RM.n)rmErr('rmNoHost')},10000); // the host starts the shift as soon as they see the guest
+  },()=>rmErr('netErr'));
+}
+function rmChan(){
+  RM.ch=chan(RM.code,{s:RM.side,n:myName()},{msg:rmMsg,fail:()=>rmGone(1),who:l=>{
+    const o=l.find(m=>m&&m.s===1-RM.side);
+    if(o){RM.rn=String(o.n||'');if(!RM.on){RM.on=1;if(!RM.side)rmGo()}}else if(RM.on){RM.on=0;rmGone()}}});
+}
+function rmGo(){if(LOB){LOB.leave();LOB=null}RM.ch.send({e:'go',li:RM.li,seed:RM.seed});rmPlay()}
+function rmPlay(){
+  clearTimeout(RM.wait);RM.n++;
+  Object.assign(RM,{live:0,q:[],qi:0,ht:0,G:null,seen:performance.now(),rv:null,ls:'',at:0,rend:0,res:null,last:null,ok:0,note:'',err:0});
+  enter(()=>{if(!RM)return;playBare(RM.li,RM.seed,tip(RM.li),RM.mode);Object.assign(RM,{live:1,sent:0,st:-1,tu:-1})});
+}
+// the other player left (or this page lost its connection): before the start that ends the room, in a race the one still in wins
+function rmGone(lost){
+  if(!RM||RM.mode==='race'&&RM.rend)return; // a rival who has finished may go
+  if(!RM.n)return rmErr(lost?'rmLost':'rmNoHost');
+  const live=S.mode==='play'||S.mode==='pause';
+  if(RM.mode==='race'){if(lost)return void banner(t('rmLost'));RM.left=1;if(live)S.mode='end';return rcCard()}
+  RM.gone=lost?'rmLost':'rmLeft';if(live)S.mode='end';cbCard();
+}
+function rmMsg(m){
+  if(!RM)return;
+  const live=RM.live&&(S.mode==='play'||S.mode==='pause'),co=RM.mode==='coop';
+  if(m.e==='go'&&RM.side&&(co||!RM.n)){if(co&&Number.isInteger(m.li)&&LV[m.li]){RM.li=m.li;RM.seed=m.seed>>>0}rmPlay()} // a race guest keeps the seed the server gave
+  else if(m.e==='s'&&!co){RM.rv={s:m.s|0,b:m.b|0,l:m.l|0};hud()}
+  else if(m.e==='f'&&!co&&live){S.log.push([S.tick,-3]);S.pend++} // the rival's five in a row: a stuck switch here, logged for the replay
+  else if(m.e==='end'&&!co){RM.rend=1;post('room',{run:RM.run}).then(rcRes,()=>{})}
+  else if(m.e==='end'&&RM.side){RM.last={over:!!m.over,sc:m.sc|0};RM.total=m.tot|0;if(live)S.mode='end';cbCard()}
+  else if(m.e==='tap'&&!RM.side&&live&&S.cd<=0&&S.turn===1&&G.sw.includes(m.n)){if(flip(m.n))S.log.push([S.tick,m.n,1])}
+  else if(m.e==='m'&&RM.side&&Number.isInteger(m.i)&&Array.isArray(m.m)&&m.m.every(e=>Array.isArray(e)&&Number.isInteger(e[0])&&Number.isInteger(e[1]))){
+    if(m.i>RM.q.length)return RM.ch.send({e:'re',i:RM.q.length}); // a gap: ask the host to send again from there
+    RM.q.push(...m.m.slice(RM.q.length-m.i));RM.ht=Math.max(RM.ht,m.t|0);RM.seen=performance.now();
+  }
+  else if(m.e==='re'&&!RM.side&&Number.isInteger(m.i))RM.sent=Math.min(RM.sent,m.i);
+  else if(m.e==='slow'&&co)slowDown(RM.side); // the host passes a guest's Slow on, the guest only applies it
+}
+// every frame: a race sends this side's score a few times a second, the co-op host its log and clock
+function rmTick(){
+  if(!RM||!RM.ch||!RM.live)return;
+  const now=performance.now(),live=S.mode==='play'||S.mode==='pause';
+  if(RM.mode==='race'){const s=`${S.score},${S.ok},${S.lives}`;if(live&&s!==RM.ls&&now-RM.at>300){RM.ch.send({e:'s',s:S.score,b:S.ok,l:S.lives});RM.ls=s;RM.at=now}return}
+  if(S.turn!==RM.tu){RM.tu=S.turn;hud()}
+  const more=RM.sent<S.log.length;
+  if(!RM.side&&(more||RM.st!==S.tick)&&now-RM.at>(more?100:250))cbSend(now);
+}
+function cbSend(now){RM.ch.send({e:'m',i:RM.sent,m:S.log.slice(RM.sent),t:S.tick});RM.sent=S.log.length;RM.st=S.tick;RM.at=now}
+// Co-op Bulut, the guest: its copy of the shift runs only as far as the host's clock, on the host's layout, applying each move on its tick.
+// It draws on its own layout; the simulation only ever sees the host's.
+function follow(dt){
+  const lag=RM.ht-S.tick;
+  acc+=lag>180?(lag-30)*DT:dt*(lag>30?1.25:1); // far behind (a hidden tab): jump; a little behind: catch up
+  for(;acc>=DT&&S.tick<RM.ht&&S.mode==='play';acc-=DT){
+    for(let e;(e=RM.q[RM.qi])&&e[0]<=S.tick;RM.qi++){if(e[1]===-1)RM.G=geo(S.L,!!e[2],e[3],e[4]);else flip(e[1])}
+    const g=G;G=RM.G;step(DT);G=g;
+  }
+  if(S.tick>=RM.ht)acc=0;
+  if(performance.now()-RM.seen>1500&&banT<=0)banner(t('coWait'),1);
+}
+// a shift's end: a race sends the log and shows both results; the co-op host sends it and moves the room on, the guest waits for the host's word
+function rmEnd(){
+  if(RM.mode==='race'){
+    rcCard();if(RM.ch)RM.ch.send({e:'s',s:S.score,b:S.ok,l:S.lives});
+    post('room',{run:RM.run,log:S.log}).then(r=>{if(!RM)return;if(!r.race){RM.err=1;return rcCard()}rcRes(r);if(RM.ch)RM.ch.send({e:'end'})},()=>{if(RM){RM.err=1;rcCard()}});
+    return;
+  }
+  if(RM.side)return;
+  const over=S.mode==='over';if(RM.ch)cbSend(0);
+  RM.last={over,sc:S.score};if(!over){RM.total+=S.score;RM.note='saving'}
+  if(RM.ch)RM.ch.send({e:'end',over,sc:S.score,tot:RM.total});
+  cbCard();
+  if(!over)post('room',{run:RM.run,log:S.log}).then(r=>{RM.ok=r.done;RM.note=r.done?'':'notSaved'},()=>{RM.note='notSaved'}).then(()=>{if(RM&&redraw===cbCard)cbCard()});
+}
+function rcRes(r){
+  if(!RM||!r||!r.race)return;
+  RM.res=r.race;const live=S.mode==='play'||S.mode==='pause',o=RM.res.rows[1-RM.side];
+  if(live&&RM.res.win===RM.side){S.mode='end';hush()} // the rival lost every life: the race is won here and now
+  if(!live||S.mode==='end')rcCard();else if(o&&o.done)banner(t('rcDone'),4);
+}
+function rcCard(){
+  const r=RM.res,me=RM.side,w=RM.left?me:r?r.win:null;
+  const row=(x,k)=>{const mine=k===me;return`<li${mine?' class="me"':''}><span>${mine?t('rcYou'):esc(x.name||RM.rn||t('rcRival'))}${x.first?' · +100':''}${x.done===false?' · '+t('rcOut'):x.done==null&&!mine&&!RM.left?' · '+t('rcOn'):''}</span><b>${x.done!=null?x.score:mine?S.score:RM.rv?RM.rv.s:0}</b></li>`};
+  show(`<h2>${t(w==null?'rcWait':w<0?'coTie':w===me?'rcWin':'rcLose')}</h2>${RM.left?`<p>${t('rmLeft')}</p>`:''}
+  ${r?`<ol class="lb">${r.rows.map(row).join('')}</ol>`:''}<p class="small">${t(RM.err?'notSaved':r||RM.left?'rcRule':'saving')}</p>
+  <div class="row">${actBtn('home','go',t('home'))}</div>`,false,rcCard);
+}
+function cbCard(){
+  const l=RM.last,end=RM.gone||!l||l.over||RM.li>=LV.length-1,host=!RM.side;
+  show(`<h2>${end?t('coEndH'):t('doneH',nm(LV[RM.li]))}</h2>${RM.gone?`<p>${t(RM.gone)}</p>`:''}
+  <p>${!l?t('cbTot',RM.total):l.over?t('cbOver',RM.total):t('cbDone',l.sc,RM.total)+(RM.li>=LV.length-1?' '+t('coAll'):'')}</p>
+  ${!end&&!host?`<p>${t('cbWait')}</p>`:''}<p class="small">${t(RM.note||(ME&&RM.rn?'cbBoard':'cbNoBoard'))}</p>
+  <div class="row">${host&&!end&&RM.ok?actBtn('cbNext','go',t('cbNext')):''}${actBtn('home',end?'go':'alt',t('home'))}</div>`,false,cbCard);
+}
+function cbNext(){
+  RM.ok=0;RM.note='wait';cbCard();
+  post('room',{run:RM.run,next:true}).then(r=>{if(!r.run){RM.note='netErr';return cbCard()}Object.assign(RM,{run:r.run,seed:r.seed,li:r.level});RM.ch.send({e:'go',li:RM.li,seed:RM.seed});rmPlay()},()=>{RM.note='netErr';cbCard()});
+}
+// the co-op board: pairs, each with the sum of their best shared score at every airport
+function coLbCard(){
+  show(`<h2>${t('coLb')}</h2><p>${t('coLbInfo')}</p><ol class="lb" id="lbl"><li>${t('wait')}</li></ol><div class="row">${actBtn('lb','go',t('back'))}</div>`,false,coLbCard);
+  fetch(API+'top?coop=1').then(r=>r.json()).then(d=>{if($('lbl'))$('lbl').innerHTML=d.top.map((p,k)=>`<li><span>${k+1}. ${esc(p.a)} + ${esc(p.b)}</span><b>${p.total}</b></li>`).join('')||`<li>${t('lbEmpty')}</li>`},()=>{if($('lbl'))$('lbl').innerHTML=`<li>${t('netErr')}</li>`});
+}
+const ROOM={race:()=>hop(()=>rooms('race')),coopNet:()=>hop(()=>rooms('coop')),rmJoin:()=>rmJoin($('rc').value),cbNext,coLb:()=>hop(coLbCard),
+  rmPub:()=>{rmPub=true;rmMode==='race'?hop(()=>levels('rc')):rmMake(0)},rmPriv:()=>{rmPub=false;rmMode==='race'?hop(()=>levels('rc')):rmMake(0)}};
 function rr(x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h)}
 function tx(s,x,y,size,col,wt,al,mw){ctx.font=`${wt||700} ${size}px "Barlow Condensed",Barlow,sans-serif`;ctx.fillStyle=col;ctx.textAlign=al||'center';ctx.textBaseline='middle';ctx.fillText(s,x,y,mw)}
 function stripes(x,y,w,h){ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.fillStyle='#ffd200';ctx.fillRect(x,y,w,h);ctx.fillStyle='#111';for(let k=-h;k<w+h;k+=14){ctx.beginPath();ctx.moveTo(x+k,y+h);ctx.lineTo(x+k+7,y+h);ctx.lineTo(x+k+7+h,y);ctx.lineTo(x+k+h,y);ctx.fill()}ctx.restore()}
@@ -1348,6 +1590,7 @@ function draw(){
   for(let x=40;x<W;x+=40){ctx.moveTo(x,0);ctx.lineTo(x,H)}for(let y=40;y<H;y+=40){ctx.moveTo(0,y);ctx.lineTo(W,y)}ctx.stroke();
   ctx.fillStyle='#202226';if(G.pt)ctx.fillRect(0,lf.y-10,W,H);else ctx.fillRect(lf.x-10,0,W,H);
   ctx.fillStyle='rgba(255,210,0,.55)';if(G.pt)ctx.fillRect(0,lf.y-10,W,2);else ctx.fillRect(lf.x-10,0,2,H);
+  if(S.bare==='coop'&&S.mode!=='demo'){ctx.lineWidth=6;ctx.strokeStyle=PC[S.turn];ctx.strokeRect(6,6,W-12,H-12)} // Co-op Bulut: the board wears the colour of whoever's turn it is, under the belts and desks
   ctx.lineJoin='round';ctx.lineCap='butt';
   G.desks.forEach(e=>belt(e,true));
   G.nd.map((o,i)=>i).filter(i=>i).sort((a,b)=>active(a)-active(b)).forEach(i=>belt(G.nd[i].edge,active(i)));
@@ -1367,7 +1610,9 @@ function draw(){
     }
     if(!coarse&&S.mode!=='demo'){const kx=x+r*.9,ky=y-r*.9;ctx.beginPath();ctx.arc(kx,ky,8,0,7);ctx.fillStyle='#111';ctx.fill();tx(String(i+1),kx,ky+1,12,'#fff',700)}
   });
-  for(const f of S.floats){ctx.globalAlpha=1-f.t;ctx.font='800 22px "Barlow Condensed",sans-serif';ctx.lineWidth=4;ctx.strokeStyle='#111';ctx.textAlign='center';ctx.textBaseline='middle';const fx=Math.max(60,Math.min(W-60,f.x));ctx.strokeText(f.s,fx,f.y-f.t*34);tx(f.s,fx,f.y-f.t*34,22,f.c,800);ctx.globalAlpha=1}
+  for(const f of S.floats){
+    const n=f.k>=0&&G.nd[G.leaves[f.k]],fx=Math.max(60,Math.min(W-60,n?G.pt?n.x:n.x+40:f.x)),fy=(n?G.pt?n.y+20:n.y-2:f.y)-f.t*34; // a chute's float sits by its cart
+    ctx.globalAlpha=1-f.t;ctx.font='800 22px "Barlow Condensed",sans-serif';ctx.lineWidth=4;ctx.strokeStyle='#111';ctx.textAlign='center';ctx.textBaseline='middle';ctx.strokeText(f.s,fx,fy);tx(f.s,fx,fy,22,f.c,800);ctx.globalAlpha=1}
   drawSnow();
   if(S.fast&&S.mode!=='demo'){ctx.lineWidth=6;ctx.strokeStyle='rgba(255,140,0,.9)';ctx.strokeRect(3,3,W-6,H-6)}
   if(S.slow>0){ctx.lineWidth=6;ctx.strokeStyle='rgba(77,163,255,.8)';ctx.strokeRect(9,9,W-18,H-18)}
@@ -1385,10 +1630,11 @@ function loop(t){
     else{
       phase+=dt*S.L.v*.6*(S.fast?1.4:1);
       // whole fixed steps only, so the server can replay the shift tick for tick
-      for(acc+=dt;acc>=DT&&run();acc-=DT)step(DT);
+      if(RM&&RM.side&&S.bare==='coop')follow(dt);else for(acc+=dt;acc>=DT&&run();acc-=DT)step(DT);
       if(CH&&CH.tl&&S.mode!=='demo'){const g=CH.gi;while(CH.gi<CH.tl.length&&CH.tl[CH.gi][0]<=S.tick)CH.gi++;if(CH.gi!==g)hud()}
       if(S.mode==='play'){S.annLast+=dt;if((S.annNext-=dt)<=0){S.annNext=35+Math.random()*25;ambient()}}
     }
+    rmTick();
     if(banT>0){banT-=dt;if(banT<=0)ban.classList.add('old')}
   }
   if(!document.body.classList.contains('home'))draw();requestAnimationFrame(loop);

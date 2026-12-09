@@ -3,7 +3,7 @@
 the same index.html and the fonts, so the app and the web game are one build."""
 import pathlib,subprocess,shutil
 root=pathlib.Path(__file__).parent;p=root/'parts'
-js=''.join((p/f).read_text() for f in ['a.js','sim.js','geo.js','b.js','net.js','c.js'])
+js=''.join((p/f).read_text() for f in ['a.js','sim.js','geo.js','b.js','net.js','room.js','c.js'])
 (root/'game.js').write_text(js)
 subprocess.run(['node','--check',str(root/'game.js')],check=True)  # a broken page must not get built
 (root/'index.html').write_text((p/'head.html').read_text()+'<script>\n'+js+'</script>\n</body>\n</html>\n')

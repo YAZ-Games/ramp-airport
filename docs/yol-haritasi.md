@@ -62,7 +62,7 @@ Furkan'ın 9 Aralık 2026 listesinin planı. Bu güncellemenin adı **Kış Yama
     - Etiket okuyucu: Okunmayan etiketleri X-ray zaten ilk makastan önce okuyor.
     - Kalkış erteleme: Doğru gönderilen valiz zaten her zaman uçağına yetişiyor.
 - **Vardiyada:** Sahip olunan eşyalar HUD'da tek satır düğme olarak çıkar (telefonda yana kayar). Biten eşyanın düğmesi silik kalır ki pano zıplamasın.
-- **Meydan Okuma, Yarış ve Co-op'ta** eşyalar ve sürpriz kapalı olacak (Faz 4–5 bunu açıp kapatacak).
+- **Meydan Okuma, Yarış ve Co-op'ta** eşyalar ve sürpriz kapalı (`bare`: Faz 4'te `true`, Faz 5'te `'race'` ve `'coop'`).
 
 ## Faz 3: 30 yeni havalimanı (yayında, 9 Aralık, 21:52 TSİ)
 - [x] **Toplam:** 50 havalimanı. Yeniler listenin sonuna eklendi, çünkü sunucu en iyi puanı seviye sırasıyla tutuyor. Kayıtlar Türkçe adla tutulduğu için eskiler bozulmadı.
@@ -83,23 +83,48 @@ Furkan'ın 9 Aralık 2026 listesinin planı. Bu güncellemenin adı **Kış Yama
 
 ## Faz 4: Mod seçimi, Meydan Okuma, Co-op Yerel (yayında, 9 Aralık, 22:40 TSİ)
 - [x] **Mod seçimi:** Ana menüde tek "Oyna" düğmesi var. Altında Kariyer, Meydan Okuma, Gerçek Zamanlı Yarış, Co-op Yerel, Co-op Bulut.
-  - Yarış ve Co-op Bulut silik ve "(yakında)" yazıyor. Faz 5 açacak.
+  - Yarış ve Co-op Bulut Faz 5 ile açıldı, "(yakında)" yazısı kalktı.
   - Kariyer, eski "Devam" düğmesi gibi sıradaki havalimanını açar.
 - [x] **Meydan Okuma:**
   - Bütün seviyeler açık. Meydan okuma sayısı sınırsız. Seviye listesinde kariyer yıldızları gösterilmiyor.
   - Oyuncu bir vardiyayı bitirince sunucu meydan okumayı açar ve link verir (`?c=` ve 8 harflik kod). Linkle gelen aynı tohumla aynı vardiyayı oynar.
-  - Sonuç tablosu meydan okuma başına tutulur (`chscores`). Her oyuncunun en iyi puanı sayılır, ilk 20 gösterilir. Tekrar denemek serbest.
+  - Sonuç tablosu meydan okuma başına tutulur (`chscores`). Her oyuncunun en iyi puanı sayılır, ilk 20 gösterilir (Furkan, 9 Aralık 23:28: ilk 20 kalsın). Tekrar denemek serbest.
   - Hayalet rakip: Tarayıcı, meydan okuyanın kaydını vardiya başlamadan sessizce yeniden oynatır ve her valizdeki puanını tick ile not eder. Oynarken HUD'da onun adı ve o tick'teki puanı akar.
   - Market eşyaları ve sürpriz paket kapalı (`bare`). Kariyer puanına, yıldızlara, prime ve sıralamaya hiç dokunmaz.
   - Linkle gelen (ve meydan okumayı açan) önce oynar. Adı yoksa sonuç kartında ad seçer, puan o zaman gönderilir.
   - Sonuçlar sunucuda `replay(..., bare)` ile doğrulanır. Bitmemiş vardiya, eşyalı log ve gerçek süreden hızlı biten vardiya reddedilir.
 - [x] **Co-op Yerel:**
-  - Aynı cihazda sırayla. 1. oyuncu vardiyayı oynar, 2. oyuncu aynı tohumla aynı vardiyayı oynar, sonra sıradaki havalimanına geçilir. Sinop'tan başlar.
+  - Aynı cihazda sırayla. 1. oyuncu vardiyayı oynar, 2. oyuncu aynı tohumla aynı vardiyayı oynar, sonra sıradaki havalimanına geçilir.
+  - Başlangıç havalimanını oyuncular seçer. Liste Meydan Okuma'daki gibi, bütün havalimanları açık (Furkan, 9 Aralık 23:28).
   - Puanlar ayrı toplanır. Biri bir vardiyada bütün haklarını kaybedince oyun biter. O vardiyanın puanı sayılmaz.
   - Bitişte iki puan, kazanan, "Yeniden yarış" ve "Ana menüye dön" çıkar.
   - Sıralamaya sayılmaz, sunucuya hiçbir şey gitmez. Eşya ve sürpriz kapalı. Mola menüsünde "Baştan başla" yok, yoksa kaybedilen vardiya geri alınabilirdi.
 
-## Faz 5: Odalar, Gerçek Zamanlı Yarış, Co-op Bulut
+## Faz 5: Odalar, Gerçek Zamanlı Yarış, Co-op Bulut (yayında, 10 Aralık, 00:45 TSİ)
+Furkan'ın kararları (9 Aralık 23:28):
+- Co-op Bulut her zaman ilk havalimanından (Sinop) başlar, seçim yok.
+- Co-op Yerel'de oyuncular başlangıç havalimanını seçer. Meydan Okuma'nın "bütün havalimanları açık" listesi kullanılır.
+- Meydan okuma tablosunda ilk 20 kalır.
+
+Yapılanlar:
+- [x] **Altyapı:** Supabase Realtime, her oda için bir kanal (`ramp-airport-<kod>`), en fazla 2 kişi. Açık odalar lobi kanalındaki presence'tan listelenir.
+  - Kütüphane yok. `parts/room.js` Realtime'ın WebSocket protokolünü (Phoenix kanalları) doğrudan konuşuyor. Sayfada yalnızca "publishable" anahtar var, dışarıdan kod yüklenmiyor.
+  - Soket yalnızca oda ekranlarında açık, ana sayfaya dönünce kapanıyor (ücretsiz planda 200 eş zamanlı bağlantı).
+  - Yarışta rakip durumu en fazla 300 ms'de bir gider. Co-op log'u hamle varken 100 ms'de, yokken 250 ms'de bir gider.
+- [x] **Oda kur:** Herkese açık ya da özel. İkisi de 6 karakterlik kod üretir (I, L, O, 0 ve 1 yok). Özel oda listede çıkmaz.
+- [x] **Odaya katıl:** Açık odalar listesinden ya da kodla. Sunucu odaya tek misafir alır. Ad zorunlu değil.
+- [x] **Gerçek Zamanlı Yarış:**
+  - Havalimanını odayı açan seçer. HUD'da rakibin adı, valizi, hakkı ve puanı canlı akar.
+  - Gelen arıza alan tarafın log'una `[tick,-3]` olarak girer, `replay()` aynı tick'te uygular. Adil arıza kuralına uyar ve `rand()` çekmez, havalimanının kendi arızaları kaymaz.
+  - İlk bitiren sunucudaki bitiş zamanına göre belirlenir. Biri bütün haklarını kaybedince öbürü o an kazanır. Rakip bitirmeden çıkarsa kalan kazanır.
+- [x] **Co-op Bulut:** Aşağıdaki tarif aynen yapıldı.
+  - Misafir simülasyonu odayı açanın ekran yerleşimiyle adımlatır, kendi yerleşimiyle çizer. 1. oyuncunun rengi pembe, 2. oyuncununki turkuaz.
+  - Yavaşlat ortak. Vardiya bitince odayı açan "Sıradaki vardiya"ya basar. Biri oyundan çıkınca oyun biter.
+- [x] **Co-op sıralaması:** `cobest` tablosu. Sıralama kartında "Co-op sıralaması" düğmesi var.
+- [x] **Web ve uygulama:** İnternetsizken girişte tek satır ("Bu mod internet ister."). Realtime, `capacitor://localhost` kökenine izin veriyor (WebSocket 101). Yeni tablolar `api/delete.js`'te ve gizlilik sayfasında.
+- [x] **Testler:** `test_api.js` (oda, yarış, co-op sırası, sıralama, silme), `test_replay.py` (gelen arızalarla yarış), `test_modes.py` (iki tarayıcı, gerçek Realtime), `test_offline.py` (internetsiz giriş).
+
+İlk tarif:
 - **Altyapı:** Supabase Realtime, her oda için bir kanal, en fazla 2 kişi.
   - Furkan Supabase'de Realtime'ı açacak ve proje adresiyle "publishable" anahtarı verecek. Bu anahtar gizli değil.
 - **Oda kur:** Herkese açık ya da özel. Özel oda 6 karakterlik bir şifre üretir.
@@ -142,11 +167,11 @@ Ayrıntılar `docs/ios.md`'de, Mac'te derleme README'de. Sunucu, uçuş paketi, 
 
 ## Sezon 1
 Furkan'ın kararı (9 Aralık 22:06): Sıralama multiplayer modları (Faz 4 ve 5) çıktıktan sonra sıfırlanacak ve "Sezon 1" o zaman başlayacak.
-- Sıfırlama Supabase SQL Editor'da yapılır: `truncate table chscores, chruns, challenges, best, runs, moves, players restart identity;`
+- Sıfırlama Supabase SQL Editor'da yapılır: `truncate table cobest, rruns, rooms, chscores, chruns, challenges, best, runs, moves, players restart identity;`
   - Market ayrı tablo açmadı. Prim ve envanter `players` tablosunda, onlar da sıfırlanır.
   - Faz 4'ün tabloları (`challenges`, `chruns`, `chscores`) eklendi. Meydan okumalar da sıfırlanır, eski linkler "bulunamadı" der.
   - iOS'un tablosu (`moves`, ad taşıma kodları) eklendi. Uçuş paketi tohumları `runs`'ta durur, onlar da sıfırlanır. Telefonlarda bekleyen kayıtlar sıfırlamadan sonra reddedilir.
-  - Faz 5'in açacağı tablolar (odalar, co-op puanları) da bu komuta eklenecek.
+  - Faz 5'in tabloları (`rooms`, `rruns`, `cobest`) eklendi. Açık kalmış odalar ve co-op sıralaması da sıfırlanır.
 
 ## Açık kararlar (9 Aralık)
 - [x] **Adil arıza (yayında, 9 Aralık, 22:08 TSİ):** Arıza, 1,5 saniye içinde valiz gelecek bir makası seçmiyor; uygun makas yoksa erteleniyor. Böylece kaybedilen her valiz oyuncunun kendi hatası oluyor.

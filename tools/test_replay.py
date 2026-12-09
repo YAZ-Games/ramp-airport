@@ -12,16 +12,19 @@ class Q(http.server.SimpleHTTPRequestHandler):
 h=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Q,directory=str(srv)))
 threading.Thread(target=h.serve_forever,daemon=True).start()
 url=f'http://127.0.0.1:{h.server_address[1]}/'
-cases=[(10,77,(1280,800),.04),(0,11,(1280,800),0),(7,12345,(1280,800),0),(13,987654321,(390,844),0),(19,4242,(1280,800),0),(38,2026,(390,844),0),(7,555,(1280,800),0,True)]  # 39 Chicago: pets, speed-ups and blizzards; the last one is bare (Meydan Okuma, Co-op)
+cases=[(10,77,(1280,800),.04),(0,11,(1280,800),0),(7,12345,(1280,800),0),(13,987654321,(390,844),0),(19,4242,(1280,800),0),(38,2026,(390,844),0),(7,555,(1280,800),0,True),(7,777,(1280,800),0,'race'),(4,31337,(390,844),0,'race')]
+# 39 Chicago: pets, speed-ups and blizzards. (7,555) is bare (Meydan Okuma, Co-op); the race ones take faults sent by a rival as they come, Mardin (4) has none of its own
 full={k:2 for k in ['slow','long','fix','xray','life','ins','smart','brk']}
 fails=won=used=smart=0
 with sync_playwright() as p:
     br=p.chromium.launch()
     for li,seed,vp,noise,*bare in cases:
-        bare=bool(bare)
+        bare=bare[0] if bare else False
         pg=br.new_page(viewport={'width':vp[0],'height':vp[1]});pg.goto(url);pg.wait_for_timeout(1500);pg.evaluate(f'window.NOISE={noise or 0.003}')
         inv=full if li and not bare else {}  # level 1 is the fixture for test_api.js, which expects a shift with no items
-        pg.evaluate(f'T.go({li},{seed},{json.dumps(inv)},{json.dumps(bare)})');pg.wait_for_timeout(2500)
+        pg.evaluate(f'T.go({li},{seed},{json.dumps(inv)},{json.dumps(bare)})')
+        if bare=='race':pg.evaluate("setInterval(()=>{if(T.S.mode==='play'){T.S.log.push([T.S.tick,-3]);T.S.pend++}},600)")  # what the game does with a rival's {e:'f'}
+        pg.wait_for_timeout(2500)
         pg.set_viewport_size({'width':vp[0]-200 if vp[0]>900 else vp[0]+60,'height':vp[1]-100})  # layout changes mid-shift
         pg.wait_for_function("T.S.mode!=='play'",timeout=240000)
         got=pg.evaluate("({mode:T.S.mode,score:T.S.score,stars:T.S.stars,log:T.S.log,have:T.S.have,used:T.S.used})")
@@ -30,6 +33,7 @@ with sync_playwright() as p:
         ok=out and out['done']==(got['mode']=='done') and out['score']==got['score'] and out['stars']==got['stars'] and out['have']==got['have'] and out['used']==got['used'] and not (bare and any(got['have'].values()))
         smart+=sum(1 for e in got['log'] if e[1]==-2 and e[2]=='smart' and len(e)==4)
         won+=sum(got['have'].values())+got['used']-sum(inv.values());used+=got['used']
+        if bare=='race':ok=ok and sum(1 for e in got['log'] if e[1]==-3)>3
         print('OK ' if ok else 'FAIL',f"level {li+1}: browser {got['mode']} {got['score']} pts {got['stars']}*, replay {out}, {len(got['log'])} events, {lays} layouts")
         fails+=not ok;pg.close()
         if li==0:(root/'tools'/'fixture_run.json').write_text(json.dumps({'li':li,'seed':seed,'log':got['log'],'score':got['score'],'stars':got['stars'],'secs':out['secs']}))  # used by test_api.js

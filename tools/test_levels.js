@@ -5,11 +5,13 @@ const fs=require('fs'),vm=require('vm'),path=require('path'),src=fs.readFileSync
 const sim=vm.runInNewContext(src+'\n;({LV,S,setup,step,flip,want,geo,fx,replay,DT,g:()=>G,set:v=>{G=v}})',{module:undefined,Math,Array,Object});
 const{LV,S,setup,step,flip,want,geo,fx,replay,DT}=sim;
 const LAY=[[0,640,480],[1,330,500]]; // the smallest boards: the shortest belts leave the least time
-function play(li,seed,[pt,W,H],bare=false){
+// bare as in replay(); faults: ticks where a rival's fault arrives (bare 'race'). A 'coop' log names whose move each tap was.
+function play(li,seed,[pt,W,H],bare=false,faults=[]){
   const L=LV[li],log=[[0,-1,pt,W,H]];
   fx.layout=()=>sim.set(geo(L,!!pt,W,H));S.mode='play';S.score=0;S.lives=5;setup(L,seed,{},bare);
-  const tap=n=>{if(flip(n))log.push([S.tick,n])};
+  const tap=n=>{const p=S.turn;if(flip(n))log.push(bare==='coop'?[S.tick,n,p]:[S.tick,n])};
   while(S.mode==='play'){
+    if(faults.includes(S.tick)){log.push([S.tick,-3]);S.pend++}
     const G=sim.g();
     if(S.flt&&S.flt.r<0)tap(S.flt.n);
     // each switch serves the bag that will reach it first, so paths are set ahead like a good player would;

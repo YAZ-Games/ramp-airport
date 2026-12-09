@@ -93,7 +93,7 @@ function gameOverCard(){
 }
 // home: a full-screen airport scene; sub-screens (levels, help, settings, about) open as cards above it
 function intro(){
-  redraw=intro;ov.hidden=true;document.body.classList.add('home');$('home').classList.remove('go');
+  rmOff();redraw=intro;ov.hidden=true;document.body.classList.add('home');$('home').classList.remove('go');
   const i=nextLv(),st=LV.reduce((a,l,k)=>a+stars(k),0),hb='hb2';
   $('hStats').innerHTML=st?t('homeStatsH',total(),st,LV.length*3,`${i+1} · ${nm(LV[i])}`):t('sub');
   $('hNav').innerHTML=actBtn('modes','go',t('playBtn'))
@@ -106,10 +106,10 @@ function intro(){
   const f=$('hNav').querySelector('input,button');if(f)f.focus({preventScroll:true});
 }
 const nameForm=(go,more='')=>`<form class="nf"><input class="hin" maxlength="16" autocomplete="nickname" spellcheck="false" aria-label="${t('namePh')}" placeholder="${t('namePh')}" value="${esc(nameVal)}"><button class="go" data-act="claim" type="submit">${go}</button>${more}</form>`;
-// Play opens the modes in place of the menu buttons; Live Race and Online Co-op come with the rooms (Faz 5)
+// Play opens the modes in place of the menu buttons
 function modesCard(){
-  intro();redraw=modesCard;const soon=k=>`<button class="hb2" type="button" disabled>${t('soon',t(k))}</button>`;
-  $('hNav').innerHTML=`<button class="go" data-lv="${nextLv()}" type="button">${t('career')}</button>${actBtn('chal','hb2',t('chal'))}${soon('race')}${actBtn('coop','hb2',t('coop'))}${soon('coopNet')}${actBtn('intro','hb2',t('back'))}`;
+  intro();redraw=modesCard;
+  $('hNav').innerHTML=`<button class="go" data-lv="${nextLv()}" type="button">${t('career')}</button>${['chal','race','coop','coopNet'].map(k=>actBtn(k,'hb2',t(k))).join('')}${actBtn('intro','hb2',t('back'))}`;
   $('hNav').querySelector('button').focus({preventScroll:true});
 }
 // on the home screen Settings takes the place of the menu buttons; in a shift it is a card
@@ -131,18 +131,19 @@ function fromHome(go){
   h.querySelector('.scene').style.transformOrigin=`${r.left+r.width*.62-sc.left}px ${r.top+r.height*.35-sc.top}px`;
   hush();chime();h.classList.add('go');setTimeout(go,950);
 }
+// the airports: the career's, or all of them open for Meydan Okuma (ch), Co-op Yerel (co) and a race room (rc)
 function levels(ch){
   const nx=nextLv(),open=k=>ch||k===0||stars(k-1)>0||stars(k)>0,tot=LV.reduce((a,l,k)=>a+stars(k),0);
-  show(`<h2>${t(ch?'chal':'pickH')}</h2><div class="lvs">${LV.map((l,k)=>`<button class="lvb${!ch&&k===nx&&open(k)?' next':''}" data-${ch?'ch':'lv'}="${k}" type="button"${open(k)?'':` disabled aria-label="${t('lockedAria',nm(l))}"`}><b>${k+1}</b><span>${nm(l)}</span>${ch?'':open(k)?'<i>'+starHtml(stars(k))+'</i>':`<i class="lk"><svg class="lki" viewBox="0 0 12 14" aria-hidden="true"><path d="M3 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="1" y="6" width="10" height="8" rx="1.5" fill="currentColor"/></svg></i>`}</button>`).join('')}</div>
-  <p class="small">${ch?t('chPickP'):t('pickInfo',total(),tot,LV.length*3)}</p>
-  <div class="row">${actBtn('home','alt',t('home'))}<button class="alt" data-act="real" type="button" aria-pressed="${P.real}">${t('look',t(P.real?'lookReal':'lookCol'))}</button></div>`,true,ch?chLevels:levels);
+  show(`<h2>${t(ch?{ch:'chal',co:'coop',rc:'race'}[ch]:'pickH')}</h2><div class="lvs">${LV.map((l,k)=>`<button class="lvb${!ch&&k===nx&&open(k)?' next':''}" data-${ch||'lv'}="${k}" type="button"${open(k)?'':` disabled aria-label="${t('lockedAria',nm(l))}"`}><b>${k+1}</b><span>${nm(l)}</span>${ch?'':open(k)?'<i>'+starHtml(stars(k))+'</i>':`<i class="lk"><svg class="lki" viewBox="0 0 12 14" aria-hidden="true"><path d="M3 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="1" y="6" width="10" height="8" rx="1.5" fill="currentColor"/></svg></i>`}</button>`).join('')}</div>
+  <p class="small">${ch?t(ch+'PickP'):t('pickInfo',total(),tot,LV.length*3)}</p>
+  <div class="row">${actBtn('home','alt',t('home'))}<button class="alt" data-act="real" type="button" aria-pressed="${P.real}">${t('look',t(P.real?'lookReal':'lookCol'))}</button></div>`,true,()=>levels(ch));
   card.classList.add('lvcard');const n=card.querySelector('.lvb.next');if(n){n.focus({preventScroll:true});n.scrollIntoView({block:'center'})}
 }
 function launch(L,seed,inv,bare){
   S.score=0;S.lives=5;S.mode='play';S.cd=3;document.body.classList.remove('home');S.annLast=99;S.annNext=14+Math.random()*10;setup(L,seed,inv,bare);shown.clear();pick=false;fx.clock();ov.hidden=true;hud();
 }
 function begin(i){
-  CH=CO=null;S.li=i;S.base=total()-best(i);S.run=S.fly=null;S.loc=!ME;
+  CH=CO=null;rmOff();S.li=i;S.base=total()-best(i);S.run=S.fly=null;S.loc=!ME;
   const go=(seed,inv)=>{
     launch(LV[i],seed,inv);if(S.run||S.fly)return banner(tip(i),6);
     // a shift that can't be ranked says so first, then gives the tip
@@ -153,18 +154,18 @@ function begin(i){
   const off=()=>{S.fly=flySeed(i);go(S.fly?S.fly.seed:undefined,{})};
   post('start',{token:ME.token,level:i},2000).then(r=>{if(r.status===401)forget();if(!r.run)return off();S.run=r.run;SHOP={prim:r.prim,inv:r.inv};go(r.seed,r.inv)},off);
 }
-// Meydan Okuma and Co-op: no items, no surprise packs, nothing for the career, the stars or the prim
+// Meydan Okuma, Co-op and the rooms: no items, no surprise packs, nothing for the career, the stars or the prim
 let CH=null,CO=null;
 const tip=i=>`${nm(LV[i])}: ${LV[i].tip[lang==='tr'?0:1]}`;
-function playBare(i,seed,line){S.li=i;S.base=CO?CO.sc[CO.p]:0;S.run=null;S.loc=false;launch(LV[i],seed,{},true);banner(line,6)}
+function playBare(i,seed,line,bare=true){S.li=i;S.base=CO?CO.sc[CO.p]:RM?RM.total:0;S.run=null;S.loc=false;launch(LV[i],seed,{},bare);banner(line,6)}
 const fanfare=()=>{beep(523,.12);setTimeout(()=>beep(784,.2),130)};
 const chBoard=top=>top&&top.length?`<p><b>${t('chTop')}</b></p><ol class="lb">${top.map((p,k)=>`<li${ME&&p.name.toLowerCase()===ME.name.toLowerCase()?' class="me"':''}><span>${k+1}. ${esc(p.name)}</span><b>${p.score}</b></li>`).join('')}</ol>`:'';
-const chLevels=()=>levels(true);
+const chLevels=()=>levels('ch');
 // every try needs a run of its own: the server closes a run once it is finished. A challenge's run also brings the ghost and the board.
 function chFetch(then){
   post('challenge',CH.code?{code:CH.code}:{level:CH.level}).then(r=>{if(!r.run)return chErr(r.error==='code'?'chGone':'chNet');Object.assign(CH,r);then()},()=>chErr('chNet'));
 }
-function chErr(k){show(`<h2>${t('chal')}</h2><p>${t(k)}</p><div class="row">${actBtn('home','go',t('home'))}</div>`)}
+function chErr(k,h=t('chal')){show(`<h2>${h}</h2><p>${t(k)}</p><div class="row">${actBtn('home','go',t('home'))}</div>`)}
 function chJoin(code){CO=null;CH={code};show(`<h2>${t('chal')}</h2><p>${t('wait')}</p>`);chFetch(chCard)}
 function chCard(){
   show(`<h2>${t('chal')}</h2><p>${t('chJoinP',esc(CH.name),nm(LV[CH.level]))}</p><p class="small">${t('chGhost')}</p>${chBoard(CH.top)}
@@ -203,8 +204,8 @@ function chShare(){
   else navigator.clipboard.writeText(url).then(()=>note(t('chCopied')),()=>{});
 }
 function chOver(){show(`<h2>${t('overH')}</h2><p>${t('overP',nm(S.L),S.ok)}</p><div class="row">${actBtn('chAgain','go',t('retry'))}${actBtn('home','alt',t('home'))}</div>`,false,chOver)}
-// Co-op Yerel: player 1 plays a shift, player 2 plays the same one, then both move on to the next airport
-function coStart(){CH=null;CO={li:0,p:0,sc:[0,0],last:null,lost:-1};coCard()}
+// Co-op Yerel: player 1 plays a shift, player 2 plays the same one, then both move on to the next airport. They pick where to start.
+function coStart(li){CH=null;CO={li,p:0,sc:[0,0],last:null,lost:-1};coCard()}
 function coCard(){
   show(`<h2>${t('coH',CO.p+1)}</h2>${CO.last?`<p>${t('coLast',CO.last[0]+1,CO.last[1])}</p>`:''}<p>${t('coP',nm(LV[CO.li]))}</p><p class="small">${t('coSc',...CO.sc)} ${t('coRule')}</p>
   <div class="row">${actBtn('coGo','go',t('coGo'))}${actBtn('home','alt',t('coHome'))}</div>`,false,coCard);
@@ -236,7 +237,7 @@ function claim(box){
 }
 function lbCard(){
   show(`<h2>${t('lb')}</h2><p>${t('lbInfo')}</p><ol class="lb" id="lbl"><li>${t('wait')}</li></ol><p class="small" id="lbMe">${ME?'':t('lbAnon')}</p>
-  <div class="row">${ME?'':actBtn('name','go',t('lbName'))}${actBtn('share',ME?'go':'alt',t('share'))}${actBtn('intro','alt',t('back'))}</div>`,false,lbCard);
+  <div class="row">${ME?'':actBtn('name','go',t('lbName'))}${actBtn('share',ME?'go':'alt',t('share'))}${actBtn('coLb','alt',t('coLb'))}${actBtn('intro','alt',t('back'))}</div>`,false,lbCard);
   fetch(API+'top'+(ME?'?me='+encodeURIComponent(ME.name):'')).then(r=>r.json()).then(d=>{
     if(!$('lbl'))return;
     $('lbl').innerHTML=d.top.map((p,k)=>`<li${ME&&p.name.toLowerCase()===ME.name.toLowerCase()?' class="me"':''}><span>${k+1}. ${esc(p.name)}${p.pack?' ✈':''}</span><b>${p.total}</b></li>`).join('')||`<li>${t('lbEmpty')}</li>`;
@@ -250,7 +251,7 @@ const OPTS=()=>`${actBtn('lang','alt',t('langItem'))}<button class="alt" data-ac
 function menuCard(){
   const paused=S.mode==='pause';
   show(`<div class="mc"><h2>${t(paused?'pauseH':'menu')}</h2>${paused?`<p>${t('pauseP')}</p>`:''}
-  <div class="mstack">${paused?actBtn('resume','go',t('resume'))+(CO?'':CH?actBtn('chAgain','alt',t('restart')):`<button class="alt" data-lv="${S.li}" type="button">${t('restart')}</button>`):''}${actBtn(paused&&(CH||CO)?'home':'levels',paused?'alt':'go',t(paused?'quit':'levels'))}${actBtn('home','alt',t('home'))}${actBtn('help','alt',t('help'))}${actBtn('settings','alt',t('settings'))}${actBtn('about','alt',t('about'))}</div>
+  <div class="mstack">${paused?actBtn('resume','go',t('resume'))+(CO||RM?'':CH?actBtn('chAgain','alt',t('restart')):`<button class="alt" data-lv="${S.li}" type="button">${t('restart')}</button>`):''}${actBtn(paused&&(CH||CO||RM)?'home':'levels',paused?'alt':'go',t(paused?'quit':'levels'))}${actBtn('home','alt',t('home'))}${actBtn('help','alt',t('help'))}${actBtn('settings','alt',t('settings'))}${actBtn('about','alt',t('about'))}</div>
   <p class="mbadge"><span class="yaz">${t('homeBadge')}</span></p></div>`,false,menuCard);
 }
 function helpCard(){show(`<h2>${t('help')}</h2><ul>${RULES[lang].map(r=>`<li>${r}</li>`).join('')}</ul><div class="row">${actBtn(S.mode==='demo'?'intro':'menu','go',t('back'))}</div>`,true,helpCard)}
@@ -281,8 +282,9 @@ function pause(){
   if(S.mode==='play'){S.mode='pause';hush();menuCard()}
   else if(S.mode==='pause'){S.mode='play';ov.hidden=true}
 }
-function slowDown(){
+function slowDown(go){
   if(S.mode!=='play'||S.cd>0||!S.slowN||S.slow>0)return;
+  if(S.bare==='coop'&&RM&&RM.ch&&!go){RM.ch.send({e:'slow'});if(RM.side)return} // the pair shares Slow: the guest asks the host, the host tells the guest
   S.slowN--;S.slow=S.slowLen;banner(t('bSlow',S.slowLen));beep(260,.2);hud();
 }
 
@@ -293,12 +295,15 @@ const onAct=e=>{
   if(b.dataset.buy)buy(b.dataset.buy);
   else if(b.dataset.lv){const i=+b.dataset.lv;enter(()=>begin(i))}
   else if(b.dataset.ch){CO=null;CH={level:+b.dataset.ch};hop(()=>chFetch(chPlay))}
+  else if(b.dataset.co)hop(()=>coStart(+b.dataset.co));
+  else if(b.dataset.rc)rmMake(+b.dataset.rc);
+  else if(b.dataset.rj)rmJoin(b.dataset.rj);
   else if(a==='modes')modesCard();
   else if(a==='chal')hop(navigator.onLine?chLevels:()=>chErr('chNet'));
   else if(a==='chGo')enter(chPlay);
   else if(a==='chAgain')hop(()=>chFetch(chPlay));
   else if(a==='chLink')chShare();
-  else if(a==='coop')hop(coStart);
+  else if(a==='coop')hop(()=>levels('co'));
   else if(a==='coGo')enter(coPlay);
   else if(a==='levels')hop(levels);
   else if(a==='real'){P.real=!P.real;save();if(redraw)redraw()}
@@ -322,12 +327,13 @@ const onAct=e=>{
   else if(a==='menu')hop(menuCard);
   else if(a==='resume')pause();
   else if(NET[a])NET[a]();
+  else if(ROOM[a])ROOM[a]();
 };
 const enter=go=>document.body.classList.contains('home')?fromHome(go):hop(go);
 card.addEventListener('click',onAct);card.addEventListener('submit',e=>e.preventDefault());$('home').addEventListener('click',onAct);
 $('home').addEventListener('submit',e=>e.preventDefault()); // Enter in the name field clicks Start
 $('bPause').addEventListener('click',()=>{if(S.mode==='play'||S.mode==='pause')pause();else if(redraw===menuCard||redraw===helpCard)intro();else menuCard()});
-$('bSlow').addEventListener('click',slowDown);
+$('bSlow').addEventListener('click',()=>slowDown());
 // market items in a shift: logged like taps, so the server's replay applies them on the same tick
 // the smart switch takes two taps: the item, then the switch, and that switch tap doesn't flip it
 let pick=false;
@@ -356,8 +362,8 @@ function hud(){
   $('hSc').textContent=demo?total():S.base+S.score;
   $('hCb').textContent='×'+(1+Math.floor(S.combo/5));
   $('hBg').textContent=demo?'0':`${S.si}/${S.plan.length}`;
-  const rv=!demo&&(CO||CH&&CH.tl);$('hRvW').hidden=!rv;
-  if(rv){$('hRvL').textContent=CO?t('turn'):CH.name;$('hRv').textContent=CO?CO.p+1:CH.gi?CH.tl[CH.gi-1][1]:0}
+  const rv=!demo&&(CO||CH&&CH.tl||RM),co=S.bare==='coop'&&RM,v=RM&&RM.rv||{s:0,b:0,l:5};$('hRvW').hidden=!rv;
+  if(rv){$('hRvL').textContent=co?t('turnN'):RM?t('rvL',RM.rn||t('rcRival'),v.b,v.l):CO?t('turn'):CH.name;$('hRv').textContent=co?(S.turn===RM.side?t('rcYou'):RM.rn||t('coPl',S.turn+1)):RM?v.s:CO?CO.p+1:CH.gi?CH.tl[CH.gi-1][1]:0;$('hRv').style.color=co?PC[S.turn]:''}
   $('hLf').innerHTML=Array.from({length:Math.max(5,S.lives)},(_,k)=>k).map(k=>`<i class="${k<S.lives?'':'off'}"></i>`).join('');
   $('hQ').innerHTML=demo?'':(S.plan.slice(S.si,S.si+3).map(q=>`<span class="chip" data-c="${q.gift?'#c62828':q.pet?PETCOL:q.big?BIGCOL:q.nr?'#7b808a':q.f.col}">${q.gift?'🎁':q.pet?'🐾':q.big?t('bulky'):q.nr?'???':q.f.c}</span>`).join('')||`<span class="qlab">${t('done')}</span>`);
   // set through the style object, which works even where a strict content policy ignores inline style attributes
@@ -373,9 +379,10 @@ function pos(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.w
 function hit(p){let best=-1,bd=G.sr+18/Math.min(1,cv.clientWidth/G.W);for(const n of G.sw){const d=Math.hypot(G.nd[n].x-p[0],G.nd[n].y-p[1]);if(d<bd){bd=d;best=n}}return best}
 function toggle(n){
   if(S.cd>0)return; // no switching during the countdown
+  if(S.bare==='coop'){if(S.turn!==RM.side)return beep(150,.1);if(RM.side)return void(RM.ch&&RM.ch.send({e:'tap',n}),beep(520,.04,'square'))}
   if(pick){pick=false;if(useItem('smart',n))return} // a switch the smart item can't take (stuck, or one already running) just flips
   const r=flip(n);if(!r)return;
-  S.log.push([S.tick,n]);r===1?beep(300,.08,'square'):beep(520,.04,'square');
+  S.log.push(S.bare==='coop'?[S.tick,n,0]:[S.tick,n]);r===1?beep(300,.08,'square'):beep(520,.04,'square');
 }
 cv.addEventListener('pointerdown',e=>{if(S.mode!=='play')return;const n=hit(pos(e));if(n>=0){toggle(n);e.preventDefault()}});
 cv.addEventListener('pointermove',e=>{const n=S.mode==='play'?hit(pos(e)):-1;S.hover=n;cv.style.cursor=n>=0?'pointer':'default'});
@@ -397,16 +404,18 @@ addEventListener('keydown',e=>{
 
 // what the simulation's events look and sound like on this page
 Object.assign(fx,{
-  layout:()=>fit(true),clock:()=>{$('hCl').textContent=clock(S.time)},hud,done:()=>{hud();CH?chDone():CO?coDone():levelDone()}, // hud: the +50 of a flawless shift
-  over:()=>{if(CH)chOver();else if(CO){CO.lost=CO.p;coEnd()}else{settle();gameOverCard()}},
+  layout:()=>fit(true),clock:()=>{$('hCl').textContent=clock(S.time)},hud,done:()=>{hud();CH?chDone():CO?coDone():RM?rmEnd():levelDone()}, // hud: the +50 of a flawless shift
+  over:()=>{if(CH)chOver();else if(CO){CO.lost=CO.p;coEnd()}else if(RM)rmEnd();else{settle();gameOverCard()}},
   surprise:id=>{banner(t('surprise',itN(id)),5);S.floats.push({x:G.W/2,y:G.H*.45,s:t('surpriseF'),c:'#ffd200',t:0});[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.16,'triangle'),i*90));hud()},fixed:()=>beep(700,.1),
   alarm:()=>{beep(980,.09,'square');setTimeout(()=>beep(980,.09,'square'),130)},
   gate:(c,k)=>{if(c&&c.start>0){banner(t('bGate',k+1,c.no,nm(c)));if(S.annLast>15)announce('aOpen',c.no,nm(c),k+1);else beep(880,.12)}else if(!c)beep(330,.15)},
-  fault:n=>{banner(t('bFault',G.sw.indexOf(n)+1));beep(200,.25,'sawtooth')},
+  fault:(n,r)=>{banner(t(r?'bFaultR':'bFault',G.sw.indexOf(n)+1));beep(200,.25,'sawtooth')},
   fast:()=>{if(S.fast){banner(t('bFast'),3);beep(880,.08,'square')}},storm:()=>{if(S.storm)banner(t('bStorm'))},
   deliver:(b,k,p,f)=>{
-    const g=S.sinks[k],n=G.nd[G.leaves[k]],x=G.pt?n.x:n.x+40,y=G.pt?n.y+20:n.y-2;
-    if(p){S.floats.push({x,y,s:'+'+p,c:b.rush?'#ffd200':'#5cf29b',t:0});beep(620+Math.min(S.combo,10)*40,.12)}
-    else{S.floats.push({x,y,s:t(b.fl?'fBreach':b.big?'fBig':g.sp?'fBelt':f?'fFlight':'fCart'),c:'#ff7a7a',t:0});beep(150,.3,'sawtooth')}
+    const g=S.sinks[k];
+    if(p){S.floats.push({k,s:'+'+p,c:b.rush?'#ffd200':'#5cf29b',t:0});beep(620+Math.min(S.combo,10)*40,.12)}
+    else{S.floats.push({k,s:t(b.fl?'fBreach':b.big?'fBig':g.sp?'fBelt':f?'fFlight':'fCart'),c:'#ff7a7a',t:0});beep(150,.3,'sawtooth')}
+    // Gerçek Zamanlı Yarış: every five in a row jams one of the rival's switches
+    if(p&&!(S.combo%5)&&RM&&RM.ch&&S.bare==='race'){RM.ch.send({e:'f'});banner(t('rcSent'),3)}
     hud();
   }});
