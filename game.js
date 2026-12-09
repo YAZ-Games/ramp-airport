@@ -306,7 +306,13 @@ function step(dt){
   });
   if(play&&L.fault){
     if(S.flt){if(S.flt.r>=0&&(S.flt.r+=dt)>=1){S.flt=null;fx.fixed()}}
-    else if((S.ft-=dt)<=0){S.ft=L.fault*(.7+rand()*.6);const n=G.sw[rnd(G.sw.length)];S.flt={n,r:-1};fx.fault(n)}
+    else if((S.ft-=dt)<=0){
+      // fair faults: never a switch any bag could reach within 1.5 s whichever way the switches point or a speed-up starts; with none free, wait a tick
+      const R=L.v*1.4*1.5,near=new Set(),reach=(m,d)=>{if(d>=R||!G.nd[m].kids)return;near.add(m);for(const c of G.nd[m].kids)reach(c,d+G.nd[c].edge.len)};
+      for(const b of S.bags)reach(b.node,(1-b.t)*edgeOf(b).len+Math.max(0,b.hold)*L.v);
+      const free=G.sw.filter(n=>!near.has(n));
+      if(free.length){S.ft=L.fault*(.7+rand()*.6);const n=free[rnd(free.length)];S.flt={n,r:-1};fx.fault(n)}
+    }
   }
   if(S.scan.t>0)S.scan.t-=dt;
   if(S.xr>0)S.xr-=dt;if(S.sm>0)S.sm-=dt;if(S.brk>0)S.brk-=dt;

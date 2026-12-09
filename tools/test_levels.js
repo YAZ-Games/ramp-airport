@@ -8,9 +8,7 @@ const LAY=[[0,640,480],[1,330,500]]; // the smallest boards: the shortest belts 
 function play(li,seed,[pt,W,H]){
   const L=LV[li],log=[[0,-1,pt,W,H]];
   fx.layout=()=>sim.set(geo(L,!!pt,W,H));S.mode='play';S.score=0;S.lives=5;setup(L,seed);
-  const tap=n=>{if(flip(n))log.push([S.tick,n])};let luck=0,bad=0;
-  // a bag that crosses a stuck switch was lost to the fault's timing, not to a layout no one could route
-  fx.deliver=(b,k,p)=>{if(!p)b.stuck?luck++:bad++};
+  const tap=n=>{if(flip(n))log.push([S.tick,n])};
   while(S.mode==='play'){
     const G=sim.g();
     if(S.flt&&S.flt.r<0)tap(S.flt.n);
@@ -29,26 +27,23 @@ function play(li,seed,[pt,W,H]){
       }
     }
     for(const n in claim)if(claim[n].k!==S.sw[n])tap(+n);
-    if(S.flt)for(const b of S.bags)if(b.node===S.flt.n&&b.hold<=0&&(1-b.t)*(b.desk>=0?G.desks[b.desk]:G.nd[b.node].edge).len<=L.v*2*DT)b.stuck=1;
     step(DT);
   }
-  const r={mode:S.mode,wrong:bad,luck,score:S.score,secs:S.tick*DT},rep=replay(li,seed,log);
+  const r={mode:S.mode,wrong:S.wrong,score:S.score,secs:S.tick*DT},rep=replay(li,seed,log);
   r.replayOk=!!rep&&rep.done===(r.mode==='done')&&rep.score===r.score;
   return r;
 }
 module.exports={play,LV};
 if(require.main===module){
-  // with faults the bot can still lose a bag when a switch sticks a moment before one arrives: that is luck the
-  // market's quick repair answers, so it is counted, not failed; the routing alone runs on many more seeds
-  const N=+process.argv[2]||20;let fails=0,luck=0;
+  const N=+process.argv[2]||20;let fails=0;
   LV.forEach((L,li)=>{
-    const bad=[],fault=L.fault;let secs=0;
+    const bad=[];let secs=0;
     for(let s=1;s<=N;s++)for(const lay of LAY){
-      L.fault=s<=3?fault:0;const r=play(li,s*7919,lay);L.fault=fault;secs=Math.max(secs,r.secs);luck+=r.luck;
-      if(r.mode!=='done'||r.wrong||!r.replayOk)bad.push(`seed ${s*7919} ${lay[0]?'portrait':'landscape'}${s>3?' (no faults)':''}: ${r.mode}, ${r.wrong} wrong, replay ${r.replayOk?'ok':'differs'}`);
+      const r=play(li,s*7919,lay);secs=Math.max(secs,r.secs);
+      if(r.mode!=='done'||r.wrong||!r.replayOk)bad.push(`seed ${s*7919} ${lay[0]?'portrait':'landscape'}: ${r.mode}, ${r.wrong} wrong, replay ${r.replayOk?'ok':'differs'}`);
     }
     fails+=bad.length;console.log(`${bad.length?'FAIL':'ok  '} ${li+1} ${L.n} (${Math.round(secs)} s)${bad.length?'\n  '+bad.join('\n  '):''}`);
   });
   if(fails){console.error(fails+' failed runs');process.exit(1)}
-  console.log(`all ${LV.length} airports finished flawlessly in both layouts (${luck} bags lost to a switch that stuck as they reached it)`);
+  console.log(`all ${LV.length} airports finished flawlessly in both layouts`);
 }
