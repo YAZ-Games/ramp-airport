@@ -88,3 +88,16 @@ Reddit sürümünden çıkan dersler claude.ai'daki Ramp projesinde (`claude/ram
 - **`parts/` dosyaları tek bir blokta birleşiyor.** `b.js`'te `board` adlı bir fonksiyon `a.js`'teki pano elemanıyla çakıştı. `build.py`'deki `node --check` bunu yayından önce yakaladı.
 - **8 kat hızlı test botu sunucunun süre kontrolüne takılıyor.** `test_modes.py`, `/api/challenge`'a giden bitiş isteğini Playwright'ta yakalayıp önce o vardiyanın başlangıcını veritabanında geri alıyor. Oyunun koduna test için kapı açmak gerekmedi.
 - **Kaybetmeyi şansa bırakan test bir gün geçmez.** Co-op'ta oyunun bitişini rastgele dokunuşlarla 5 hak kaybettirerek test etmek bir koşuda tutmadı. Şimdi o vardiyada tek hak bırakılıyor, ilk yanlış valiz oyunu bitiriyor.
+
+## iOS uygulaması (Capacitor, 9 Aralık)
+- **Capacitor 9'un komut satırı Node 24 istiyor.** Bulut oturumunda Node 22 var. `npx -y -p node@24 -- node node_modules/@capacitor/cli/bin/capacitor sync ios` ile çalıştırıldı. Mac'e Node 24 LTS kurulmalı.
+- **`cap add ios` Linux'ta da çalışıyor.** Xcode projesi, SPM paketi ve `public/` kopyası Mac olmadan üretiliyor. Derleme ve imza yalnızca Mac'te.
+- **Paket tohumu ayrı tablo değil, `runs`'ta `pack=true` satırı.** Böylece internetsiz vardiya da internetli vardiyayla aynı `finish` yolundan geçiyor. `started_at` tohumun verildiği an, mevcut "gerçek süreden hızlı" kontrolü telefon saatine bakmadan tohumun yaşını ölçüyor.
+- **`finish` tek işlem olmalı.** Yarıda kesilen gönderim geri alınıyor ve tohum tekrar kullanılabiliyor. Bitmiş vardiya ikinci kez gelince 404 alıyor, böylece aynı kayıt iki kez sayılmıyor.
+- **İnternetsiz kazanılan sürpriz eşya, kayıt gidince eklenmeli.** `finish` vardiyayı oyuncunun o anki eşyalarıyla yeniden oynatıyor, böylece kazanç var olanın üstüne ekleniyor, üzerine yazmıyor.
+- **İnternetli vardiya da kuyruğa giriyor.** Vardiya sonunda bağlantı koparsa kayıt telefonda kalıyor ve sonra gidiyor. Ayrı bir "internetsiz" yol yazmak gerekmedi.
+- **Yarıda bırakılan vardiyanın tohumu yakılmalı.** Yoksa oyuncu kötü giden vardiyayı bırakıp aynı tohumu tekrar deneyebilirdi. Tohum telefonda vardiya başlarken harcanıyor ve bir sonraki paket isteğinde sunucuda kapatılıyor.
+- **Paket sırası rastgele çıkıyordu.** Aynı anda verilen tohumların zamanı aynı, uuid sırası rastgele. Sıralama `level,started_at` ile yapılıyor.
+- **`parts/` tek blokta birleştiği için `page.evaluate` global adları göremiyor.** Testte gereken her şey `window.T` üzerinden açılıyor (`FL`, `t`, `hop`).
+- **`hop()` ekranı yarım saniye sonra değiştiriyor.** Testte kart metni hemen okunmamalı, `wait_for_function` ile beklenmeli.
+- **Faz 4 paralel indi.** `b.js`, `a.js`, `test_api.js` ve `package.json` çakıştı. `index.html` ve `game.js` elle birleştirilmedi, `build.py` ile yeniden üretildi. Meydan okuma tabloları `players`'a bağlı, silme işlemi onları da kapsamak zorunda kaldı.

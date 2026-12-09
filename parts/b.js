@@ -242,7 +242,7 @@ function lbCard(){
     $('lbl').innerHTML=d.top.map((p,k)=>`<li${ME&&p.name.toLowerCase()===ME.name.toLowerCase()?' class="me"':''}><span>${k+1}. ${esc(p.name)}${p.pack?' ✈':''}</span><b>${p.total}</b></li>`).join('')||`<li>${t('lbEmpty')}</li>`;
     if(d.top.some(p=>p.pack))$('lbl').insertAdjacentHTML('afterend',`<p class="small">${t('lbFly')}</p>`);
     if(ME)$('lbMe').textContent=d.me?t('lbYou',ME.name,d.me.rank,d.me.total):t('lbNone',ME.name);
-  },()=>{if($('lbl'))$('lbl').innerHTML=`<li>${t('offline')}</li>`});
+  },()=>{if($('lbl'))$('lbl').innerHTML=`<li>${t('netErr')}</li>`});
 }
 // one menu for pausing, leaving the shift and the settings; opens from the HUD at any time
 const OPTS=()=>`${actBtn('lang','alt',t('langItem'))}<button class="alt" data-act="snd" type="button" aria-pressed="${!P.muted}">${t('snd',t(P.muted?'off':'on'))}</button><button class="alt" data-act="ann" type="button" aria-pressed="${P.ann}">${t('annItem',t(P.ann?'on':'off'))}</button><button class="alt" data-act="real" type="button" aria-pressed="${P.real}">${t('look',t(P.real?'lookReal':'lookCol'))}</button>`;

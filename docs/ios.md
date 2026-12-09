@@ -1,0 +1,68 @@
+# iOS uygulaması
+
+Ramp: Airport'un iPhone sürümü. Capacitor 9 ile yapıldı. Mac'te derleme ve telefona kurma adımları README'de ("Mac'te derleme ve iPhone'a kurma").
+
+## Kural
+**Her yeni özellik hem web'de hem uygulamada çalışır ve çevrimdışı davranışı tanımlıdır.** Aşağıdaki tabloya bir satır eklenir.
+- Oyuncu verisi tutan her yeni tablo `api/delete.js`'e ve gizlilik sayfasına (`gizlilik/index.html`) eklenir.
+
+## Tek kaynak
+- Uygulama ayrı bir kopya değil. `python3 build.py` aynı `index.html`'i hem web'e (depo kökü, Vercel) hem `www/`'ye yazar. `www/` Capacitor'un `webDir`'i ve git'e girmez.
+- `npm run ios` = `python3 build.py` + `npx cap sync ios`. Oyun dosyaları uygulamanın içine kopyalanır, uzaktan yüklenmez.
+- `node tools/test_app.js`: `www/index.html` web'deki `index.html` ile bayt bayt aynı mı, fontlar tam mı, sayfa başka sunucudan bir şey yüklüyor mu. Xcode projesindeki kopya (`ios/App/App/public`) varsa o da aynı olmalı.
+- Uygulamaya özel her şey `parts/` içinde, küçük bir kontrolle:
+  - `location.protocol==='capacitor:'` ise API adresi `https://ramp-airport.yazgames.app/api/`, web'de `/api/` (`parts/b.js`, `API`).
+  - Çentik ve ana ekran çubuğu için `env(safe-area-inset-*)` ve `viewport-fit=cover` (`parts/head.html`). Web'de bunlar 0, bir şey değişmez.
+- Fontlar `fonts/` içinde (Barlow ve Barlow Condensed, OFL). Google Fonts kullanılmıyor.
+- Kimlik: `app.yazgames.rampairport`, ad "Ramp: Airport", iOS 16 ve üstü.
+- İkon ve açılış ekranı `python3 tools/icons.py` ile çizilir (YAZ Games işareti, Gece zemin). Harfler fontla değil çokgenle çizilir.
+- Durum çubuğu: arkasında Gece rengi bir şerit, yazısı açık renk (`Info.plist`).
+
+## Sunucu
+- CORS yalnızca `capacitor://localhost` için açık (`api/_db.js`, `api()`). Başka kökene izin yok.
+- Uygulama da web ile aynı API'yi ve aynı veritabanını kullanır. Sıralama ortak.
+
+## Uçuş paketi (internetsiz sıralama)
+- Adı olan oyuncu internetteyken `POST /api/pack` her açık havalimanı ve bir sonraki için 3 tek kullanımlık tohum alır.
+  - Tohumu sunucu üretir, oyuncunun anahtarına bağlar, 7 gün geçerlidir. `runs` tablosunda `pack=true` satırı olarak durur.
+  - Hangi havalimanlarının açık olduğuna sunucu kendi kayıtlarından karar verir. Tarayıcının söylediğine bakmaz.
+  - Yeni tohum oyuncu başına dakikada en fazla bir kez verilir. Stok her havalimanı için 3'ü geçmez.
+- Vardiya başında `start` 2 saniyede cevap vermezse sıradaki paket tohumu kullanılır. Tohum o anda telefonda harcanmış sayılır.
+  - Yarıda bırakılan vardiyanın tohumu bir sonraki paket isteğinde sunucuda kapatılır (`burn`).
+- Biten her vardiya (internetli de) önce telefondaki kuyruğa (`ramp-airport-fly`) girer ve sırayla `finish`'e gönderilir.
+  - Sunucu tohumun bu oyuncuya verildiğini, kullanılmadığını ve süresinin geçmediğini kontrol eder, vardiyayı `sim.js` ile yeniden oynatır.
+  - Telefonun saatine bakılmaz. Tohumun verildiği andan bu yana geçen süre, simüle edilen süreden kısa olamaz.
+  - Cevap gelmezse kayıt kuyrukta kalır. Cevap gelen kayıt (ret dahil) bir daha gönderilmez. Sunucuda `finish` tek işlemdir, aynı kayıt iki kez sayılmaz.
+- İnternetsiz oynanmış en iyi puanı olan oyuncunun adının yanında sıralamada ✈ görünür (`best.pack`).
+- Kod: `parts/net.js` (istemci), `api/pack.js`, `api/finish.js`.
+
+## Çevrimdışı davranış
+| Özellik | İnternetsiz |
+|---|---|
+| Kariyer, adı olan oyuncu | Paket tohumu varsa vardiya sıralamaya sayılır, kayıt internet gelince gider. Tohum yoksa oynanır, sayılmaz. Vardiya başındaki satır bunu söyler. |
+| Kariyer, isimsiz | Her zamanki gibi oynanır, sıralamaya sayılmaz. |
+| Market | Kapalı ("Market internet ister"). İnternetsiz vardiyada eşya düğmeleri görünmez. |
+| Sürpriz eşya | İnternetsiz vardiyada kazanılırsa kayıt kabul edilince eşyalara eklenir, var olanların üstüne yazılmaz. |
+| Meydan Okuma | Girişte "internet ister" der. |
+| Co-op Yerel | Çalışır, sunucu gerekmez. |
+| Gerçek Zamanlı Yarış, Co-op Bulut (Faz 5) | Girişte "internet ister" demeli. |
+| Sıralama | "Sunucuya ulaşılamadı" der. |
+| Ad alma, silme, taşıma | Sunucu ister, "Sunucuya ulaşılamadı" der. |
+
+## Hesap silme (App Store kuralı 5.1.1(v))
+- Ayarlar'da "Adımı ve kayıtlarımı sil". Onay ister. Web'de ve uygulamada aynı.
+- Silinenler: ad, sıralama puanları, vardiya kayıtları, paket tohumları, taşıma kodları, meydan okuma puanları. Oyuncunun açtığı meydan okumalar da tablolarıyla birlikte silinir. Ad yeniden alınabilir.
+- `api/delete.js`. Yeni tablo eklenince buraya da eklenir.
+
+## Adı başka cihaza taşıma
+- Ayarlar'da "Adımı başka cihaza taşı". Sunucu 8 karakterlik, tek kullanımlık, 10 dakika geçerli bir kod üretir (`api/move.js`, `moves` tablosu).
+- Diğer cihazda ad ekranında ya da Ayarlar'da "Kodum var". Kod kullanılınca sunucu yeni bir anahtar üretir, eski cihaz adı bırakır. Gizli anahtar hiçbir zaman ekranda görünmez.
+
+## Gizlilik
+- `/gizlilik` (Türkçe ve İngilizce). Hakkında kartından linkli. Uygulama bu sayfayı tarayıcıda açar.
+- Veriler Supabase'de, Frankfurt'ta. Sunucu Vercel'de, Frankfurt'ta (`vercel.json`, `fra1`).
+
+## Bilinmeyenler ve riskler
+- Xcode derlemesi bulut oturumunda yapılamıyor (Linux). İlk derleme Furkan'ın Mac'inde.
+- iOS, cihazda yer azalınca web verisini silebilir. O zaman ad ve bekleyen kayıtlar gider. Ad taşıma kodu bunun yedeği değil, önceden alınması gerekir.
+- Ücretsiz Apple hesabıyla imza 7 gün geçerli. App Store için ücretli geliştirici hesabı gerekir.

@@ -28,7 +28,57 @@ Challenges (`POST /api/challenge`) work the same way on a shared seed: anyone wi
 ```
 npm install
 POSTGRES_URL=postgres://user:pass@localhost/ramp npm run dev    # http://localhost:3000
-npm test    # API against that database, then browser-vs-server replay checks (needs Playwright)
+npm test    # builds, then the app, level, replay, API, mode and offline tests (needs Playwright)
 ```
+
+## Mac'te derleme ve iPhone'a kurma
+
+The iOS app (`ios/`, Capacitor) is the same build as the web game. More in `docs/ios.md`.
+
+**Bir kez**
+1. App Store'dan Xcode'u kur. Bir kez aç ve ek bileşenleri kurmasına izin ver.
+2. Node 24 LTS kur (nodejs.org). Capacitor 9 daha eskisiyle çalışmaz. `node -v` en az 24 demeli.
+3. Depoyu indir ve klasörüne gir:
+   ```bash
+   git clone https://github.com/YAZ-Games/ramp-airport.git
+   ```
+   ```bash
+   cd ramp-airport
+   ```
+4. Paketleri kur, oyunu derleyip Xcode projesine kopyala, Xcode'u aç:
+   ```bash
+   npm install
+   ```
+   ```bash
+   npm run ios
+   ```
+   ```bash
+   npx cap open ios
+   ```
+5. Xcode'da soldan **App** projesini, sonra **App** hedefini seç. **Signing & Capabilities** sekmesinde **Team** olarak kendi Apple hesabını seç (Personal Team). Hesap yoksa Xcode › Settings › Accounts'tan ekle.
+   - Bundle Identifier hata verirse sonuna kendine ait bir ek koy, örneğin `app.yazgames.rampairport.furkan`.
+6. iPhone'u kabloyla bağla ve telefonda "Bu bilgisayara güven" de.
+7. iPhone'da Geliştirici Modu'nu aç: Ayarlar › Gizlilik ve Güvenlik › Geliştirici Modu (Developer Mode). Telefon yeniden başlar, açılınca "Aç" de.
+8. Xcode'da üstteki cihaz listesinden iPhone'u seç ve ▶ (Run) düğmesine bas.
+9. İlk açılışta iPhone geliştiriciye güvenilmediğini söyler. Ayarlar › Genel › VPN ve Aygıt Yönetimi (VPN & Device Management) › Apple hesabın › Güven. Sonra Xcode'da tekrar ▶.
+
+**Kablosuz kurulum**
+- iPhone kabloyla bağlıyken Xcode › Window › Devices and Simulators'ta iPhone'u seç ve **Connect via network** kutusunu işaretle.
+- Sonra kablo gerekmez. Mac ile iPhone aynı Wi-Fi'da olunca iPhone cihaz listesinde görünür, ▶ ile kurulur.
+
+**Güncelleme ya da 7 gün dolunca**
+- Ücretsiz hesapla imza 7 gün geçerli, sonra uygulama açılmaz. Güncelleme gelince de aynı adımlar:
+  ```bash
+  git pull
+  ```
+  ```bash
+  npm run ios
+  ```
+- Sonra Xcode'da ▶. Uygulamayı silme, üstüne kurulur. Adın, ilerlemen ve bekleyen kayıtların kalır.
+
+**Çökme kayıtları**
+- iPhone'da Ayarlar › Gizlilik ve Güvenlik › Analiz ve İyileştirmeler › Analiz Verileri (Analytics Data). Adı `App-` ile başlayan `.ips` dosyaları.
+- Mac'te Xcode › Window › Devices and Simulators › iPhone › View Device Logs.
+- Uygulama Xcode'dan çalışırken Xcode'un alt konsolu. Sayfanın kendi hataları için iPhone'da Ayarlar › Safari › İleri Düzey › Web Denetçisi'ni aç, Mac'te Safari › Geliştir › iPhone › Ramp: Airport.
 
 © 2026 YAZ Games. All rights reserved. The code is public to read; it is not open-source licensed.

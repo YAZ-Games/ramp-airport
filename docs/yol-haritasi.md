@@ -4,6 +4,7 @@ Furkan'ın 9 Aralık 2026 listesinin planı. Bu güncellemenin adı **Kış Yama
 
 **Sıra (Furkan):** Önce düzeltmeler (Faz 1, 2, 3), sonra multiplayer (Faz 4, 5).
 **Nerede:** Claude Code bulut oturumlarında, bu depo üzerinde.
+**Kural (Furkan, iOS):** Bundan sonraki her özellik hem web'de hem iOS uygulamasında çalışır ve çevrimdışı davranışı tanımlıdır (`docs/ios.md`'deki tablo).
 
 ## Faz 1: küçük düzeltmeler (yayında, 9 Aralık)
 - [x] Her vardiya başında 3-2-1 geri sayım.
@@ -119,12 +120,32 @@ Furkan'ın 9 Aralık 2026 listesinin planı. Bu güncellemenin adı **Kış Yama
   - **Co-op sıralaması:** Ayrı ve herkese açık. Satırda iki oyuncunun adı birlikte yazar ("furkan + ayse"). Puan, o ikilinin her havalimanındaki en iyi ortak puanlarının toplamıdır. Sıralamaya girmek için iki oyuncunun da adı olmalı.
   - Market eşyaları kapalı.
 - **Doğrulama:** Sonuçlar yine sunucuda yeniden oynatılarak doğrulanır. Gönderilen arızalar da log'a girer.
+- **Web ve uygulama:** Yarış ve Co-op Bulut internetsizken girişte tek satırla internet istediğini söyler (Meydan Okuma'daki `chNet` gibi). Oyuncu verisi tutan yeni tablolar `api/delete.js`'e ve gizlilik sayfasına eklenir.
+  - Supabase Realtime uygulamada `capacitor://localhost` kökeninden bağlanacak. Realtime'ın bu kökene izin verdiği kontrol edilmeli.
+
+## iOS uygulaması (Capacitor)
+Ayrıntılar `docs/ios.md`'de, Mac'te derleme README'de.
+- [x] **Tek kaynak:** `build.py` aynı `index.html`'i `www/`'ye de yazar. `npm run ios` derler ve Xcode projesine kopyalar. `tools/test_app.js` uygulama dosyalarının web oyunuyla bayt bayt aynı olduğunu kontrol eder.
+- [x] **Capacitor 9, iOS:** `app.yazgames.rampairport`, "Ramp: Airport". Oyun dosyaları uygulamanın içinde. Barlow fontları depoda, Google Fonts yok. `ios/` depoda.
+- [x] **API:** Uygulamada `https://ramp-airport.yazgames.app/api`, web'de göreli. CORS yalnızca `capacitor://localhost`.
+- [x] **Uçuş paketi:** Her açık havalimanı ve bir sonraki için 3 tek kullanımlık tohum, oyuncuya bağlı, 7 gün geçerli. İnternetsiz vardiya kayıt olarak bekler, internet gelince gider, sıralamada ✈ ile çıkar.
+  - Sunucu tohumun bu oyuncuya ait, kullanılmamış ve süresi geçmemiş olduğunu kontrol eder. Telefonun saatine bakılmaz.
+  - Market internetsiz kapalı, internetsiz vardiyada eşya yok. Orada kazanılan sürpriz eşya kayıt kabul edilince eklenir.
+  - Meydan Okuma internetsiz girişte "internet ister" der. Co-op Yerel internetsiz çalışır.
+- [x] **Hesap silme (App Store 5.1.1(v)):** Ayarlar'da "Adımı ve kayıtlarımı sil", onaylı. Web'de ve uygulamada.
+- [x] **Ad taşıma:** Ayarlar'da "Adımı başka cihaza taşı". 8 karakterlik, tek kullanımlık, 10 dakikalık kod.
+- [x] **Gizlilik sayfası:** `/gizlilik`, Türkçe ve İngilizce. Hakkında kartından linkli.
+- [x] **Görünüm:** Çentik ve ana ekran çubuğu için safe-area. İkon ve açılış ekranı YAZ Games işaretiyle (`tools/icons.py`).
+- [x] **Testler:** `tools/test_offline.py` (uçak modu, ✈, ikinci gönderim, kötü tohumlar, CORS, silme, taşıma) ve `tools/test_app.js`. `npm test` hepsini çalıştırır.
+- [ ] **Xcode derlemesi ve iPhone'a kurulum:** Furkan'ın Mac'inde, README'deki adımlarla. Bulut oturumu derleyemiyor.
+- [ ] **App Store:** Ücretli geliştirici hesabı ister. Henüz karar yok.
 
 ## Sezon 1
 Furkan'ın kararı (9 Aralık 22:06): Sıralama multiplayer modları (Faz 4 ve 5) çıktıktan sonra sıfırlanacak ve "Sezon 1" o zaman başlayacak.
-- Sıfırlama Supabase SQL Editor'da yapılır: `truncate table chscores, chruns, challenges, best, runs, players restart identity;`
+- Sıfırlama Supabase SQL Editor'da yapılır: `truncate table chscores, chruns, challenges, best, runs, moves, players restart identity;`
   - Market ayrı tablo açmadı. Prim ve envanter `players` tablosunda, onlar da sıfırlanır.
   - Faz 4'ün tabloları (`challenges`, `chruns`, `chscores`) eklendi. Meydan okumalar da sıfırlanır, eski linkler "bulunamadı" der.
+  - iOS'un tablosu (`moves`, ad taşıma kodları) eklendi. Uçuş paketi tohumları `runs`'ta durur, onlar da sıfırlanır. Telefonlarda bekleyen kayıtlar sıfırlamadan sonra reddedilir.
   - Faz 5'in açacağı tablolar (odalar, co-op puanları) da bu komuta eklenecek.
 
 ## Açık kararlar (9 Aralık)

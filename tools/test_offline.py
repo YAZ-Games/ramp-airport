@@ -3,22 +3,12 @@
 seed and waits, goes to the leaderboard with ✈ once the network is back, and is never counted twice. Also: seeds that are someone
 else's, used or expired are refused, CORS lets only the iOS app's origin in, and deleting and moving a name work from Settings.
 Usage: python3 tools/test_offline.py (POSTGRES_URL defaults to postgres://postgres:pw@localhost/ramp)"""
-import json,os,pathlib,socket,subprocess,time,urllib.request
+import json,os,pathlib,socket,subprocess,time,urllib.request,pagebot
 from playwright.sync_api import sync_playwright
 root=pathlib.Path(__file__).resolve().parent.parent
 db=os.environ.setdefault('POSTGRES_URL','postgres://postgres:pw@localhost/ramp')
 def psql(q):subprocess.run(['psql',db,'-qc',q],check=True,capture_output=True)
-def rep(s,a,b):
-    assert s.count(a)==1,a;return s.replace(a,b)
-# the shift runs 8x fast with a bot that routes every bag (no items, no noise)
-bot="""const bot=()=>{if(S.flt&&S.flt.r<0)return toggle(S.flt.n);
-  const near={};for(const b of S.bags){if(b.hold>0||!G.nd[b.node].kids)continue;if(!near[b.node]||b.t>near[b.node].t)near[b.node]=b}
-  for(const n in near){const b=near[n],w=want(b),k=w?S.sinks.findIndex(g=>g.sp===w):b.f.k;let m=G.leaves[k];
-    while(m>0&&G.nd[m].par!=n)m=G.nd[m].par;if(m>0&&G.nd[n].kids.indexOf(m)!==S.sw[n])toggle(+n)}};"""
-page=(root/'index.html').read_text()
-page=rep(page,"for(acc+=dt;acc>=DT&&run();acc-=DT)step(DT);","for(acc+=dt*8;acc>=DT&&run();acc-=DT){if(S.mode==='play')bot();step(DT)}")
-page=rep(page,"let acc=0;",bot+"let acc=0;")
-page=rep(page,"const ro=new ResizeObserver","window.T={S,FL:()=>FL,t};const ro=new ResizeObserver")
+page=pagebot.rep(pagebot.page((root/'index.html').read_text()),'window.T={S,','window.T={S,FL:()=>FL,t,hop,intro,lbCard,')
 with socket.socket() as s:s.bind(('127.0.0.1',0));port=s.getsockname()[1]
 srv=subprocess.Popen(['node','tools/dev.js',str(port)],cwd=root,stdout=subprocess.DEVNULL)
 url=f'http://localhost:{port}/'
@@ -44,12 +34,13 @@ try:
             pg.wait_for_function("T.FL().pack.length===6",timeout=10000)
             return pg.evaluate("JSON.parse(localStorage.getItem('ramp-airport-player'))")
         fl=lambda pg:pg.evaluate("T.FL()")
+        def career(pg):pg.click('[data-act=modes]');pg.click('#hNav [data-lv]');pg.wait_for_function("T.S.mode==='play'",timeout=10000)
 
         # 1. airplane mode: the shift plays the flight pack's next seed and its record waits on the phone
         ctx,pg,errs=device();name='fly'+tag;me=claim(pg,name)
         psql(f"update runs set started_at=now()-interval '10 minutes' where pack and player=(select id from players where name='{name}')")  # the pack came earlier than this 8x shift
         ctx.set_offline(True)
-        pg.click('[data-lv="0"]');pg.wait_for_function("T.S.mode==='play'",timeout=10000)
+        career(pg)
         f=fl(pg);seed=pg.evaluate("T.S.fly")
         assert seed and seed['level']==0 and f['burn']==[seed['run']] and len([s for s in f['pack'] if s['level']==0])==2,f
         assert pg.inner_text('#ban') not in pg.evaluate("[T.t('noSeed'),T.t('noName')]"),'a pack shift is ranked, so it shows the tip'
@@ -67,7 +58,7 @@ try:
         assert row['pack'] is True and top['me']['total']==row['total']>0,top
         q=f['q'][0];code,_,again=api('finish',{'token':me['token'],'run':q['run'],'log':q['log']})
         assert code==404 and api(f'top?me={name}')[2]['me']['total']==row['total'],'sent twice, counted once'
-        pg.evaluate("hop(lbCard)");pg.wait_for_selector('#lbl li.me',timeout=10000)
+        pg.evaluate("T.hop(T.lbCard)");pg.wait_for_selector('#lbl li.me',timeout=10000)
         assert pg.inner_text('#lbl li.me span').endswith(name+' ✈'),pg.inner_text('#lbl li.me')
         print('ok  sent when back online, ✈ on the leaderboard, not counted twice')
 
@@ -82,13 +73,18 @@ try:
 
         # 4. no seed left offline, or no name: the shift plays but says it won't be ranked
         pg.goto(url);pg.wait_for_timeout(1600);ctx.set_offline(True);pg.evaluate("T.FL().pack=[]")
-        pg.click('#hNav [data-lv]')
-        pg.wait_for_function("T.S.mode==='play'",timeout=10000)
+        career(pg)
         assert pg.inner_text('#ban')==pg.evaluate("T.t('noSeed')") and not pg.evaluate("T.S.fly"),pg.inner_text('#ban')
-        ctx.set_offline(False)
-        c2,p2,e2=device();p2.click('[data-act=anon]');p2.wait_for_timeout(500);p2.click('#hNav [data-lv]');p2.wait_for_function("T.S.mode==='play'",timeout=10000)
+        c2,p2,e2=device();p2.click('[data-act=anon]');p2.wait_for_timeout(500);career(p2)
         assert p2.inner_text('#ban')==p2.evaluate("T.t('noName')"),p2.inner_text('#ban');c2.close()
         print('ok  unranked shifts say so at the start')
+
+        # 4b. offline, Challenge says it needs the internet at its door; Local Co-op still plays
+        pg.evaluate("T.hop(T.intro)");pg.click('[data-act=modes]');pg.click('[data-act=chal]')
+        pg.wait_for_function("document.getElementById('card').innerText.includes(T.t('chNet'))",timeout=5000)
+        pg.evaluate("T.hop(T.intro)");pg.click('[data-act=modes]');pg.click('[data-act=coop]');pg.click('[data-act=coGo]')
+        pg.wait_for_function("T.S.mode==='play'",timeout=10000);ctx.set_offline(False)
+        print('ok  offline: Challenge says it needs the internet, Local Co-op plays')
 
         # 5. CORS: the app's origin gets in, another origin's page is blocked by the browser
         code,h,_=api('top',origin='capacitor://localhost');assert h.get('Access-Control-Allow-Origin')=='capacitor://localhost',h
@@ -102,7 +98,7 @@ try:
         pg.goto(url);pg.wait_for_timeout(1600)
         pg.click('[data-act=settings]');pg.wait_for_timeout(400);pg.click('[data-act=del]');pg.wait_for_timeout(500)
         pg.click('[data-act=delGo]');pg.wait_for_function("!localStorage.getItem('ramp-airport-player')",timeout=10000)
-        assert pg.evaluate("T.t('delDone')") in pg.inner_text('#card')
+        pg.wait_for_function("document.getElementById('card').innerText.includes(T.t('delDone'))",timeout=5000)
         assert api('shop',{'token':me['token']})[0]==401 and api('claim',{'name':name})[0]==200,'gone, and the name is free'
         print('ok  delete from Settings')
 

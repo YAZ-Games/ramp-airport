@@ -5,6 +5,7 @@ Game by YAZ Games (Necati Furkan Koçak). Live at https://ramp-airport.yazgames.
 Read these first:
 - `docs/yol-haritasi.md`: the plan, the decisions already made, and what each phase must do.
 - `docs/dersler.md`: lessons learned and the traps already hit.
+- `docs/ios.md`: the iOS app, the flight pack (offline ranking) and what every feature does offline.
 
 ## How Furkan works
 - **Language:** Reply in Turkish. Game texts are always in both Turkish and English (the `TX` table in `parts/a.js`).
@@ -15,16 +16,22 @@ Read these first:
 - **How to play:** Any change a player can notice (a rule, an item, a mode, a number like the surprise interval) also updates the "Nasıl oynanır" list (`RULES` in `parts/a.js`), in Turkish and English, in the same commit. Keep each line one short sentence.
 - **Releases:** When a release goes live, say the time in Turkey time (TSİ, UTC+3). Update `docs/yol-haritasi.md` (tick finished items) and `docs/dersler.md` (new lessons).
 
+## Web and iOS app
+- **Every feature works on both the web and the iOS app, and has defined offline behaviour.** Add a row for it to the offline table in `docs/ios.md`.
+- One build serves both. App-only things (the API address, safe-area padding) live in `parts/` behind a small check (`location.protocol==='capacitor:'`). Never edit `www/` or `ios/App/App/public`; they are copies.
+- A new table that keeps a player's data also goes into `api/delete.js` (account deletion) and the privacy page (`gizlilik/index.html`).
+
 ## Code layout
 - `parts/sim.js`: **the shift simulation, shared by the browser and the server.** Every rule that affects a score goes here and nowhere else.
   - Chute kinds are `F` (flight), `X` (security), `O` (oversize), `N` (Santa's sleigh, for gift boxes; added in the Winter Patch), and `A` (live animals, for pet carriers; added in Faz 3).
   - Optional level columns after the tips: `fast` (belt speed-up cycle) and `storm` (blizzard cycle), in seconds.
   - Market items are `ITEMS` (id, price, pack size) and `use()`. A use is logged as `[tick,-2,id]`, the smart switch as `[tick,-2,'smart',switch]`.
   - `bare` (in `setup()` and `replay()`): no items and no surprise packs. Meydan Okuma and Co-op play bare shifts.
-- `parts/a.js` (texts, saves), `geo.js` (screen fit), `b.js` (screens, menus, network), `c.js` (drawing, main loop), `head.html` (CSS and markup).
+- `parts/a.js` (texts, saves), `geo.js` (screen fit), `b.js` (screens, menus, network), `net.js` (flight pack, send queue, deleting and moving a name), `c.js` (drawing, main loop), `head.html` (CSS and markup).
 - `python3 build.py` builds `index.html` and `game.js` from `parts/`, then runs `node --check` on the result. Commit the built files too; Vercel does not build anything.
-- `api/*.js`: Vercel functions (`claim`, `start`, `finish`, `top`, `shop`, `challenge`). `challenge` never touches the career tables. `api/_db.js` holds the connection and creates the tables on the first request (`create table if not exists`). Schema changes must only add things, never drop or rename, because preview and production share one database.
+- `api/*.js`: Vercel functions (`claim`, `start`, `finish`, `top`, `shop`, `challenge`, `pack`, `delete`, `move`). `challenge` never touches the career tables. CORS is open only to the app's origin, `capacitor://localhost`. `api/_db.js` holds the connection and creates the tables on the first request (`create table if not exists`). Schema changes must only add things, never drop or rename, because preview and production share one database.
 - `tools/`: tests and a local server (`node tools/dev.js`).
+- `ios/`: the Xcode project (Capacitor 9). `npm run ios` builds and copies the game into it. The Capacitor CLI needs Node 24. The Xcode build runs on Furkan's Mac, not in a cloud session.
 
 ## Fair-score invariant (do not break it)
 - The server hands out a one-time seed for each shift. The browser sends only the log of taps and layout changes. The server replays the shift with `parts/sim.js` and computes the score itself.
@@ -40,6 +47,9 @@ Read these first:
 - `node tools/test_levels.js`: the autopilot. Every airport must finish without a wrong bag in both layouts on 20 seeds, faults included. Runs in Node in about 12 s.
 - `node tools/test_api.js`: the API against a local Postgres. Set `POSTGRES_URL` or use the default `postgres://postgres:pw@localhost/ramp`.
 - `python3 tools/test_modes.py`: Meydan Okuma (make, share, join, ghost, name after) and Co-op Yerel in a real browser against `tools/dev.js` and the same Postgres.
+- `node tools/test_app.js`: the app's files are the web game, byte for byte, and load nothing remote.
+- `python3 tools/test_offline.py`: airplane mode in a real browser (flight pack seed, waiting record, ✈ once sent, no double count), bad seeds, CORS, deleting and moving a name.
+- `npm test` runs the build and all of these.
 - When you change the UI: take screenshots on desktop, at 390×844 and 360×640, and with a landscape phone. Check that nothing overflows the screen.
 
 ## Don't
