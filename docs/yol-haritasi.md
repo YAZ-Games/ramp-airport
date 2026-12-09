@@ -25,6 +25,7 @@ Furkan'ın 9 Aralık 2026 listesinin planı. Bu güncellemenin adı **Kış Yama
   - LinkedIn'e linki paylaşıyor, önizleme `og.png`'den geliyor.
 
 ## Faz 2: Market (yayında, 9 Aralık, 21:46 TSİ)
+- [x] Furkan'ın cevaplarıyla ikinci sürüm (22:19 TSİ): sürpriz her 15'te bir, akıllı makası oyuncu seçiyor, "Nasıl oynanır" Market satırlarıyla güncel.
 - [x] **Nerede:** Vardiya sonu kartında (bitirince de, haklar bitince de) bir "Market" düğmesi. Ana menüden de açılıyor.
 - [x] **Para:** Ayrı bir **prim** bakiyesi (İngilizcede "bonus").
   - Bitirilen her vardiyanın puanı kadar prim eklenir. Haklar bitince prim yok.
