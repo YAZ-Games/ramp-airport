@@ -100,7 +100,7 @@ Furkan'ın 9 Aralık 2026 listesinin planı. Bu güncellemenin adı **Kış Yama
   - Bitişte iki puan, kazanan, "Yeniden yarış" ve "Ana menüye dön" çıkar.
   - Sıralamaya sayılmaz, sunucuya hiçbir şey gitmez. Eşya ve sürpriz kapalı. Mola menüsünde "Baştan başla" yok, yoksa kaybedilen vardiya geri alınabilirdi.
 
-## Faz 5: Odalar, Gerçek Zamanlı Yarış, Co-op Bulut (yayında, 10 Aralık, 00:45 TSİ)
+## Faz 5: Odalar, Gerçek Zamanlı Yarış, Co-op Bulut (yayında, 10 Aralık, 00:48 TSİ)
 Furkan'ın kararları (9 Aralık 23:28):
 - Co-op Bulut her zaman ilk havalimanından (Sinop) başlar, seçim yok.
 - Co-op Yerel'de oyuncular başlangıç havalimanını seçer. Meydan Okuma'nın "bütün havalimanları açık" listesi kullanılır.
