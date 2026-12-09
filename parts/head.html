@@ -113,7 +113,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-s
 @keyframes blink{50%{opacity:.25}}
 #home.go .hm,#home.go .shade,#home.go .hlang{opacity:0;transform:translateY(20px)}
 #home.go .scene{transform:scale(4.2);filter:brightness(.25)}
-@media(max-width:700px){#home{background:#1c1f25}#home .scene{height:40%}.hm{justify-content:flex-end;justify-content:safe flex-end;max-width:none;gap:10px;padding-bottom:20px}.hl{font-size:clamp(36px,11vw,60px)}.hs{font-size:15px}.hn{gap:8px}#home .shade{background:linear-gradient(0deg,rgba(8,12,22,.94) 0,rgba(8,12,22,.75) 46%,rgba(8,12,22,0) 70%)}.hn button{min-height:48px;font-size:19px}}
+@media(max-width:700px){#home{background:#1c1f25}#home .scene{height:34%}.hm{justify-content:flex-end;justify-content:safe flex-end;max-width:none;gap:10px;padding-bottom:20px}.hl{font-size:clamp(36px,11vw,60px)}.hs{font-size:15px}.hn{gap:8px}#home .shade{background:linear-gradient(0deg,rgba(8,12,22,.94) 0,rgba(8,12,22,.75) 46%,rgba(8,12,22,0) 70%)}.hn button{min-height:48px;font-size:19px}}
 @media(prefers-reduced-motion:reduce){.mv,.belt,.bl{animation:none}#home .scene{transition:none}}
 .card p.small+.row{margin-top:14px}
 button{font:700 17px "Barlow Condensed",sans-serif;white-space:nowrap;min-height:44px;padding:0 16px;border-radius:8px;border:0;cursor:pointer}
@@ -203,9 +203,9 @@ kbd{font:600 13px Barlow,sans-serif;border:1px solid var(--mut);border-radius:4p
 .cin{flex:1 1 150px;min-height:44px;padding:0 12px;font:600 20px Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;border:1px solid #c9c9c3;border-radius:8px;background:#fff;color:#111}
 /* iPhone notch and home bar (viewport-fit=cover), the same in the iOS app and in Safari; every inset is 0 elsewhere */
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-body::before{content:'';position:fixed;z-index:99;top:0;left:0;right:0;height:env(safe-area-inset-top);background:#15131C} /* behind the status bar, whose text the app keeps light */
+body:not(.home)::before{content:'';position:fixed;z-index:99;top:0;left:0;right:0;height:env(safe-area-inset-top);background:#15131C} /* behind the status bar, whose text the app keeps light */
 .hm{padding-top:calc(max(24px,4vh) + env(safe-area-inset-top));padding-right:calc(max(4vw,16px) + env(safe-area-inset-right));padding-bottom:calc(max(24px,4vh) + env(safe-area-inset-bottom));padding-left:calc(max(4vw,16px) + env(safe-area-inset-left))}
-@media(max-width:700px){.hm{padding-bottom:calc(20px + env(safe-area-inset-bottom))}}
+@media(max-width:700px){.hm{padding-top:34dvh;padding-bottom:calc(20px + env(safe-area-inset-bottom))}}
 .hlang{top:calc(16px + env(safe-area-inset-top));right:calc(16px + env(safe-area-inset-right))}
 .home .ov,.ov:has(.mc){padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
 </style>
