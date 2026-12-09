@@ -41,7 +41,7 @@ Furkan'ın 9 Aralık 2026 listesinin planı. Bu güncellemenin adı **Kış Yama
 - **İsimsiz oyuncular:** Market yalnızca kendi tarayıcılarında çalışır. Zaten sıralamaya girmiyorlar.
 - **Sürpriz eşya (Furkan, 9 Aralık 21:28):** Bir vardiyada art arda 10 valiz doğru gidince sürpriz bir eşya kazanılır. 20'de, 30'da da kazanılır.
   - Eşya, market listesinden simülasyonun kendi `rand()`'ıyla seçilir. Böylece sunucu aynı eşyayı aynı anda yeniden üretir.
-  - Kazanılan eşya o vardiyada hemen kullanılabilir. Kullanılmayan eşya envantere geçer; sunucu, `finish`'te bunu yeniden oynatmadan bulur.
+  - Kazanılan eşya o vardiyada hemen kullanılabilir. Kullanılmayan eşya envantere geçer. Sunucu bunu `finish`'te vardiyayı yeniden oynatarak bulur; tarayıcının söylediğine güvenmez.
   - Kullanılırsa o vardiya, satın alınan eşyalar gibi sıralamaya sayılmaz. Kullanılmazsa sayılır.
   - Kazanılınca ekranda kısa bir "Sürpriz!" bildirimi çıkar ve bir ses çalar.
   - Meydan Okuma, Yarış ve Co-op'ta eşyalar kapalı olduğu için sürpriz de yok.
