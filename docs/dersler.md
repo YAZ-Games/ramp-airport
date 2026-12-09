@@ -64,3 +64,13 @@ Reddit sürümünden çıkan dersler claude.ai'daki Ramp projesinde (`claude/ram
 ## Metinler (Furkan)
 - **Kurul metni yapay zekâ diline çekti.** Founder kurulu LinkedIn postunu 9/10'a çıkarırken metni "Claude dili"ne çevirdi: noktalı virgüller, "X: Y" kalıpları, cilalı kapanışlar. Furkan bunu reddetti.
 - **Kural:** Yayımlanacak metin sade ve konuşur gibi yazılır. Kurul yalnızca içerik için kullanılır, metnin dilini o belirlemez.
+
+## 50 havalimanı (Faz 3, 9 Aralık)
+- **Yeni seviyeler sona eklenir.** Sunucu `best` tablosunda seviyeyi sıra numarasıyla tutuyor. Araya seviye koymak, sıralamadaki puanları başka havalimanlarına kaydırır.
+- **Yeni kural eski vardiyaların rastgele sayılarını değiştirmemeli.** Yeni `rand()` çağrısı yalnızca kural varken yapılıyor (`hasA&&rand()`). Hız çarpanı 1 iken `dt*L.v*1` aynı sonucu veriyor.
+- **`DEST` ya da `rand()` çeken her değişiklik bütün vardiyaları değiştirir.** Cidde ve Medine eklenince de, Market'in sürpriz eşyası gelince de öyle oldu. `fixture_run.json` yenilenir, test seed'leri başka arızalara denk gelir.
+- **Arıza şansı gerçek.** Makas, valiz gelmeden 1 saniyeden az önce kilitlenirse en iyi oyuncu da o valizi kaybeder. Eski seviyelerde de böyleydi. 3000 otopilot koşusunun yaklaşık %0,6'sı böyle bir şanssızlığa denk geliyor, Kahire'de %5'e yakın. Test bunu sayıyor ama düşürmüyor. Bu kayıplar Market'teki Hızlı makas tamiriyle dengeleniyor.
+- **İyi otopilot yolu önceden kurar.** Yalnızca en yakın valize bakan bot, arıza yüzünden eski seviyelerde %1 hata yapıyordu. Her makası ona ilk varacak valize göre çevirince hata yalnızca arıza şansına indi.
+- **Otopilot Node'da `vm` ile koşuyor.** `sim.js`'in sonuna küçük bir ifade ekleniyor (`G` için bir getter). Böylece sim.js'e test için yeni bir export eklemek gerekmiyor. 50 seviye 12 saniyede bitiyor.
+- **Python Playwright, Node'unkiyle aynı sürüm olmalı.** Yoksa `/opt/pw-browsers` içindeki tarayıcıyı bulamıyor. `pip install playwright==<node sürümü>` ve `PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers`.
+- **Kutsal şehirlerde kızak yok.** Cidde ve Medine'de Noel Baba kızağı ve tipi kullanılmadı, ipuçları sade tutuldu.

@@ -62,17 +62,22 @@ Furkan'ın 9 Aralık 2026 listesinin planı. Bu güncellemenin adı **Kış Yama
 - **Vardiyada:** Sahip olunan eşyalar HUD'da tek satır düğme olarak çıkar (telefonda yana kayar). Biten eşyanın düğmesi silik kalır ki pano zıplamasın.
 - **Meydan Okuma, Yarış ve Co-op'ta** eşyalar ve sürpriz kapalı olacak (Faz 4–5 bunu açıp kapatacak).
 
-## Faz 3: 30 yeni havalimanı
-- **Toplam:** 50 havalimanı.
-- **Rota:** Dünya turu Tokyo'dan sonra devam eder: Asya, Okyanusya, Amerika, Afrika. Araya Türkiye'den havalimanları da girebilir.
-- **Kış:** Hediye ve kızak kuralı yeni seviyelerde de kullanılır.
-- **Zorluk:** Yavaş yavaş artar. Mevcut kuralların daha zor karışımlarına 2–3 yeni kural eklenir. Kurallar market eşyalarıyla dengelenir.
-- **Çözülebilirlik:** Otomatik bir test (otopilot) her seviyenin iki yerleşimde de hatasız bitirilebildiğini doğrular.
-- **20'ye göre yazılmış yerler güncellenecek:**
-  - paylaşım görselinin ızgarası (şu an 5×4),
-  - "/20" ve "/60" metinleri,
-  - `meta description`,
-  - seviye listesi ekranı.
+## Faz 3: 30 yeni havalimanı (yayında, 9 Aralık, 21:52 TSİ)
+- [x] **Toplam:** 50 havalimanı. Yeniler listenin sonuna eklendi, çünkü sunucu en iyi puanı seviye sırasıyla tutuyor. Kayıtlar Türkçe adla tutulduğu için eskiler bozulmadı.
+- [x] **Rota:** Tokyo'dan sonra Asya (Seul → Delhi), Orta Doğu (Medine, Cidde), Okyanusya (Perth → Auckland), Amerika (Honolulu → São Paulo), Afrika (Kazablanka → Kahire). Araya Türkiye'den Erzurum, Gaziantep ve Van giriyor. Tur Kahire'de bitiyor.
+- [x] **Cidde ve Medine (Furkan'ın ek isteği):**
+  - Varış noktalarına JED (Cidde) ve MED (Medine) eklendi. Bu, bütün vardiyaların rastgele dağılımını değiştirdi.
+  - Medine küçük ve sakin. Cidde büyük, dört rotasyonlu, hac ve umre için dalgalı.
+  - İkisinde de Noel Baba kızağı ve tipi yok.
+  - Toplam 50'de kalsın diye plandaki Lima ve Dakar çıktı.
+- [x] **Kış:** Kızak, Cidde ve Medine dışında bütün yeni seviyelerde var.
+- [x] **Yeni kurallar:**
+  - **Canlı hayvan (`A`):** Kafesteki evcil hayvanlar kendi bandına gider, payı `PET`=%12. İlk kez Seul'de çıkıyor.
+  - **Hızlanan bant (`fast`):** Her döngünün son 4 saniyesinde bantlar 1,4 kat hızlı akar ve pano turuncu çerçevelenir. İlk kez Hong Kong'da çıkıyor.
+  - **Tipi (`storm`):** Döngünün son 8 saniyesinde gelen sade valizlerin etiketi karla kaplanır ("???"). İlk kez Erzurum'da çıkıyor. Yalnızca soğuk yerlerde var: Erzurum, Vancouver, Şikago, New York, Van.
+  - 34'ten sonra her çıkıştan dört uçuş kalkıyor. Ağ beş kat derine iniyor (Auckland, Meksiko, Lagos).
+- [x] **Çözülebilirlik:** `node tools/test_levels.js`. Otopilot yolu önceden kuruyor ve gri valizin uçuşunu X-ray'den önce bilmiyor. 50 seviye, iki yerleşim, 3 tohum arızalı, 20 tohum arızasız. Her koşu `replay()` ile de karşılaştırılıyor.
+- [x] **20'ye göre yazılmış yerler:** 5×10 paylaşım ızgarası, "/50" ve "/150" metinleri, meta description ve README. Seviye listesi masaüstünde 6 sütun, telefonda 3 sütun ve açılınca sıradaki havalimanına kayıyor.
 
 ## Faz 4: Mod seçimi, Meydan Okuma, Co-op Yerel
 - **Mod seçimi:** Ana menüde "Oyna" altında Kariyer, Meydan Okuma, Gerçek Zamanlı Yarış, Co-op Yerel, Co-op Bulut.
