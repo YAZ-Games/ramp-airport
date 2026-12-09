@@ -1,12 +1,15 @@
 /* The shift simulation, shared by the game and the score server so both get the same result.
    Nothing here touches the page: sounds, banners and the HUD go through fx, which the game fills in. */
-const DEST=[['LHR','Londra','London'],['JFK','New York','New York'],['DXB','Dubai','Dubai'],['FRA','Frankfurt','Frankfurt'],['CDG','Paris','Paris'],['NRT','Tokyo','Tokyo'],['AMS','Amsterdam','Amsterdam'],['BER','Berlin','Berlin'],['FCO','Roma','Rome'],['MAD','Madrid','Madrid'],['VIE','Viyana','Vienna'],['DOH','Doha','Doha'],['GYD','Bakü','Baku'],['BCN','Barselona','Barcelona'],['ATH','Atina','Athens'],['ZRH','Zürih','Zurich'],['CPH','Kopenhag','Copenhagen'],['IST','İstanbul','Istanbul'],['ESB','Ankara','Ankara'],['ADB','İzmir','Izmir'],['AYT','Antalya','Antalya']];
+const DEST=[['LHR','Londra','London'],['JFK','New York','New York'],['DXB','Dubai','Dubai'],['FRA','Frankfurt','Frankfurt'],['CDG','Paris','Paris'],['NRT','Tokyo','Tokyo'],['AMS','Amsterdam','Amsterdam'],['BER','Berlin','Berlin'],['FCO','Roma','Rome'],['MAD','Madrid','Madrid'],['VIE','Viyana','Vienna'],['DOH','Doha','Doha'],['GYD','Bakü','Baku'],['BCN','Barselona','Barcelona'],['ATH','Atina','Athens'],['ZRH','Zürih','Zurich'],['CPH','Kopenhag','Copenhagen'],['IST','İstanbul','Istanbul'],['ESB','Ankara','Ankara'],['ADB','İzmir','Izmir'],['AYT','Antalya','Antalya'],['JED','Cidde','Jeddah'],['MED','Medine','Medina']];
 const COLS=['#e63946','#2f6fe4','#ef8a00','#139a4b','#8a4fe0','#e2448a','#0a9ea5','#9a6a3a'];
 const LUG=['#2a2d34','#2c4268','#6b2530','#46553b','#7a6349','#666b73','#3a3555'];
-const F=1,X='S',O='O',N='N',GIFT=.15; // N: Santa's sleigh; GIFT: share of gift boxes where a sleigh exists
+const F=1,X='S',O='O',N='N',A='A',GIFT=.15,PET=.12,FAST=4,STORM=8; // N: Santa's sleigh, A: live animals; GIFT, PET: share of those bags where the chute exists
+// FAST, STORM: seconds at the end of each L.fast / L.storm cycle when the belts run 1.4x / new plain bags have snowed-over tags
+const win=(t,p,len)=>p>0&&t%p>=p-len;
 /* one row per shift: id (Turkish name, also the save key), English name, tree (nested pairs of chutes), desks, v belt px/s,
    gap s between bags, acc s a flight accepts bags, rot flights per chute, odds of suspect / oversize / priority / unreadable-tag bags,
-   fault mean s between switch faults, wave s length of a rush cycle (0 = steady flow), tip in Turkish and English */
+   fault mean s between switch faults, wave s length of a rush cycle (0 = steady flow), tip in Turkish and English,
+   then optional fast and storm cycles in s (Faz 3) */
 const LV=[
  ['Sinop','Sinop',[F,F],1,78,3.4,28,1,0,0,0,0,0,0,'İki uçuş, tek bant. Her valizi kendi uçuşunun arabasına gönder.','Two flights, one belt. Send each bag to the cart of its flight.'],
  ['Kapadokya','Cappadocia',[F,[F,F]],2,80,3.2,32,1,0,0,0,0,0,0,'İki kontuar, üç uçuş.','Two desks, three flights.'],
@@ -27,8 +30,38 @@ const LV=[
  ['Paris','Paris',[[[F,F],[X,F]],[[F,[N,F]],O]],3,112,1.85,18,3,.12,.1,.14,.14,11,14,'Okunmayan etiketler artıyor.','More unreadable tags.'],
  ['Londra','London',[[[F,O],[F,N]],[[F,F],[F,X]]],3,115,1.8,18,3,.13,.1,.15,.16,11,14,'Altı uçuş aynı anda açık.','Six flights open at once.'],
  ['Dubai','Dubai',[[F,[[F,F],[F,X]]],[[F,N],[O,F]]],3,118,1.7,18,3,.13,.1,.15,.16,10,13,'Gece aktarmaları: bantlar hiç boş kalmıyor.','Night transfers: the belts never run empty.'],
- ['Tokyo','Tokyo',[[[F,F],[F,X]],[[F,O],[N,F]]],3,122,1.6,18,3,.13,.1,.16,.18,9,12,'Dünyanın en yoğun rampası: son vardiya.',"The world's busiest ramp: the final shift."]
-].map(([n,en,tree,desks,v,gap,acc,rot,sus,big,rush,nr,fault,wave,tr,te],k)=>({n,en,tree,desks,v,gap,acc,rot,sus,big,rush,nr,fault,wave,tip:[tr,te],h:330+k*41}));
+ ['Tokyo','Tokyo',[[[F,F],[F,X]],[[F,O],[N,F]]],3,122,1.6,18,3,.13,.1,.16,.18,9,12,'Dünyanın en yoğun rampalarından biri.',"One of the world's busiest ramps."],
+ ['Seul','Seoul',[[[F,F],[F,A]],[[F,X],[N,F]]],3,106,2,20,3,.12,0,.14,.14,13,0,'Kafesteki evcil hayvanlar Canlı hayvan bandına gider.','Pet carriers go to the Live animals belt.'],
+ ['Pekin','Beijing',[[F,[F,A]],[[F,X],[O,[F,N]]]],3,110,1.9,20,3,.12,.1,.14,.16,12,15,'Hayvanlar, uzun valizler ve hediyeler aynı vardiyada.','Pets, long bags and gifts in the same shift.'],
+ ['Şanghay','Shanghai',[[[F,A],[F,F]],[[O,F],[X,N]]],3,114,1.85,18,3,.13,.1,.15,.16,11,14,'Liman şehrinde aktarma dalgaları yine başladı.','The transfer waves are back in this port city.'],
+ ['Hong Kong','Hong Kong',[[F,[[F,A],X]],[[F,N],[O,F]]],3,108,1.95,20,3,.12,.1,.14,.14,12,0,'Bantlar ara ara hızlanır. Pano turuncu çerçevelenince acele et.','Now and then the belts speed up. Hurry when the board gets an orange frame.',20],
+ ['Bangkok','Bangkok',[[[F,N],[A,F]],[[F,X],[F,O]]],3,112,1.9,18,3,.13,.1,.15,.16,11,15,'Hızlanan bantlar ve dalgalar bir arada.','Speed-ups and waves together.',18],
+ ['Singapur','Singapore',[[F,[[F,X],N]],[[A,F],[O,F]]],3,116,1.85,18,3,.13,.11,.16,.17,11,14,'Gece gündüz açık bir aktarma merkezi.','A transfer hub that never closes.',17],
+ ['Delhi','Delhi',[[[F,O],[F,N]],[[F,A],[X,F]]],3,119,1.8,18,3,.14,.11,.16,.18,10,13,'Asya ayağının son durağı.','Last stop of the Asia leg.',16],
+ ['Medine','Medina',[[F,[F,A]],[X,[F,O]]],2,104,2.1,22,2,.12,.1,.12,.1,14,0,'Sakin bir havalimanı. Az uçuş var, acele etmeden çalış.','A calm airport with few flights. Take your time.'],
+ ['Cidde','Jeddah',[[[F,F],[F,X]],[[F,A],[O,F]]],3,116,1.8,18,4,.13,.11,.16,.16,11,11,"Mekke'ye gelen yolcular buraya iner. Hac ve umre zamanı yolcular dalga dalga gelir.",'Travellers to Mecca land here. In Hajj and Umrah season they arrive in waves.'],
+ ['Erzurum','Erzurum',[[[F,N],[F,F]],[[X,O],[F,A]]],3,108,1.95,20,3,.12,.1,.14,.1,12,0,"Yurda dönüş. Tipide etiketler karla kaplanır, valizin uçuşu X-ray'de belli olur.",'Back home for a shift. In a blizzard the tags get snowed over and only show at the X-ray.',0,26],
+ ['Perth','Perth',[[F,[[F,N],F]],[[X,F],[A,O]]],3,114,1.9,18,3,.13,.1,.15,.16,11,14,'Okyanusya ayağı başlıyor. Burada aralık yaz demek, ama hediyeler yine gelir.','The Oceania leg begins. December is summer here, but the gifts still come.',18],
+ ['Sidney','Sydney',[[[F,F],[F,N]],[[X,[F,A]],O]],3,118,1.85,18,3,.13,.1,.16,.17,10,13,'Hayvan bandı ağın derininde. Makasları erken çevir.','The pet belt sits deep in the network. Flip early.',17],
+ ['Melbourne','Melbourne',[[[F,A],[F,X]],[[F,N],[O,F]]],3,121,1.8,18,3,.14,.11,.16,.18,10,13,'Dört uçuş ve dört özel bant.','Four flights and four special belts.',16],
+ ['Auckland','Auckland',[[F,[F,[F,[N,A]]]],[[X,F],O]],3,116,1.85,18,3,.14,.1,.16,.17,10,13,'Beş kat makas. Şimdiye kadarki en derin ağ.','Switches five deep, the deepest network yet.',16],
+ ['Gaziantep','Gaziantep',[[[F,F],[N,F]],[[X,A],[F,O]]],3,122,1.8,18,3,.14,.11,.17,.18,9,12,'Yurda bir dönüş daha, bu kez güneydoğuya.','Another shift back home, this time in the southeast.',15],
+ ['Honolulu','Honolulu',[[[F,F],[A,F]],[[N,X],[F,O]]],3,120,1.8,18,4,.13,.11,.16,.17,10,13,'Amerika ayağı başlıyor. Artık her çıkıştan dört uçuş kalkar.','The Americas leg begins. Now four flights leave from every exit.',16],
+ ['Vancouver','Vancouver',[[F,[[F,N],[F,A]]],[[X,F],O]],3,120,1.8,18,4,.14,.12,.16,.18,10,13,'Kuzeyde kış sert geçer, tipi sık sık bastırır.','Winter is hard up north, and blizzards come often.',0,22],
+ ['Los Angeles','Los Angeles',[[[F,A],[F,O]],[[F,N],[X,F]]],3,124,1.75,18,4,.14,.12,.17,.18,9,12,"Hollywood'un rampasında sahne senin.","Hollywood's ramp, and you're the star.",15],
+ ['Şikago','Chicago',[[F,[[F,N],X]],[[F,[A,F]],O]],3,122,1.75,18,4,.14,.12,.17,.18,9,12,'Rüzgârlı şehirde aynı gün hem tipi hem hızlanan bantlar var.','In the Windy City the blizzards and the speed-ups come on the same day.',15,22],
+ ['New York','New York',[[[F,F],[F,X]],[[N,A],[F,O]]],3,126,1.75,18,4,.15,.12,.18,.2,9,12,'Şehir hiç uyumaz, bantlar da.','The city never sleeps, and neither do the belts.',14,24],
+ ['Meksiko','Mexico City',[[F,[F,[A,[F,N]]]],[[X,F],O]],3,120,1.8,18,4,.15,.12,.18,.2,9,12,'Yüksek rakım, derin ağ.','High altitude and a deep network.',14],
+ ['Bogota','Bogotá',[[[F,N],[A,X]],[[F,F],[O,F]]],3,126,1.75,18,4,.15,.12,.18,.2,9,11,"And Dağları'nda yoğun bir vardiya.",'A busy shift in the Andes.',14],
+ ['São Paulo','São Paulo',[[[F,A],[F,N]],[[F,X],[O,F]]],3,130,1.7,18,4,.15,.12,.19,.22,8,11,'Amerika ayağının en kalabalık rampası.','The busiest ramp of the Americas leg.',13],
+ ['Van','Van',[[[F,X],[F,N]],[[A,F],[F,O]]],3,126,1.75,18,4,.15,.12,.18,.2,8,11,"Yurda dönüş. Van'da kış uzun sürer, tipi de.",'Back home for a shift. Winter in Van is long, and so are the blizzards.',0,20],
+ ['Kazablanka','Casablanca',[[F,[[F,N],[A,F]]],[[X,O],F]],3,128,1.7,18,4,.15,.12,.19,.22,8,11,'Afrika ayağı başlıyor.','The Africa leg begins.',13],
+ ['Lagos','Lagos',[[F,[F,[X,[A,N]]]],[[F,O],F]],3,128,1.7,17,4,.16,.12,.2,.22,8,10,'Kalabalık bir şehir, derin bir ağ.','A crowded city and a deep network.',12],
+ ['Cape Town','Cape Town',[[[F,A],[X,F]],[[F,N],[F,O]]],3,132,1.65,17,4,.16,.13,.2,.23,8,10,"Ümit Burnu'nda rüzgâr sert, bantlar hızlı.",'Strong winds at the Cape and fast belts.',12],
+ ['Johannesburg','Johannesburg',[[F,[[F,X],[A,N]]],[[F,F],O]],3,132,1.65,17,4,.16,.13,.2,.24,8,10,"Afrika'nın en yoğun havalimanı.","Africa's busiest airport.",11],
+ ['Nairobi','Nairobi',[[[F,N],[F,A]],[[X,F],[O,F]]],3,134,1.6,17,4,.16,.13,.21,.24,8,10,'Safari çantaları ve hayvan kafesleri.','Safari bags and pet carriers.',11],
+ ['Kahire','Cairo',[[F,[[F,A],[N,X]]],[[F,O],F]],3,136,1.6,17,4,.17,.13,.22,.25,8,10,'Piramitlerin gölgesinde dünya turunun son vardiyası.','The last shift of the world tour, in the shadow of the pyramids.',10]
+].map(([n,en,tree,desks,v,gap,acc,rot,sus,big,rush,nr,fault,wave,tr,te,fast=0,storm=0],k)=>({n,en,tree,desks,v,gap,acc,rot,sus,big,rush,nr,fault,wave,fast,storm,tip:[tr,te],h:330+k*41}));
 const DEMO={...LV[9],n:'',v:95,gap:1.5,fault:0};
 // market items: id, price in prim, units per pack. The prices are balanced against shift scores (150 at Sinop, about 2300 at Tokyo).
 const ITEMS=[['slow',150,1],['long',200,1],['fix',250,3],['xray',400,1],['life',500,1],['ins',300,1],['smart',450,1],['brk',350,1]];
@@ -39,7 +72,7 @@ const seeded=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imu
 let rand=Math.random,G=null;
 const rnd=n=>rand()*n|0;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-const nop=()=>{},fx={surprise:nop,layout:nop,clock:nop,hud:nop,alarm:nop,gate:nop,fixed:nop,fault:nop,deliver:nop,over:nop,done:nop};
+const nop=()=>{},fx={surprise:nop,layout:nop,clock:nop,hud:nop,alarm:nop,gate:nop,fixed:nop,fault:nop,deliver:nop,over:nop,done:nop,fast:nop,storm:nop};
 function geo(L,pt,W=pt?480:1000,H=pt?740:600){
   const D0=.345,PS=.16,DL=pt||W<800?.8:.83,main=pt?H-24:W-28,cross=pt?W-24:H-36;
   const map=pt?(p,b)=>[12+b*cross,12+p*main]:(p,b)=>[14+p*main,18+b*cross];
@@ -76,11 +109,11 @@ function plan(L){
     const free=COLS.filter(c=>!used.includes(c)),pool=free.length?free:COLS;
     f.col=pool[rnd(pool.length)];[f.c,f.n,f.en]=ds[i%ds.length];
   });
-  const hasX=kinds.includes(X),hasO=kinds.includes(O),hasN=kinds.includes(N),tEnd=Math.max(...all.map(f=>f.acc)),bags=[];
+  const hasX=kinds.includes(X),hasO=kinds.includes(O),hasN=kinds.includes(N),hasA=kinds.includes(A),tEnd=Math.max(...all.map(f=>f.acc)),bags=[];
   for(let t=1.2;t<=tEnd;t+=L.gap*1.25*(!L.wave?1:t%L.wave<L.wave*.4?.6:1.25)){ // 1.25: bags 25% further apart (9 Dec 2026)
     const open=all.filter(f=>f.start<=t&&t<=f.acc);if(!open.length)continue;
-    const big=hasO&&rand()<L.big,gift=!big&&hasN&&rand()<GIFT,plain=!big&&!gift;
-    bags.push({t,f:open[rnd(open.length)],big,gift,sus:plain&&hasX&&rand()<L.sus,rush:plain&&rand()<L.rush,nr:plain&&rand()<L.nr,desk:rnd(L.desks),k:rnd(3),lc:rnd(LUG.length)});
+    const big=hasO&&rand()<L.big,gift=!big&&hasN&&rand()<GIFT,pet=!big&&!gift&&hasA&&rand()<PET,plain=!big&&!gift&&!pet;
+    bags.push({t,f:open[rnd(open.length)],big,gift,pet,sus:plain&&hasX&&rand()<L.sus,rush:plain&&rand()<L.rush,nr:plain&&(rand()<L.nr||win(t,L.storm,STORM)),desk:rnd(L.desks),k:rnd(3),lc:rnd(LUG.length)});
   }
   return{sinks,bags,all};
 }
@@ -88,7 +121,7 @@ const cur=g=>g.sched.find(f=>S.time>=f.start&&S.time<f.end);
 
 function setup(L,seed=Math.random()*2**32,inv={}){
   rand=seeded(seed>>>0);
-  S.L=L;const pl=plan(L);S.sinks=pl.sinks;S.plan=pl.bags;S.si=0;S.time=0;S.min=-1;S.bags=[];S.wrong=0;S.ok=0;S.combo=0;S.floats=[];S.scan={t:0,bad:0};S.flt=null;S.ft=L.fault;S.slow=0;S.slowN=2;S.slowLen=5;S.tick=0;S.log=[];S.stars=0;
+  S.L=L;const pl=plan(L);S.sinks=pl.sinks;S.plan=pl.bags;S.si=0;S.time=0;S.min=-1;S.bags=[];S.wrong=0;S.ok=0;S.combo=0;S.floats=[];S.scan={t:0,bad:0};S.flt=null;S.ft=L.fault;S.slow=0;S.slowN=2;S.slowLen=5;S.fast=false;S.storm=false;S.tick=0;S.log=[];S.stars=0;
   S.have=Object.fromEntries(ITEMS.map(([k])=>[k,Math.max(0,inv&&inv[k]|0)]));S.used=0;S.xr=0;S.sm=0;S.brk=0;S.ins=0;S.skip=0;
   fx.layout();S.sw=G.nd.map(()=>rnd(2));
 }
@@ -103,7 +136,7 @@ function at(e,t){
 }
 const edgeOf=b=>b.desk>=0?G.desks[b.desk]:G.nd[b.node].edge;
 const active=i=>{const p=G.nd[G.nd[i].par];return p.kids[S.sw[G.nd[i].par]]===i};
-const want=b=>b.fl?X:b.big?O:b.gift?N:0;
+const want=b=>b.fl?X:b.big?O:b.gift?N:b.pet?A:0;
 
 function route(n,b){
   const w=want(b),k=w?S.sinks.findIndex(g=>g.sp===w):b.f.k;let m=G.leaves[k];
@@ -114,10 +147,13 @@ function route(n,b){
 function step(dt){
   const L=S.L,play=S.mode==='play';S.time+=dt;S.tick++;
   const m=Math.floor(S.time);if(m!==S.min){S.min=m;fx.clock()}
-  while(S.si<S.plan.length&&S.plan[S.si].t<=S.time){const q=S.plan[S.si++];if(S.brk>0){S.skip++;continue}S.bags.push({f:q.f,sus:q.sus,big:q.big,gift:q.gift,rush:q.rush,nr:q.nr,lc:q.lc,k:q.k,desk:q.desk,node:0,t:0,fl:0,sc:0,hold:(G.deskMax-G.desks[q.desk].len)/L.v});fx.hud()}
+  const sp=win(S.time,L.fast,FAST)?1.4:1,st=win(S.time,L.storm,STORM);
+  if(S.fast!==sp>1){S.fast=sp>1;if(play)fx.fast()}
+  if(S.storm!==st){S.storm=st;if(play)fx.storm()}
+  while(S.si<S.plan.length&&S.plan[S.si].t<=S.time){const q=S.plan[S.si++];if(S.brk>0){S.skip++;continue}S.bags.push({f:q.f,sus:q.sus,big:q.big,gift:q.gift,pet:q.pet,rush:q.rush,nr:q.nr,lc:q.lc,k:q.k,desk:q.desk,node:0,t:0,fl:0,sc:0,hold:(G.deskMax-G.desks[q.desk].len)/L.v});fx.hud()}
   for(let i=S.bags.length-1;i>=0;i--){
     const b=S.bags[i];if(b.hold>0){b.hold-=dt;continue}
-    let e=edgeOf(b);b.t+=dt*L.v/e.len;
+    let e=edgeOf(b);b.t+=dt*L.v*sp/e.len; // sp is 1 off a speed-up, which keeps old shifts bit for bit
     if(b.desk>=0&&!b.sc&&(1-b.t)*e.len<=G.scanD){b.sc=1;b.fl=b.sus&&!(S.xr>0)?1:0;S.scan={t:.7,bad:b.fl};if(b.fl&&play)fx.alarm()}
     while(b.t>=1){
       const over=(b.t-1)*e.len,n=b.node,o=G.nd[n];

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ramp: Airport</title>
-<meta name="description" content="Bagajları doğru uçağa yetiştir: Sinop'tan Tokyo'ya 20 havalimanı. Get every bag to its flight, from Sinop to Tokyo.">
+<meta name="description" content="Bagajları doğru uçağa yetiştir: Sinop'tan Kahire'ye 50 havalimanı. Get every bag to its flight at 50 airports, from Sinop to Cairo.">
 <meta property="og:title" content="Ramp: Airport">
-<meta property="og:description" content="Bagajları doğru uçağa yetiştir: Sinop'tan Tokyo'ya 20 havalimanı. Bir YAZ Games oyunu.">
+<meta property="og:description" content="Bagajları doğru uçağa yetiştir: Sinop'tan Kahire'ye 50 havalimanı. Bir YAZ Games oyunu.">
 <meta property="og:url" content="https://ramp-airport.yazgames.app">
 <meta property="og:image" content="https://ramp-airport.yazgames.app/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -143,9 +143,11 @@ canvas{display:block;margin:0 auto;user-select:none;-webkit-user-select:none}
 .ov:has(.mc){position:fixed;inset:0;z-index:30;background:rgba(8,12,22,.6)}
 @media(max-height:900px){.mc .mstack button{min-height:44px;font-size:18px}.mc .mstack{gap:6px}.mc h2{font-size:28px}.mc p{margin-bottom:8px}}
 .card.wide{max-width:540px}
+.card.lvcard{max-width:780px}
 .lvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:6px;margin:0 0 4px}
 .lvb{display:grid;gap:1px;justify-items:start;text-align:left;padding:6px 9px;min-height:60px;background:#f0f0ec;color:#111;border:2px solid transparent;font:600 15px Barlow,sans-serif}
 .lvb b{font:800 22px/1 "Barlow Condensed",sans-serif}
+.lvb span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lvb i{font-style:normal;color:#e0a800;letter-spacing:2px}
 .lvb i s{text-decoration:none;color:#c4c4bd}
 .lvb:hover{background:#e4e4de}
@@ -160,7 +162,7 @@ canvas{display:block;margin:0 auto;user-select:none;-webkit-user-select:none}
 .foot{margin:10px 2px 0;color:var(--mut);font-size:15px}
 @media(pointer:coarse){.foot{display:none}}
 kbd{font:600 13px Barlow,sans-serif;border:1px solid var(--mut);border-radius:4px;padding:0 5px}
-@media(max-width:640px){.queue{margin-left:0}.ql{display:none}.chip{font-size:14px;padding:2px 5px;min-width:40px}.stat b{font-size:22px}.hud{gap:6px 16px}.sign{padding-block:8px}.sign p{display:none}.pict{width:40px;height:40px}.btns{width:100%}.btns button{flex:1;padding:0 8px}.lvs{grid-template-columns:repeat(3,minmax(0,1fr))}.lvb{font-size:14px;padding:6px 7px}.card{padding:18px}.card h2{font-size:28px}}
+@media(max-width:640px){.queue{margin-left:0}.ql{display:none}.chip{font-size:14px;padding:2px 5px;min-width:40px}.stat b{font-size:22px}.hud{gap:6px 16px}.sign{padding-block:8px}.sign p{display:none}.pict{width:40px;height:40px}.btns{width:100%}.btns button{flex:1;padding:0 8px}.lvs{grid-template-columns:repeat(3,minmax(0,1fr))}.lvb{font-size:14px;padding:5px 7px;min-height:52px}.card{padding:18px}.card h2{font-size:28px}}
 /* phones: a slimmer HUD so the board gets the height */
 @media(max-width:640px),(max-height:560px){
 .wrap{padding:6px 6px 12px}

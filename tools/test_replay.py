@@ -23,7 +23,7 @@ class Q(http.server.SimpleHTTPRequestHandler):
 h=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Q,directory=str(srv)))
 threading.Thread(target=h.serve_forever,daemon=True).start()
 url=f'http://127.0.0.1:{h.server_address[1]}/'
-cases=[(10,77,(1280,800),.04),(0,11,(1280,800),0),(7,12345,(1280,800),0),(13,987654321,(390,844),0),(19,4242,(1280,800),0)]
+cases=[(10,77,(1280,800),.04),(0,11,(1280,800),0),(7,12345,(1280,800),0),(13,987654321,(390,844),0),(19,4242,(1280,800),0),(38,2026,(390,844),0)]  # 39 Chicago: pets, speed-ups and blizzards
 full={k:2 for k in ['slow','long','fix','xray','life','ins','smart','brk']}
 fails=won=used=0
 with sync_playwright() as p:

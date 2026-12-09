@@ -11,7 +11,7 @@ const call=async(name,body,query={})=>{let code,out;const res={setHeader(){},sta
   for(const bad of['ab','<script>','x'.repeat(17),42])assert.equal((await call('claim',{name:bad})).code,400,bad);
   const b=await call('claim',{name:'Ayşe_1'});assert.equal(b.code,200,'Turkish letters are fine');
   assert.equal((await call('start',{token:'f'.repeat(64),level:0})).code,401);
-  assert.equal((await call('start',{token:a.token,level:20})).code,400);
+  assert.equal((await call('start',{token:a.token,level:50})).code,400);
 
   // a finish right after the start is faster than the shift itself: refused, and the run is used up
   let s=await call('start',{token:a.token,level:fx.li});assert.equal(s.code,200);

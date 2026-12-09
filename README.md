@@ -1,6 +1,6 @@
 # Ramp: Airport
 
-A baggage-hall game by YAZ Games. Bags come off the check-in desks; flip the switches so each one reaches its flight's cart before it leaves. 20 airports, from Sinop to Tokyo.
+A baggage-hall game by YAZ Games. Bags come off the check-in desks; flip the switches so each one reaches its flight's cart before it leaves. 50 airports, from Sinop to Cairo.
 
 Play: https://ramp-airport.yazgames.app
 

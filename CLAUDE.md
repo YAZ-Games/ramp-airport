@@ -16,7 +16,8 @@ Read these first:
 
 ## Code layout
 - `parts/sim.js`: **the shift simulation, shared by the browser and the server.** Every rule that affects a score goes here and nowhere else.
-  - Chute kinds are `F` (flight), `X` (security), `O` (oversize) and `N` (Santa's sleigh, for gift boxes; added in the Winter Patch).
+  - Chute kinds are `F` (flight), `X` (security), `O` (oversize), `N` (Santa's sleigh, for gift boxes; added in the Winter Patch), and `A` (live animals, for pet carriers; added in Faz 3).
+  - Optional level columns after the tips: `fast` (belt speed-up cycle) and `storm` (blizzard cycle), in seconds.
   - Market items are `ITEMS` (id, price, pack size) and `use()`. A use is logged as `[tick,-2,id]`.
 - `parts/a.js` (texts, saves), `geo.js` (screen fit), `b.js` (screens, menus, network), `c.js` (drawing, main loop), `head.html` (CSS and markup).
 - `python3 build.py` builds `index.html` and `game.js` from `parts/`, then runs `node --check` on the result. Commit the built files too; Vercel does not build anything.
@@ -34,6 +35,7 @@ Read these first:
 
 ## Tests (run them all before pushing)
 - `python3 tools/test_replay.py`: plays 5 shifts in a real browser and checks the server's replay matches. It also refreshes `tools/fixture_run.json`. Needs Playwright.
+- `node tools/test_levels.js`: the autopilot. Every airport must finish without a wrong bag in both layouts (3 seeds with faults, 20 without). Runs in Node in about 12 s.
 - `node tools/test_api.js`: the API against a local Postgres. Set `POSTGRES_URL` or use the default `postgres://postgres:pw@localhost/ramp`.
 - When you change the UI: take screenshots on desktop, at 390×844 and 360×640, and with a landscape phone. Check that nothing overflows the screen.
 

@@ -5,7 +5,7 @@
   "scripts": {
     "make": "python3 build.py",
     "dev": "node tools/dev.js",
-    "test": "node tools/test_api.js && python3 tools/test_replay.py"
+    "test": "node tools/test_levels.js && python3 tools/test_replay.py && node tools/test_api.js"
   },
   "dependencies": {
     "postgres": "^3.4.7"

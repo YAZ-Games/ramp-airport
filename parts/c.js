@@ -14,6 +14,14 @@ function drawBag(b,x,y){
     rr(l,tp,s,s,4);ctx.fillStyle=b.k===1?'#1f8a4c':'#d62828';ctx.fill();
     ctx.fillStyle='#ffd200';ctx.fillRect(x-2.5,tp,5,s);ctx.fillRect(l,y-2.5,s,5);
     ctx.beginPath();ctx.ellipse(x-5,tp-2,5,3.5,-.5,0,7);ctx.ellipse(x+5,tp-2,5,3.5,.5,0,7);ctx.fill();return}
+  // pet carrier: a box with a barred door and a handle
+  if(b.pet){const w=G.bw*1.1,h=G.bh*1.05,l=x-w/2,tp=y-h/2;
+    rr(l+2,tp+4,w,h,6);ctx.fillStyle='rgba(0,0,0,.4)';ctx.fill();
+    ctx.strokeStyle='#0b0c0e';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(x-7,tp+1);ctx.lineTo(x-7,tp-5);ctx.lineTo(x+7,tp-5);ctx.lineTo(x+7,tp+1);ctx.stroke();
+    rr(l,tp,w,h,6);ctx.fillStyle=PETCOL;ctx.fill();
+    rr(x-w*.3,tp+4,w*.6,h-8,3);ctx.fillStyle='#10261f';ctx.fill();
+    ctx.fillStyle='#e9f2ee';for(const k of[-1,0,1])ctx.fillRect(x+k*w*.15-1,tp+4,2,h-8);
+    return}
   const big=b.big,w=G.bw*(big?1.45:1),h=G.bh*(big?.7:1),l=x-w/2,tp=y-h/2,r=big||b.k===1?h/2:5,real=P.real&&!big,unk=b.nr&&!b.sc,code=big?t('bulky'):unk?'???':b.f.c;
   rr(l+2,tp+4,w,h,r);ctx.fillStyle='rgba(0,0,0,.4)';ctx.fill();
   if(!big&&b.k!==1){ctx.strokeStyle='#0b0c0e';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(x-6,tp+1);ctx.lineTo(x-6,tp-5);ctx.lineTo(x+6,tp-5);ctx.lineTo(x+6,tp+1);ctx.stroke()}
@@ -32,6 +40,8 @@ function drawBag(b,x,y){
   }
 }
 
+// a paw print in white
+function paw(cx,cy,s){ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(cx,cy+s*.3,s*.5,s*.4,0,0,7);ctx.fill();for(const[dx,dy]of[[-.55,-.2],[-.2,-.55],[.2,-.55],[.55,-.2]]){ctx.beginPath();ctx.arc(cx+dx*s,cy+dy*s,s*.2,0,7);ctx.fill()}}
 // Santa's sleigh in white: a seat with a high back on a runner that curls up at the front
 function sleigh(cx,cy,s){
   ctx.fillStyle='#fff';rr(cx-s,cy-s*.45,s*1.7,s*.75,s*.2);ctx.fill();rr(cx-s,cy-s,s*.5,s*.7,s*.15);ctx.fill();
@@ -52,20 +62,21 @@ function drawSink(k){
   rr(x,y,w,h,7);ctx.fillStyle='#17191c';ctx.fill();
   const bw=P?w:Math.min(64,w*.42),bh=P?40:h,cx=x+bw/2,cy=y+bh/2,small=P&&w<56;
   ctx.save();rr(x,y,w,h,7);ctx.clip();
-  if(g.sp===X)stripes(x,y,bw,bh);else{ctx.fillStyle=g.sp===N?'#c62828':g.sp?BIGCOL:f.col;ctx.fillRect(x,y,bw,bh)}
+  if(g.sp===X)stripes(x,y,bw,bh);else{ctx.fillStyle=g.sp===N?'#c62828':g.sp===A?PETCOL:g.sp?BIGCOL:f.col;ctx.fillRect(x,y,bw,bh)}
   ctx.restore();
   if(g.sp===X){const pw=small?22:Math.min(58,bw-4);ctx.fillStyle='#111';rr(cx-pw/2,cy-10,pw,20,4);ctx.fill();tx(small?'!':t('ctrl'),cx,cy+1,small?16:13,'#ffd200',800,'center',pw-4)}
   else if(g.sp===N)sleigh(cx,cy,Math.min(bw,bh)*.26);
+  else if(g.sp===A)paw(cx,cy,Math.min(bw,bh)*.28);
   else tx(g.sp?t('bulky'):f.c,cx,cy+1,g.sp?(small?13:16):P?(small?16:19):(h>=70?25:22),'#fff',800,'center',bw-4);
   const left=g.sp?0:Math.max(0,(f.end-S.time)/(f.end-Math.max(f.start,0))),lastCall=!g.sp&&S.time>f.acc;
   const bar=(bx,by,bl)=>{if(g.sp)return;ctx.fillStyle='#34373d';ctx.fillRect(bx,by,bl,4);ctx.fillStyle=lastCall?(Math.floor(S.time*4)%2?'#ffd200':'#7a6500'):'#e9e9e4';ctx.fillRect(bx,by,bl*left,4)};
   if(P){
-    tx(g.sp===X?t('srch'):g.sp===N?t('gifts'):g.sp?t('blk'):clock(f.end),n.x,y+bh+16,14,'#c9cbd0',600,'center',w-4);bar(x+5,y+bh+28,w-10);
+    tx(g.sp===X?t('srch'):g.sp===N?t('gifts'):g.sp===A?t('pets'):g.sp?t('blk'):clock(f.end),n.x,y+bh+16,14,'#c9cbd0',600,'center',w-4);bar(x+5,y+bh+28,w-10);
     tx(String(f.cnt),n.x,y+bh+50,22,'#f3f3f1',700);if(h>=bh+86)tx(t('bagsL'),n.x,y+bh+71,13,'#9a9ca2',600);
   }else{
     const lx=x+bw+9,mw=x+w-lx-7;
     ctx.font='600 15px Barlow,sans-serif';ctx.fillStyle='#ececE6';ctx.textAlign='left';ctx.textBaseline='middle';
-    ctx.fillText(g.sp?t(g.sp===X?'ctrlRoom':g.sp===N?'santa':'bulkyBelt'):nm(f),lx,y+h/2-(g.sp?9:h<56?11:13),mw);
+    ctx.fillText(g.sp?t(g.sp===X?'ctrlRoom':g.sp===N?'santa':g.sp===A?'petRoom':'bulkyBelt'):nm(f),lx,y+h/2-(g.sp?9:h<56?11:13),mw);
     ctx.font='600 13px Barlow,sans-serif';ctx.fillStyle='#a9abb0';
     ctx.fillText(g.sp?f.cnt+' '+t('bagsL'):mw<84?clock(f.end):`${f.no} · ${clock(f.end)}`,lx,y+h/2+(g.sp?10:h<56?5:6),mw);
     bar(lx,y+h-(h<56?8:10),mw);
@@ -139,7 +150,8 @@ function draw(){
   });
   for(const f of S.floats){ctx.globalAlpha=1-f.t;ctx.font='800 22px "Barlow Condensed",sans-serif';ctx.lineWidth=4;ctx.strokeStyle='#111';ctx.textAlign='center';ctx.textBaseline='middle';const fx=Math.max(60,Math.min(W-60,f.x));ctx.strokeText(f.s,fx,f.y-f.t*34);tx(f.s,fx,f.y-f.t*34,22,f.c,800);ctx.globalAlpha=1}
   drawSnow();
-  if(S.slow>0){ctx.lineWidth=6;ctx.strokeStyle='rgba(77,163,255,.8)';ctx.strokeRect(3,3,W-6,H-6)}
+  if(S.fast&&S.mode!=='demo'){ctx.lineWidth=6;ctx.strokeStyle='rgba(255,140,0,.9)';ctx.strokeRect(3,3,W-6,H-6)}
+  if(S.slow>0){ctx.lineWidth=6;ctx.strokeStyle='rgba(77,163,255,.8)';ctx.strokeRect(9,9,W-18,H-18)}
   if(S.mode!=='demo'&&S.cd>0){ctx.fillStyle='rgba(10,12,18,.45)';ctx.fillRect(0,0,W,H);tx(String(Math.ceil(S.cd)),W/2,H/2,Math.min(W,H)*.32,'#ffd200',800)}
 }
 
@@ -152,7 +164,7 @@ function loop(t){
     // the countdown runs on the real clock and never steps the simulation, so replays don't see it
     if(S.mode==='play'&&S.cd>0){const n=Math.ceil(S.cd);S.cd-=dt;if(Math.ceil(S.cd)<n)beep(S.cd>0?660:990,.12)}
     else{
-      phase+=dt*S.L.v*.6;
+      phase+=dt*S.L.v*.6*(S.fast?1.4:1);
       // whole fixed steps only, so the server can replay the shift tick for tick
       for(acc+=dt;acc>=DT&&run();acc-=DT)step(DT);
       if(S.mode==='play'){S.annLast+=dt;if((S.annNext-=dt)<=0){S.annNext=35+Math.random()*25;ambient()}}

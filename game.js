@@ -7,9 +7,9 @@ const TX={tr:{
  lv:'Seviye',time:'Saat',score:'Puan',combo:'Çarpan',bags:'Valiz',lives:'Hak',next:'Sıradaki',slow:'Yavaşlat',menu:'Menü',snd:'Ses: {0}',on:'açık',off:'kapalı',done:'Bitti',
  keys:'Klavye: <kbd>1</kbd>–<kbd>7</kbd> makasları çevirir, <kbd>Y</kbd> bantları yavaşlatır, <kbd>Boşluk</kbd> ya da <kbd>Esc</kbd> mola verir, <kbd>M</kbd> sesi kapatır.',
  aria:'Ramp: Airport — check-in kontuarları, X-ray, makaslar ve uçuş arabaları',langAria:'Switch to English',queueAria:'Sıradaki valizler',
- empty:'Boş',ctrl:'KONTROL',ctrlRoom:'Kontrol odası',bulky:'BÜYÜK',bulkyBelt:'Büyük boy',santa:'Noel Baba',gifts:'Hediye',winter:'❄ Kış Yaması',srch:'Arama',blk:'Boy',bagsL:'valiz',
+ empty:'Boş',ctrl:'KONTROL',ctrlRoom:'Kontrol odası',bulky:'BÜYÜK',bulkyBelt:'Büyük boy',santa:'Noel Baba',gifts:'Hediye',pets:'Hayvan',petRoom:'Canlı hayvan',winter:'❄ Kış Yaması',srch:'Arama',blk:'Boy',bagsL:'valiz',
  fBreach:'Güvenlik ihlali!',fBig:'Sığmadı!',fBelt:'Yanlış bant!',fFlight:'Yanlış uçak!',fCart:'Araba yok!',
- bGate:'Kapı {0}: {1} {2} açıldı',bFault:'Arıza: {0} numaralı makas kilitlendi, dokunup sıfırla',bSlow:'Bantlar {0} saniye yavaşladı',
+ bGate:'Kapı {0}: {1} {2} açıldı',bFault:'Arıza: {0} numaralı makas kilitlendi, dokunup sıfırla',bSlow:'Bantlar {0} saniye yavaşladı',bFast:'Bantlar birkaç saniye hızlı akacak',bStorm:'Tipi başladı, etiketler karla kaplanıyor',
  introH:'Valizleri uçağa yetiştir',introP:"Valizler kontuardan banda çıkar ve X-ray'den geçer. Sarı makaslara dokunarak her valizi, kodu ve rengi aynı olan uçuşun arabasına gönder.",
  intro1:'Araba tabeladaki saatte kalkar, yerine yeni uçuş gelir',intro2:"X-ray'de alarm veren valiz Kontrol odasına gider",intro3:'5 valiz yanlış giderse vardiya durur',
  lvBtn:'Seviye {0}: {1}',levels:'Seviyeler',
@@ -22,7 +22,7 @@ const TX={tr:{
  pauseH:'Mola',pauseP:'Bantlar durdu. Hazır olduğunda devam et.',resume:'Devam et',quit:'Vardiyayı bırak',restart:'Baştan başla',newGame:'Yeni oyun',contBtn:'Devam',settings:'Ayarlar',homeStatsH:'<b>{0}</b> puan · <b>{1}</b>/{2} yıldız · Sıradaki Havaalanı: {3}',about:'Hakkında',annItem:'Anons: {0}',
  aboutTag:'Valizim nerede?',aboutLead:'Havalimanında bagaj rampasının ardındaki sır perdesi aralanıyor. Her valizi doğru uçağa yetiştirebilecek misin, yoksa sen de valizleri kaybedenlerden mi olacaksın?',series:'Ramp serisinin ilk oyunu.',fbLine:'Geri bildirimini istediğin yerden bırakmayı unutma.',by:'Tasarım ve geliştirme',ver:'Sürüm',verVal:'8 Aralık 2026',
  fonts:'Yazı tipleri: Barlow ve Barlow Condensed (SIL Open Font License).',privacy:'İlerlemen ve ayarların bu tarayıcıda saklanır. Sıralama için sunucuda yalnızca seçtiğin kullanıcı adı, vardiya puanların, primin ve eşyaların tutulur.',
- lb:'Sıralama',share:'Paylaş',shSave:'Görseli indir',shAlt:'Paylaşım görseli',shHint:'Paylaş’a bas, Instagram ya da WhatsApp’ı seç; hikâye ya da durum olarak paylaş. LinkedIn düğmesi oyunun linkini paylaşır.',shHintPc:'Görseli indirip telefonundan hikâye olarak paylaşabilirsin. LinkedIn düğmesi oyunun linkini paylaşır.',shRank:'SIRALAMADA',shPts:'{0} kariyer puanı',shPtsH:'KARİYER PUANI',shSum:'{0}/20 havalimanı · {1}/60 yıldız',shTry:'Sen de dene',shAnon:'Bir bagaj görevlisi',lbInfo:'Her havalimanındaki en iyi vardiya puanının toplamı.',lbEmpty:'Henüz kimse yok. İlk sen ol.',lbYou:'{0}: {1}. sıradasın, {2} puan.',lbNone:'{0}: sıralamaya girmek için bir vardiyayı bitir.',lbAnon:'Sıralamaya girmek için bir kullanıcı adı al.',lbName:'Kullanıcı adı al',nameP:'Sıralamada görünecek kullanıcı adını seç.',namePh:'Kullanıcı adı',nameGo:'Başla',nameSkip:'İsimsiz oyna',nameTaken:'Bu ad alınmış, başka bir ad dene.',nameBad:'Ad 3–16 karakter olmalı: harf, rakam ya da _ . -',offline:'Sunucuya ulaşılamadı. İsimsiz oynayabilir ya da biraz sonra tekrar deneyebilirsin.',wait:'Yükleniyor…',saving:'Puan sıralamaya gönderiliyor…',saved:'Sıralamaya kaydedildi. Kariyer puanın: {0}.',notSaved:'Bu vardiya sıralamaya kaydedilemedi.',
+ lb:'Sıralama',share:'Paylaş',shSave:'Görseli indir',shAlt:'Paylaşım görseli',shHint:'Paylaş’a bas, Instagram ya da WhatsApp’ı seç; hikâye ya da durum olarak paylaş. LinkedIn düğmesi oyunun linkini paylaşır.',shHintPc:'Görseli indirip telefonundan hikâye olarak paylaşabilirsin. LinkedIn düğmesi oyunun linkini paylaşır.',shRank:'SIRALAMADA',shPts:'{0} kariyer puanı',shPtsH:'KARİYER PUANI',shSum:'{0}/{2} havalimanı · {1}/{3} yıldız',shTry:'Sen de dene',shAnon:'Bir bagaj görevlisi',lbInfo:'Her havalimanındaki en iyi vardiya puanının toplamı.',lbEmpty:'Henüz kimse yok. İlk sen ol.',lbYou:'{0}: {1}. sıradasın, {2} puan.',lbNone:'{0}: sıralamaya girmek için bir vardiyayı bitir.',lbAnon:'Sıralamaya girmek için bir kullanıcı adı al.',lbName:'Kullanıcı adı al',nameP:'Sıralamada görünecek kullanıcı adını seç.',namePh:'Kullanıcı adı',nameGo:'Başla',nameSkip:'İsimsiz oyna',nameTaken:'Bu ad alınmış, başka bir ad dene.',nameBad:'Ad 3–16 karakter olmalı: harf, rakam ya da _ . -',offline:'Sunucuya ulaşılamadı. İsimsiz oynayabilir ya da biraz sonra tekrar deneyebilirsin.',wait:'Yükleniyor…',saving:'Puan sıralamaya gönderiliyor…',saved:'Sıralamaya kaydedildi. Kariyer puanın: {0}.',notSaved:'Bu vardiya sıralamaya kaydedilemedi.',
  feedback:'Öneri ya da hata bildirimi için Reddit:',thanks:'Oynadığın için teşekkürler.',rights:'© 2026 YAZ Games. Tüm hakları saklıdır.',
  aOpen:'Sayın yolcularımız, {0} sefer sayılı {1} uçuşunun bagajları {2} numaralı kapıda yükleniyor.',
  aLast:'Son çağrı. {0} sefer sayılı {1} uçuşunun bagaj yüklemesi {2} numaralı kapıda kapanmak üzere.',
@@ -40,9 +40,9 @@ const TX={tr:{
  lv:'Level',time:'Time',score:'Score',combo:'Combo',bags:'Bags',lives:'Lives',next:'Next',slow:'Slow',menu:'Menu',snd:'Sound: {0}',on:'on',off:'off',done:'Done',
  keys:'Keys: <kbd>1</kbd>–<kbd>7</kbd> flip switches, <kbd>Y</kbd> slows the belts, <kbd>Space</kbd> or <kbd>Esc</kbd> pauses, <kbd>M</kbd> mutes.',
  aria:'Ramp: Airport — check-in desks, X-ray, switches and flight carts',langAria:'Türkçeye geç',queueAria:'Next bags',
- empty:'Empty',ctrl:'SECURITY',ctrlRoom:'Security',bulky:'XL',bulkyBelt:'Oversize',santa:'Santa',gifts:'Gifts',winter:'❄ Winter Patch',srch:'Search',blk:'Oversize',bagsL:'bags',
+ empty:'Empty',ctrl:'SECURITY',ctrlRoom:'Security',bulky:'XL',bulkyBelt:'Oversize',santa:'Santa',gifts:'Gifts',pets:'Pets',petRoom:'Live animals',winter:'❄ Winter Patch',srch:'Search',blk:'Oversize',bagsL:'bags',
  fBreach:'Security breach!',fBig:'Too big!',fBelt:'Wrong belt!',fFlight:'Wrong plane!',fCart:'No cart!',
- bGate:'Gate {0}: {1} to {2} is open',bFault:'Fault: switch {0} is stuck, tap it to reset',bSlow:'Belts slowed for {0} seconds',
+ bGate:'Gate {0}: {1} to {2} is open',bFault:'Fault: switch {0} is stuck, tap it to reset',bSlow:'Belts slowed for {0} seconds',bFast:'The belts are running fast for a few seconds',bStorm:'A blizzard is snowing over the tags',
  introH:'Get every bag on its flight',introP:'Bags leave the check-in desks and pass through the X-ray. Tap the yellow switches to send each bag to the cart with the same code and colour.',
  intro1:'A cart leaves at the time on its sign, then a new flight takes the gate',intro2:'A bag that sets off the X-ray alarm goes to Security',intro3:'Five wrong bags end the shift',
  lvBtn:'Level {0}: {1}',levels:'Levels',
@@ -55,7 +55,7 @@ const TX={tr:{
  pauseH:'Paused',pauseP:'The belts have stopped. Carry on when you are ready.',resume:'Resume',quit:'Leave the shift',restart:'Restart',newGame:'New game',contBtn:'Continue',settings:'Settings',homeStatsH:'<b>{0}</b> points · <b>{1}</b>/{2} stars · Next Airport: {3}',about:'About',annItem:'Announcements: {0}',
  aboutTag:'Where\u2019s my bag?',aboutLead:'The curtain lifts on what happens behind the baggage ramp. Can you get every bag onto the right plane, or will you be one more reason bags go missing?',series:'The first game in the Ramp series.',fbLine:'Don\u2019t forget to leave your feedback wherever you like.',by:'Design and development',ver:'Version',verVal:'8 December 2026',
  fonts:'Fonts: Barlow and Barlow Condensed (SIL Open Font License).',privacy:'Your progress and settings stay in this browser. For the leaderboard the server keeps only the username you pick, your shift scores, your bonus and your items.',
- lb:'Leaderboard',share:'Share',shSave:'Download image',shAlt:'Share image',shHint:'Tap Share, pick Instagram or WhatsApp and post it to your story or status. The LinkedIn button shares the game’s link.',shHintPc:'Download the image and post it to your story from your phone. The LinkedIn button shares the game’s link.',shRank:'LEADERBOARD',shPts:'{0} career points',shPtsH:'CAREER POINTS',shSum:'{0}/20 airports · {1}/60 stars',shTry:'Your turn',shAnon:'A baggage handler',lbInfo:'The sum of your best shift score at each airport.',lbEmpty:'Nobody here yet. Be the first.',lbYou:'{0}: you are #{1} with {2} points.',lbNone:'{0}: finish a shift to get on the board.',lbAnon:'Pick a username to get on the leaderboard.',lbName:'Pick a username',nameP:'Pick the username others will see on the leaderboard.',namePh:'Username',nameGo:'Start',nameSkip:'Play without a name',nameTaken:'That name is taken, try another.',nameBad:'Use 3–16 letters, digits or _ . -',offline:'Could not reach the server. Play without a name, or try again in a moment.',wait:'Loading…',saving:'Sending your score to the leaderboard…',saved:'Saved to the leaderboard. Career score: {0}.',notSaved:'This shift could not be saved to the leaderboard.',
+ lb:'Leaderboard',share:'Share',shSave:'Download image',shAlt:'Share image',shHint:'Tap Share, pick Instagram or WhatsApp and post it to your story or status. The LinkedIn button shares the game’s link.',shHintPc:'Download the image and post it to your story from your phone. The LinkedIn button shares the game’s link.',shRank:'LEADERBOARD',shPts:'{0} career points',shPtsH:'CAREER POINTS',shSum:'{0}/{2} airports · {1}/{3} stars',shTry:'Your turn',shAnon:'A baggage handler',lbInfo:'The sum of your best shift score at each airport.',lbEmpty:'Nobody here yet. Be the first.',lbYou:'{0}: you are #{1} with {2} points.',lbNone:'{0}: finish a shift to get on the board.',lbAnon:'Pick a username to get on the leaderboard.',lbName:'Pick a username',nameP:'Pick the username others will see on the leaderboard.',namePh:'Username',nameGo:'Start',nameSkip:'Play without a name',nameTaken:'That name is taken, try another.',nameBad:'Use 3–16 letters, digits or _ . -',offline:'Could not reach the server. Play without a name, or try again in a moment.',wait:'Loading…',saving:'Sending your score to the leaderboard…',saved:'Saved to the leaderboard. Career score: {0}.',notSaved:'This shift could not be saved to the leaderboard.',
  feedback:'Ideas or bugs? Reach me on Reddit:',thanks:'Thanks for playing.',rights:'© 2026 YAZ Games. All rights reserved.',
  aOpen:'Ladies and gentlemen, baggage for flight {0} to {1} is now loading at gate {2}.',
  aLast:'Final call. Baggage loading for flight {0} to {1} at gate {2} is about to close.',
@@ -82,6 +82,9 @@ const RULES={tr:[
  'Altın etiketli öncelikli valiz iki kat puan verir.',
  'Kırmızı makas arızalıdır. Dokun, bir saniyede düzelir.',
  'Gri "???" valizin uçuşu X-ray\'den geçince görünür.',
+ 'Kafesteki evcil hayvanlar Canlı hayvan bandına gider.',
+ 'Turuncu çerçeve bantların birkaç saniye hızlı aktığını gösterir.',
+ "Tipide gelen valizlerin etiketi karla kaplıdır. Uçuşları X-ray'de belli olur.",
  'Yavaşlat, bantları 5 saniye yarı hıza indirir. Her vardiyada 2 hakkın var.',
  'Art arda 10 valizi doğru gönderince sürpriz bir eşya kazanırsın. Eşyalar Market’te de satılıyor.',
  'Puan: doğru valiz 10, özel bant 20. Art arda 5 doğruda çarpan artar, kusursuz vardiya +50.',
@@ -95,16 +98,19 @@ const RULES={tr:[
  'Gold-tagged priority bags score double.',
  'A red switch is stuck. Tap it and it works again a second later.',
  'A grey "???" bag shows its flight once it passes the X-ray.',
+ 'Pet carriers go to the Live animals belt.',
+ 'An orange frame means the belts run fast for a few seconds.',
+ 'Bags that come in a blizzard have snowed-over tags. Their flight shows at the X-ray.',
  'Slow halves the belt speed for 5 seconds, twice per shift.',
  'Ten right in a row wins a surprise item. The Shop sells items too.',
- 'Scoring: 10 per bag, 20 for Security or Oversize. Five right in a row raises the combo, a flawless shift adds 50.',
+ 'Scoring: 10 per bag, 20 for a special belt. Five right in a row raises the combo, a flawless shift adds 50.',
  'Five wrong bags end the shift.'
 ]};
 const nm=o=>lang==='tr'?o.n:o.en;
 const itN=id=>(TX[lang]||TX.tr).it[id][0],itD=id=>(TX[lang]||TX.tr).it[id][1];
 const badge=()=>`<p class="small"><span class="yaz">${t('badge')}</span></p>`;
 
-const BIGCOL='#3d4654';
+const BIGCOL='#3d4654',PETCOL='#2e7d6b';
 const coarse=matchMedia('(pointer:coarse)').matches;
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let scale=1,phase=0,last=0,banT=0,AC=null,redraw=null;
@@ -131,13 +137,16 @@ const clock=t=>{const m=S.L.h+Math.floor(t);return String(m/60%24|0).padStart(2,
 
 /* The shift simulation, shared by the game and the score server so both get the same result.
    Nothing here touches the page: sounds, banners and the HUD go through fx, which the game fills in. */
-const DEST=[['LHR','Londra','London'],['JFK','New York','New York'],['DXB','Dubai','Dubai'],['FRA','Frankfurt','Frankfurt'],['CDG','Paris','Paris'],['NRT','Tokyo','Tokyo'],['AMS','Amsterdam','Amsterdam'],['BER','Berlin','Berlin'],['FCO','Roma','Rome'],['MAD','Madrid','Madrid'],['VIE','Viyana','Vienna'],['DOH','Doha','Doha'],['GYD','Bakü','Baku'],['BCN','Barselona','Barcelona'],['ATH','Atina','Athens'],['ZRH','Zürih','Zurich'],['CPH','Kopenhag','Copenhagen'],['IST','İstanbul','Istanbul'],['ESB','Ankara','Ankara'],['ADB','İzmir','Izmir'],['AYT','Antalya','Antalya']];
+const DEST=[['LHR','Londra','London'],['JFK','New York','New York'],['DXB','Dubai','Dubai'],['FRA','Frankfurt','Frankfurt'],['CDG','Paris','Paris'],['NRT','Tokyo','Tokyo'],['AMS','Amsterdam','Amsterdam'],['BER','Berlin','Berlin'],['FCO','Roma','Rome'],['MAD','Madrid','Madrid'],['VIE','Viyana','Vienna'],['DOH','Doha','Doha'],['GYD','Bakü','Baku'],['BCN','Barselona','Barcelona'],['ATH','Atina','Athens'],['ZRH','Zürih','Zurich'],['CPH','Kopenhag','Copenhagen'],['IST','İstanbul','Istanbul'],['ESB','Ankara','Ankara'],['ADB','İzmir','Izmir'],['AYT','Antalya','Antalya'],['JED','Cidde','Jeddah'],['MED','Medine','Medina']];
 const COLS=['#e63946','#2f6fe4','#ef8a00','#139a4b','#8a4fe0','#e2448a','#0a9ea5','#9a6a3a'];
 const LUG=['#2a2d34','#2c4268','#6b2530','#46553b','#7a6349','#666b73','#3a3555'];
-const F=1,X='S',O='O',N='N',GIFT=.15; // N: Santa's sleigh; GIFT: share of gift boxes where a sleigh exists
+const F=1,X='S',O='O',N='N',A='A',GIFT=.15,PET=.12,FAST=4,STORM=8; // N: Santa's sleigh, A: live animals; GIFT, PET: share of those bags where the chute exists
+// FAST, STORM: seconds at the end of each L.fast / L.storm cycle when the belts run 1.4x / new plain bags have snowed-over tags
+const win=(t,p,len)=>p>0&&t%p>=p-len;
 /* one row per shift: id (Turkish name, also the save key), English name, tree (nested pairs of chutes), desks, v belt px/s,
    gap s between bags, acc s a flight accepts bags, rot flights per chute, odds of suspect / oversize / priority / unreadable-tag bags,
-   fault mean s between switch faults, wave s length of a rush cycle (0 = steady flow), tip in Turkish and English */
+   fault mean s between switch faults, wave s length of a rush cycle (0 = steady flow), tip in Turkish and English,
+   then optional fast and storm cycles in s (Faz 3) */
 const LV=[
  ['Sinop','Sinop',[F,F],1,78,3.4,28,1,0,0,0,0,0,0,'İki uçuş, tek bant. Her valizi kendi uçuşunun arabasına gönder.','Two flights, one belt. Send each bag to the cart of its flight.'],
  ['Kapadokya','Cappadocia',[F,[F,F]],2,80,3.2,32,1,0,0,0,0,0,0,'İki kontuar, üç uçuş.','Two desks, three flights.'],
@@ -158,8 +167,38 @@ const LV=[
  ['Paris','Paris',[[[F,F],[X,F]],[[F,[N,F]],O]],3,112,1.85,18,3,.12,.1,.14,.14,11,14,'Okunmayan etiketler artıyor.','More unreadable tags.'],
  ['Londra','London',[[[F,O],[F,N]],[[F,F],[F,X]]],3,115,1.8,18,3,.13,.1,.15,.16,11,14,'Altı uçuş aynı anda açık.','Six flights open at once.'],
  ['Dubai','Dubai',[[F,[[F,F],[F,X]]],[[F,N],[O,F]]],3,118,1.7,18,3,.13,.1,.15,.16,10,13,'Gece aktarmaları: bantlar hiç boş kalmıyor.','Night transfers: the belts never run empty.'],
- ['Tokyo','Tokyo',[[[F,F],[F,X]],[[F,O],[N,F]]],3,122,1.6,18,3,.13,.1,.16,.18,9,12,'Dünyanın en yoğun rampası: son vardiya.',"The world's busiest ramp: the final shift."]
-].map(([n,en,tree,desks,v,gap,acc,rot,sus,big,rush,nr,fault,wave,tr,te],k)=>({n,en,tree,desks,v,gap,acc,rot,sus,big,rush,nr,fault,wave,tip:[tr,te],h:330+k*41}));
+ ['Tokyo','Tokyo',[[[F,F],[F,X]],[[F,O],[N,F]]],3,122,1.6,18,3,.13,.1,.16,.18,9,12,'Dünyanın en yoğun rampalarından biri.',"One of the world's busiest ramps."],
+ ['Seul','Seoul',[[[F,F],[F,A]],[[F,X],[N,F]]],3,106,2,20,3,.12,0,.14,.14,13,0,'Kafesteki evcil hayvanlar Canlı hayvan bandına gider.','Pet carriers go to the Live animals belt.'],
+ ['Pekin','Beijing',[[F,[F,A]],[[F,X],[O,[F,N]]]],3,110,1.9,20,3,.12,.1,.14,.16,12,15,'Hayvanlar, uzun valizler ve hediyeler aynı vardiyada.','Pets, long bags and gifts in the same shift.'],
+ ['Şanghay','Shanghai',[[[F,A],[F,F]],[[O,F],[X,N]]],3,114,1.85,18,3,.13,.1,.15,.16,11,14,'Liman şehrinde aktarma dalgaları yine başladı.','The transfer waves are back in this port city.'],
+ ['Hong Kong','Hong Kong',[[F,[[F,A],X]],[[F,N],[O,F]]],3,108,1.95,20,3,.12,.1,.14,.14,12,0,'Bantlar ara ara hızlanır. Pano turuncu çerçevelenince acele et.','Now and then the belts speed up. Hurry when the board gets an orange frame.',20],
+ ['Bangkok','Bangkok',[[[F,N],[A,F]],[[F,X],[F,O]]],3,112,1.9,18,3,.13,.1,.15,.16,11,15,'Hızlanan bantlar ve dalgalar bir arada.','Speed-ups and waves together.',18],
+ ['Singapur','Singapore',[[F,[[F,X],N]],[[A,F],[O,F]]],3,116,1.85,18,3,.13,.11,.16,.17,11,14,'Gece gündüz açık bir aktarma merkezi.','A transfer hub that never closes.',17],
+ ['Delhi','Delhi',[[[F,O],[F,N]],[[F,A],[X,F]]],3,119,1.8,18,3,.14,.11,.16,.18,10,13,'Asya ayağının son durağı.','Last stop of the Asia leg.',16],
+ ['Medine','Medina',[[F,[F,A]],[X,[F,O]]],2,104,2.1,22,2,.12,.1,.12,.1,14,0,'Sakin bir havalimanı. Az uçuş var, acele etmeden çalış.','A calm airport with few flights. Take your time.'],
+ ['Cidde','Jeddah',[[[F,F],[F,X]],[[F,A],[O,F]]],3,116,1.8,18,4,.13,.11,.16,.16,11,11,"Mekke'ye gelen yolcular buraya iner. Hac ve umre zamanı yolcular dalga dalga gelir.",'Travellers to Mecca land here. In Hajj and Umrah season they arrive in waves.'],
+ ['Erzurum','Erzurum',[[[F,N],[F,F]],[[X,O],[F,A]]],3,108,1.95,20,3,.12,.1,.14,.1,12,0,"Yurda dönüş. Tipide etiketler karla kaplanır, valizin uçuşu X-ray'de belli olur.",'Back home for a shift. In a blizzard the tags get snowed over and only show at the X-ray.',0,26],
+ ['Perth','Perth',[[F,[[F,N],F]],[[X,F],[A,O]]],3,114,1.9,18,3,.13,.1,.15,.16,11,14,'Okyanusya ayağı başlıyor. Burada aralık yaz demek, ama hediyeler yine gelir.','The Oceania leg begins. December is summer here, but the gifts still come.',18],
+ ['Sidney','Sydney',[[[F,F],[F,N]],[[X,[F,A]],O]],3,118,1.85,18,3,.13,.1,.16,.17,10,13,'Hayvan bandı ağın derininde. Makasları erken çevir.','The pet belt sits deep in the network. Flip early.',17],
+ ['Melbourne','Melbourne',[[[F,A],[F,X]],[[F,N],[O,F]]],3,121,1.8,18,3,.14,.11,.16,.18,10,13,'Dört uçuş ve dört özel bant.','Four flights and four special belts.',16],
+ ['Auckland','Auckland',[[F,[F,[F,[N,A]]]],[[X,F],O]],3,116,1.85,18,3,.14,.1,.16,.17,10,13,'Beş kat makas. Şimdiye kadarki en derin ağ.','Switches five deep, the deepest network yet.',16],
+ ['Gaziantep','Gaziantep',[[[F,F],[N,F]],[[X,A],[F,O]]],3,122,1.8,18,3,.14,.11,.17,.18,9,12,'Yurda bir dönüş daha, bu kez güneydoğuya.','Another shift back home, this time in the southeast.',15],
+ ['Honolulu','Honolulu',[[[F,F],[A,F]],[[N,X],[F,O]]],3,120,1.8,18,4,.13,.11,.16,.17,10,13,'Amerika ayağı başlıyor. Artık her çıkıştan dört uçuş kalkar.','The Americas leg begins. Now four flights leave from every exit.',16],
+ ['Vancouver','Vancouver',[[F,[[F,N],[F,A]]],[[X,F],O]],3,120,1.8,18,4,.14,.12,.16,.18,10,13,'Kuzeyde kış sert geçer, tipi sık sık bastırır.','Winter is hard up north, and blizzards come often.',0,22],
+ ['Los Angeles','Los Angeles',[[[F,A],[F,O]],[[F,N],[X,F]]],3,124,1.75,18,4,.14,.12,.17,.18,9,12,"Hollywood'un rampasında sahne senin.","Hollywood's ramp, and you're the star.",15],
+ ['Şikago','Chicago',[[F,[[F,N],X]],[[F,[A,F]],O]],3,122,1.75,18,4,.14,.12,.17,.18,9,12,'Rüzgârlı şehirde aynı gün hem tipi hem hızlanan bantlar var.','In the Windy City the blizzards and the speed-ups come on the same day.',15,22],
+ ['New York','New York',[[[F,F],[F,X]],[[N,A],[F,O]]],3,126,1.75,18,4,.15,.12,.18,.2,9,12,'Şehir hiç uyumaz, bantlar da.','The city never sleeps, and neither do the belts.',14,24],
+ ['Meksiko','Mexico City',[[F,[F,[A,[F,N]]]],[[X,F],O]],3,120,1.8,18,4,.15,.12,.18,.2,9,12,'Yüksek rakım, derin ağ.','High altitude and a deep network.',14],
+ ['Bogota','Bogotá',[[[F,N],[A,X]],[[F,F],[O,F]]],3,126,1.75,18,4,.15,.12,.18,.2,9,11,"And Dağları'nda yoğun bir vardiya.",'A busy shift in the Andes.',14],
+ ['São Paulo','São Paulo',[[[F,A],[F,N]],[[F,X],[O,F]]],3,130,1.7,18,4,.15,.12,.19,.22,8,11,'Amerika ayağının en kalabalık rampası.','The busiest ramp of the Americas leg.',13],
+ ['Van','Van',[[[F,X],[F,N]],[[A,F],[F,O]]],3,126,1.75,18,4,.15,.12,.18,.2,8,11,"Yurda dönüş. Van'da kış uzun sürer, tipi de.",'Back home for a shift. Winter in Van is long, and so are the blizzards.',0,20],
+ ['Kazablanka','Casablanca',[[F,[[F,N],[A,F]]],[[X,O],F]],3,128,1.7,18,4,.15,.12,.19,.22,8,11,'Afrika ayağı başlıyor.','The Africa leg begins.',13],
+ ['Lagos','Lagos',[[F,[F,[X,[A,N]]]],[[F,O],F]],3,128,1.7,17,4,.16,.12,.2,.22,8,10,'Kalabalık bir şehir, derin bir ağ.','A crowded city and a deep network.',12],
+ ['Cape Town','Cape Town',[[[F,A],[X,F]],[[F,N],[F,O]]],3,132,1.65,17,4,.16,.13,.2,.23,8,10,"Ümit Burnu'nda rüzgâr sert, bantlar hızlı.",'Strong winds at the Cape and fast belts.',12],
+ ['Johannesburg','Johannesburg',[[F,[[F,X],[A,N]]],[[F,F],O]],3,132,1.65,17,4,.16,.13,.2,.24,8,10,"Afrika'nın en yoğun havalimanı.","Africa's busiest airport.",11],
+ ['Nairobi','Nairobi',[[[F,N],[F,A]],[[X,F],[O,F]]],3,134,1.6,17,4,.16,.13,.21,.24,8,10,'Safari çantaları ve hayvan kafesleri.','Safari bags and pet carriers.',11],
+ ['Kahire','Cairo',[[F,[[F,A],[N,X]]],[[F,O],F]],3,136,1.6,17,4,.17,.13,.22,.25,8,10,'Piramitlerin gölgesinde dünya turunun son vardiyası.','The last shift of the world tour, in the shadow of the pyramids.',10]
+].map(([n,en,tree,desks,v,gap,acc,rot,sus,big,rush,nr,fault,wave,tr,te,fast=0,storm=0],k)=>({n,en,tree,desks,v,gap,acc,rot,sus,big,rush,nr,fault,wave,fast,storm,tip:[tr,te],h:330+k*41}));
 const DEMO={...LV[9],n:'',v:95,gap:1.5,fault:0};
 // market items: id, price in prim, units per pack. The prices are balanced against shift scores (150 at Sinop, about 2300 at Tokyo).
 const ITEMS=[['slow',150,1],['long',200,1],['fix',250,3],['xray',400,1],['life',500,1],['ins',300,1],['smart',450,1],['brk',350,1]];
@@ -170,7 +209,7 @@ const seeded=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imu
 let rand=Math.random,G=null;
 const rnd=n=>rand()*n|0;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-const nop=()=>{},fx={surprise:nop,layout:nop,clock:nop,hud:nop,alarm:nop,gate:nop,fixed:nop,fault:nop,deliver:nop,over:nop,done:nop};
+const nop=()=>{},fx={surprise:nop,layout:nop,clock:nop,hud:nop,alarm:nop,gate:nop,fixed:nop,fault:nop,deliver:nop,over:nop,done:nop,fast:nop,storm:nop};
 function geo(L,pt,W=pt?480:1000,H=pt?740:600){
   const D0=.345,PS=.16,DL=pt||W<800?.8:.83,main=pt?H-24:W-28,cross=pt?W-24:H-36;
   const map=pt?(p,b)=>[12+b*cross,12+p*main]:(p,b)=>[14+p*main,18+b*cross];
@@ -207,11 +246,11 @@ function plan(L){
     const free=COLS.filter(c=>!used.includes(c)),pool=free.length?free:COLS;
     f.col=pool[rnd(pool.length)];[f.c,f.n,f.en]=ds[i%ds.length];
   });
-  const hasX=kinds.includes(X),hasO=kinds.includes(O),hasN=kinds.includes(N),tEnd=Math.max(...all.map(f=>f.acc)),bags=[];
+  const hasX=kinds.includes(X),hasO=kinds.includes(O),hasN=kinds.includes(N),hasA=kinds.includes(A),tEnd=Math.max(...all.map(f=>f.acc)),bags=[];
   for(let t=1.2;t<=tEnd;t+=L.gap*1.25*(!L.wave?1:t%L.wave<L.wave*.4?.6:1.25)){ // 1.25: bags 25% further apart (9 Dec 2026)
     const open=all.filter(f=>f.start<=t&&t<=f.acc);if(!open.length)continue;
-    const big=hasO&&rand()<L.big,gift=!big&&hasN&&rand()<GIFT,plain=!big&&!gift;
-    bags.push({t,f:open[rnd(open.length)],big,gift,sus:plain&&hasX&&rand()<L.sus,rush:plain&&rand()<L.rush,nr:plain&&rand()<L.nr,desk:rnd(L.desks),k:rnd(3),lc:rnd(LUG.length)});
+    const big=hasO&&rand()<L.big,gift=!big&&hasN&&rand()<GIFT,pet=!big&&!gift&&hasA&&rand()<PET,plain=!big&&!gift&&!pet;
+    bags.push({t,f:open[rnd(open.length)],big,gift,pet,sus:plain&&hasX&&rand()<L.sus,rush:plain&&rand()<L.rush,nr:plain&&(rand()<L.nr||win(t,L.storm,STORM)),desk:rnd(L.desks),k:rnd(3),lc:rnd(LUG.length)});
   }
   return{sinks,bags,all};
 }
@@ -219,7 +258,7 @@ const cur=g=>g.sched.find(f=>S.time>=f.start&&S.time<f.end);
 
 function setup(L,seed=Math.random()*2**32,inv={}){
   rand=seeded(seed>>>0);
-  S.L=L;const pl=plan(L);S.sinks=pl.sinks;S.plan=pl.bags;S.si=0;S.time=0;S.min=-1;S.bags=[];S.wrong=0;S.ok=0;S.combo=0;S.floats=[];S.scan={t:0,bad:0};S.flt=null;S.ft=L.fault;S.slow=0;S.slowN=2;S.slowLen=5;S.tick=0;S.log=[];S.stars=0;
+  S.L=L;const pl=plan(L);S.sinks=pl.sinks;S.plan=pl.bags;S.si=0;S.time=0;S.min=-1;S.bags=[];S.wrong=0;S.ok=0;S.combo=0;S.floats=[];S.scan={t:0,bad:0};S.flt=null;S.ft=L.fault;S.slow=0;S.slowN=2;S.slowLen=5;S.fast=false;S.storm=false;S.tick=0;S.log=[];S.stars=0;
   S.have=Object.fromEntries(ITEMS.map(([k])=>[k,Math.max(0,inv&&inv[k]|0)]));S.used=0;S.xr=0;S.sm=0;S.brk=0;S.ins=0;S.skip=0;
   fx.layout();S.sw=G.nd.map(()=>rnd(2));
 }
@@ -234,7 +273,7 @@ function at(e,t){
 }
 const edgeOf=b=>b.desk>=0?G.desks[b.desk]:G.nd[b.node].edge;
 const active=i=>{const p=G.nd[G.nd[i].par];return p.kids[S.sw[G.nd[i].par]]===i};
-const want=b=>b.fl?X:b.big?O:b.gift?N:0;
+const want=b=>b.fl?X:b.big?O:b.gift?N:b.pet?A:0;
 
 function route(n,b){
   const w=want(b),k=w?S.sinks.findIndex(g=>g.sp===w):b.f.k;let m=G.leaves[k];
@@ -245,10 +284,13 @@ function route(n,b){
 function step(dt){
   const L=S.L,play=S.mode==='play';S.time+=dt;S.tick++;
   const m=Math.floor(S.time);if(m!==S.min){S.min=m;fx.clock()}
-  while(S.si<S.plan.length&&S.plan[S.si].t<=S.time){const q=S.plan[S.si++];if(S.brk>0){S.skip++;continue}S.bags.push({f:q.f,sus:q.sus,big:q.big,gift:q.gift,rush:q.rush,nr:q.nr,lc:q.lc,k:q.k,desk:q.desk,node:0,t:0,fl:0,sc:0,hold:(G.deskMax-G.desks[q.desk].len)/L.v});fx.hud()}
+  const sp=win(S.time,L.fast,FAST)?1.4:1,st=win(S.time,L.storm,STORM);
+  if(S.fast!==sp>1){S.fast=sp>1;if(play)fx.fast()}
+  if(S.storm!==st){S.storm=st;if(play)fx.storm()}
+  while(S.si<S.plan.length&&S.plan[S.si].t<=S.time){const q=S.plan[S.si++];if(S.brk>0){S.skip++;continue}S.bags.push({f:q.f,sus:q.sus,big:q.big,gift:q.gift,pet:q.pet,rush:q.rush,nr:q.nr,lc:q.lc,k:q.k,desk:q.desk,node:0,t:0,fl:0,sc:0,hold:(G.deskMax-G.desks[q.desk].len)/L.v});fx.hud()}
   for(let i=S.bags.length-1;i>=0;i--){
     const b=S.bags[i];if(b.hold>0){b.hold-=dt;continue}
-    let e=edgeOf(b);b.t+=dt*L.v/e.len;
+    let e=edgeOf(b);b.t+=dt*L.v*sp/e.len; // sp is 1 off a speed-up, which keeps old shifts bit for bit
     if(b.desk>=0&&!b.sc&&(1-b.t)*e.len<=G.scanD){b.sc=1;b.fl=b.sus&&!(S.xr>0)?1:0;S.scan={t:.7,bad:b.fl};if(b.fl&&play)fx.alarm()}
     while(b.t>=1){
       const over=(b.t-1)*e.len,n=b.node,o=G.nd[n];
@@ -407,14 +449,14 @@ async function drawShare(me){
   if(me){txt(t('shRank'),W/2,530,700,46,'#9aa0aa');txt('#'+me.rank,W/2,800,800,300,'#ffd200');txt(t('shPts',num(me.total)),W/2,910,700,64,'#f3f3f1')}
   else{txt(t('shPtsH'),W/2,530,700,46,'#9aa0aa');txt(num(total()),W/2,780,800,240,'#ffd200')}
   // one tile per airport, brighter with more stars
-  const cw=192,ch=150,gap=12,x0=(W-5*cw-4*gap)/2;let sum=0,done=0;
+  const cw=192,ch=62,gap=8,x0=(W-5*cw-4*gap)/2;let sum=0,done=0;
   LV.forEach((L,i)=>{
-    const s=stars(i),x=x0+i%5*(cw+gap),y=1000+(i/5|0)*(ch+gap);sum+=s;done+=s>0;
-    g.fillStyle=['#232733','#3a3a22','#6b5a12','#ffd200'][s];g.beginPath();g.roundRect(x,y,cw,ch,14);g.fill();
-    txt(nm(L),x+cw/2,y+58,700,34,s===3?'#15171d':'#f3f3f1',cw-16);
-    txt('★'.repeat(s)+'☆'.repeat(3-s),x+cw/2,y+120,700,42,s===3?'#15171d':'#ffd200');
+    const s=stars(i),x=x0+i%5*(cw+gap),y=990+(i/5|0)*(ch+gap);sum+=s;done+=s>0;
+    g.fillStyle=['#232733','#3a3a22','#6b5a12','#ffd200'][s];g.beginPath();g.roundRect(x,y,cw,ch,10);g.fill();
+    txt(nm(L),x+cw/2,y+29,700,28,s===3?'#15171d':'#f3f3f1',cw-12);
+    txt('★'.repeat(s)+'☆'.repeat(3-s),x+cw/2,y+54,700,22,s===3?'#15171d':'#ffd200');
   });
-  txt(t('shSum',done,sum),W/2,1720,700,46,'#c7cbd2');
+  txt(t('shSum',done,sum,LV.length,LV.length*3),W/2,1730,700,46,'#c7cbd2');
   txt(t('shTry'),W/2,1805,700,48,'#ffd200');txt(GAME.slice(8),W/2,1872,800,60,'#f3f3f1');
   return new Promise(r=>c.toBlob(r,'image/png'));
 }
@@ -464,6 +506,7 @@ function levels(){
   show(`<h2>${t('pickH')}</h2><div class="lvs">${LV.map((l,k)=>`<button class="lvb${k===nx&&open(k)?' next':''}" data-lv="${k}" type="button"${open(k)?'':` disabled aria-label="${t('lockedAria',nm(l))}"`}><b>${k+1}</b><span>${nm(l)}</span>${open(k)?'<i>'+starHtml(stars(k))+'</i>':`<i class="lk"><svg class="lki" viewBox="0 0 12 14" aria-hidden="true"><path d="M3 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="1" y="6" width="10" height="8" rx="1.5" fill="currentColor"/></svg></i>`}</button>`).join('')}</div>
   <p class="small">${t('pickInfo',total(),tot,LV.length*3)}</p>
   <div class="row">${actBtn('home','alt',t('home'))}<button class="alt" data-act="real" type="button" aria-pressed="${P.real}">${t('look',t(P.real?'lookReal':'lookCol'))}</button></div>`,true,levels);
+  card.classList.add('lvcard');const n=card.querySelector('.lvb.next');if(n){n.focus({preventScroll:true});n.scrollIntoView({block:'center'})}
 }
 function launch(L,seed,inv){
   S.score=0;S.lives=5;S.mode='play';S.cd=3;document.body.classList.remove('home');S.annLast=99;S.annNext=14+Math.random()*10;setup(L,seed,inv);shown.clear();fx.clock();ov.hidden=true;hud();
@@ -597,7 +640,7 @@ function hud(){
   $('hCb').textContent='×'+(1+Math.floor(S.combo/5));
   $('hBg').textContent=demo?'0':`${S.si}/${S.plan.length}`;
   $('hLf').innerHTML=Array.from({length:Math.max(5,S.lives)},(_,k)=>k).map(k=>`<i class="${k<S.lives?'':'off'}"></i>`).join('');
-  $('hQ').innerHTML=demo?'':(S.plan.slice(S.si,S.si+3).map(q=>`<span class="chip" data-c="${q.gift?'#c62828':q.big?BIGCOL:q.nr?'#7b808a':q.f.col}">${q.gift?'🎁':q.big?t('bulky'):q.nr?'???':q.f.c}</span>`).join('')||`<span class="qlab">${t('done')}</span>`);
+  $('hQ').innerHTML=demo?'':(S.plan.slice(S.si,S.si+3).map(q=>`<span class="chip" data-c="${q.gift?'#c62828':q.pet?PETCOL:q.big?BIGCOL:q.nr?'#7b808a':q.f.col}">${q.gift?'🎁':q.pet?'🐾':q.big?t('bulky'):q.nr?'???':q.f.c}</span>`).join('')||`<span class="qlab">${t('done')}</span>`);
   // set through the style object, which works even where a strict content policy ignores inline style attributes
   for(const c of $('hQ').querySelectorAll('.chip'))c.style.background=c.dataset.c;
   $('bSlow').textContent=`${t('slow')} ×${demo?2:S.slowN}`;$('bSlow').disabled=S.mode!=='play'||!S.slowN||S.slow>0;
@@ -639,6 +682,7 @@ Object.assign(fx,{
   alarm:()=>{beep(980,.09,'square');setTimeout(()=>beep(980,.09,'square'),130)},
   gate:(c,k)=>{if(c&&c.start>0){banner(t('bGate',k+1,c.no,nm(c)));if(S.annLast>15)announce('aOpen',c.no,nm(c),k+1);else beep(880,.12)}else if(!c)beep(330,.15)},
   fault:n=>{banner(t('bFault',G.sw.indexOf(n)+1));beep(200,.25,'sawtooth')},
+  fast:()=>{if(S.fast){banner(t('bFast'),3);beep(880,.08,'square')}},storm:()=>{if(S.storm)banner(t('bStorm'))},
   deliver:(b,k,p,f)=>{
     const g=S.sinks[k],n=G.nd[G.leaves[k]],x=G.pt?n.x:n.x+40,y=G.pt?n.y+20:n.y-2;
     if(p){S.floats.push({x,y,s:'+'+p,c:b.rush?'#ffd200':'#5cf29b',t:0});beep(620+Math.min(S.combo,10)*40,.12)}
@@ -661,6 +705,14 @@ function drawBag(b,x,y){
     rr(l,tp,s,s,4);ctx.fillStyle=b.k===1?'#1f8a4c':'#d62828';ctx.fill();
     ctx.fillStyle='#ffd200';ctx.fillRect(x-2.5,tp,5,s);ctx.fillRect(l,y-2.5,s,5);
     ctx.beginPath();ctx.ellipse(x-5,tp-2,5,3.5,-.5,0,7);ctx.ellipse(x+5,tp-2,5,3.5,.5,0,7);ctx.fill();return}
+  // pet carrier: a box with a barred door and a handle
+  if(b.pet){const w=G.bw*1.1,h=G.bh*1.05,l=x-w/2,tp=y-h/2;
+    rr(l+2,tp+4,w,h,6);ctx.fillStyle='rgba(0,0,0,.4)';ctx.fill();
+    ctx.strokeStyle='#0b0c0e';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(x-7,tp+1);ctx.lineTo(x-7,tp-5);ctx.lineTo(x+7,tp-5);ctx.lineTo(x+7,tp+1);ctx.stroke();
+    rr(l,tp,w,h,6);ctx.fillStyle=PETCOL;ctx.fill();
+    rr(x-w*.3,tp+4,w*.6,h-8,3);ctx.fillStyle='#10261f';ctx.fill();
+    ctx.fillStyle='#e9f2ee';for(const k of[-1,0,1])ctx.fillRect(x+k*w*.15-1,tp+4,2,h-8);
+    return}
   const big=b.big,w=G.bw*(big?1.45:1),h=G.bh*(big?.7:1),l=x-w/2,tp=y-h/2,r=big||b.k===1?h/2:5,real=P.real&&!big,unk=b.nr&&!b.sc,code=big?t('bulky'):unk?'???':b.f.c;
   rr(l+2,tp+4,w,h,r);ctx.fillStyle='rgba(0,0,0,.4)';ctx.fill();
   if(!big&&b.k!==1){ctx.strokeStyle='#0b0c0e';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(x-6,tp+1);ctx.lineTo(x-6,tp-5);ctx.lineTo(x+6,tp-5);ctx.lineTo(x+6,tp+1);ctx.stroke()}
@@ -679,6 +731,8 @@ function drawBag(b,x,y){
   }
 }
 
+// a paw print in white
+function paw(cx,cy,s){ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(cx,cy+s*.3,s*.5,s*.4,0,0,7);ctx.fill();for(const[dx,dy]of[[-.55,-.2],[-.2,-.55],[.2,-.55],[.55,-.2]]){ctx.beginPath();ctx.arc(cx+dx*s,cy+dy*s,s*.2,0,7);ctx.fill()}}
 // Santa's sleigh in white: a seat with a high back on a runner that curls up at the front
 function sleigh(cx,cy,s){
   ctx.fillStyle='#fff';rr(cx-s,cy-s*.45,s*1.7,s*.75,s*.2);ctx.fill();rr(cx-s,cy-s,s*.5,s*.7,s*.15);ctx.fill();
@@ -699,20 +753,21 @@ function drawSink(k){
   rr(x,y,w,h,7);ctx.fillStyle='#17191c';ctx.fill();
   const bw=P?w:Math.min(64,w*.42),bh=P?40:h,cx=x+bw/2,cy=y+bh/2,small=P&&w<56;
   ctx.save();rr(x,y,w,h,7);ctx.clip();
-  if(g.sp===X)stripes(x,y,bw,bh);else{ctx.fillStyle=g.sp===N?'#c62828':g.sp?BIGCOL:f.col;ctx.fillRect(x,y,bw,bh)}
+  if(g.sp===X)stripes(x,y,bw,bh);else{ctx.fillStyle=g.sp===N?'#c62828':g.sp===A?PETCOL:g.sp?BIGCOL:f.col;ctx.fillRect(x,y,bw,bh)}
   ctx.restore();
   if(g.sp===X){const pw=small?22:Math.min(58,bw-4);ctx.fillStyle='#111';rr(cx-pw/2,cy-10,pw,20,4);ctx.fill();tx(small?'!':t('ctrl'),cx,cy+1,small?16:13,'#ffd200',800,'center',pw-4)}
   else if(g.sp===N)sleigh(cx,cy,Math.min(bw,bh)*.26);
+  else if(g.sp===A)paw(cx,cy,Math.min(bw,bh)*.28);
   else tx(g.sp?t('bulky'):f.c,cx,cy+1,g.sp?(small?13:16):P?(small?16:19):(h>=70?25:22),'#fff',800,'center',bw-4);
   const left=g.sp?0:Math.max(0,(f.end-S.time)/(f.end-Math.max(f.start,0))),lastCall=!g.sp&&S.time>f.acc;
   const bar=(bx,by,bl)=>{if(g.sp)return;ctx.fillStyle='#34373d';ctx.fillRect(bx,by,bl,4);ctx.fillStyle=lastCall?(Math.floor(S.time*4)%2?'#ffd200':'#7a6500'):'#e9e9e4';ctx.fillRect(bx,by,bl*left,4)};
   if(P){
-    tx(g.sp===X?t('srch'):g.sp===N?t('gifts'):g.sp?t('blk'):clock(f.end),n.x,y+bh+16,14,'#c9cbd0',600,'center',w-4);bar(x+5,y+bh+28,w-10);
+    tx(g.sp===X?t('srch'):g.sp===N?t('gifts'):g.sp===A?t('pets'):g.sp?t('blk'):clock(f.end),n.x,y+bh+16,14,'#c9cbd0',600,'center',w-4);bar(x+5,y+bh+28,w-10);
     tx(String(f.cnt),n.x,y+bh+50,22,'#f3f3f1',700);if(h>=bh+86)tx(t('bagsL'),n.x,y+bh+71,13,'#9a9ca2',600);
   }else{
     const lx=x+bw+9,mw=x+w-lx-7;
     ctx.font='600 15px Barlow,sans-serif';ctx.fillStyle='#ececE6';ctx.textAlign='left';ctx.textBaseline='middle';
-    ctx.fillText(g.sp?t(g.sp===X?'ctrlRoom':g.sp===N?'santa':'bulkyBelt'):nm(f),lx,y+h/2-(g.sp?9:h<56?11:13),mw);
+    ctx.fillText(g.sp?t(g.sp===X?'ctrlRoom':g.sp===N?'santa':g.sp===A?'petRoom':'bulkyBelt'):nm(f),lx,y+h/2-(g.sp?9:h<56?11:13),mw);
     ctx.font='600 13px Barlow,sans-serif';ctx.fillStyle='#a9abb0';
     ctx.fillText(g.sp?f.cnt+' '+t('bagsL'):mw<84?clock(f.end):`${f.no} · ${clock(f.end)}`,lx,y+h/2+(g.sp?10:h<56?5:6),mw);
     bar(lx,y+h-(h<56?8:10),mw);
@@ -786,7 +841,8 @@ function draw(){
   });
   for(const f of S.floats){ctx.globalAlpha=1-f.t;ctx.font='800 22px "Barlow Condensed",sans-serif';ctx.lineWidth=4;ctx.strokeStyle='#111';ctx.textAlign='center';ctx.textBaseline='middle';const fx=Math.max(60,Math.min(W-60,f.x));ctx.strokeText(f.s,fx,f.y-f.t*34);tx(f.s,fx,f.y-f.t*34,22,f.c,800);ctx.globalAlpha=1}
   drawSnow();
-  if(S.slow>0){ctx.lineWidth=6;ctx.strokeStyle='rgba(77,163,255,.8)';ctx.strokeRect(3,3,W-6,H-6)}
+  if(S.fast&&S.mode!=='demo'){ctx.lineWidth=6;ctx.strokeStyle='rgba(255,140,0,.9)';ctx.strokeRect(3,3,W-6,H-6)}
+  if(S.slow>0){ctx.lineWidth=6;ctx.strokeStyle='rgba(77,163,255,.8)';ctx.strokeRect(9,9,W-18,H-18)}
   if(S.mode!=='demo'&&S.cd>0){ctx.fillStyle='rgba(10,12,18,.45)';ctx.fillRect(0,0,W,H);tx(String(Math.ceil(S.cd)),W/2,H/2,Math.min(W,H)*.32,'#ffd200',800)}
 }
 
@@ -799,7 +855,7 @@ function loop(t){
     // the countdown runs on the real clock and never steps the simulation, so replays don't see it
     if(S.mode==='play'&&S.cd>0){const n=Math.ceil(S.cd);S.cd-=dt;if(Math.ceil(S.cd)<n)beep(S.cd>0?660:990,.12)}
     else{
-      phase+=dt*S.L.v*.6;
+      phase+=dt*S.L.v*.6*(S.fast?1.4:1);
       // whole fixed steps only, so the server can replay the shift tick for tick
       for(acc+=dt;acc>=DT&&run();acc-=DT)step(DT);
       if(S.mode==='play'){S.annLast+=dt;if((S.annNext-=dt)<=0){S.annNext=35+Math.random()*25;ambient()}}
