@@ -122,7 +122,7 @@ const cur=g=>g.sched.find(f=>S.time>=f.start&&S.time<f.end);
 function setup(L,seed=Math.random()*2**32,inv={}){
   rand=seeded(seed>>>0);
   S.L=L;const pl=plan(L);S.sinks=pl.sinks;S.plan=pl.bags;S.si=0;S.time=0;S.min=-1;S.bags=[];S.wrong=0;S.ok=0;S.combo=0;S.floats=[];S.scan={t:0,bad:0};S.flt=null;S.ft=L.fault;S.slow=0;S.slowN=2;S.slowLen=5;S.fast=false;S.storm=false;S.tick=0;S.log=[];S.stars=0;
-  S.have=Object.fromEntries(ITEMS.map(([k])=>[k,Math.max(0,inv&&inv[k]|0)]));S.used=0;S.xr=0;S.sm=0;S.brk=0;S.ins=0;S.skip=0;
+  S.have=Object.fromEntries(ITEMS.map(([k])=>[k,Math.max(0,inv&&inv[k]|0)]));S.used=0;S.xr=0;S.sm=0;S.smN=-1;S.brk=0;S.ins=0;S.skip=0;
   fx.layout();S.sw=G.nd.map(()=>rnd(2));
 }
 
@@ -157,7 +157,7 @@ function step(dt){
     if(b.desk>=0&&!b.sc&&(1-b.t)*e.len<=G.scanD){b.sc=1;b.fl=b.sus&&!(S.xr>0)?1:0;S.scan={t:.7,bad:b.fl};if(b.fl&&play)fx.alarm()}
     while(b.t>=1){
       const over=(b.t-1)*e.len,n=b.node,o=G.nd[n];
-      if(o.kids){if(S.mode==='demo'||S.sm>0&&!n&&!(S.flt&&S.flt.n===0))route(n,b);b.desk=-1;b.node=o.kids[S.sw[n]];e=G.nd[b.node].edge;b.t=over/e.len}
+      if(o.kids){if(S.mode==='demo'||S.sm>0&&n===S.smN&&!(S.flt&&S.flt.n===n))route(n,b);b.desk=-1;b.node=o.kids[S.sw[n]];e=G.nd[b.node].edge;b.t=over/e.len}
       else{S.bags.splice(i,1);deliver(b,o.leaf);break}
     }
   }
@@ -189,8 +189,8 @@ function deliver(b,k){
   if(S.mode!=='play')return;
   let p=0;
   if(ok){S.combo++;S.ok++;
-    // surprise: every 10 right in a row wins a market pack, drawn with the shift's own rand() so a replay draws the same one
-    if(S.combo%10===0){const[id,,n]=ITEMS[rnd(ITEMS.length)];S.have[id]+=n;fx.surprise(id)}
+    // surprise: every 15 right in a row wins a market pack, drawn with the shift's own rand() so a replay draws the same one
+    if(S.combo%15===0){const[id,,n]=ITEMS[rnd(ITEMS.length)];S.have[id]+=n;fx.surprise(id)}
     (f||g).cnt++;p=(w?20:10)*(b.rush?2:1)*(1+Math.floor(S.combo/5));S.score+=p;g.fl=.45;g.fc='#3ddc84'}
   else{if(S.ins)S.ins=0;else S.combo=0;S.wrong++;S.lives--;g.fl=.6;g.fc='#ff4d4d'}
   fx.deliver(b,k,p,f);
@@ -201,10 +201,12 @@ function finish(){S.mode='done';S.stars=!S.wrong?3:S.wrong<=2?2:1;if(!S.wrong)S.
 function flip(n){const f=S.flt;if(f&&f.n===n){if(f.r<0){f.r=0;return 1}return 0}S.sw[n]^=1;return 2}
 
 // a market item from S.have; returns 0 when it can't be used right now. Slow and long only change real time, outside the simulation.
-const TIMED={xray:'xr',smart:'sm',brk:'brk'},SECS={xray:15,smart:15,brk:10};
-function use(id){
+// smart goes on switch n, the one the player tapped after the item
+const TIMED={xray:'xr',brk:'brk'},SECS={xray:15,brk:10};
+function use(id,n){
   if(!ITEMS.some(i=>i[0]===id)||!(S.have[id]>0))return 0;
   if(TIMED[id]){if(S[TIMED[id]]>0)return 0;S[TIMED[id]]=SECS[id]}
+  else if(id==='smart'){if(S.sm>0||!G.sw.includes(n)||S.flt&&S.flt.n===n)return 0;S.sm=15;S.smN=n}
   else if(id==='fix'){if(!S.flt)return 0;S.flt=null;fx.fixed()}
   else if(id==='ins'){if(S.ins)return 0;S.ins=1}
   else if(id==='long'){if(S.slowLen>5)return 0;S.slowLen=8}
@@ -214,7 +216,7 @@ function use(id){
 }
 
 // The server's score comes from here: the shift is played again from its seed and the recorded taps.
-// log: [tick,switch] taps, [tick,-1,portrait,W,H] layouts and [tick,-2,item] item uses; the first entry is the starting layout.
+// log: [tick,switch] taps, [tick,-1,portrait,W,H] layouts and [tick,-2,item] item uses ([tick,-2,'smart',switch] for the smart switch); the first entry is the starting layout.
 // inv: the player's items going in. have: what is left after the shift, surprise packs included.
 function replay(li,seed,log,inv){
   const L=LV[li];let k=0,last=0;
@@ -225,7 +227,7 @@ function replay(li,seed,log,inv){
   try{
     fx.layout=()=>lay(log[k++]);S.mode='play';S.score=0;S.lives=5;setup(L,seed,inv);
     while(S.mode==='play'&&S.tick<MAXT){
-      for(;k<log.length&&log[k][0]===S.tick;k++){const e=log[k];if(e[1]===-1)lay(e);else if(e[1]===-2){if(!use(e[2]))return null}else if(!G.sw.includes(e[1])||!flip(e[1]))return null}
+      for(;k<log.length&&log[k][0]===S.tick;k++){const e=log[k];if(e[1]===-1)lay(e);else if(e[1]===-2){if(!use(e[2],e[3]))return null}else if(!G.sw.includes(e[1])||!flip(e[1]))return null}
       step(DT);
     }
   }catch(e){return null}

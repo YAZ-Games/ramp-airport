@@ -41,7 +41,7 @@ Furkan'ın 9 Aralık 2026 listesinin planı. Bu güncellemenin adı **Kış Yama
   - Haklar bitince de `finish` gönderiliyor, böylece kullanılan eşya düşülüyor. Vardiyayı yarıda bırakınca hiçbir şey gönderilmiyor; o vardiyada kullanılan eşya geri gelir ama o vardiya da hiçbir şey kazandırmaz.
   - Yavaşlatma simülasyonu etkilemez, yalnızca gerçek zamanı uzatır.
 - [x] **İsimsiz oyuncular:** Prim ve eşyalar yalnızca tarayıcıda (`localStorage`). İsimli oyuncu sunucuya ulaşamazsa vardiya eşyasız oynanır.
-- [x] **Sürpriz eşya:** Art arda her 10 doğru valizde (10, 20, 30, …) bir eşya paketi kazanılır.
+- [x] **Sürpriz eşya:** Art arda her 15 doğru valizde (15, 30, 45, …, sınırsız) bir eşya paketi kazanılır (Furkan, 9 Aralık; önce 10'du).
   - Paket `ITEMS` listesinden simülasyonun `rand()`'ıyla seçilir. Bu, sonraki arıza zamanlarını da değiştirir ama sunucu aynısını üretir.
   - O vardiyada hemen kullanılabilir. Kullanılmayan envantere geçer: `finish`'te replay'in bulduğu son envanter yazılır.
   - Kullanılırsa vardiya sıralamaya sayılmaz.
@@ -53,7 +53,7 @@ Furkan'ın 9 Aralık 2026 listesinin planı. Bu güncellemenin adı **Kış Yama
   - **X-ray bozma** 400: 15 saniye hiçbir valiz şüpheli işaretlenmez, şüpheliler de kendi uçuşuna gider.
   - **Ekstra hak** 500: +1 hak (6. kilit görünür).
   - **Kombo sigortası** 300: sıradaki bir yanlış valiz çarpanı sıfırlamaz. Hak yine gider.
-  - **Akıllı makas** 450: ilk makas (bütün valizlerin geçtiği) 15 saniye valizleri kendisi yönlendirir, mavi görünür. Arızalıyken çalışmaz.
+  - **Akıllı makas** 450: oyuncu önce eşyaya, sonra bir makasa dokunur. O makas 15 saniye valizleri kendisi yönlendirir, mavi görünür. Bu dokunuş makası çevirmez; log'a `[tick,-2,'smart',makas]` olarak girer. Arızalı makas seçilemez (dokunuş o zaman normal çalışır) (Furkan, 9 Aralık).
   - **Kontuar molası** 350: 10 saniye kontuarlardan valiz çıkmaz. O valizler hiç gelmez, "% doğru" hesabına da girmez.
   - Süreli eşya (X-ray, akıllı makas, mola) etkisi sürerken ikinci kez kullanılamaz.
   - Elenenler:

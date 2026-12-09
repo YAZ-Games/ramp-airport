@@ -19,7 +19,7 @@ Read these first:
 - `parts/sim.js`: **the shift simulation, shared by the browser and the server.** Every rule that affects a score goes here and nowhere else.
   - Chute kinds are `F` (flight), `X` (security), `O` (oversize), `N` (Santa's sleigh, for gift boxes; added in the Winter Patch), and `A` (live animals, for pet carriers; added in Faz 3).
   - Optional level columns after the tips: `fast` (belt speed-up cycle) and `storm` (blizzard cycle), in seconds.
-  - Market items are `ITEMS` (id, price, pack size) and `use()`. A use is logged as `[tick,-2,id]`.
+  - Market items are `ITEMS` (id, price, pack size) and `use()`. A use is logged as `[tick,-2,id]`, the smart switch as `[tick,-2,'smart',switch]`.
 - `parts/a.js` (texts, saves), `geo.js` (screen fit), `b.js` (screens, menus, network), `c.js` (drawing, main loop), `head.html` (CSS and markup).
 - `python3 build.py` builds `index.html` and `game.js` from `parts/`, then runs `node --check` on the result. Commit the built files too; Vercel does not build anything.
 - `api/*.js`: Vercel functions (`claim`, `start`, `finish`, `top`, `shop`). `api/_db.js` holds the connection and creates the tables on the first request (`create table if not exists`). Schema changes must only add things, never drop or rename, because preview and production share one database.
