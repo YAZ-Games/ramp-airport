@@ -21,11 +21,51 @@ function levelDone(){
   P.st[L.n]=Math.max(stars(i),st);P.best[L.n]=Math.max(best(i),S.score);save();hud();
   show(`${head(t('doneH',nm(L)))}
   <p>${nx?`<b>${t('nextUp',nm(nx))}</b> ${nx.tip[lang==='tr'?0:1]}`:`<b>${t('allDone')}</b> ${t('allDone2')}`}</p>
-  <div class="row">${nx?lvBtn(i+1,'go'):''}${actBtn('levels','alt',t('levels'))}</div>
+  <div class="row">${nx?lvBtn(i+1,'go'):''}${actBtn('levels','alt',t('levels'))}${actBtn('share','alt',t('share'))}</div>
   <p class="small">${t('doneScore',S.score,total())}</p><p class="small" id="net">${ME?t(S.run?'saving':'notSaved'):''}</p>${nx?'':badge()}`);
   const run=S.run;S.run=null;
   if(run)post('finish',{token:ME.token,run,log:S.log}).then(r=>note(r.total!=null?t('saved',r.total):t('notSaved')),()=>note(t('notSaved')));
 }
+// Sharing: a story-sized picture of the player's career for Instagram and WhatsApp, and the game's link for LinkedIn
+const GAME='https://ramp-airport.yazgames.app';
+let shot=null;
+const shFile=()=>new File([shot],'ramp-airport.png',{type:'image/png'});
+const canFiles=()=>{try{return!!navigator.canShare&&navigator.canShare({files:[new File([''],'x.png',{type:'image/png'})]})}catch(e){return false}};
+function shareCard(){
+  shot=null;
+  show(`<h2>${t('share')}</h2><img id="shImg" class="shimg" alt="${t('shAlt')}"><p class="small">${t(canFiles()?'shHint':'shHintPc')}</p>
+  <div class="row">${canFiles()?actBtn('shGo','go',t('share')):''}${actBtn('shSave',canFiles()?'alt':'go',t('shSave'))}${actBtn('shIn','alt','LinkedIn')}${actBtn('lb','alt',t('back'))}</div>`,false,shareCard);
+  // the rank comes from the server; without a name or a connection the picture shows the career total instead
+  (ME?fetch('/api/top?me='+encodeURIComponent(ME.name)).then(r=>r.json()).then(d=>d.me,()=>null):Promise.resolve(null))
+    .then(drawShare).then(bl=>{shot=bl;if($('shImg'))$('shImg').src=URL.createObjectURL(bl)});
+}
+// 1080x1920: the size Instagram and WhatsApp stories use
+async function drawShare(me){
+  const W=1080,c=document.createElement('canvas');c.width=W;c.height=1920;const g=c.getContext('2d');
+  await Promise.all(['700 64px "Barlow Condensed"','800 64px "Barlow Condensed"'].map(f=>document.fonts.load(f))).catch(()=>{});
+  // maxWidth squeezes long text (a long name, or a fallback font if Barlow hasn't loaded) instead of cutting it
+  const txt=(s,x,y,w,px,col,mw=W-80)=>{g.font=`${w} ${px}px "Barlow Condensed",sans-serif`;g.fillStyle=col;g.fillText(s,x,y,mw)};
+  const num=n=>n.toLocaleString(lang==='tr'?'tr-TR':'en-US');
+  g.textAlign='center';g.fillStyle='#15171d';g.fillRect(0,0,W,1920);
+  g.fillStyle='#ffd200';g.fillRect(0,0,W,300);
+  txt('RAMP: AIRPORT',W/2,180,800,140,'#15171d');txt(t('homeBadge'),W/2,255,700,40,'#15171d');
+  txt(ME?ME.name:t('shAnon'),W/2,420,700,76,'#f3f3f1');
+  if(me){txt(t('shRank'),W/2,530,700,46,'#9aa0aa');txt('#'+me.rank,W/2,800,800,300,'#ffd200');txt(t('shPts',num(me.total)),W/2,910,700,64,'#f3f3f1')}
+  else{txt(t('shPtsH'),W/2,530,700,46,'#9aa0aa');txt(num(total()),W/2,780,800,240,'#ffd200')}
+  // one tile per airport, brighter with more stars
+  const cw=192,ch=150,gap=12,x0=(W-5*cw-4*gap)/2;let sum=0,done=0;
+  LV.forEach((L,i)=>{
+    const s=stars(i),x=x0+i%5*(cw+gap),y=1000+(i/5|0)*(ch+gap);sum+=s;done+=s>0;
+    g.fillStyle=['#232733','#3a3a22','#6b5a12','#ffd200'][s];g.beginPath();g.roundRect(x,y,cw,ch,14);g.fill();
+    txt(nm(L),x+cw/2,y+58,700,34,s===3?'#15171d':'#f3f3f1',cw-16);
+    txt('★'.repeat(s)+'☆'.repeat(3-s),x+cw/2,y+120,700,42,s===3?'#15171d':'#ffd200');
+  });
+  txt(t('shSum',done,sum),W/2,1720,700,46,'#c7cbd2');
+  txt(t('shTry'),W/2,1805,700,48,'#ffd200');txt(GAME.slice(8),W/2,1872,800,60,'#f3f3f1');
+  return new Promise(r=>c.toBlob(r,'image/png'));
+}
+function shareGo(){if(shot)navigator.share({files:[shFile()]}).catch(()=>{})}
+function shareSave(){if(!shot)return;const l=document.createElement('a');l.href=URL.createObjectURL(shot);l.download='ramp-airport.png';l.click()}
 const note=s=>{const e=$('net');if(e)e.textContent=s};
 function gameOverCard(){
   show(`<h2>${t('overH')}</h2><p>${t('overP',nm(S.L),S.ok)}</p>
@@ -96,7 +136,7 @@ function claim(){
 }
 function lbCard(){
   show(`<h2>${t('lb')}</h2><p>${t('lbInfo')}</p><ol class="lb" id="lbl"><li>${t('wait')}</li></ol><p class="small" id="lbMe">${ME?'':t('lbAnon')}</p>
-  <div class="row">${ME?'':actBtn('name','go',t('lbName'))}${actBtn('intro',ME?'go':'alt',t('back'))}</div>`,false,lbCard);
+  <div class="row">${ME?'':actBtn('name','go',t('lbName'))}${actBtn('share',ME?'go':'alt',t('share'))}${actBtn('intro','alt',t('back'))}</div>`,false,lbCard);
   fetch('/api/top'+(ME?'?me='+encodeURIComponent(ME.name):'')).then(r=>r.json()).then(d=>{
     if(!$('lbl'))return;
     $('lbl').innerHTML=d.top.map((p,k)=>`<li${ME&&p.name.toLowerCase()===ME.name.toLowerCase()?' class="me"':''}><span>${k+1}. ${esc(p.name)}</span><b>${p.total}</b></li>`).join('')||`<li>${t('lbEmpty')}</li>`;
@@ -156,6 +196,10 @@ const onAct=e=>{
   else if(a==='ann'){P.ann=!P.ann;save();if(!P.ann)hush();if(redraw)redraw()}
   else if(a==='about')hop(aboutCard);
   else if(a==='lb')hop(lbCard);
+  else if(a==='share')hop(shareCard);
+  else if(a==='shGo')shareGo();
+  else if(a==='shSave')shareSave();
+  else if(a==='shIn')open('https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(GAME),'_blank','noopener');
   else if(a==='claim')claim();
   else if(a==='anon'){anon=true;hop(intro)}
   else if(a==='name'){anon=false;nameMsg='';hop(intro)}

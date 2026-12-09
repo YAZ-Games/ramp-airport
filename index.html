@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ramp: Airport</title>
+<meta name="description" content="Bagajları doğru uçağa yetiştir: Sinop'tan Tokyo'ya 20 havalimanı. Get every bag to its flight, from Sinop to Tokyo.">
+<meta property="og:title" content="Ramp: Airport">
+<meta property="og:description" content="Bagajları doğru uçağa yetiştir: Sinop'tan Tokyo'ya 20 havalimanı. Bir YAZ Games oyunu.">
+<meta property="og:url" content="https://ramp-airport.yazgames.app">
+<meta property="og:image" content="https://ramp-airport.yazgames.app/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
@@ -68,6 +75,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-s
 .lb{list-style:none;margin:0 0 12px;padding:0;max-height:46vh;overflow:auto}
 .lb li{display:flex;justify-content:space-between;gap:12px;padding:7px 10px;border-bottom:1px solid #e8e8e4;font:600 17px Barlow,sans-serif}
 .lb li.me{background:#fff3b0}
+.shimg{display:block;width:min(100%,230px);aspect-ratio:9/16;margin:4px auto 12px;border-radius:12px;background:#15171d}
 .hn button{min-height:56px;text-align:center;padding:0 22px;font-size:22px;border-radius:10px}
 .hn .hb2{background:rgba(20,24,34,.78);color:#f3f3f1;border:1px solid rgba(255,255,255,.16)}
 .hn .hb2:hover{border-color:#ffd200;background:rgba(30,36,50,.9)}
@@ -261,7 +269,7 @@ const TX={tr:{
  pauseH:'Mola',pauseP:'Bantlar durdu. Hazır olduğunda devam et.',resume:'Devam et',quit:'Vardiyayı bırak',restart:'Baştan başla',newGame:'Yeni oyun',contBtn:'Devam',settings:'Ayarlar',homeStatsH:'<b>{0}</b> puan · <b>{1}</b>/{2} yıldız · Sıradaki Havaalanı: {3}',about:'Hakkında',annItem:'Anons: {0}',
  aboutTag:'Valizim nerede?',aboutLead:'Havalimanında bagaj rampasının ardındaki sır perdesi aralanıyor. Her valizi doğru uçağa yetiştirebilecek misin, yoksa sen de valizleri kaybedenlerden mi olacaksın?',series:'Ramp serisinin ilk oyunu.',fbLine:'Geri bildirimini istediğin yerden bırakmayı unutma.',by:'Tasarım ve geliştirme',ver:'Sürüm',verVal:'8 Aralık 2026',
  fonts:'Yazı tipleri: Barlow ve Barlow Condensed (SIL Open Font License).',privacy:'İlerlemen ve ayarların bu tarayıcıda saklanır. Sıralama için sunucuda yalnızca seçtiğin kullanıcı adı ve vardiya puanların tutulur.',
- lb:'Sıralama',lbInfo:'Her havalimanındaki en iyi vardiya puanının toplamı.',lbEmpty:'Henüz kimse yok. İlk sen ol.',lbYou:'{0}: {1}. sıradasın, {2} puan.',lbNone:'{0}: sıralamaya girmek için bir vardiyayı bitir.',lbAnon:'Sıralamaya girmek için bir kullanıcı adı al.',lbName:'Kullanıcı adı al',nameP:'Sıralamada görünecek kullanıcı adını seç.',namePh:'Kullanıcı adı',nameGo:'Başla',nameSkip:'İsimsiz oyna',nameTaken:'Bu ad alınmış, başka bir ad dene.',nameBad:'Ad 3–16 karakter olmalı: harf, rakam ya da _ . -',offline:'Sunucuya ulaşılamadı. İsimsiz oynayabilir ya da biraz sonra tekrar deneyebilirsin.',wait:'Yükleniyor…',saving:'Puan sıralamaya gönderiliyor…',saved:'Sıralamaya kaydedildi. Kariyer puanın: {0}.',notSaved:'Bu vardiya sıralamaya kaydedilemedi.',
+ lb:'Sıralama',share:'Paylaş',shSave:'Görseli indir',shAlt:'Paylaşım görseli',shHint:'Paylaş’a bas, Instagram ya da WhatsApp’ı seç; hikâye ya da durum olarak paylaş. LinkedIn düğmesi oyunun linkini paylaşır.',shHintPc:'Görseli indirip telefonundan hikâye olarak paylaşabilirsin. LinkedIn düğmesi oyunun linkini paylaşır.',shRank:'SIRALAMADA',shPts:'{0} kariyer puanı',shPtsH:'KARİYER PUANI',shSum:'{0}/20 havalimanı · {1}/60 yıldız',shTry:'Sen de dene',shAnon:'Bir bagaj görevlisi',lbInfo:'Her havalimanındaki en iyi vardiya puanının toplamı.',lbEmpty:'Henüz kimse yok. İlk sen ol.',lbYou:'{0}: {1}. sıradasın, {2} puan.',lbNone:'{0}: sıralamaya girmek için bir vardiyayı bitir.',lbAnon:'Sıralamaya girmek için bir kullanıcı adı al.',lbName:'Kullanıcı adı al',nameP:'Sıralamada görünecek kullanıcı adını seç.',namePh:'Kullanıcı adı',nameGo:'Başla',nameSkip:'İsimsiz oyna',nameTaken:'Bu ad alınmış, başka bir ad dene.',nameBad:'Ad 3–16 karakter olmalı: harf, rakam ya da _ . -',offline:'Sunucuya ulaşılamadı. İsimsiz oynayabilir ya da biraz sonra tekrar deneyebilirsin.',wait:'Yükleniyor…',saving:'Puan sıralamaya gönderiliyor…',saved:'Sıralamaya kaydedildi. Kariyer puanın: {0}.',notSaved:'Bu vardiya sıralamaya kaydedilemedi.',
  feedback:'Öneri ya da hata bildirimi için Reddit:',thanks:'Oynadığın için teşekkürler.',rights:'© 2026 YAZ Games. Tüm hakları saklıdır.',
  aOpen:'Sayın yolcularımız, {0} sefer sayılı {1} uçuşunun bagajları {2} numaralı kapıda yükleniyor.',
  aLast:'Son çağrı. {0} sefer sayılı {1} uçuşunun bagaj yüklemesi {2} numaralı kapıda kapanmak üzere.',
@@ -290,7 +298,7 @@ const TX={tr:{
  pauseH:'Paused',pauseP:'The belts have stopped. Carry on when you are ready.',resume:'Resume',quit:'Leave the shift',restart:'Restart',newGame:'New game',contBtn:'Continue',settings:'Settings',homeStatsH:'<b>{0}</b> points · <b>{1}</b>/{2} stars · Next Airport: {3}',about:'About',annItem:'Announcements: {0}',
  aboutTag:'Where\u2019s my bag?',aboutLead:'The curtain lifts on what happens behind the baggage ramp. Can you get every bag onto the right plane, or will you be one more reason bags go missing?',series:'The first game in the Ramp series.',fbLine:'Don\u2019t forget to leave your feedback wherever you like.',by:'Design and development',ver:'Version',verVal:'8 December 2026',
  fonts:'Fonts: Barlow and Barlow Condensed (SIL Open Font License).',privacy:'Your progress and settings stay in this browser. For the leaderboard the server keeps only the username you pick and your shift scores.',
- lb:'Leaderboard',lbInfo:'The sum of your best shift score at each airport.',lbEmpty:'Nobody here yet. Be the first.',lbYou:'{0}: you are #{1} with {2} points.',lbNone:'{0}: finish a shift to get on the board.',lbAnon:'Pick a username to get on the leaderboard.',lbName:'Pick a username',nameP:'Pick the username others will see on the leaderboard.',namePh:'Username',nameGo:'Start',nameSkip:'Play without a name',nameTaken:'That name is taken, try another.',nameBad:'Use 3–16 letters, digits or _ . -',offline:'Could not reach the server. Play without a name, or try again in a moment.',wait:'Loading…',saving:'Sending your score to the leaderboard…',saved:'Saved to the leaderboard. Career score: {0}.',notSaved:'This shift could not be saved to the leaderboard.',
+ lb:'Leaderboard',share:'Share',shSave:'Download image',shAlt:'Share image',shHint:'Tap Share, pick Instagram or WhatsApp and post it to your story or status. The LinkedIn button shares the game’s link.',shHintPc:'Download the image and post it to your story from your phone. The LinkedIn button shares the game’s link.',shRank:'LEADERBOARD',shPts:'{0} career points',shPtsH:'CAREER POINTS',shSum:'{0}/20 airports · {1}/60 stars',shTry:'Your turn',shAnon:'A baggage handler',lbInfo:'The sum of your best shift score at each airport.',lbEmpty:'Nobody here yet. Be the first.',lbYou:'{0}: you are #{1} with {2} points.',lbNone:'{0}: finish a shift to get on the board.',lbAnon:'Pick a username to get on the leaderboard.',lbName:'Pick a username',nameP:'Pick the username others will see on the leaderboard.',namePh:'Username',nameGo:'Start',nameSkip:'Play without a name',nameTaken:'That name is taken, try another.',nameBad:'Use 3–16 letters, digits or _ . -',offline:'Could not reach the server. Play without a name, or try again in a moment.',wait:'Loading…',saving:'Sending your score to the leaderboard…',saved:'Saved to the leaderboard. Career score: {0}.',notSaved:'This shift could not be saved to the leaderboard.',
  feedback:'Ideas or bugs? Reach me on Reddit:',thanks:'Thanks for playing.',rights:'© 2026 YAZ Games. All rights reserved.',
  aOpen:'Ladies and gentlemen, baggage for flight {0} to {1} is now loading at gate {2}.',
  aLast:'Final call. Baggage loading for flight {0} to {1} at gate {2} is about to close.',
@@ -560,11 +568,51 @@ function levelDone(){
   P.st[L.n]=Math.max(stars(i),st);P.best[L.n]=Math.max(best(i),S.score);save();hud();
   show(`${head(t('doneH',nm(L)))}
   <p>${nx?`<b>${t('nextUp',nm(nx))}</b> ${nx.tip[lang==='tr'?0:1]}`:`<b>${t('allDone')}</b> ${t('allDone2')}`}</p>
-  <div class="row">${nx?lvBtn(i+1,'go'):''}${actBtn('levels','alt',t('levels'))}</div>
+  <div class="row">${nx?lvBtn(i+1,'go'):''}${actBtn('levels','alt',t('levels'))}${actBtn('share','alt',t('share'))}</div>
   <p class="small">${t('doneScore',S.score,total())}</p><p class="small" id="net">${ME?t(S.run?'saving':'notSaved'):''}</p>${nx?'':badge()}`);
   const run=S.run;S.run=null;
   if(run)post('finish',{token:ME.token,run,log:S.log}).then(r=>note(r.total!=null?t('saved',r.total):t('notSaved')),()=>note(t('notSaved')));
 }
+// Sharing: a story-sized picture of the player's career for Instagram and WhatsApp, and the game's link for LinkedIn
+const GAME='https://ramp-airport.yazgames.app';
+let shot=null;
+const shFile=()=>new File([shot],'ramp-airport.png',{type:'image/png'});
+const canFiles=()=>{try{return!!navigator.canShare&&navigator.canShare({files:[new File([''],'x.png',{type:'image/png'})]})}catch(e){return false}};
+function shareCard(){
+  shot=null;
+  show(`<h2>${t('share')}</h2><img id="shImg" class="shimg" alt="${t('shAlt')}"><p class="small">${t(canFiles()?'shHint':'shHintPc')}</p>
+  <div class="row">${canFiles()?actBtn('shGo','go',t('share')):''}${actBtn('shSave',canFiles()?'alt':'go',t('shSave'))}${actBtn('shIn','alt','LinkedIn')}${actBtn('lb','alt',t('back'))}</div>`,false,shareCard);
+  // the rank comes from the server; without a name or a connection the picture shows the career total instead
+  (ME?fetch('/api/top?me='+encodeURIComponent(ME.name)).then(r=>r.json()).then(d=>d.me,()=>null):Promise.resolve(null))
+    .then(drawShare).then(bl=>{shot=bl;if($('shImg'))$('shImg').src=URL.createObjectURL(bl)});
+}
+// 1080x1920: the size Instagram and WhatsApp stories use
+async function drawShare(me){
+  const W=1080,c=document.createElement('canvas');c.width=W;c.height=1920;const g=c.getContext('2d');
+  await Promise.all(['700 64px "Barlow Condensed"','800 64px "Barlow Condensed"'].map(f=>document.fonts.load(f))).catch(()=>{});
+  // maxWidth squeezes long text (a long name, or a fallback font if Barlow hasn't loaded) instead of cutting it
+  const txt=(s,x,y,w,px,col,mw=W-80)=>{g.font=`${w} ${px}px "Barlow Condensed",sans-serif`;g.fillStyle=col;g.fillText(s,x,y,mw)};
+  const num=n=>n.toLocaleString(lang==='tr'?'tr-TR':'en-US');
+  g.textAlign='center';g.fillStyle='#15171d';g.fillRect(0,0,W,1920);
+  g.fillStyle='#ffd200';g.fillRect(0,0,W,300);
+  txt('RAMP: AIRPORT',W/2,180,800,140,'#15171d');txt(t('homeBadge'),W/2,255,700,40,'#15171d');
+  txt(ME?ME.name:t('shAnon'),W/2,420,700,76,'#f3f3f1');
+  if(me){txt(t('shRank'),W/2,530,700,46,'#9aa0aa');txt('#'+me.rank,W/2,800,800,300,'#ffd200');txt(t('shPts',num(me.total)),W/2,910,700,64,'#f3f3f1')}
+  else{txt(t('shPtsH'),W/2,530,700,46,'#9aa0aa');txt(num(total()),W/2,780,800,240,'#ffd200')}
+  // one tile per airport, brighter with more stars
+  const cw=192,ch=150,gap=12,x0=(W-5*cw-4*gap)/2;let sum=0,done=0;
+  LV.forEach((L,i)=>{
+    const s=stars(i),x=x0+i%5*(cw+gap),y=1000+(i/5|0)*(ch+gap);sum+=s;done+=s>0;
+    g.fillStyle=['#232733','#3a3a22','#6b5a12','#ffd200'][s];g.beginPath();g.roundRect(x,y,cw,ch,14);g.fill();
+    txt(nm(L),x+cw/2,y+58,700,34,s===3?'#15171d':'#f3f3f1',cw-16);
+    txt('★'.repeat(s)+'☆'.repeat(3-s),x+cw/2,y+120,700,42,s===3?'#15171d':'#ffd200');
+  });
+  txt(t('shSum',done,sum),W/2,1720,700,46,'#c7cbd2');
+  txt(t('shTry'),W/2,1805,700,48,'#ffd200');txt(GAME.slice(8),W/2,1872,800,60,'#f3f3f1');
+  return new Promise(r=>c.toBlob(r,'image/png'));
+}
+function shareGo(){if(shot)navigator.share({files:[shFile()]}).catch(()=>{})}
+function shareSave(){if(!shot)return;const l=document.createElement('a');l.href=URL.createObjectURL(shot);l.download='ramp-airport.png';l.click()}
 const note=s=>{const e=$('net');if(e)e.textContent=s};
 function gameOverCard(){
   show(`<h2>${t('overH')}</h2><p>${t('overP',nm(S.L),S.ok)}</p>
@@ -635,7 +683,7 @@ function claim(){
 }
 function lbCard(){
   show(`<h2>${t('lb')}</h2><p>${t('lbInfo')}</p><ol class="lb" id="lbl"><li>${t('wait')}</li></ol><p class="small" id="lbMe">${ME?'':t('lbAnon')}</p>
-  <div class="row">${ME?'':actBtn('name','go',t('lbName'))}${actBtn('intro',ME?'go':'alt',t('back'))}</div>`,false,lbCard);
+  <div class="row">${ME?'':actBtn('name','go',t('lbName'))}${actBtn('share',ME?'go':'alt',t('share'))}${actBtn('intro','alt',t('back'))}</div>`,false,lbCard);
   fetch('/api/top'+(ME?'?me='+encodeURIComponent(ME.name):'')).then(r=>r.json()).then(d=>{
     if(!$('lbl'))return;
     $('lbl').innerHTML=d.top.map((p,k)=>`<li${ME&&p.name.toLowerCase()===ME.name.toLowerCase()?' class="me"':''}><span>${k+1}. ${esc(p.name)}</span><b>${p.total}</b></li>`).join('')||`<li>${t('lbEmpty')}</li>`;
@@ -695,6 +743,10 @@ const onAct=e=>{
   else if(a==='ann'){P.ann=!P.ann;save();if(!P.ann)hush();if(redraw)redraw()}
   else if(a==='about')hop(aboutCard);
   else if(a==='lb')hop(lbCard);
+  else if(a==='share')hop(shareCard);
+  else if(a==='shGo')shareGo();
+  else if(a==='shSave')shareSave();
+  else if(a==='shIn')open('https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(GAME),'_blank','noopener');
   else if(a==='claim')claim();
   else if(a==='anon'){anon=true;hop(intro)}
   else if(a==='name'){anon=false;nameMsg='';hop(intro)}
