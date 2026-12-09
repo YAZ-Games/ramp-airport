@@ -21,7 +21,7 @@ function levelDone(){
   P.st[L.n]=Math.max(stars(i),st);if(!S.used)P.best[L.n]=Math.max(best(i),S.score);save();hud();
   show(`${head(t('doneH',nm(L)))}
   <p>${nx?`<b>${t('nextUp',nm(nx))}</b> ${nx.tip[lang==='tr'?0:1]}`:`<b>${t('allDone')}</b> ${t('allDone2')}`}</p>
-  <div class="row">${nx?lvBtn(i+1,'go'):''}${actBtn('levels','alt',t('levels'))}${actBtn('shop','alt',t('market'))}${actBtn('share','alt',t('share'))}</div>
+  <div class="row">${nx?lvBtn(i+1,'go'):''}${actBtn('levels','alt',t('levels'))}${actBtn('shop','alt',t('market'))}${actBtn('share','alt',t('share'))}${actBtn('home','alt',t('home'))}</div>
   <p class="small">${t('doneScore',S.score,total())} · ${t('primPlus',S.score)}</p><p class="small" id="net">${S.loc?'':t(S.run||S.fly?'saving':'notSaved')}</p>${nx?'':badge()}`);
   settle();
 }
@@ -89,7 +89,7 @@ function shareSave(){if(!shot)return;const l=document.createElement('a');l.href=
 const note=s=>{const e=$('net');if(e)e.textContent=s};
 function gameOverCard(){
   show(`<h2>${t('overH')}</h2><p>${t('overP',nm(S.L),S.ok)}</p>
-  <div class="row"><button class="go" data-lv="${S.li}" type="button">${t('retry')}</button>${actBtn('levels','alt',t('levels'))}${actBtn('shop','alt',t('market'))}</div>`,false,gameOverCard);
+  <div class="row"><button class="go" data-lv="${S.li}" type="button">${t('retry')}</button>${actBtn('levels','alt',t('levels'))}${actBtn('shop','alt',t('market'))}${actBtn('home','alt',t('home'))}</div>`,false,gameOverCard);
 }
 // home: a full-screen airport scene; sub-screens (levels, help, settings, about) open as cards above it
 function intro(){
