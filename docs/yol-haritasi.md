@@ -123,6 +123,9 @@ Furkan'ın kararı (9 Aralık 22:06): Sıralama multiplayer modları (Faz 4 ve 5
   - Faz 4 ve 5'in açtığı tablolar (meydan okumalar, odalar, co-op puanları) bu komuta eklenecek.
 
 ## Açık kararlar (9 Aralık)
-- **Adil arıza:** Arıza, 1,5 saniye içinde valiz gelecek bir makası seçmesin; uygun makas yoksa ertelensin. Böylece kaybedilen her valiz oyuncunun kendi hatası olur. Claude önerdi, uygulanacak.
+- [x] **Adil arıza (yayında, 9 Aralık, 22:08 TSİ):** Arıza, 1,5 saniye içinde valiz gelecek bir makası seçmiyor; uygun makas yoksa erteleniyor. Böylece kaybedilen her valiz oyuncunun kendi hatası oluyor.
+  - Makaslar hangi yöne bakarsa baksın ve bant hızlansa bile valizin ulaşabileceği bütün makaslar sayılıyor.
+  - Vardiya başına arıza sayısı değişmedi, erteleme yalnızca birkaç tick sürüyor.
+  - Otopilot 50 seviyede, iki yerleşimde, arızalı 5000 koşuda sıfır kayıp verdi.
 - **Kızak ve hediyeler:** Sezon 1 boyunca kalır. Kar ve ışıklar Ocak sonunda kapanabilir. Kızağın yerine ne geleceğine sonraki yamada karar verilir.
 - **Co-op Yerel:** Furkan'ın ilk tarifiyle yapılıyor: önce biri vardiyayı oynar, sonra öbürü. "Bir o bir o" makas istenirse sonra değişir.
