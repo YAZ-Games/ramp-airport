@@ -12,6 +12,7 @@ Read these first:
 - **Decisions:** Make the decisions yourself, then report back with a list of decisions and any questions. Ask first only when something can't be undone.
 - **User-facing texts:** Short, and they should read as if a person wrote them. No semicolon chains and no "X: Y" constructions.
 - **Name:** The name is "Ramp: Airport" everywhere. Where a colon can't be used, write `ramp-airport`.
+- **How to play:** Any change a player can notice (a rule, an item, a mode, a number like the surprise interval) also updates the "Nasıl oynanır" list (`RULES` in `parts/a.js`), in Turkish and English, in the same commit. Keep each line one short sentence.
 - **Releases:** When a release goes live, say the time in Turkey time (TSİ, UTC+3). Update `docs/yol-haritasi.md` (tick finished items) and `docs/dersler.md` (new lessons).
 
 ## Code layout
