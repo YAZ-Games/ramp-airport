@@ -181,12 +181,14 @@ kbd{font:600 13px Barlow,sans-serif;border:1px solid var(--mut);border-radius:4p
 .stat b{font-size:18px}
 .lives{height:22px}
 .btns{width:auto;margin-left:auto}
+.queue{flex:1 1 0;min-width:0;overflow:hidden} /* the next-bags row never wraps the HUD, so the board does not jump */
+.chip{flex:none}
 .btns button{flex:none;min-height:34px;padding:0 10px;font-size:15px}
 .msg{font-size:14px;padding:4px 10px;min-height:0;height:calc(2.5em + 8px);overflow:hidden}
 }
 /* Market */
 .its{display:flex;gap:6px;flex-basis:100%;overflow-x:auto;scrollbar-width:none} /* one row that scrolls sideways, so items never take board height */.its:empty{display:none}
-.its button{flex:none;min-height:34px;padding:0 10px;font-size:15px;background:#1e3550}.its button:hover{background:#29486c}
+.its button{flex:none;min-height:34px;padding:0 10px;font-size:15px;background:#1e3550}.itph{height:34px}.its button:hover{background:#29486c}
 .shop{display:grid;gap:6px;margin:0 0 4px}
 .shop .it{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 10px;background:#f0f0ec;border-radius:8px}
 .shop .it div{display:grid;line-height:1.25}.shop .it span{font-size:14px;color:#33363b}.shop .it i{font-style:normal;font-size:13px;color:#5a5c61}
@@ -1152,7 +1154,8 @@ function hud(){
   $('bSlow').textContent=`${t('slow')} ×${demo?2:S.slowN}`;$('bSlow').disabled=S.mode!=='play'||!S.slowN||S.slow>0;
   // an item's button stays once it has shown up in the shift, so the board doesn't jump when the last one is used
   for(const[k]of ITEMS)if(S.have[k]>0&&!S.fly)shown.add(k); // an offline shift has no items, not even a surprise pack won in it
-  const h=ITEMS.filter(([k])=>shown.has(k)).map(([k])=>`<button class="ghost" data-it="${k}" type="button"${S.have[k]>0?'':' disabled'}>${itN(k)} ×${S.have[k]}</button>`).join('');
+  // a shift that can win a surprise pack keeps the row from the start, so a pack won mid-shift doesn't shrink the board
+  const h=ITEMS.filter(([k])=>shown.has(k)).map(([k])=>`<button class="ghost" data-it="${k}" type="button"${S.have[k]>0?'':' disabled'}>${itN(k)} ×${S.have[k]}</button>`).join('')||(demo||S.bare||S.fly?'':'<i class="itph"></i>');
   if(h!==itHtml)$('hIt').innerHTML=itHtml=h;
 }
 

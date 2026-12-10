@@ -371,7 +371,8 @@ function hud(){
   $('bSlow').textContent=`${t('slow')} ×${demo?2:S.slowN}`;$('bSlow').disabled=S.mode!=='play'||!S.slowN||S.slow>0;
   // an item's button stays once it has shown up in the shift, so the board doesn't jump when the last one is used
   for(const[k]of ITEMS)if(S.have[k]>0&&!S.fly)shown.add(k); // an offline shift has no items, not even a surprise pack won in it
-  const h=ITEMS.filter(([k])=>shown.has(k)).map(([k])=>`<button class="ghost" data-it="${k}" type="button"${S.have[k]>0?'':' disabled'}>${itN(k)} ×${S.have[k]}</button>`).join('');
+  // a shift that can win a surprise pack keeps the row from the start, so a pack won mid-shift doesn't shrink the board
+  const h=ITEMS.filter(([k])=>shown.has(k)).map(([k])=>`<button class="ghost" data-it="${k}" type="button"${S.have[k]>0?'':' disabled'}>${itN(k)} ×${S.have[k]}</button>`).join('')||(demo||S.bare||S.fly?'':'<i class="itph"></i>');
   if(h!==itHtml)$('hIt').innerHTML=itHtml=h;
 }
 
