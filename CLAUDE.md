@@ -24,7 +24,7 @@ Read these first:
 ## Code layout
 - `parts/sim.js`: **the shift simulation, shared by the browser and the server.** Every rule that affects a score goes here and nowhere else.
   - Chute kinds are `F` (flight), `X` (security), `O` (oversize), `N` (Santa's sleigh, for gift boxes; added in the Winter Patch), and `A` (live animals, for pet carriers; added in Faz 3).
-  - Optional level columns after the tips: `fast` (belt speed-up cycle) and `storm` (blizzard cycle), in seconds.
+  - Optional level columns after the tips: `fast` (belt speed-up cycle) and `storm` (blizzard cycle), in seconds, then `quick`: tree paths (`'0'` left, `'1'` right, `'01'` ...) whose belts always run `QUICK` times faster (`edge.q`, drawn with purple rails). Anything that asks which bag gets somewhere first counts belt length as `len/q`.
   - Market items are `ITEMS` (id, price, pack size) and `use()`. A use is logged as `[tick,-2,id]`, the smart switch as `[tick,-2,'smart',switch]`.
   - `bare` (in `setup()` and `replay()`): no items and no surprise packs. Meydan Okuma and Co-op Yerel play bare shifts (`true`), the rooms `'race'` and `'coop'`.
   - A race log also takes `[tick,-3]`, a fault the rival sent. Co-op Bulut moves are `[tick,switch,player]`, taking turns, the host (0) first.

@@ -3,9 +3,9 @@ function tx(s,x,y,size,col,wt,al,mw){ctx.font=`${wt||700} ${size}px "Barlow Cond
 function stripes(x,y,w,h){ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.fillStyle='#ffd200';ctx.fillRect(x,y,w,h);ctx.fillStyle='#111';for(let k=-h;k<w+h;k+=14){ctx.beginPath();ctx.moveTo(x+k,y+h);ctx.lineTo(x+k+7,y+h);ctx.lineTo(x+k+7+h,y);ctx.lineTo(x+k+h,y);ctx.fill()}ctx.restore()}
 function belt(e,on){
   ctx.beginPath();ctx.moveTo(e.pts[0][0],e.pts[0][1]);for(let k=1;k<e.pts.length;k++)ctx.lineTo(e.pts[k][0],e.pts[k][1]);
-  ctx.setLineDash([]);ctx.strokeStyle=on?'#8d949e':'#4a4e56';ctx.lineWidth=G.belt+6;ctx.stroke();
+  ctx.setLineDash([]);ctx.strokeStyle=e.q?(on?'#a66bff':'#5b3f8a'):on?'#8d949e':'#4a4e56';ctx.lineWidth=G.belt+6;ctx.stroke(); // purple rails: a quick belt
   ctx.strokeStyle=on?'#1b1d21':'#25272c';ctx.lineWidth=G.belt;ctx.stroke();
-  if(on){ctx.setLineDash([2,10]);ctx.lineDashOffset=calm?0:-phase;ctx.strokeStyle='rgba(255,255,255,.3)';ctx.lineWidth=G.belt-6;ctx.stroke();ctx.setLineDash([])}
+  if(on){ctx.setLineDash([2,10]);ctx.lineDashOffset=calm?0:-phase*(e.q||1);ctx.strokeStyle='rgba(255,255,255,.3)';ctx.lineWidth=G.belt-6;ctx.stroke();ctx.setLineDash([])}
 }
 
 function drawBag(b,x,y){

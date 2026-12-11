@@ -148,6 +148,14 @@ Yapılanlar:
 - **Web ve uygulama:** Yarış ve Co-op Bulut internetsizken girişte tek satırla internet istediğini söyler (Meydan Okuma'daki `chNet` gibi). Oyuncu verisi tutan yeni tablolar `api/delete.js`'e ve gizlilik sayfasına eklenir.
   - Supabase Realtime uygulamada `capacitor://localhost` kökeninden bağlanacak. Realtime'ın bu kökene izin verdiği kontrol edilmeli.
 
+## Hızlı bantlar (Furkan'ın fikri, 11 Aralık)
+- [x] Bazı seviyelerde ağın bir kolu hep daha hızlı akar (`QUICK`=1,35 kat). Bu bantların kenarı mor, üstündeki çizgiler de daha hızlı kayar.
+  - Seviye satırında `storm`'dan sonra isteğe bağlı `quick` sütunu var: ağaçta yol listesi (`'0'` sol, `'1'` sağ, `'01'` sol kolun sağı). O yoldaki bütün bantlar hızlıdır.
+  - Melbourne (33) tanıtıyor, ipucu buna göre değişti. Sonra Gaziantep, Los Angeles, Meksiko, São Paulo, Kazablanka, Cape Town, Nairobi ve Kahire.
+  - Hızlanma döngüsüyle (`fast`) üst üste biner. Adil arıza kuralı mesafeyi süreye çevirerek sayıyor, yani hızlı bantta bir makas daha erken "yakın" sayılır.
+  - Hızlı bandı olmayan seviyeler eskisiyle bit bit aynı: eski fixture aynı puanı veriyor.
+  - "Nasıl oynanır"a satır eklendi.
+
 ## iOS uygulaması (Capacitor; web tarafı yayında, 9 Aralık, 23:29 TSİ)
 Ayrıntılar `docs/ios.md`'de, Mac'te derleme README'de. Sunucu, uçuş paketi, silme, taşıma ve gizlilik sayfası web'de canlı. Uygulama Xcode'da derlenince aynı sunucuyu kullanır.
 - [x] **Tek kaynak:** `build.py` aynı `index.html`'i `www/`'ye de yazar. `npm run ios` derler ve Xcode projesine kopyalar. `tools/test_app.js` uygulama dosyalarının web oyunuyla bayt bayt aynı olduğunu kontrol eder.

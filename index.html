@@ -428,6 +428,7 @@ const RULES={tr:[
  'Gri "???" valizin uçuşu X-ray\'den geçince görünür.',
  'Kafesteki evcil hayvanlar Canlı hayvan bandına gider.',
  'Turuncu çerçeve bantların birkaç saniye hızlı aktığını gösterir.',
+ 'Mor kenarlı bantlar hep daha hızlı akar.',
  "Tipide gelen valizlerin etiketi karla kaplıdır. Uçuşları X-ray'de belli olur.",
  'Yavaşlat, bantları 5 saniye yarı hıza indirir. Her vardiyada 2 hakkın var.',
  'Art arda 15 valizi doğru gönderince sürpriz bir eşya kazanırsın.',
@@ -467,6 +468,7 @@ const RULES={tr:[
  'A grey "???" bag shows its flight once it passes the X-ray.',
  'Pet carriers go to the Live animals belt.',
  'An orange frame means the belts run fast for a few seconds.',
+ 'Belts with purple edges always run faster.',
  'Bags that come in a blizzard have snowed-over tags. Their flight shows at the X-ray.',
  'Slow halves the belt speed for 5 seconds, twice per shift.',
  'Fifteen right in a row wins a surprise item.',
@@ -530,13 +532,15 @@ const clock=t=>{const m=S.L.h+Math.floor(t);return String(m/60%24|0).padStart(2,
 const DEST=[['LHR','Londra','London'],['JFK','New York','New York'],['DXB','Dubai','Dubai'],['FRA','Frankfurt','Frankfurt'],['CDG','Paris','Paris'],['NRT','Tokyo','Tokyo'],['AMS','Amsterdam','Amsterdam'],['BER','Berlin','Berlin'],['FCO','Roma','Rome'],['MAD','Madrid','Madrid'],['VIE','Viyana','Vienna'],['DOH','Doha','Doha'],['GYD','Bakü','Baku'],['BCN','Barselona','Barcelona'],['ATH','Atina','Athens'],['ZRH','Zürih','Zurich'],['CPH','Kopenhag','Copenhagen'],['IST','İstanbul','Istanbul'],['ESB','Ankara','Ankara'],['ADB','İzmir','Izmir'],['AYT','Antalya','Antalya'],['JED','Cidde','Jeddah'],['MED','Medine','Medina']];
 const COLS=['#e63946','#2f6fe4','#ef8a00','#139a4b','#8a4fe0','#e2448a','#0a9ea5','#9a6a3a'];
 const LUG=['#2a2d34','#2c4268','#6b2530','#46553b','#7a6349','#666b73','#3a3555'];
-const F=1,X='S',O='O',N='N',A='A',GIFT=.15,PET=.12,FAST=4,STORM=8; // N: Santa's sleigh, A: live animals; GIFT, PET: share of those bags where the chute exists
+const F=1,X='S',O='O',N='N',A='A',GIFT=.15,PET=.12,FAST=4,STORM=8,QUICK=1.35; // N: Santa's sleigh, A: live animals; GIFT, PET: share of those bags where the chute exists
 // FAST, STORM: seconds at the end of each L.fast / L.storm cycle when the belts run 1.4x / new plain bags have snowed-over tags
+// QUICK: speed of the belts in a level's quick branches (Dec 2026), always on, on top of a speed-up
 const win=(t,p,len)=>p>0&&t%p>=p-len;
 /* one row per shift: id (Turkish name, also the save key), English name, tree (nested pairs of chutes), desks, v belt px/s,
    gap s between bags, acc s a flight accepts bags, rot flights per chute, odds of suspect / oversize / priority / unreadable-tag bags,
    fault mean s between switch faults, wave s length of a rush cycle (0 = steady flow), tip in Turkish and English,
-   then optional fast and storm cycles in s (Faz 3) */
+   then optional fast and storm cycles in s (Faz 3), then optional quick branches: paths into the tree ('0' left, '1' right, '01' ...),
+   every belt in those subtrees runs QUICK times faster (Dec 2026) */
 const LV=[
  ['Sinop','Sinop',[F,F],1,78,3.4,28,1,0,0,0,0,0,0,'İki uçuş, tek bant. Her valizi kendi uçuşunun arabasına gönder.','Two flights, one belt. Send each bag to the cart of its flight.'],
  ['Kapadokya','Cappadocia',[F,[F,F]],2,80,3.2,32,1,0,0,0,0,0,0,'İki kontuar, üç uçuş.','Two desks, three flights.'],
@@ -570,25 +574,25 @@ const LV=[
  ['Erzurum','Erzurum',[[[F,N],[F,F]],[[X,O],[F,A]]],3,108,1.95,20,3,.12,.1,.14,.1,12,0,"Yurda dönüş. Tipide etiketler karla kaplanır, valizin uçuşu X-ray'de belli olur.",'Back home for a shift. In a blizzard the tags get snowed over and only show at the X-ray.',0,26],
  ['Perth','Perth',[[F,[[F,N],F]],[[X,F],[A,O]]],3,114,1.9,18,3,.13,.1,.15,.16,11,14,'Okyanusya ayağı başlıyor. Burada aralık yaz demek, ama hediyeler yine gelir.','The Oceania leg begins. December is summer here, but the gifts still come.',18],
  ['Sidney','Sydney',[[[F,F],[F,N]],[[X,[F,A]],O]],3,118,1.85,18,3,.13,.1,.16,.17,10,13,'Hayvan bandı ağın derininde. Makasları erken çevir.','The pet belt sits deep in the network. Flip early.',17],
- ['Melbourne','Melbourne',[[[F,A],[F,X]],[[F,N],[O,F]]],3,121,1.8,18,3,.14,.11,.16,.18,10,13,'Dört uçuş ve dört özel bant.','Four flights and four special belts.',16],
+ ['Melbourne','Melbourne',[[[F,A],[F,X]],[[F,N],[O,F]]],3,121,1.8,18,3,.14,.11,.16,.18,10,13,'Mor kenarlı bantlar daha hızlı akar. Onlardaki makasları erken çevir.','Belts with purple edges run faster. Set their switches early.',16,0,['1']],
  ['Auckland','Auckland',[[F,[F,[F,[N,A]]]],[[X,F],O]],3,116,1.85,18,3,.14,.1,.16,.17,10,13,'Beş kat makas. Şimdiye kadarki en derin ağ.','Switches five deep, the deepest network yet.',16],
- ['Gaziantep','Gaziantep',[[[F,F],[N,F]],[[X,A],[F,O]]],3,122,1.8,18,3,.14,.11,.17,.18,9,12,'Yurda bir dönüş daha, bu kez güneydoğuya.','Another shift back home, this time in the southeast.',15],
+ ['Gaziantep','Gaziantep',[[[F,F],[N,F]],[[X,A],[F,O]]],3,122,1.8,18,3,.14,.11,.17,.18,9,12,'Yurda bir dönüş daha, bu kez güneydoğuya.','Another shift back home, this time in the southeast.',15,0,['0']],
  ['Honolulu','Honolulu',[[[F,F],[A,F]],[[N,X],[F,O]]],3,120,1.8,18,4,.13,.11,.16,.17,10,13,'Amerika ayağı başlıyor. Artık her çıkıştan dört uçuş kalkar.','The Americas leg begins. Now four flights leave from every exit.',16],
  ['Vancouver','Vancouver',[[F,[[F,N],[F,A]]],[[X,F],O]],3,120,1.8,18,4,.14,.12,.16,.18,10,13,'Kuzeyde kış sert geçer, tipi sık sık bastırır.','Winter is hard up north, and blizzards come often.',0,22],
- ['Los Angeles','Los Angeles',[[[F,A],[F,O]],[[F,N],[X,F]]],3,124,1.75,18,4,.14,.12,.17,.18,9,12,"Hollywood'un rampasında sahne senin.","Hollywood's ramp, and you're the star.",15],
+ ['Los Angeles','Los Angeles',[[[F,A],[F,O]],[[F,N],[X,F]]],3,124,1.75,18,4,.14,.12,.17,.18,9,12,"Hollywood'un rampasında sahne senin.","Hollywood's ramp, and you're the star.",15,0,['01','10']],
  ['Şikago','Chicago',[[F,[[F,N],X]],[[F,[A,F]],O]],3,122,1.75,18,4,.14,.12,.17,.18,9,12,'Rüzgârlı şehirde aynı gün hem tipi hem hızlanan bantlar var.','In the Windy City the blizzards and the speed-ups come on the same day.',15,22],
  ['New York','New York',[[[F,F],[F,X]],[[N,A],[F,O]]],3,126,1.75,18,4,.15,.12,.18,.2,9,12,'Şehir hiç uyumaz, bantlar da.','The city never sleeps, and neither do the belts.',14,24],
- ['Meksiko','Mexico City',[[F,[F,[A,[F,N]]]],[[X,F],O]],3,120,1.8,18,4,.15,.12,.18,.2,9,12,'Yüksek rakım, derin ağ.','High altitude and a deep network.',14],
+ ['Meksiko','Mexico City',[[F,[F,[A,[F,N]]]],[[X,F],O]],3,120,1.8,18,4,.15,.12,.18,.2,9,12,'Yüksek rakım, derin ağ.','High altitude and a deep network.',14,0,['1']],
  ['Bogota','Bogotá',[[[F,N],[A,X]],[[F,F],[O,F]]],3,126,1.75,18,4,.15,.12,.18,.2,9,11,"And Dağları'nda yoğun bir vardiya.",'A busy shift in the Andes.',14],
- ['São Paulo','São Paulo',[[[F,A],[F,N]],[[F,X],[O,F]]],3,130,1.7,18,4,.15,.12,.19,.22,8,11,'Amerika ayağının en kalabalık rampası.','The busiest ramp of the Americas leg.',13],
+ ['São Paulo','São Paulo',[[[F,A],[F,N]],[[F,X],[O,F]]],3,130,1.7,18,4,.15,.12,.19,.22,8,11,'Amerika ayağının en kalabalık rampası.','The busiest ramp of the Americas leg.',13,0,['00','11']],
  ['Van','Van',[[[F,X],[F,N]],[[A,F],[F,O]]],3,126,1.75,18,4,.15,.12,.18,.2,8,11,"Yurda dönüş. Van'da kış uzun sürer, tipi de.",'Back home for a shift. Winter in Van is long, and so are the blizzards.',0,20],
- ['Kazablanka','Casablanca',[[F,[[F,N],[A,F]]],[[X,O],F]],3,128,1.7,18,4,.15,.12,.19,.22,8,11,'Afrika ayağı başlıyor.','The Africa leg begins.',13],
+ ['Kazablanka','Casablanca',[[F,[[F,N],[A,F]]],[[X,O],F]],3,128,1.7,18,4,.15,.12,.19,.22,8,11,'Afrika ayağı başlıyor.','The Africa leg begins.',13,0,['0']],
  ['Lagos','Lagos',[[F,[F,[X,[A,N]]]],[[F,O],F]],3,128,1.7,17,4,.16,.12,.2,.22,8,10,'Kalabalık bir şehir, derin bir ağ.','A crowded city and a deep network.',12],
- ['Cape Town','Cape Town',[[[F,A],[X,F]],[[F,N],[F,O]]],3,132,1.65,17,4,.16,.13,.2,.23,8,10,"Ümit Burnu'nda rüzgâr sert, bantlar hızlı.",'Strong winds at the Cape and fast belts.',12],
+ ['Cape Town','Cape Town',[[[F,A],[X,F]],[[F,N],[F,O]]],3,132,1.65,17,4,.16,.13,.2,.23,8,10,"Ümit Burnu'nda rüzgâr sert, bantlar hızlı.",'Strong winds at the Cape and fast belts.',12,0,['1']],
  ['Johannesburg','Johannesburg',[[F,[[F,X],[A,N]]],[[F,F],O]],3,132,1.65,17,4,.16,.13,.2,.24,8,10,"Afrika'nın en yoğun havalimanı.","Africa's busiest airport.",11],
- ['Nairobi','Nairobi',[[[F,N],[F,A]],[[X,F],[O,F]]],3,134,1.6,17,4,.16,.13,.21,.24,8,10,'Safari çantaları ve hayvan kafesleri.','Safari bags and pet carriers.',11],
- ['Kahire','Cairo',[[F,[[F,A],[N,X]]],[[F,O],F]],3,136,1.6,17,4,.17,.13,.22,.25,8,10,'Piramitlerin gölgesinde dünya turunun son vardiyası.','The last shift of the world tour, in the shadow of the pyramids.',10]
-].map(([n,en,tree,desks,v,gap,acc,rot,sus,big,rush,nr,fault,wave,tr,te,fast=0,storm=0],k)=>({n,en,tree,desks,v,gap,acc,rot,sus,big,rush,nr,fault,wave,fast,storm,tip:[tr,te],h:330+k*41}));
+ ['Nairobi','Nairobi',[[[F,N],[F,A]],[[X,F],[O,F]]],3,134,1.6,17,4,.16,.13,.21,.24,8,10,'Safari çantaları ve hayvan kafesleri.','Safari bags and pet carriers.',11,0,['01','11']],
+ ['Kahire','Cairo',[[F,[[F,A],[N,X]]],[[F,O],F]],3,136,1.6,17,4,.17,.13,.22,.25,8,10,'Piramitlerin gölgesinde dünya turunun son vardiyası.','The last shift of the world tour, in the shadow of the pyramids.',10,0,['0']],
+].map(([n,en,tree,desks,v,gap,acc,rot,sus,big,rush,nr,fault,wave,tr,te,fast=0,storm=0,quick=[]],k)=>({n,en,tree,desks,v,gap,acc,rot,sus,big,rush,nr,fault,wave,fast,storm,quick,tip:[tr,te],h:330+k*41}));
 const DEMO={...LV[9],n:'',v:95,gap:1.5,fault:0};
 // market items: id, price in prim, units per pack. The prices are balanced against shift scores (150 at Sinop, about 2300 at Tokyo).
 const ITEMS=[['slow',150,1],['long',200,1],['fix',250,3],['xray',400,1],['life',500,1],['ins',300,1],['smart',450,1],['brk',350,1]];
@@ -605,14 +609,14 @@ function geo(L,pt,W=pt?480:1000,H=pt?740:600){
   const map=pt?(p,b)=>[12+b*cross,12+p*main]:(p,b)=>[14+p*main,18+b*cross];
   const cnt=t=>Array.isArray(t)?cnt(t[0])+cnt(t[1]):1,dep=t=>Array.isArray(t)?1+Math.max(dep(t[0]),dep(t[1])):0;
   const NL=cnt(L.tree),MD=dep(L.tree),nd=[],leaves=[],sw=[];
-  const walk=(t,d,par)=>{
-    const i=nd.length,o={par,kids:null,leaf:-1,dist:0};nd.push(o);
-    if(Array.isArray(t)){sw.push(i);o.p=D0+(DL-D0)*d/MD;o.kids=[walk(t[0],d+1,i),walk(t[1],d+1,i)];o.b=(nd[o.kids[0]].b+nd[o.kids[1]].b)/2}
+  const walk=(t,d,par,path='')=>{
+    const i=nd.length,o={par,kids:null,leaf:-1,dist:0,path};nd.push(o);
+    if(Array.isArray(t)){sw.push(i);o.p=D0+(DL-D0)*d/MD;o.kids=[walk(t[0],d+1,i,path+0),walk(t[1],d+1,i,path+1)];o.b=(nd[o.kids[0]].b+nd[o.kids[1]].b)/2}
     else{o.leaf=leaves.length;o.p=DL;o.b=(leaves.length+.5)/NL;leaves.push(i)}
     return i};
   walk(L.tree,0,-1);
   const poly=q=>{const pts=q.map(c=>map(c[0],c[1])),seg=[];let len=0;for(let k=1;k<pts.length;k++){const s=Math.abs(pts[k][0]-pts[k-1][0])+Math.abs(pts[k][1]-pts[k-1][1]);seg.push(s);len+=s}return{pts,seg,len}};
-  nd.forEach((o,i)=>{[o.x,o.y]=map(o.p,o.b);if(i){const p=nd[o.par];o.edge=poly([[p.p,p.b],[p.p,o.b],[o.p,o.b]]);o.dist=p.dist+o.edge.len}});
+  nd.forEach((o,i)=>{[o.x,o.y]=map(o.p,o.b);if(i){const p=nd[o.par];o.edge=poly([[p.p,p.b],[p.p,o.b],[o.p,o.b]]);if(L.quick&&L.quick.some(q=>o.path.startsWith(q)))o.edge.q=QUICK;o.dist=p.dist+o.edge.len}});
   sw.sort((a,b)=>nd[a].p-nd[b].p||nd[a].b-nd[b].b);
   // desks .3 apart (was .2, 9 Dec 2026): a longer walk to the first switch
   const rb=nd[0].b,desks=Array.from({length:L.desks},(_,i)=>{const b=rb+(i-(L.desks-1)/2)*.3;return poly([[.035,b],[.09,b],[.09,rb],[D0,rb]])});
@@ -681,11 +685,11 @@ function step(dt){
   while(S.si<S.plan.length&&S.plan[S.si].t<=S.time){const q=S.plan[S.si++];if(S.brk>0){S.skip++;continue}S.bags.push({f:q.f,sus:q.sus,big:q.big,gift:q.gift,pet:q.pet,rush:q.rush,nr:q.nr,lc:q.lc,k:q.k,desk:q.desk,node:0,t:0,fl:0,sc:0,hold:(G.deskMax-G.desks[q.desk].len)/L.v});fx.hud()}
   for(let i=S.bags.length-1;i>=0;i--){
     const b=S.bags[i];if(b.hold>0){b.hold-=dt;continue}
-    let e=edgeOf(b);b.t+=dt*L.v*sp/e.len; // sp is 1 off a speed-up, which keeps old shifts bit for bit
+    let e=edgeOf(b);b.t+=dt*L.v*sp*(e.q||1)/e.len; // sp and q are 1 off a speed-up and a quick belt, which keeps old shifts bit for bit
     if(b.desk>=0&&!b.sc&&(1-b.t)*e.len<=G.scanD){b.sc=1;b.fl=b.sus&&!(S.xr>0)?1:0;S.scan={t:.7,bad:b.fl};if(b.fl&&play)fx.alarm()}
     while(b.t>=1){
       const over=(b.t-1)*e.len,n=b.node,o=G.nd[n];
-      if(o.kids){if(S.mode==='demo'||S.sm>0&&n===S.smN&&!(S.flt&&S.flt.n===n))route(n,b);b.desk=-1;b.node=o.kids[S.sw[n]];e=G.nd[b.node].edge;b.t=over/e.len}
+      if(o.kids){if(S.mode==='demo'||S.sm>0&&n===S.smN&&!(S.flt&&S.flt.n===n))route(n,b);b.desk=-1;b.node=o.kids[S.sw[n]];const q0=e.q||1;e=G.nd[b.node].edge;b.t=over/q0*(e.q||1)/e.len}
       else{S.bags.splice(i,1);deliver(b,o.leaf);break}
     }
   }
@@ -699,8 +703,8 @@ function step(dt){
     if(S.flt){if(S.flt.r>=0&&(S.flt.r+=dt)>=1){S.flt=null;fx.fixed()}}
     else if(L.fault&&(S.ft-=dt)<=0||S.pend){
       // fair faults: never a switch any bag could reach within 1.5 s whichever way the switches point or a speed-up starts; with none free, wait a tick
-      const R=L.v*1.4*1.5,near=new Set(),reach=(m,d)=>{if(d>=R||!G.nd[m].kids)return;near.add(m);for(const c of G.nd[m].kids)reach(c,d+G.nd[c].edge.len)};
-      for(const b of S.bags)reach(b.node,(1-b.t)*edgeOf(b).len+Math.max(0,b.hold)*L.v);
+      const R=L.v*1.4*1.5,near=new Set(),reach=(m,d)=>{if(d>=R||!G.nd[m].kids)return;near.add(m);for(const c of G.nd[m].kids)reach(c,d+G.nd[c].edge.len/(G.nd[c].edge.q||1))};
+      for(const b of S.bags)reach(b.node,(1-b.t)*edgeOf(b).len/(edgeOf(b).q||1)+Math.max(0,b.hold)*L.v); // distances in normal-belt px, so quick belts count shorter
       const free=G.sw.filter(n=>!near.has(n));
       // a fault the rival sent (S.pend, Gerçek Zamanlı Yarış) waits behind the airport's own and draws no rand(), so the shift's own events stay put
       if(free.length){const own=L.fault&&S.ft<=0;if(own)S.ft=L.fault*(.7+rand()*.6);else S.pend--;const n=free[own?rnd(free.length):S.tick%free.length];S.flt={n,r:-1};fx.fault(n,!own)}
@@ -1467,9 +1471,9 @@ function tx(s,x,y,size,col,wt,al,mw){ctx.font=`${wt||700} ${size}px "Barlow Cond
 function stripes(x,y,w,h){ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.fillStyle='#ffd200';ctx.fillRect(x,y,w,h);ctx.fillStyle='#111';for(let k=-h;k<w+h;k+=14){ctx.beginPath();ctx.moveTo(x+k,y+h);ctx.lineTo(x+k+7,y+h);ctx.lineTo(x+k+7+h,y);ctx.lineTo(x+k+h,y);ctx.fill()}ctx.restore()}
 function belt(e,on){
   ctx.beginPath();ctx.moveTo(e.pts[0][0],e.pts[0][1]);for(let k=1;k<e.pts.length;k++)ctx.lineTo(e.pts[k][0],e.pts[k][1]);
-  ctx.setLineDash([]);ctx.strokeStyle=on?'#8d949e':'#4a4e56';ctx.lineWidth=G.belt+6;ctx.stroke();
+  ctx.setLineDash([]);ctx.strokeStyle=e.q?(on?'#a66bff':'#5b3f8a'):on?'#8d949e':'#4a4e56';ctx.lineWidth=G.belt+6;ctx.stroke(); // purple rails: a quick belt
   ctx.strokeStyle=on?'#1b1d21':'#25272c';ctx.lineWidth=G.belt;ctx.stroke();
-  if(on){ctx.setLineDash([2,10]);ctx.lineDashOffset=calm?0:-phase;ctx.strokeStyle='rgba(255,255,255,.3)';ctx.lineWidth=G.belt-6;ctx.stroke();ctx.setLineDash([])}
+  if(on){ctx.setLineDash([2,10]);ctx.lineDashOffset=calm?0:-phase*(e.q||1);ctx.strokeStyle='rgba(255,255,255,.3)';ctx.lineWidth=G.belt-6;ctx.stroke();ctx.setLineDash([])}
 }
 
 function drawBag(b,x,y){

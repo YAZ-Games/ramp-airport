@@ -21,11 +21,11 @@ function play(li,seed,[pt,W,H],bare=false,faults=[]){
       if(b.nr&&!b.sc)continue;
       const w=want(b),leaf=G.leaves[w?S.sinks.findIndex(g=>g.sp===w):b.f.k],path=[];
       for(let m=leaf;m>0;m=G.nd[m].par)path.unshift(m);
-      let d=(1-b.t)*(b.desk>=0?G.desks[b.desk]:G.nd[b.node].edge).len+Math.max(0,b.hold)*L.v;
+      const e=b.desk>=0?G.desks[b.desk]:G.nd[b.node].edge;let d=(1-b.t)*e.len/(e.q||1)+Math.max(0,b.hold)*L.v; // d in normal-belt px, a quick belt counts shorter
       for(let m=b.node;G.nd[m].kids;){ // path has no root, so indexOf(0)+1 is its first step
         const next=path[path.indexOf(m)+1];
         if(!claim[m]||d<claim[m].d)claim[m]={d,k:G.nd[m].kids.indexOf(next)};
-        d+=G.nd[next].edge.len;m=next;
+        d+=G.nd[next].edge.len/(G.nd[next].edge.q||1);m=next;
       }
     }
     for(const n in claim)if(claim[n].k!==S.sw[n])tap(+n);
@@ -38,6 +38,11 @@ function play(li,seed,[pt,W,H],bare=false,faults=[]){
 module.exports={play,LV};
 if(require.main===module){
   const N=+process.argv[2]||20;let fails=0;
+  // quick belts: only the subtrees a level names run faster, and its bags then finish sooner than on the same belts at normal speed
+  {const L=LV.find(l=>l.n==='Melbourne'),g=geo(L,false),q=g.nd.filter(o=>o.edge&&o.edge.q);
+   if(!q.length||!q.every(o=>o.path.startsWith('1'))||g.nd.some(o=>o.edge&&!o.path.startsWith('1')&&o.edge.q))throw new Error('quick belts in the wrong place');
+   const fast=play(LV.indexOf(L),7919,LAY[0]).secs,slow=(L.quick=[],play(LV.indexOf(L),7919,LAY[0]).secs);L.quick=['1'];
+   if(!(fast<slow))throw new Error(`a shift with quick belts should end sooner (${fast} vs ${slow})`)}
   LV.forEach((L,li)=>{
     const bad=[];let secs=0;
     for(let s=1;s<=N;s++)for(const lay of LAY){

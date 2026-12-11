@@ -114,3 +114,9 @@ Reddit sürümünden çıkan dersler claude.ai'daki Ramp projesinde (`claude/ram
 - **Bulut oturumunda Supabase'e çıkış izni gerekti.** Ortama `fbiclnctzehljwutfpnf.supabase.co` eklendi. Chromium proxy'yi kendisi kullanmıyor, testte `HTTPS_PROXY` verilmeli, `localhost` hariç.
 - **`test_api.js`'teki bir satır kırılgandı.** Ayşe'nin rastgele tohumlu kariyer vardiyası bitmeyince sıralamada yoktu ve test düşüyordu. Artık bitmediyse sıfır bekliyor.
 - **Bilinen sınır:** Kanallar herkese açık. Kodu bilen üçüncü biri kanala girip mesaj atabilir, örneğin yarışta sahte arıza yollayabilir. Bu yalnızca oyunu bozar, sunucudaki puanı değiştirmez, çünkü her log yine yeniden oynatılıyor. Gerçek çözüm Supabase'de giriş ve özel kanal ister.
+
+## Hızlı bantlar (11 Aralık)
+- **Hız, bandın kendisinde.** `edge.q` yalnızca hızlı bantta var. Adım `dt*L.v*sp*(e.q||1)/e.len`, yani hızlı bandı olmayan seviyede çarpan 1 kalıyor ve eski vardiyalar aynı sonucu veriyor.
+- **Bir banttan ötekine geçerken artan yol hıza göre çevrilir.** Yoksa hızlı banttan normal banda geçen valiz bir tick'te fazladan ilerler.
+- **Mesafe yerine süre.** Adil arıza ve otopilot, banda kalan yolu `len/q` olarak sayıyor. İkisi de "kim önce varır" sorusunu soruyor, cevabı süre veriyor.
+- **Renk seçimi:** Turuncu hızlanma döngüsünün çerçevesi, sarı makaslar, kırmızı arıza. Hızlı bantlara mor kaldı. Mor aynı zamanda uçuş renklerinden biri, karışırsa değiştirilecek.
