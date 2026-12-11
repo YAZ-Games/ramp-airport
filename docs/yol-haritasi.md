@@ -148,7 +148,7 @@ Yapılanlar:
 - **Web ve uygulama:** Yarış ve Co-op Bulut internetsizken girişte tek satırla internet istediğini söyler (Meydan Okuma'daki `chNet` gibi). Oyuncu verisi tutan yeni tablolar `api/delete.js`'e ve gizlilik sayfasına eklenir.
   - Supabase Realtime uygulamada `capacitor://localhost` kökeninden bağlanacak. Realtime'ın bu kökene izin verdiği kontrol edilmeli.
 
-## Hızlı bantlar (Furkan'ın fikri, 11 Aralık)
+## Hızlı bantlar (Furkan'ın fikri; yayında, 11 Aralık, 23:31 TSİ)
 - [x] Bazı seviyelerde ağın bir kolu hep daha hızlı akar (`QUICK`=1,35 kat). Bu bantların kenarı mor, üstündeki çizgiler de daha hızlı kayar.
   - Seviye satırında `storm`'dan sonra isteğe bağlı `quick` sütunu var: ağaçta yol listesi (`'0'` sol, `'1'` sağ, `'01'` sol kolun sağı). O yoldaki bütün bantlar hızlıdır.
   - Melbourne (33) tanıtıyor, ipucu buna göre değişti. Sonra Gaziantep, Los Angeles, Meksiko, São Paulo, Kazablanka, Cape Town, Nairobi ve Kahire.
