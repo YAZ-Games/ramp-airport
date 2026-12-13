@@ -54,6 +54,6 @@ Read these first:
 - When you change the UI: take screenshots on desktop, at 390×844 and 360×640, and with a landscape phone. Check that nothing overflows the screen.
 
 ## Don't
-- Don't touch the Reddit version (Devvit). It is frozen until the hackathon results are out on 17 Dec 2026.
+- Don't touch the Reddit version (Devvit). It is frozen until 12 Jan 2027 (Furkan, 12 Dec 2026).
 - Don't put a `//` comment in the middle of a line. It swallows the rest of the line; this once broke the whole page.
 - Don't commit secrets. The only secret is `POSTGRES_URL`, and it lives only in Vercel.

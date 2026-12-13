@@ -10,6 +10,7 @@ module.exports=api(async({token},sql)=>{
     // rooms they made or joined go with their shifts, and every co-op pair they were in
     const rooms=sql`select code from rooms where host=${p.id} or guest=${p.id}`;
     await sql`delete from rruns where code in (${rooms})`;await sql`delete from rooms where host=${p.id} or guest=${p.id}`;await sql`delete from cobest where a=${p.id} or b=${p.id}`;
+    await sql`delete from chruns where who=${'p'+p.id}`; // their shifts on others' challenges, kept for the opening limits
     for(const t of['best','runs','moves'])await sql`delete from ${sql(t)} where player=${p.id}`;
     await sql`delete from players where id=${p.id}`;
   });

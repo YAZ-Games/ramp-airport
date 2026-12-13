@@ -156,7 +156,57 @@ Yapılanlar:
   - Hızlı bandı olmayan seviyeler eskisiyle bit bit aynı: eski fixture aynı puanı veriyor.
   - "Nasıl oynanır"a satır eklendi.
 
-## iOS uygulaması (Capacitor; web tarafı yayında, 9 Aralık, 23:29 TSİ)
+## Rövanş ve hız sınırı (Furkan, 12 Aralık; taslak PR, yayında değil)
+- [x] **Rövanş (Yarış ve Meydan Okuma):** Maç bitince sonuç kartında "Rövanş" düğmesi 60 saniye açık kalır, sonra kaybolur. Aynı iki oyuncu art arda en fazla 5 rövanş yapar.
+  - Süre ve sayıyı sunucu sayar, kart yalnızca gösterir. Süre son bitişten başlar (`rruns.done_at`, `chscores.at`).
+  - **Yarış:** İki taraf da düğmeye basınca aynı odada yeni bir yarış başlar, yeni tohumla. Sunucu yeni odayı `prev` ile eskisine bağlar. İkisi aynı anda isterse ikincisi aynı odayı bulur (`rooms.prev` tekil). Rakip odadan çıkarsa düğme kaybolur.
+  - **Meydan Okuma:** Başkasının meydan okumasını bitiren oyuncu aynı havalimanında yeni bir meydan okuma açar. Bu meydan okuma rakibine geri gider. Zincirdeki bir sonraki rövanşı yalnızca diğer oyuncu yapabilir, böylece zincir aynı iki kişide kalır. Süresinde başlanmış bir rövanşı yeniden denemek serbest.
+- [x] **Hız sınırı (sunucuda):** Bütün değerler `api/_limits.js`'te.
+  - Oda açma kişi başına dakikada 3, saatte 20. Aynı anda en fazla 2 açık oda.
+  - "Açık oda" misafir bekleyen odadır. Odayı açan "Vazgeç" deyince oda kapanır. Kimsenin katılmadığı oda 10 dakika sonra sayılmaz.
+  - Meydan okuma açma kişi başına saatte 10, günde 30. Var olan bir meydan okumayı oynamak açma sayılmaz. Yeni meydan okumayı tekrar denemek sayılır, çünkü her deneme yeni bir tohum.
+  - Rövanş açma sayılmaz, onun kendi sınırı var (art arda 5).
+  - Kişi, anahtarı varsa oyuncu numarası, yoksa IP adresi. IP'nin yalnızca SHA-256 özeti tutulur (`rooms.who`, `chruns.who`).
+  - Sınır dolunca 429, `wait` (saniye) ve `Retry-After`. Kart "Biraz bekle" der ve kalan süreyi geri sayar.
+- [x] **Testler:** `test_api.js` her sınırı ve rövanşın süresini ve sayısını deniyor. `test_modes.py` iki tarayıcıda rövanşı ve "Biraz bekle" kartını deniyor.
+
+## Mobil hazırlık (Furkan, 12 Aralık; yalnız plan, kod yok)
+Mobil sürümle gelecek özellikler. Hepsi web'de de çalışır ve çevrimdışı davranışı `docs/ios.md`'deki tabloya yazılır.
+
+### Can
+- En çok 5 can.
+- Seviye geçilemezse 1 can gider. Geçilirse gitmez.
+- 30 dakikada 1 can dolar.
+- Her dolumda "Canın yenilendi" bildirimi gelir. 5. dolumda yalnızca "Bütün canların doldu" gelir.
+- **iOS:** Yerel zamanlı bildirim (Capacitor Local Notifications). Sunucu yok. Can gidince sıradaki dolumların bildirimleri telefonda kurulur.
+- **Web:** Bildirim yok. Ekranda bir sonraki cana kalan süre sayacı var.
+
+### Günlük mod
+- Canla oynanmaz. Günde tek deneme.
+- Sıralama önce puana, sonra süreye, sonra kimin önce oynadığına bakar.
+
+### Günlük giriş ödülü
+- 7 günlük takvim. 7. gün büyük ödül.
+- Bir gün kaçarsa seri baştan başlar.
+
+### Satın alım
+- Jeton, ekstra can, görünüm (uçak boyası, havalimanı teması) ve reklam kaldırma paketi.
+- App Store için Apple geliştirici hesabı 5 Ocak 2027 haftasında açılacak.
+
+### Sezon 1
+- Sezon 1 sıfırlaması mobil sürüm çıkınca yapılacak (aşağıdaki "Sezon 1" bölümü).
+
+### YAZ Games ana sayfası
+- yazgames.app. Oyunların web sürümleri burada.
+
+### Açık sorular
+- Günlük modda süre kısa olan mı önde? Plan öyle varsayıyor.
+- Günlük mod hangi saatte yenilenir (TSİ gece yarısı mı)?
+- Can sayacı ve günlük deneme telefonun saatiyle mi, sunucunun saatiyle mi sayılır? Sunucusuz bildirim telefon saatine bakıyor, saati ileri alan bedava can alır.
+- Can Meydan Okuma, Yarış ve Co-op'ta da gider mi, yalnızca Kariyer'de mi?
+- 7. günün büyük ödülü ne?
+
+ web tarafı yayında, 9 Aralık, 23:29 TSİ)
 Ayrıntılar `docs/ios.md`'de, Mac'te derleme README'de. Sunucu, uçuş paketi, silme, taşıma ve gizlilik sayfası web'de canlı. Uygulama Xcode'da derlenince aynı sunucuyu kullanır.
 - [x] **Tek kaynak:** `build.py` aynı `index.html`'i `www/`'ye de yazar. `npm run ios` derler ve Xcode projesine kopyalar. `tools/test_app.js` uygulama dosyalarının web oyunuyla bayt bayt aynı olduğunu kontrol eder.
 - [x] **Capacitor 9, iOS:** `app.yazgames.rampairport`, "Ramp: Airport". Oyun dosyaları uygulamanın içinde. Barlow fontları depoda, Google Fonts yok. `ios/` depoda.
@@ -175,6 +225,7 @@ Ayrıntılar `docs/ios.md`'de, Mac'te derleme README'de. Sunucu, uçuş paketi, 
 
 ## Sezon 1
 Furkan'ın kararı (9 Aralık 22:06): Sıralama multiplayer modları (Faz 4 ve 5) çıktıktan sonra sıfırlanacak ve "Sezon 1" o zaman başlayacak.
+- Furkan, 12 Aralık: Sıfırlama mobil sürüm çıkınca yapılacak.
 - Sıfırlama Supabase SQL Editor'da yapılır: `truncate table cobest, rruns, rooms, chscores, chruns, challenges, best, runs, moves, players restart identity;`
   - Market ayrı tablo açmadı. Prim ve envanter `players` tablosunda, onlar da sıfırlanır.
   - Faz 4'ün tabloları (`challenges`, `chruns`, `chscores`) eklendi. Meydan okumalar da sıfırlanır, eski linkler "bulunamadı" der.

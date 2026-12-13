@@ -5,7 +5,10 @@
 // POST {run, log} -> race: {race}, both results so far. Co-op (the host's run): {score, done}; a done shift opens the next airport and,
 //   when both players have names, counts for the pair's best there (cobest).
 // POST {run} -> {race}. POST {run, next:true} -> {run, seed, level}: co-op's next shift, only after a done one.
-const crypto=require('crypto'),{api,player}=require('./_db'),{LV,replay}=require('../parts/sim.js');
+// POST {code, close:true, token} -> {ok}: the host gives up waiting, so the room stops counting as open.
+// POST {run, rematch:true} -> {run, seed, level, code}: a decided race's rematch, for either side; the first call makes it, the second gets the same.
+// Opening a room is limited per person (_limits.js, 429 with wait in seconds); a rematch is not an opening, it has its own limit.
+const crypto=require('crypto'),{api,player,who,wait,busy}=require('./_db'),{LV,replay}=require('../parts/sim.js'),{room:LIM,rematch:RE}=require('./_limits');
 const ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789',ID=/^[0-9a-f-]{36}$/; // no I/1, L, O/0: a private room's code gets read out and typed
 const newCode=()=>Array.from({length:6},()=>ABC[crypto.randomInt(ABC.length)]).join('');
 // who won a race: a player who lost every life loses, otherwise the higher score (the first to finish has +100). null: not decided yet
@@ -20,20 +23,26 @@ const race=async(sql,code)=>{
     left join players p on p.id=(case when r.side=0 then m.host else m.guest end) where r.code=${code} order by r.side`;
   const first=rows.filter(r=>r.done).sort((a,b)=>a.done_at-b.done_at)[0];
   const out=rows.map(r=>({name:r.name,score:(r.score|0)+(r===first?100:0),done:r.done,first:r===first}));
-  return{rows:out,win:verdict(out)};
+  // left: rematches the pair still has; rv: seconds left to ask for one, counted from the last finish
+  const[m]=await sql`select rematch,greatest(0,${RE.secs}::int-extract(epoch from now()-(select max(done_at) from rruns where code=${code})))::float8 rv from rooms where code=${code}`;
+  return{rows:out,win:verdict(out),left:RE.max-m.rematch,rv:Math.floor(m.rv||0)};
 };
-module.exports=api(async({mode,level,code,run,log,next,token},sql)=>{
+module.exports=api(async({mode,level,code,run,log,next,close,rematch,token},sql,req,res)=>{
   if(mode!==undefined){
     const li=mode==='coop'?0:level;
     if(mode!=='race'&&mode!=='coop')return{status:400,error:'mode'};
     if(!Number.isInteger(li)||!LV[li])return{status:400,error:'level'};
-    const p=await player(sql,token),c=newCode(),seed=crypto.randomInt(2**32);
-    await sql`insert into rooms(code,mode,level,host) values(${c},${mode},${li},${p?p.id:null})`;
+    const p=await player(sql,token),c=newCode(),seed=crypto.randomInt(2**32),me=who(req,p);
+    const w=await wait(sql,'rooms','created_at',me,[[LIM.perMin,60],[LIM.perHour,3600],[LIM.open,LIM.openMins*60,sql`and not joined`]]);
+    if(w)return busy(res,w);
+    await sql`insert into rooms(code,mode,level,host,who) values(${c},${mode},${li},${p?p.id:null},${me})`;
     const[r]=await sql`insert into rruns(code,side,level,seed) values(${c},0,${li},${seed}) returning id`;
     return{code:c,run:r.id,seed,level:li};
   }
   if(code!==undefined){
     const c=typeof code==='string'?code.toUpperCase().replace(/[^A-Z0-9]/g,''):'',p=await player(sql,token);
+    // closing marks it joined: nobody can come in any more and it no longer counts as open
+    if(close){await sql`update rooms set joined=true where code=${c} and who=${who(req,p)} and not joined`;return{ok:true}}
     // the update is what lets only one player in, even when two join at once
     const[m]=c.length===6?await sql`update rooms set joined=true,guest=${p?p.id:null} where code=${c} and not joined returning mode,level,host`:[];
     if(!m)return{status:404,error:'room'};
@@ -50,6 +59,23 @@ module.exports=api(async({mode,level,code,run,log,next,token},sql)=>{
     if(!LV[o.level])return{status:400,error:'end'};
     const seed=crypto.randomInt(2**32),[r]=await sql`insert into rruns(code,side,level,seed) values(${o.code},0,${o.level},${seed}) returning id`;
     return{run:r.id,seed,level:o.level};
+  }
+  if(rematch){
+    const[o]=await sql`select r.code,r.side,m.level,m.host,m.guest,m.rematch from rruns r join rooms m on m.code=r.code where r.id=${run} and m.mode='race'`;
+    if(!o)return{status:404,error:'run'};
+    const rc=await race(sql,o.code);
+    if(rc.win===null)return{status:409,error:'on'};
+    if(rc.left<=0)return{status:403,error:'max'};
+    if(rc.rv<=0)return{status:410,error:'late'};
+    // the unique prev makes one rematch per race, even when both sides ask at once: the second waits for the first and finds its room
+    const seed=crypto.randomInt(2**32),c=newCode();
+    await sql.begin(async sql=>{
+      const[m]=await sql`insert into rooms(code,mode,level,host,guest,joined,prev,rematch) values(${c},'race',${o.level},${o.host},${o.guest},true,${o.code},${o.rematch+1})
+        on conflict(prev) do nothing returning code`;
+      if(m)await sql`insert into rruns(code,side,level,seed) values(${c},0,${o.level},${seed}),(${c},1,${o.level},${seed})`;
+    });
+    const[r]=await sql`select r.id,r.seed,r.code from rruns r join rooms m on m.code=r.code where m.prev=${o.code} and r.side=${o.side}`;
+    return{run:r.id,seed:Number(r.seed),level:o.level,code:r.code};
   }
   if(log===undefined){
     const[r]=await sql`select code from rruns where id=${run}`;

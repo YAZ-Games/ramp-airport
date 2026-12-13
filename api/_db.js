@@ -23,9 +23,16 @@ alter table challenges enable row level security;alter table chruns enable row l
 create table if not exists rooms(code text primary key,mode text not null,level int not null,host bigint references players,guest bigint references players,joined boolean not null default false,created_at timestamptz not null default now());
 create table if not exists rruns(id uuid primary key default gen_random_uuid(),code text not null references rooms,side int not null,level int not null,seed bigint not null,started_at timestamptz not null default now(),done_at timestamptz,score int,done boolean);
 create table if not exists cobest(a bigint not null references players,b bigint not null references players,level int not null,score int not null,primary key(a,b,level));
-alter table rooms enable row level security;alter table rruns enable row level security;alter table cobest enable row level security;`;
+alter table rooms enable row level security;alter table rruns enable row level security;alter table cobest enable row level security;
+alter table rooms add column if not exists who text;alter table rooms add column if not exists prev text;alter table rooms add column if not exists rematch int not null default 0;
+create unique index if not exists rooms_prev on rooms(prev);create index if not exists rooms_who on rooms(who,created_at);
+alter table chruns add column if not exists who text;alter table chruns add column if not exists prev text;create index if not exists chruns_who on chruns(who,started_at);
+alter table challenges add column if not exists prev text;alter table challenges add column if not exists rematch int not null default 0;
+alter table chscores add column if not exists at timestamptz not null default now();`;
 // rooms, rruns: Faz 5's rooms and their shifts (side 0 is the host); rooms.level is a co-op room's next airport. cobest: a co-op pair's best per airport.
 // runs.pack: a seed handed out ahead for a shift played offline (flight pack); best.pack: that best score came from one. moves: name transfer codes.
+// who (rooms, chruns): who opened it, for the limits in _limits.js. prev: the room or challenge this one is a rematch of; rematch: how many in a row.
+// chscores.at: the player's last finish there, which starts the rematch window.
 // RLS on with no policies: Supabase's public API keys can't read or write these tables; only this server can.
 let ready=null;
 const db=()=>ready??=sql.unsafe(SCHEMA).then(()=>sql,e=>{ready=null;throw e});
@@ -33,6 +40,21 @@ const db=()=>ready??=sql.unsafe(SCHEMA).then(()=>sql,e=>{ready=null;throw e});
 const hash=t=>crypto.createHash('sha256').update(t).digest('hex');
 // the browser keeps the token; the database only has its hash
 const player=async(sql,token)=>typeof token==='string'&&/^[0-9a-f]{64}$/.test(token)?(await sql`select id,name,prim,inv from players where token=${hash(token)}`)[0]:null;
+
+// a person for the limits: their player id, or without a name their IP (only its hash is kept). Vercel sets x-forwarded-for itself.
+const who=(req,p)=>p?'p'+p.id:'ip:'+hash(String(req.headers['x-forwarded-for']||'').split(',')[0].trim()||req.socket&&req.socket.remoteAddress||'');
+// seconds until one more is allowed, 0 if it is now. rules: [count, seconds, extra condition]; at most count rows of this person in the last seconds.
+// shortcut: two requests at the same instant can both pass, fine for a limit against spam; use an advisory lock if it ever matters
+async function wait(sql,table,time,person,rules){
+  let w=0;
+  for(const[n,s,more=sql``]of rules){
+    const[r]=await sql`select extract(epoch from ${sql(time)}+${s}::int*interval '1 second'-now())::float8 w from ${sql(table)}
+      where who=${person} and prev is null ${more} and ${sql(time)}>now()-${s}::int*interval '1 second' order by ${sql(time)} desc offset ${n-1} limit 1`;
+    if(r)w=Math.max(w,Math.ceil(r.w));
+  }
+  return w;
+}
+const busy=(res,w)=>{res.setHeader('Retry-After',String(w));return{status:429,error:'busy',wait:w}};
 
 // fn returns the JSON reply; {status, error} for a refusal. The iOS app's page (capacitor://localhost) may call from its own origin; nothing else may.
 const APP='capacitor://localhost';
@@ -43,4 +65,4 @@ const api=fn=>async(req,res)=>{
   try{const out=await fn(req.body||{},await db(),req,res);res.status(out.status||200).json(out)}
   catch(e){console.error(e);res.status(500).json({status:500,error:'server'})}
 };
-module.exports={api,player,hash,sql};
+module.exports={api,player,hash,sql,who,wait,busy};
