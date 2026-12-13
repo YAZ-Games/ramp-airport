@@ -5,7 +5,9 @@ const KEY=Math.random().toString(36).slice(2),PC=['#ff4fa3','#33d6c8']; // this 
 let ws=null,wsRef=0,hb=0,LOB=null,RM=null,rmMode='race',rmPub=true,rmList=[],rmEr='';
 const CHS={};
 // closes the socket: the free plan counts open connections (200), so nothing stays open outside the rooms
-function rmOff(){for(const k in CHS)delete CHS[k];clearInterval(hb);if(ws){ws.onclose=null;ws.close();ws=null}RM=LOB=null}
+function rmOff(){
+  if(RM&&!RM.side&&!RM.n)post('room',{code:RM.code,close:true,token:ME&&ME.token}).catch(()=>{}); // a host who never started: the room stops counting as open
+  for(const k in CHS)delete CHS[k];clearInterval(hb);if(ws){ws.onclose=null;ws.close();ws=null}RM=LOB=null}
 // a channel: h.msg gets the other page's broadcasts, h.who the other members' presence after every change, h.fail a lost connection
 function chan(name,meta,h){
   if(!ws){
@@ -62,6 +64,7 @@ const myName=()=>ME?ME.name:'';
 function rmMake(li){
   rmWait('wait');
   post('room',{mode:rmMode,level:li,token:ME&&ME.token}).then(r=>{
+    if(r.status===429)return waitCard(r.wait,rmMode==='race'?'race':'coopNet');
     if(!r.code)return rmErr('netErr');
     RM={mode:rmMode,side:0,code:r.code,run:r.run,li:r.level,seed:r.seed,total:0,n:0};
     if(rmPub&&LOB)LOB.track({c:r.code,m:rmMode,n:myName(),l:r.level});
@@ -88,12 +91,12 @@ function rmChan(){
 function rmGo(){if(LOB){LOB.leave();LOB=null}RM.ch.send({e:'go',li:RM.li,seed:RM.seed});rmPlay()}
 function rmPlay(){
   clearTimeout(RM.wait);RM.n++;
-  Object.assign(RM,{live:0,q:[],qi:0,ht:0,G:null,seen:performance.now(),rv:null,ls:'',at:0,rend:0,res:null,last:null,ok:0,note:'',err:0});
+  Object.assign(RM,{live:0,q:[],qi:0,ht:0,G:null,seen:performance.now(),rv:null,ls:'',at:0,rend:0,res:null,last:null,ok:0,note:'',err:0,ag:0,ao:0,rvSet:0,rvErr:0});
   enter(()=>{if(!RM)return;playBare(RM.li,RM.seed,tip(RM.li),RM.mode);Object.assign(RM,{live:1,sent:0,st:-1,tu:-1})});
 }
 // the other player left (or this page lost its connection): before the start that ends the room, in a race the one still in wins
 function rmGone(lost){
-  if(!RM||RM.mode==='race'&&RM.rend)return; // a rival who has finished may go
+  if(!RM||RM.mode==='race'&&RM.rend){if(RM&&redraw===rcCard)rcCard();return} // a rival who has finished may go, the rematch goes with them
   if(!RM.n)return rmErr(lost?'rmLost':'rmNoHost');
   const live=S.mode==='play'||S.mode==='pause';
   if(RM.mode==='race'){if(lost)return void banner(t('rmLost'));RM.left=1;if(live)S.mode='end';return rcCard()}
@@ -105,6 +108,7 @@ function rmMsg(m){
   if(m.e==='go'&&RM.side&&(co||!RM.n)){if(co&&Number.isInteger(m.li)&&LV[m.li]){RM.li=m.li;RM.seed=m.seed>>>0}rmPlay()} // a race guest keeps the seed the server gave
   else if(m.e==='s'&&!co){RM.rv={s:m.s|0,b:m.b|0,l:m.l|0};hud()}
   else if(m.e==='f'&&!co&&live){S.log.push([S.tick,-3]);S.pend++} // the rival's five in a row: a stuck switch here, logged for the replay
+  else if(m.e==='rv'&&!co&&!live){RM.ao=1;rvGo()}
   else if(m.e==='end'&&!co){RM.rend=1;post('room',{run:RM.run}).then(rcRes,()=>{})}
   else if(m.e==='end'&&RM.side){RM.last={over:!!m.over,sc:m.sc|0};RM.total=m.tot|0;if(live)S.mode='end';cbCard()}
   else if(m.e==='tap'&&!RM.side&&live&&S.cd<=0&&S.turn===1&&G.sw.includes(m.n)){if(flip(m.n))S.log.push([S.tick,m.n,1])}
@@ -154,15 +158,23 @@ function rmEnd(){
 function rcRes(r){
   if(!RM||!r||!r.race)return;
   RM.res=r.race;const live=S.mode==='play'||S.mode==='pause',o=RM.res.rows[1-RM.side];
+  if(r.race.win!=null&&!RM.rvSet){RM.rvSet=1;cdAt=performance.now()+r.race.rv*1000} // the rematch window, as the server counts it
   if(live&&RM.res.win===RM.side){S.mode='end';hush()} // the rival lost every life: the race is won here and now
   if(!live||S.mode==='end')rcCard();else if(o&&o.done)banner(t('rcDone'),4);
 }
 function rcCard(){
-  const r=RM.res,me=RM.side,w=RM.left?me:r?r.win:null;
+  const r=RM.res,me=RM.side,w=RM.left?me:r?r.win:null,rv=r&&r.win!=null&&!RM.left&&RM.on&&r.left>0&&!RM.rvErr&&cdAt>performance.now();
   const row=(x,k)=>{const mine=k===me;return`<li${mine?' class="me"':''}><span>${mine?t('rcYou'):esc(x.name||RM.rn||t('rcRival'))}${x.first?' · +100':''}${x.done===false?' · '+t('rcOut'):x.done==null&&!mine&&!RM.left?' · '+t('rcOn'):''}</span><b>${x.done!=null?x.score:mine?S.score:RM.rv?RM.rv.s:0}</b></li>`};
   show(`<h2>${t(w==null?'rcWait':w<0?'coTie':w===me?'rcWin':'rcLose')}</h2>${RM.left?`<p>${t('rmLeft')}</p>`:''}
   ${r?`<ol class="lb">${r.rows.map(row).join('')}</ol>`:''}<p class="small">${t(RM.err?'notSaved':r||RM.left?'rcRule':'saving')}</p>
-  <div class="row">${actBtn('home','go',t('home'))}</div>`,false,rcCard);
+  ${rv?`<p>${RM.ag?t('rvWait')+' ':RM.ao?t('rvAsk')+' ':''}${t('rvTime',cdB())} ${rvLeft(r.left)}</p>`:RM.rvErr?`<p>${t('rvNo')}</p>`:''}
+  <div class="row">${rv&&!RM.ag?actBtn('rv','go',t('rv')):''}${actBtn('home',rv?'alt':'go',t('home'))}</div>`,false,rcCard);
+}
+// a rematch once both have asked: each side gets its own run of the new race from the server, then both start
+function rvGo(){
+  if(!RM.ag||!RM.ao)return rcCard();
+  const no=()=>{if(RM){RM.rvErr=1;rcCard()}};
+  post('room',{run:RM.run,rematch:true}).then(r=>{if(!RM)return;if(!r.run)return no();Object.assign(RM,{run:r.run,seed:r.seed,li:r.level});rmPlay()},no);
 }
 function cbCard(){
   const l=RM.last,end=RM.gone||!l||l.over||RM.li>=LV.length-1,host=!RM.side;
@@ -180,5 +192,5 @@ function coLbCard(){
   show(`<h2>${t('coLb')}</h2><p>${t('coLbInfo')}</p><ol class="lb" id="lbl"><li>${t('wait')}</li></ol><div class="row">${actBtn('lb','go',t('back'))}</div>`,false,coLbCard);
   fetch(API+'top?coop=1').then(r=>r.json()).then(d=>{if($('lbl'))$('lbl').innerHTML=d.top.map((p,k)=>`<li><span>${k+1}. ${esc(p.a)} + ${esc(p.b)}</span><b>${p.total}</b></li>`).join('')||`<li>${t('lbEmpty')}</li>`},()=>{if($('lbl'))$('lbl').innerHTML=`<li>${t('netErr')}</li>`});
 }
-const ROOM={race:()=>hop(()=>rooms('race')),coopNet:()=>hop(()=>rooms('coop')),rmJoin:()=>rmJoin($('rc').value),cbNext,coLb:()=>hop(coLbCard),
+const ROOM={rv:()=>{RM.ag=1;RM.ch.send({e:'rv'});rvGo()},race:()=>hop(()=>rooms('race')),coopNet:()=>hop(()=>rooms('coop')),rmJoin:()=>rmJoin($('rc').value),cbNext,coLb:()=>hop(coLbCard),
   rmPub:()=>{rmPub=true;rmMode==='race'?hop(()=>levels('rc')):rmMake(0)},rmPriv:()=>{rmPub=false;rmMode==='race'?hop(()=>levels('rc')):rmMake(0)}};

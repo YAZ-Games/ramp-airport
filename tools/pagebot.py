@@ -12,4 +12,4 @@ def page(s):
     s=rep(s,"for(acc+=dt;acc>=DT&&run();acc-=DT)step(DT);","for(acc+=dt*8;acc>=DT&&run();acc-=DT){if(S.mode==='play')bot();step(DT)}")
     s=rep(s,"follow(dt);else","{if(S.mode==='play')bot();follow(dt*8)}else")
     s=rep(s,"let acc=0;",bot+"let acc=0;")
-    return rep(s,"const ro=new ResizeObserver","window.T={S,go:(i,seed,inv,bare)=>{S.li=i;launch(LV[i],seed,inv,bare)}};const ro=new ResizeObserver")
+    return rep(s,"const ro=new ResizeObserver","window.T={S,dur,go:(i,seed,inv,bare)=>{S.li=i;launch(LV[i],seed,inv,bare)}};const ro=new ResizeObserver")
