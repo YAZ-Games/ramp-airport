@@ -164,9 +164,11 @@ Yapılanlar:
 - [x] **Hız sınırı (sunucuda):** Bütün değerler `api/_limits.js`'te.
   - Oda açma kişi başına dakikada 3, saatte 20. Aynı anda en fazla 2 açık oda.
   - "Açık oda" misafir bekleyen odadır. Odayı açan "Vazgeç" deyince oda kapanır. Kimsenin katılmadığı oda 10 dakika sonra sayılmaz.
-  - Meydan okuma açma kişi başına saatte 10, günde 30. Var olan bir meydan okumayı oynamak açma sayılmaz. Yeni meydan okumayı tekrar denemek sayılır, çünkü her deneme yeni bir tohum.
+  - Meydan okuma açma kişi başına saatte 10, günde 30. Yalnızca oluşan meydan okuma sayılır (`challenges.who`). Kaybedilen deneme ve tekrarı hiçbir şey oluşturmaz, sayılmaz. Var olan bir meydan okumayı oynamak da sayılmaz (Furkan, 13 Aralık).
   - Rövanş açma sayılmaz, onun kendi sınırı var (art arda 5).
-  - Kişi, anahtarı varsa oyuncu numarası, yoksa IP adresi. IP'nin yalnızca SHA-256 özeti tutulur (`rooms.who`, `chruns.who`).
+  - Kişi, anahtarı varsa oyuncu numarası, yoksa IP adresi. IP'nin yalnızca gizli anahtarlı HMAC-SHA256 özeti tutulur (`rooms.who`, `chruns.who`, `challenges.who`). Anahtar Vercel'de `RATE_LIMIT_SALT`, yoksa API açılmaz (Furkan, 13 Aralık).
+  - IP özetleri 7 günden eski olunca silinir. Zamanlanmış iş yok, her oda ya da meydan okuma açma isteği temizliyor. En uzun sınır penceresi bir gün, temizlik sınırı etkilemiyor.
+  - **Yayından önce:** Furkan Vercel'de Production ve Preview için `RATE_LIMIT_SALT` ekler (uzun, rastgele bir metin).
   - Sınır dolunca 429, `wait` (saniye) ve `Retry-After`. Kart "Biraz bekle" der ve kalan süreyi geri sayar.
 - [x] **Testler:** `test_api.js` her sınırı ve rövanşın süresini ve sayısını deniyor. `test_modes.py` iki tarayıcıda rövanşı ve "Biraz bekle" kartını deniyor.
 
@@ -180,10 +182,11 @@ Mobil sürümle gelecek özellikler. Hepsi web'de de çalışır ve çevrimdış
 - Her dolumda "Canın yenilendi" bildirimi gelir. 5. dolumda yalnızca "Bütün canların doldu" gelir.
 - **iOS:** Yerel zamanlı bildirim (Capacitor Local Notifications). Sunucu yok. Can gidince sıradaki dolumların bildirimleri telefonda kurulur.
 - **Web:** Bildirim yok. Ekranda bir sonraki cana kalan süre sayacı var.
+- **Saat (Furkan, 13 Aralık):** Çevrimiçiyken sayaç sunucu saatine göre sayar. Çevrimdışında telefonun saatiyle sayar, bağlanınca sunucuyla düzeltilir. Saati ileri almak can kazandırmaz.
 
 ### Günlük mod
 - Canla oynanmaz. Günde tek deneme.
-- Sıralama önce puana, sonra süreye, sonra kimin önce oynadığına bakar.
+- Sıralama (Furkan, 13 Aralık): puanı yüksek olan önde. Puan eşitse süresi kısa olan önde. O da eşitse önce oynayan önde.
 
 ### Günlük giriş ödülü
 - 7 günlük takvim. 7. gün büyük ödül.
@@ -200,11 +203,13 @@ Mobil sürümle gelecek özellikler. Hepsi web'de de çalışır ve çevrimdış
 - yazgames.app. Oyunların web sürümleri burada.
 
 ### Açık sorular
-- Günlük modda süre kısa olan mı önde? Plan öyle varsayıyor.
 - Günlük mod hangi saatte yenilenir (TSİ gece yarısı mı)?
-- Can sayacı ve günlük deneme telefonun saatiyle mi, sunucunun saatiyle mi sayılır? Sunucusuz bildirim telefon saatine bakıyor, saati ileri alan bedava can alır.
+- Günlük deneme ve giriş ödülü takvimi de sunucu saatiyle mi sayılır? Çevrimdışı günlük deneme olur mu?
 - Can Meydan Okuma, Yarış ve Co-op'ta da gider mi, yalnızca Kariyer'de mi?
-- 7. günün büyük ödülü ne?
+- Çevrimdışı ve saati ileri alınmış telefonda yerel bildirim yine erken "Canın yenilendi" der. Bağlanınca düzeltilecek can, bildirimle çelişebilir. Kabul mü?
+- 7 günlük takvimin her gününün ödülü ve 7. günün büyük ödülü ne?
+- Jeton ne ile kazanılır, ne alır? Fiyatlar ve reklam kaldırma paketinin içeriği ne?
+- Canlar, jeton ve satın alımlar adı olmayan oyuncuda yalnızca cihazda mı tutulur?
 
  web tarafı yayında, 9 Aralık, 23:29 TSİ)
 Ayrıntılar `docs/ios.md`'de, Mac'te derleme README'de. Sunucu, uçuş paketi, silme, taşıma ve gizlilik sayfası web'de canlı. Uygulama Xcode'da derlenince aynı sunucuyu kullanır.

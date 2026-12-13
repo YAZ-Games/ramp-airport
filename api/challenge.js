@@ -1,5 +1,6 @@
 // Meydan Okuma. Play first, name after: a shift starts without a token and only its finish needs one.
-// POST {level, token?} -> {run, seed}: the first shift of a new challenge. Limited per person (_limits.js, 429 with wait in seconds).
+// POST {level, token?} -> {run, seed}: the first shift of a new challenge. Limited per person by the challenges they created (_limits.js,
+//   429 with wait in seconds): a lost try and its retry create nothing, so they don't count.
 // POST {code, rematch:true, token} -> {run, seed, level}: a rematch, a new challenge back at the challenger, within the window after
 //   the player's finish there. A chain of rematches stays between the same two players and has a limit. It is not an opening.
 // POST {code} -> {run, seed, level, name, log, top}: a shift of a challenge, with the challenger's taps for the ghost.
@@ -20,15 +21,15 @@ module.exports=api(async({level,code,run,log,rematch,token},sql,req,res)=>{
     // the name is checked before the run is closed, so a player can still claim one and send again
     const p=await player(sql,token);if(!p)return{status:401,error:'token'};
     const[r]=await sql`update chruns set done_at=now() where id=${run} and done_at is null
-      returning code,level,seed,prev,extract(epoch from done_at-started_at)::float8 secs`;
+      returning code,level,seed,prev,who,extract(epoch from done_at-started_at)::float8 secs`;
     if(!r)return{status:404,error:'run'};
     const out=replay(r.level,Number(r.seed),log,{},true);
     if(!out)return{status:400,error:'log'};
     if(!out.done)return{status:400,error:'over'};
     if(out.secs>r.secs+1)return{status:400,error:'fast'};
     let c=r.code;
-    if(!c){c=newCode();await sql`insert into challenges(code,level,seed,player,log,prev,rematch)
-      values(${c},${r.level},${r.seed},${p.id},${sql.json(log)},${r.prev},coalesce((select rematch+1 from challenges where code=${r.prev}),0))`}
+    if(!c){c=newCode();await sql`insert into challenges(code,level,seed,player,log,prev,who,rematch)
+      values(${c},${r.level},${r.seed},${p.id},${sql.json(log)},${r.prev},${r.who},coalesce((select rematch+1 from challenges where code=${r.prev}),0))`}
     await sql`insert into chscores(code,player,score) values(${c},${p.id},${out.score})
       on conflict(code,player) do update set score=greatest(chscores.score,excluded.score),at=now()`;
     const n=await left(sql,c,p);
@@ -51,8 +52,8 @@ module.exports=api(async({level,code,run,log,rematch,token},sql,req,res)=>{
     return{run:r.id,seed:Number(c.seed),level:c.level,name:c.name,log:c.log,top:await top(sql,code)};
   }
   if(!Number.isInteger(level)||!LV[level])return{status:400,error:'level'};
-  const me=who(req,await player(sql,token)),fresh=sql`and code is null`;
-  const w=await wait(sql,'chruns','started_at',me,[[LIM.perHour,3600,fresh],[LIM.perDay,86400,fresh]]);
+  // counted as the person who started it: a nameless player who names themself after is counted by IP for that one
+  const me=who(req,await player(sql,token)),w=await wait(sql,'challenges','created_at',me,[[LIM.perHour,3600],[LIM.perDay,86400]]);
   if(w)return busy(res,w);
   const seed=crypto.randomInt(2**32);
   const[r]=await sql`insert into chruns(level,seed,who) values(${level},${seed},${me}) returning id`;

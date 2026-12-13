@@ -127,3 +127,6 @@ Reddit sürümünden çıkan dersler claude.ai'daki Ramp projesinde (`claude/ram
 - **"Aynı anda açık oda" sınırı odanın kapanmasını ister.** Odalar veritabanında hiç kapanmıyordu. Odayı açan vazgeçince `close` gidiyor, tarayıcı kapanırsa oda 10 dakika sonra sayılmıyor.
 - **Sınırın bekleme süresi tek sorguda.** Pencere içindeki en yeni N. kaydın zamanı + pencere − şimdi. O kayıt yoksa sınır dolmamış.
 - **Sonuç kartının geri sayımı oyun döngüsünde.** Döngü vardiya dışında simülasyonu adımlatmıyor ama `cdTick()` her karede çalışıyor, süre bitince kart düğmesiz yeniden çiziliyor.
+- **Düz SHA-256 IP özeti gizlilik sağlamıyor.** IPv4'te 4 milyar adres var, hepsi denenip özet geri çözülebilir. Özet artık gizli anahtarlı HMAC, anahtar yoksa `_db.js` yüklenirken hata veriyor.
+- **Temizlik için zamanlanmış iş gerekmedi.** Her açma isteği 7 günden eski IP özetlerini siliyor. İstek gelmezse yeni özet de yazılmıyor.
+- **"Açma" sayımı oluşan kayda bakmalı.** İlk sürüm her yeni denemeyi sayıyordu, kaybedip tekrar deneyen oyuncu saatlik hakkını bitiriyordu.

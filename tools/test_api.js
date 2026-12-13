@@ -1,6 +1,6 @@
 // Runs the score endpoints against a local Postgres: node tools/test_api.js
 // Needs POSTGRES_URL (default postgres://postgres:pw@localhost/ramp) and tools/fixture_run.json from test_replay.py.
-process.env.POSTGRES_URL??='postgres://postgres:pw@localhost/ramp';
+process.env.POSTGRES_URL??='postgres://postgres:pw@localhost/ramp';process.env.RATE_LIMIT_SALT??='test';
 const assert=require('assert'),fx=require('./fixture_run.json'),{sql}=require('../api/_db');
 let hdr; // the last reply's headers
 const call=async(name,body,query={},headers={},method='POST')=>{let code,out;hdr={};const res={setHeader(k,v){hdr[k.toLowerCase()]=v},status(c){code=c;return this},json(o){out=o},end(){}};
@@ -123,7 +123,7 @@ const call=async(name,body,query={},headers={},method='POST')=>{let code,out;hdr
 
   {
   // limits (_limits.js): a person is a player when they send a token, otherwise an IP; a refusal is 429 with the wait in seconds and Retry-After
-  const L=require('../api/_limits'),{hash}=require('../api/_db'),ip=n=>({'x-forwarded-for':`10.0.0.${n}, 10.9.9.9`}),near=(w,s)=>w>s-5&&w<=s;
+  const L=require('../api/_limits'),{ipKey}=require('../api/_db'),ip=n=>({'x-forwarded-for':`10.0.0.${n}, 10.9.9.9`}),near=(w,s)=>w>s-5&&w<=s;
   const open=(n,tok)=>call('room',{mode:'race',level:0,token:tok},{},ip(n)),shut=(n,code,tok)=>call('room',{code,close:true,token:tok},{},ip(n));
   // rooms: two waiting at once; a closed room or one nobody joined for openMins stops counting
   const x=await open(1);await open(1);let z=await open(1);
@@ -134,9 +134,9 @@ const call=async(name,body,query={},headers={},method='POST')=>{let code,out;hdr
   z=await open(1);assert.ok(z.run,'closing one made room');await shut(1,z.code);
   // rooms: three a minute, closed or not
   z=await open(1);assert.deepEqual([z.code,z.error],[429,'busy'],'three a minute');assert.ok(near(z.wait,60),z.wait);
-  await sql`update rooms set created_at=now()-interval '2 minutes' where who=${'ip:'+hash('10.0.0.1')}`;
+  await sql`update rooms set created_at=now()-interval '2 minutes' where who=${ipKey('10.0.0.1')}`;
   assert.ok((await open(1)).run,'the minute has passed');assert.equal((await open(1)).code,429,'and two are waiting again');
-  await sql`update rooms set created_at=now()-interval '11 minutes' where who=${'ip:'+hash('10.0.0.1')}`;
+  await sql`update rooms set created_at=now()-interval '11 minutes' where who=${ipKey('10.0.0.1')}`;
   assert.ok((await open(1)).run,'a room nobody joined stops counting after openMins');
   // rooms: twenty an hour, counted by the player wherever they connect from
   const pl=await call('claim',{name:'limits'}),[{id}]=await sql`select id from players where name='limits'`;
@@ -144,17 +144,31 @@ const call=async(name,body,query={},headers={},method='POST')=>{let code,out;hdr
   z=await open(3,pl.token);assert.deepEqual([z.code,z.error],[429,'busy'],'twenty an hour');assert.ok(near(z.wait,1800),z.wait);
   assert.equal((await open(4,pl.token)).code,429,'a player is the same person on another IP');
   assert.ok((await open(4)).run,'without the token it is the IP');
-  // challenges: ten an hour, thirty a day; a retry of an existing challenge is not an opening
-  const ch=(n,tok)=>call('challenge',{level:0,token:tok},{},ip(n));
-  for(let i=0;i<L.challenge.perHour;i++)assert.equal((await ch(5)).code,200);
-  z=await ch(5);assert.deepEqual([z.code,z.error],[429,'busy'],'ten an hour');assert.ok(near(z.wait,3600),z.wait);
+  // challenges: ten created an hour, thirty a day. Starting one creates nothing, so a lost try and its retries don't count, nor does playing an existing one.
+  const ch=(n,tok)=>call('challenge',{level:0,token:tok},{},ip(n)),w5=ipKey('10.0.0.5');
+  const made=(person,n,age)=>sql`insert into challenges(code,level,seed,player,log,who,created_at) select 'lm'||md5(random()::text),0,1,${id},'[]',${person},now()-${age}::interval from generate_series(1,${n})`;
+  const st=await ch(5);await sql`update chruns set started_at=now()-interval '5 minutes' where id=${st.run}`;
+  const mk=await call('challenge',{run:st.run,log:play(0,st.seed,[0,640,480],true).log,token:b.token},{},ip(5));
+  assert.deepEqual((await sql`select who from challenges where code=${mk.code}`)[0].who,w5,'counted as whoever started it, here the IP');
+  await made(w5,L.challenge.perHour-1,'10 minutes');
+  z=await ch(5);assert.deepEqual([z.code,z.error],[429,'busy'],'ten an hour');assert.ok(near(z.wait,3000),z.wait);
   assert.equal((await call('challenge',{code:d.code},{},ip(5))).code,200,'playing a challenge is not opening one');
-  const w5='ip:'+hash('10.0.0.5');
-  await sql`update chruns set started_at=now()-interval '2 hours' where who=${w5}`;assert.equal((await ch(5)).code,200,'the hour has passed');
-  await sql`insert into chruns(level,seed,who,started_at) select 0,1,${w5},now()-interval '3 hours' from generate_series(1,${L.challenge.perDay-L.challenge.perHour-1})`;
+  await sql`update challenges set created_at=now()-interval '2 hours' where who=${w5}`;
+  for(let i=0;i<2*L.challenge.perHour;i++)assert.ok((await ch(5)).run,'tries that create nothing do not count');
+  await made(w5,L.challenge.perDay-L.challenge.perHour,'3 hours');
   z=await ch(5);assert.deepEqual([z.code,z.error],[429,'busy'],'thirty a day');assert.ok(near(z.wait,86400-3*3600),z.wait);
-  for(let i=0;i<L.challenge.perHour;i++)await ch(6,pl.token);
-  assert.equal((await ch(7,pl.token)).code,429,'a named player is counted by name');assert.equal((await ch(7)).code,200);
+  await made('p'+id,L.challenge.perHour,'1 minute');
+  assert.equal((await ch(7,pl.token)).code,429,'a named player is counted by name');assert.ok((await ch(7)).run);
+  // IP digests: keyed with RATE_LIMIT_SALT, gone after 7 days; without the key the server refuses to start
+  assert.equal(ipKey('10.0.0.5'),'ip:'+require('crypto').createHmac('sha256','test').update('10.0.0.5').digest('hex'));
+  const w8=ipKey('10.0.0.8');
+  await sql`insert into rooms(code,mode,level,who,joined,created_at) values('OLD8D1','race',0,${w8},true,now()-interval '8 days'),('NEW6D1','race',0,${w8},true,now()-interval '6 days'),('PLR8D1','race',0,${'p'+id},true,now()-interval '8 days')`;
+  await sql`insert into chruns(level,seed,who,started_at) values(0,1,${w8},now()-interval '8 days')`;await made(w8,1,'8 days');
+  await open(9);
+  assert.deepEqual((await sql`select code,who from rooms where code in ('OLD8D1','NEW6D1','PLR8D1') order by code`).map(r=>r.who),[w8,null,'p'+id],'only IP digests older than 7 days go');
+  assert.equal((await sql`select count(*)::int n from chruns where who=${w8}`)[0].n+(await sql`select count(*)::int n from challenges where who=${w8}`)[0].n,0);
+  const r=require('child_process').spawnSync(process.execPath,['-e',"require('./api/_db')"],{cwd:require('path').join(__dirname,'..'),env:{...process.env,RATE_LIMIT_SALT:''},encoding:'utf8'});
+  assert.ok(r.status!==0&&r.stderr.includes('RATE_LIMIT_SALT'),'no key, no server');
   }
 
   {
