@@ -231,7 +231,7 @@ function claim(box){
   const v=box.value.trim();nameVal=v;
   if(!/^[\p{L}\p{N}_.-]{3,16}$/u.test(v)){nameMsg='nameBad';return redraw()}
   post('claim',{name:v}).then(r=>{
-    if(!r.token){nameMsg=r.error==='taken'?'nameTaken':'nameBad';return redraw()}
+    if(!r.token){nameMsg=r.error==='taken'?'nameTaken':r.error==='rude'?'nameRude':'nameBad';return redraw()}
     setMe(r);nameMsg='';redraw===chResult?chSend():hop(intro); // the form is on a challenge's result card or on the home screen
   },()=>{nameMsg='offline';redraw()});
 }
