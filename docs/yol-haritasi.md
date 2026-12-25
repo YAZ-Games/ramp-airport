@@ -171,7 +171,9 @@ Ayrıntılar `docs/ios.md`'de, Mac'te derleme README'de. Sunucu, uçuş paketi, 
 - [x] **Görünüm:** Çentik ve ana ekran çubuğu için safe-area. İkon ve açılış ekranı YAZ Games işaretiyle (`tools/icons.py`).
 - [x] **Testler:** `tools/test_offline.py` (uçak modu, ✈, ikinci gönderim, kötü tohumlar, CORS, silme, taşıma) ve `tools/test_app.js`. `npm test` hepsini çalıştırır.
 - [ ] **Xcode derlemesi ve iPhone'a kurulum:** Furkan'ın Mac'inde, README'deki adımlarla. Bulut oturumu derleyemiyor.
-- [ ] **App Store:** Ücretli geliştirici hesabı ister. Henüz karar yok.
+- [ ] **App Store:** Hesap 13 Aralık'ta açıldı. Hazırlık yapıldı (25 Aralık): şifreleme beyanı, arm64, yalnızca iPhone, gizlilik bildirimi, ad süzgeci, gizlilik sayfasında iletişim. Kayıt ve yükleme Furkan'da (README, "TestFlight'a yükleme").
+  - 1.0 ücretsiz ve satın alımsız. Can, günlük mod ve satın alımlar 1.1'de.
+  - Mağaza ekran görüntüleri henüz çekilmedi.
 
 ## Sezon 1
 Furkan'ın kararı (9 Aralık 22:06): Sıralama multiplayer modları (Faz 4 ve 5) çıktıktan sonra sıfırlanacak ve "Sezon 1" o zaman başlayacak.

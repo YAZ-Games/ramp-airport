@@ -14,7 +14,8 @@ Ramp: Airport'un iPhone sürümü. Capacitor 9 ile yapıldı. Mac'te derleme ve 
   - `location.protocol==='capacitor:'` ise API adresi `https://ramp-airport.yazgames.app/api/`, web'de `/api/` (`parts/b.js`, `API`).
   - Çentik ve ana ekran çubuğu için `env(safe-area-inset-*)` ve `viewport-fit=cover` (`parts/head.html`). Web'de bunlar 0, bir şey değişmez.
 - Fontlar `fonts/` içinde (Barlow ve Barlow Condensed, OFL). Google Fonts kullanılmıyor.
-- Kimlik: `app.yazgames.rampairport`, ad "Ramp: Airport", iOS 16 ve üstü.
+- Kimlik: `app.yazgames.rampairport`, ad "Ramp: Airport", iOS 16 ve üstü, yalnızca iPhone (`TARGETED_DEVICE_FAMILY = 1`).
+- Sürüm 1.0. Her TestFlight yüklemesinde build sayısı (`CURRENT_PROJECT_VERSION`) bir artar.
 - İkon ve açılış ekranı `python3 tools/icons.py` ile çizilir (YAZ Games işareti, Gece zemin). Harfler fontla değil çokgenle çizilir.
 - Durum çubuğu: arkasında Gece rengi bir şerit, yazısı açık renk (`Info.plist`).
 
@@ -63,7 +64,13 @@ Ramp: Airport'un iPhone sürümü. Capacitor 9 ile yapıldı. Mac'te derleme ve 
 - `/gizlilik` (Türkçe ve İngilizce). Hakkında kartından linkli. Uygulama bu sayfayı tarayıcıda açar.
 - Veriler Supabase'de, Frankfurt'ta. Sunucu Vercel'de, Frankfurt'ta (`vercel.json`, `fra1`).
 
+## App Store
+- `Info.plist`: `ITSAppUsesNonExemptEncryption` false (yalnızca HTTPS), gereken işlemci `arm64`.
+- `ios/App/App/PrivacyInfo.xcprivacy`: izleme yok. Toplanan veri User ID ve Gameplay Content, kullanıcıya bağlı, yalnızca uygulamanın çalışması için. App Store Connect'teki gizlilik etiketi bununla aynı olmalı. Capacitor'ın kendi paketi de boş bir gizlilik bildirimi getiriyor.
+- Kullanıcı adları herkese açık olduğu için (App Store kuralı 1.2) `api/claim.js` küfür ve hakaret içeren adları `rude` hatasıyla reddeder. Var olan adlara dokunulmadı.
+- Gizlilik sayfasında veri sorumlusu ve iletişim adresi (iletisim@yazgames.app) yazıyor. Destek adresi https://yazgames.app.
+
 ## Bilinmeyenler ve riskler
 - Xcode derlemesi bulut oturumunda yapılamıyor (Linux). İlk derleme Furkan'ın Mac'inde.
 - iOS, cihazda yer azalınca web verisini silebilir. O zaman ad ve bekleyen kayıtlar gider. Ad taşıma kodu bunun yedeği değil, önceden alınması gerekir.
-- Ücretsiz Apple hesabıyla imza 7 gün geçerli. App Store için ücretli geliştirici hesabı gerekir.
+- Ücretsiz Apple hesabıyla imza 7 gün geçerli. Ücretli hesap 13 Aralık 2026'da açıldı, TestFlight yapıları 90 gün geçerli.

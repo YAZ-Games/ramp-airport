@@ -10,6 +10,8 @@ const call=async(name,body,query={},headers={},method='POST')=>{let code,out;hdr
   const a=await call('claim',{name:' Furkan '});assert.equal(a.name,'Furkan');assert.match(a.token,/^[0-9a-f]{64}$/);
   assert.equal((await call('claim',{name:'furkan'})).code,409,'names are unique ignoring case');
   for(const bad of['ab','<script>','x'.repeat(17),42])assert.equal((await call('claim',{name:bad})).code,400,bad);
+  for(const bad of['Orospu1','F.U.C.K','y4rr4k','SİKTİR','ass','sik_ben'])assert.equal((await call('claim',{name:bad})).error,'rude',bad);
+  for(const ok of['Işık','sikke','Gökhan','assist','Amasya'])assert.equal((await call('claim',{name:ok})).code,200,ok);
   const b=await call('claim',{name:'Ayşe_1'});assert.equal(b.code,200,'Turkish letters are fine');
   assert.equal((await call('start',{token:'f'.repeat(64),level:0})).code,401);
   assert.equal((await call('start',{token:a.token,level:50})).code,400);

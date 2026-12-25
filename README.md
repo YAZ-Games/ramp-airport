@@ -76,6 +76,14 @@ The iOS app (`ios/`, Capacitor) is the same build as the web game. More in `docs
   ```
 - Sonra Xcode'da ▶. Uygulamayı silme, üstüne kurulur. Adın, ilerlemen ve bekleyen kayıtların kalır.
 
+**TestFlight'a yükleme**
+- Xcode 26 ya da üstü gerekir. Apple daha eskisiyle yapılan yüklemeyi kabul etmiyor.
+- Önce `git pull` ve `npm run ios`.
+- Xcode'da **App** hedefi › **Signing & Capabilities** › **Team**: ücretli geliştirici hesabının takımı (Personal Team değil). Bundle Identifier `app.yazgames.rampairport` kalır.
+- Her yüklemede **General** › **Build** sayısını bir artır. Sürüm (1.0) yalnızca yeni mağaza sürümünde değişir.
+- Üstteki cihaz listesinden **Any iOS Device (arm64)** seç, sonra **Product** › **Archive**.
+- Arşiv penceresinde **Distribute App** › **App Store Connect** › **Upload**. İşlenince Apple e-posta atar ve yapı TestFlight'ta görünür.
+
 **Çökme kayıtları**
 - iPhone'da Ayarlar › Gizlilik ve Güvenlik › Analiz ve İyileştirmeler › Analiz Verileri (Analytics Data). Adı `App-` ile başlayan `.ips` dosyaları.
 - Mac'te Xcode › Window › Devices and Simulators › iPhone › View Device Logs.
