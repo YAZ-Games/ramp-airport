@@ -120,3 +120,13 @@ Reddit sürümünden çıkan dersler claude.ai'daki Ramp projesinde (`claude/ram
 - **Bir banttan ötekine geçerken artan yol hıza göre çevrilir.** Yoksa hızlı banttan normal banda geçen valiz bir tick'te fazladan ilerler.
 - **Mesafe yerine süre.** Adil arıza ve otopilot, banda kalan yolu `len/q` olarak sayıyor. İkisi de "kim önce varır" sorusunu soruyor, cevabı süre veriyor.
 - **Renk seçimi:** Turuncu hızlanma döngüsünün çerçevesi, sarı makaslar, kırmızı arıza. Hızlı bantlara mor kaldı. Mor aynı zamanda uçuş renklerinden biri, karışırsa değiştirilecek.
+
+## Rövanş ve hız sınırı (12 Aralık)
+- **postgres.js `bigint`'i metin olarak veriyor.** `players.id` JavaScript'te `'1'`, `Number(x)!==p.id` hep doğru çıktı ve oyuncu kendi meydan okumasına rövanş yapabiliyordu. Karşılaştırmadan önce ikisi de `Number()`.
+- **`test_api.js`'in `call()`'u cevabın `code` alanını HTTP durumuyla karıştırıyor.** Oda ve meydan okuma cevaplarında `code` oda kodu. Başarı `run` alanıyla kontrol ediliyor, 429 ise `code` ile.
+- **"Aynı anda açık oda" sınırı odanın kapanmasını ister.** Odalar veritabanında hiç kapanmıyordu. Odayı açan vazgeçince `close` gidiyor, tarayıcı kapanırsa oda 10 dakika sonra sayılmıyor.
+- **Sınırın bekleme süresi tek sorguda.** Pencere içindeki en yeni N. kaydın zamanı + pencere − şimdi. O kayıt yoksa sınır dolmamış.
+- **Sonuç kartının geri sayımı oyun döngüsünde.** Döngü vardiya dışında simülasyonu adımlatmıyor ama `cdTick()` her karede çalışıyor, süre bitince kart düğmesiz yeniden çiziliyor.
+- **Düz SHA-256 IP özeti gizlilik sağlamıyor.** IPv4'te 4 milyar adres var, hepsi denenip özet geri çözülebilir. Özet artık gizli anahtarlı HMAC, anahtar yoksa `_db.js` yüklenirken hata veriyor.
+- **Temizlik için zamanlanmış iş gerekmedi.** Her açma isteği 7 günden eski IP özetlerini siliyor. İstek gelmezse yeni özet de yazılmıyor.
+- **"Açma" sayımı oluşan kayda bakmalı.** İlk sürüm her yeni denemeyi sayıyordu, kaybedip tekrar deneyen oyuncu saatlik hakkını bitiriyordu.

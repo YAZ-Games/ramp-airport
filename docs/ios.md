@@ -48,6 +48,8 @@ Ramp: Airport'un iPhone sürümü. Capacitor 9 ile yapıldı. Mac'te derleme ve 
 | Meydan Okuma | Girişte "internet ister" der. |
 | Co-op Yerel | Çalışır, sunucu gerekmez. |
 | Gerçek Zamanlı Yarış, Co-op Bulut | Girişte "Bu mod internet ister." der. Oyun sırasında bağlantı koparsa yarışçı kendi vardiyasını bitirir ve sonuç HTTP ile gider. Co-op o an biter. |
+| Rövanş (Yarış, Meydan Okuma) | Sunucu ister. Yarışta bağlantı koparsa rakip gider ve düğme kaybolur. Meydan Okuma'da istek gitmezse "internet ister" der. |
+| Oda ve meydan okuma açma sınırı | Sunucuda sayılır. İnternetsiz zaten açılamaz. Sınır dolunca "Biraz bekle" kartı kalan süreyi sayar, sayaç telefonun saatiyle değil sunucunun verdiği saniyeyle başlar. |
 | Sıralama | "Sunucuya ulaşılamadı" der. |
 | Ad alma, silme, taşıma | Sunucu ister, "Sunucuya ulaşılamadı" der. |
 

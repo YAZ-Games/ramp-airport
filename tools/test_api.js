@@ -1,6 +1,6 @@
 // Runs the score endpoints against a local Postgres: node tools/test_api.js
 // Needs POSTGRES_URL (default postgres://postgres:pw@localhost/ramp) and tools/fixture_run.json from test_replay.py.
-process.env.POSTGRES_URL??='postgres://postgres:pw@localhost/ramp';
+process.env.POSTGRES_URL??='postgres://postgres:pw@localhost/ramp';process.env.RATE_LIMIT_SALT??='test';
 const assert=require('assert'),fx=require('./fixture_run.json'),{sql}=require('../api/_db');
 let hdr; // the last reply's headers
 const call=async(name,body,query={},headers={},method='POST')=>{let code,out;hdr={};const res={setHeader(k,v){hdr[k.toLowerCase()]=v},status(c){code=c;return this},json(o){out=o},end(){}};
@@ -97,7 +97,7 @@ const call=async(name,body,query={},headers={},method='POST')=>{let code,out;hdr
   r=await call('room',{run:j.run,log:play(LI,h.seed,[1,330,500],'race').log});
   assert.deepEqual([r.race.rows[1].name,r.race.rows[1].first],['Ayşe_1',false]);assert.equal(r.race.win,r.race.rows[0].score>=r.race.rows[1].score?(r.race.rows[0].score===r.race.rows[1].score?-1:0):1);
   assert.equal((await call('room',{run:j.run,log:fast.log})).code,404,'a run is used once');
-  assert.deepEqual((await call('room',{run:j.run})).race,r.race);
+  assert.deepEqual({...(await call('room',{run:j.run})).race,rv:0},{...r.race,rv:0}); // rv is a clock, it may tick in between
   [h,j]=await room(null,null);
   r=await call('room',{run:j.run,log:lost([1,330,500])});assert.deepEqual([r.race.rows[1].done,r.race.win],[false,0],'the one who lost every life loses, even before the other finishes');
   r=await call('room',{run:h.run,log:lost([0,640,480])});assert.equal(r.race.rows[0].name,null);assert.ok([0,1,-1].includes(r.race.win),'both lost: the higher score');
@@ -121,6 +121,103 @@ const call=async(name,body,query={},headers={},method='POST')=>{let code,out;hdr
   let t=await call('top',{},{coop:'1'});
   assert.deepEqual(t.top,[{a:'Furkan',b:'Ayşe_1',total:mv.score}],'one row per pair, whoever hosted');
   assert.deepEqual((await call('top',{},{me:'Furkan'})).me.total,fx.score,'rooms never count for the career');
+  }
+
+  {
+  // limits (_limits.js): a person is a player when they send a token, otherwise an IP; a refusal is 429 with the wait in seconds and Retry-After
+  const L=require('../api/_limits'),{ipKey}=require('../api/_db'),ip=n=>({'x-forwarded-for':`10.0.0.${n}, 10.9.9.9`}),near=(w,s)=>w>s-5&&w<=s;
+  const open=(n,tok)=>call('room',{mode:'race',level:0,token:tok},{},ip(n)),shut=(n,code,tok)=>call('room',{code,close:true,token:tok},{},ip(n));
+  // rooms: two waiting at once; a closed room or one nobody joined for openMins stops counting
+  const x=await open(1);await open(1);let z=await open(1);
+  assert.deepEqual([z.code,z.error],[429,'busy'],'two rooms waiting at once');assert.ok(near(z.wait,L.room.openMins*60),z.wait);assert.equal(hdr['retry-after'],String(z.wait));
+  assert.ok((await open(2)).run,'another IP is another person');
+  await shut(2,x.code);assert.equal((await open(1)).code,429,'only who opened a room can close it');
+  await shut(1,x.code);assert.equal((await call('room',{code:x.code})).code,404,'a closed room takes nobody');
+  z=await open(1);assert.ok(z.run,'closing one made room');await shut(1,z.code);
+  // rooms: three a minute, closed or not
+  z=await open(1);assert.deepEqual([z.code,z.error],[429,'busy'],'three a minute');assert.ok(near(z.wait,60),z.wait);
+  await sql`update rooms set created_at=now()-interval '2 minutes' where who=${ipKey('10.0.0.1')}`;
+  assert.ok((await open(1)).run,'the minute has passed');assert.equal((await open(1)).code,429,'and two are waiting again');
+  await sql`update rooms set created_at=now()-interval '11 minutes' where who=${ipKey('10.0.0.1')}`;
+  assert.ok((await open(1)).run,'a room nobody joined stops counting after openMins');
+  // rooms: twenty an hour, counted by the player wherever they connect from
+  const pl=await call('claim',{name:'limits'}),[{id}]=await sql`select id from players where name='limits'`;
+  await sql`insert into rooms(code,mode,level,who,joined,created_at) select 'LM'||g,'race',0,${'p'+id},true,now()-interval '30 minutes' from generate_series(1,${L.room.perHour}) g`;
+  z=await open(3,pl.token);assert.deepEqual([z.code,z.error],[429,'busy'],'twenty an hour');assert.ok(near(z.wait,1800),z.wait);
+  assert.equal((await open(4,pl.token)).code,429,'a player is the same person on another IP');
+  assert.ok((await open(4)).run,'without the token it is the IP');
+  // challenges: ten created an hour, thirty a day. Starting one creates nothing, so a lost try and its retries don't count, nor does playing an existing one.
+  const ch=(n,tok)=>call('challenge',{level:0,token:tok},{},ip(n)),w5=ipKey('10.0.0.5');
+  const made=(person,n,age)=>sql`insert into challenges(code,level,seed,player,log,who,created_at) select 'lm'||md5(random()::text),0,1,${id},'[]',${person},now()-${age}::interval from generate_series(1,${n})`;
+  const st=await ch(5);await sql`update chruns set started_at=now()-interval '5 minutes' where id=${st.run}`;
+  const mk=await call('challenge',{run:st.run,log:play(0,st.seed,[0,640,480],true).log,token:b.token},{},ip(5));
+  assert.deepEqual((await sql`select who from challenges where code=${mk.code}`)[0].who,w5,'counted as whoever started it, here the IP');
+  await made(w5,L.challenge.perHour-1,'10 minutes');
+  z=await ch(5);assert.deepEqual([z.code,z.error],[429,'busy'],'ten an hour');assert.ok(near(z.wait,3000),z.wait);
+  assert.equal((await call('challenge',{code:d.code},{},ip(5))).code,200,'playing a challenge is not opening one');
+  await sql`update challenges set created_at=now()-interval '2 hours' where who=${w5}`;
+  for(let i=0;i<2*L.challenge.perHour;i++)assert.ok((await ch(5)).run,'tries that create nothing do not count');
+  await made(w5,L.challenge.perDay-L.challenge.perHour,'3 hours');
+  z=await ch(5);assert.deepEqual([z.code,z.error],[429,'busy'],'thirty a day');assert.ok(near(z.wait,86400-3*3600),z.wait);
+  await made('p'+id,L.challenge.perHour,'1 minute');
+  assert.equal((await ch(7,pl.token)).code,429,'a named player is counted by name');assert.ok((await ch(7)).run);
+  // IP digests: keyed with RATE_LIMIT_SALT, gone after 7 days; without the key the server refuses to start
+  assert.equal(ipKey('10.0.0.5'),'ip:'+require('crypto').createHmac('sha256','test').update('10.0.0.5').digest('hex'));
+  const w8=ipKey('10.0.0.8');
+  await sql`insert into rooms(code,mode,level,who,joined,created_at) values('OLD8D1','race',0,${w8},true,now()-interval '8 days'),('NEW6D1','race',0,${w8},true,now()-interval '6 days'),('PLR8D1','race',0,${'p'+id},true,now()-interval '8 days')`;
+  await sql`insert into chruns(level,seed,who,started_at) values(0,1,${w8},now()-interval '8 days')`;await made(w8,1,'8 days');
+  await open(9);
+  assert.deepEqual((await sql`select code,who from rooms where code in ('OLD8D1','NEW6D1','PLR8D1') order by code`).map(r=>r.who),[w8,null,'p'+id],'only IP digests older than 7 days go');
+  assert.equal((await sql`select count(*)::int n from chruns where who=${w8}`)[0].n+(await sql`select count(*)::int n from challenges where who=${w8}`)[0].n,0);
+  const r=require('child_process').spawnSync(process.execPath,['-e',"require('./api/_db')"],{cwd:require('path').join(__dirname,'..'),env:{...process.env,RATE_LIMIT_SALT:''},encoding:'utf8'});
+  assert.ok(r.status!==0&&r.stderr.includes('RATE_LIMIT_SALT'),'no key, no server');
+  }
+
+  {
+  // Rematch, race: once a race is decided, either side asks within rematch.secs of the last finish; both get the same new race, max in a row
+  const RE=require('../api/_limits').rematch,ago=code=>sql`update rruns set started_at=now()-interval '5 minutes' where code=${code}`,lost=lay=>[[0,-1,...lay]];
+  const h=await call('room',{mode:'race',level:LI,token:a.token}),j=await call('room',{code:h.code,token:b.token});await ago(h.code);
+  await call('room',{run:h.run,log:play(LI,h.seed,[0,640,480],'race').log}); // finished: the guest may still win
+  assert.deepEqual(await call('room',{run:j.run,rematch:true}),{code:409,status:409,error:'on'},'not before the race is decided');
+  let r=(await call('room',{run:j.run,log:lost([1,330,500])})).race;
+  assert.equal(r.left,RE.max);assert.ok(r.rv>RE.secs-5&&r.rv<=RE.secs,r.rv);
+  let m0=await call('room',{run:h.run,rematch:true}),m1=await call('room',{run:j.run,rematch:true});
+  assert.ok(m0.run);assert.deepEqual([m1.code,m1.seed,m1.level],[m0.code,m0.seed,LI],'both sides get the same rematch');assert.notEqual(m0.run,m1.run);
+  assert.deepEqual((await call('room',{run:h.run,rematch:true})).run,m0.run,'asking again finds it');
+  const[{host,guest,rematch}]=await sql`select host,guest,rematch from rooms where code=${m0.code}`;const[ids]=await sql`select (select id from players where name='Furkan') a,(select id from players where name='Ayşe_1') b`;
+  assert.deepEqual([host,guest,rematch].map(Number),[ids.a,ids.b,1].map(Number),'the same two players, one more in a row');
+  // the window: rematch.secs after the last finish
+  let runs=[m0.run,m1.run],code=m0.code;
+  const finish=async()=>{await ago(code);await call('room',{run:runs[0],log:lost([0,640,480])});return(await call('room',{run:runs[1],log:lost([1,330,500])})).race};
+  r=await finish();assert.equal(r.left,RE.max-1);
+  await sql`update rruns set done_at=now()-${RE.secs+1}::int*interval '1 second' where code=${code}`;
+  assert.deepEqual([(await call('room',{run:runs[0]})).race.rv,(await call('room',{run:runs[0],rematch:true})).error],[0,'late'],'the window has closed');
+  await sql`update rruns set done_at=now() where code=${code}`;
+  // the count: max rematches in a row, then no more
+  for(let k=2;k<=RE.max;k++){const n0=await call('room',{run:runs[0],rematch:true}),n1=await call('room',{run:runs[1],rematch:true});runs=[n0.run,n1.run];code=n0.code;r=await finish();assert.equal(r.left,RE.max-k)}
+  assert.deepEqual((await call('room',{run:runs[1],rematch:true})).error,'max','five rematches in a row');
+  assert.equal((await call('room',{run:runs[0]})).race.left,0);
+
+  // Rematch, Meydan Okuma: a new challenge back at the challenger on the same airport, in the window after a finish, between the same two
+  const c3=await call('claim',{name:'third'}),cago=run=>sql`update chruns set started_at=now()-interval '5 minutes' where id=${run}`;
+  const fin=async(tok,q)=>{const s=await call('challenge',q);await cago(s.run);const pl=play(s.level??LI,s.seed,[0,640,480],true);return call('challenge',{run:s.run,log:pl.log,token:tok})};
+  const own=await fin(a.token,{level:LI,token:a.token});assert.equal(own.again,null,'not on your own challenge');
+  const bb=await fin(b.token,{code:own.code});assert.deepEqual(bb.again,{left:RE.max,secs:RE.secs});
+  const rb=await fin(b.token,{code:own.code,rematch:true,token:b.token});assert.equal(rb.code===own.code,false);
+  const[{prev,rematch:n1}]=await sql`select prev,rematch from challenges where code=${rb.code}`;assert.deepEqual([prev,n1],[own.code,1],'a rematch is a new challenge in the chain');
+  const ac=await fin(a.token,{code:rb.code});assert.deepEqual(ac.again,{left:RE.max-1,secs:RE.secs},'the challenger answers');
+  const cc=await fin(c3.token,{code:rb.code});assert.equal(cc.again,null,'the chain stays between the same two');
+  assert.deepEqual((await call('challenge',{code:rb.code,rematch:true,token:c3.token})).error,'max');
+  assert.equal((await call('challenge',{code:rb.code,rematch:true})).code,401);
+  await sql`update chscores set at=now()-${RE.secs+1}::int*interval '1 second' where code=${rb.code}`;
+  assert.equal((await call('challenge',{code:rb.code,rematch:true,token:a.token})).error,'late','the window has closed');
+  await sql`update chscores set at=now() where code=${rb.code}`;
+  assert.equal((await call('challenge',{code:rb.code,rematch:true,token:a.token})).code,200);
+  await sql`update chscores set at=now()-interval '1 hour' where code=${rb.code}`;
+  assert.equal((await call('challenge',{code:rb.code,rematch:true,token:a.token})).code,200,'a retry of a rematch started in time');
+  await sql`update challenges set rematch=${RE.max} where code=${rb.code}`;
+  assert.equal((await call('challenge',{code:rb.code,rematch:true,token:a.token})).error,'max','five rematches in a row');
+  assert.equal((await fin(a.token,{code:rb.code})).again,null);
   }
 
   {
