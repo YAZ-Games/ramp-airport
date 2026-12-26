@@ -1,6 +1,7 @@
 // Local server: the game plus the /api functions, the way Vercel serves them. node tools/dev.js [port]
 // Needs POSTGRES_URL (default postgres://postgres:pw@localhost/ramp).
 process.env.POSTGRES_URL??='postgres://postgres:pw@localhost/ramp';
+process.env.RATE_LIMIT_SALT??='dev'; // only for local runs; Vercel has its own
 const http=require('http'),fs=require('fs'),path=require('path'),root=path.join(__dirname,'..');
 http.createServer((req,res)=>{
   const u=new URL(req.url,'http://x'),m=u.pathname.match(/^\/api\/(\w+)$/);

@@ -55,6 +55,11 @@ try:
     assert f'yaratan{tag} {score} puan' in card(b),card(b)  # the ghost ends on the challenger's own score
     b.fill('#card .hin','rakip'+tag);b.click('[data-act=claim]');b.wait_for_selector('[data-act=chLink]')
     assert b.locator('#card .lb li').count()==2,card(b)
+    # a limit hit: "Biraz bekle" with the server's wait running down, then the card says it can be tried again
+    assert a.evaluate('[T.dur(5),T.dur(75),T.dur(3725)]')==['0:05','1:15','1:02:05']
+    a.route('**/api/challenge',lambda r:r.fulfill(status=429,content_type='application/json',body='{"status":429,"error":"busy","wait":2}'))
+    a.click('[data-act=chAgain]');a.wait_for_selector('#cd');assert 'Biraz bekle' in card(a) and a.inner_text('#cd') in ('0:02','0:01'),card(a)
+    a.wait_for_function("document.getElementById('card').innerText.includes('Şimdi yeniden deneyebilirsin.')",timeout=5000);a.unroute('**/api/challenge')
     # Gerçek Zamanlı Yarış in a private room: the code typed by hand, the same shift at once, the rival in the HUD, faults sent
     for pg in (a,b):home(pg);pg.click('[data-act=modes]')
     a.click('[data-act=race]');a.click('[data-act=rmPriv]');a.click('[data-rc="0"]');a.wait_for_selector('#card .code')
@@ -68,6 +73,14 @@ try:
     assert sorted(heads) in (['Kaybettin','Kazandın!'],['Berabere!','Berabere!']),heads
     assert '+100' in card(a) and 'rakip'+tag in card(a) and 'yaratan'+tag in card(b),card(a)
     assert any(e[1]==-3 for e in a.evaluate('T.S.log')+b.evaluate('T.S.log')),'five in a row sends the rival a fault'
+    # the Rematch button: its countdown, the rival sees the ask, and once both asked they race again on a new seed
+    first=a.evaluate('T.S.plan.map(b=>b.t+b.f.c).join()')
+    for pg in (a,b):pg.wait_for_selector('[data-act=rv]');assert re.search(r'Rövanş için 0:[0-5]\d kaldı',card(pg)) and 'Art arda 5 rövanş' in card(pg),card(pg)
+    a.click('[data-act=rv]');b.wait_for_function("document.getElementById('card').innerText.includes('Rakibin rövanş istiyor.')",timeout=10000)
+    assert 'Rakibinin cevabı bekleniyor.' in card(a) and a.locator('[data-act=rv]').count()==0
+    b.click('[data-act=rv]')
+    for pg in (a,b):pg.wait_for_function("T.S.mode==='play'&&T.S.bare==='race'",timeout=20000)
+    again=a.evaluate('T.S.plan.map(b=>b.t+b.f.c).join()');assert again==b.evaluate('T.S.plan.map(b=>b.t+b.f.c).join()') and again!=first,'the rematch is a new shift for both'
     # Co-op Bulut in a public room, picked from the list: one board, taking turns, the guest's taps logged by the host as player 1
     for pg in (a,b):home(pg);pg.click('[data-act=modes]')
     a.click('[data-act=coopNet]');a.click('[data-act=rmPub]');a.wait_for_selector('#card .code');code=a.inner_text('#card .code')

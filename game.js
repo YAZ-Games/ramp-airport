@@ -50,6 +50,8 @@ const TX={tr:{
  rmGone:'Bu oda bulunamadı ya da dolu.',rmNoHost:'Odayı açan oyuncu ayrılmış.',rmLeft:'Diğer oyuncu oyundan çıktı.',rmLost:'Bağlantı koptu.',
  rvL:'{0} · {1} valiz · {2} hak',rcRival:'Rakip',rcYou:'Sen',rcSent:'Art arda 5 doğru yaptın, rakibinin bir makası kilitlendi.',bFaultR:'Rakibin {0} numaralı makasını kilitledi, dokunup sıfırla',
  rcDone:'Rakibin vardiyayı bitirdi.',rcWait:'Rakibin hâlâ oynuyor',rcWin:'Kazandın!',rcLose:'Kaybettin',rcOut:'hakları bitti',rcOn:'oynuyor',rcRule:'İlk bitiren +100 puan alır. Bütün haklarını kaybeden kaybeder.',
+ rv:'Rövanş',rvTime:'Rövanş için {0} kaldı.',rvLeft:'Art arda {0} rövanş hakkınız var.',rvOne:'Bu son rövanş hakkınız.',rvAsk:'Rakibin rövanş istiyor.',rvWait:'Rakibinin cevabı bekleniyor.',rvNo:'Rövanşın süresi doldu.',
+ waitH:'Biraz bekle',waitP:'Kısa sürede çok açtın. {0} sonra yeniden deneyebilirsin.',waitOk:'Şimdi yeniden deneyebilirsin.',
  turnN:'Sıra',coWait:'Diğer oyuncu bekleniyor…',cbDone:'Bu vardiyada {0} puan aldınız. Toplam puanınız {1}.',cbOver:'Bir vardiyada bütün haklarınız bitti. Toplam puanınız {0}.',cbTot:'Toplam puanınız {0}.',
  cbNext:'Sıradaki vardiya',cbWait:'Odayı açan sıradaki vardiyayı başlatınca devam edersiniz.',cbBoard:'İkinizin de adı olduğu için puanınız co-op sıralamasına sayılır.',cbNoBoard:'Co-op sıralamasına girmek için ikinizin de kullanıcı adı olmalı.',
  coLb:'Co-op sıralaması',coLbInfo:'Bir ikilinin her havalimanındaki en iyi ortak puanlarının toplamı.',
@@ -102,6 +104,8 @@ const TX={tr:{
  rmGone:'This room is full or could not be found.',rmNoHost:'The player who opened the room has left.',rmLeft:'The other player left the game.',rmLost:'The connection dropped.',
  rvL:'{0} · {1} bags · {2} lives',rcRival:'Rival',rcYou:'You',rcSent:'Five in a row jammed one of your rival’s switches.',bFaultR:'Your rival jammed switch {0}, tap it to reset',
  rcDone:'Your rival finished the shift.',rcWait:'Your rival is still playing',rcWin:'You win!',rcLose:'You lost',rcOut:'out of lives',rcOn:'playing',rcRule:'The first to finish gets +100. Losing every life loses the race.',
+ rv:'Rematch',rvTime:'{0} left to ask for a rematch.',rvLeft:'You two have {0} rematches left in a row.',rvOne:'This is your last rematch in a row.',rvAsk:'Your rival wants a rematch.',rvWait:'Waiting for your rival to answer.',rvNo:'The rematch time is up.',
+ waitH:'Wait a little',waitP:'You opened a lot in a short time. You can try again in {0}.',waitOk:'You can try again now.',
  turnN:'Turn',coWait:'Waiting for the other player…',cbDone:'You scored {0} on this shift. Your total is {1}.',cbOver:'You lost every life on a shift. Your total is {0}.',cbTot:'Your total is {0}.',
  cbNext:'Next shift',cbWait:'You carry on when the host starts the next shift.',cbBoard:'You both have names, so your score counts on the co-op board.',cbNoBoard:'You both need a username to get on the co-op board.',
  coLb:'Co-op board',coLbInfo:'The sum of a pair’s best shared score at each airport.',
@@ -144,6 +148,10 @@ const RULES={tr:[
  'Yarışta art arda 5 valizi doğru gönderince rakibinin bir makası kilitlenir.',
  'Yarışta ilk bitiren +100 puan alır.',
  'Yarışta bütün haklarını kaybeden kaybeder.',
+ 'Yarış ya da Meydan Okuma bitince 60 saniye boyunca Rövanş düğmesi çıkar.',
+ 'Aynı iki oyuncu art arda en fazla 5 rövanş yapabilir.',
+ 'Meydan Okuma\'da rövanş, rakibine aynı havalimanında yeni bir meydan okuma açar.',
+ 'Saatte en fazla 20 oda ve 10 meydan okuma açabilirsin.',
  'Co-op Bulut\'ta iki kişi aynı panoda, ortak puan ve haklarla, sırayla birer makas çevirir.',
  'Pano, sırası gelen oyuncunun renginde çerçevelenir.',
  'Arızalı makası sıfırlamak da bir hamle sayılır.',
@@ -184,6 +192,10 @@ const RULES={tr:[
  'Five right in a row in a race jams one of your rival\'s switches.',
  'The first to finish a race gets +100.',
  'Losing every life loses the race.',
+ 'When a race or a challenge ends, a Rematch button stays for 60 seconds.',
+ 'The same two players can rematch up to 5 times in a row.',
+ 'In Challenge, a rematch opens a new challenge back at your rival on the same airport.',
+ 'You can open up to 20 rooms and 10 challenges an hour.',
  'In Online Co-op two people share one board, one score and one set of lives, and take turns flipping a switch.',
  'The board wears the colour of the player whose turn it is.',
  'Resetting a stuck switch counts as a move too.',
@@ -638,14 +650,35 @@ function begin(i){
 // Meydan Okuma, Co-op and the rooms: no items, no surprise packs, nothing for the career, the stars or the prim
 let CH=null,CO=null;
 const tip=i=>`${nm(LV[i])}: ${LV[i].tip[lang==='tr'?0:1]}`;
-function playBare(i,seed,line,bare=true){S.li=i;S.base=CO?CO.sc[CO.p]:RM?RM.total:0;S.run=null;S.loc=false;launch(LV[i],seed,{},bare);banner(line,6)}
+function playBare(i,seed,line,bare=true){cdAt=0;S.li=i;S.base=CO?CO.sc[CO.p]:RM?RM.total:0;S.run=null;S.loc=false;launch(LV[i],seed,{},bare);banner(line,6)}
 const fanfare=()=>{beep(523,.12);setTimeout(()=>beep(784,.2),130)};
 const chBoard=top=>top&&top.length?`<p><b>${t('chTop')}</b></p><ol class="lb">${top.map((p,k)=>`<li${ME&&p.name.toLowerCase()===ME.name.toLowerCase()?' class="me"':''}><span>${k+1}. ${esc(p.name)}</span><b>${p.score}</b></li>`).join('')}</ol>`:'';
 const chLevels=()=>levels('ch');
 // every try needs a run of its own: the server closes a run once it is finished. A challenge's run also brings the ghost and the board.
+// CH.rm: the challenge this new one answers as a rematch
 function chFetch(then){
-  post('challenge',CH.code?{code:CH.code}:{level:CH.level}).then(r=>{if(!r.run)return chErr(r.error==='code'?'chGone':'chNet');Object.assign(CH,r);then()},()=>chErr('chNet'));
+  const tk=ME&&ME.token;
+  post('challenge',CH.code?{code:CH.code}:CH.rm?{code:CH.rm,rematch:true,token:tk}:{level:CH.level,token:tk}).then(r=>{
+    if(r.status===429)return waitCard(r.wait,'chal');
+    if(!r.run)return chErr(r.error==='code'?'chGone':CH.rm?'rvNo':'chNet');Object.assign(CH,r);then()},()=>chErr('chNet'));
 }
+// a countdown shown in <b id="cd">: the limit's wait, or the rematch button's time. The card redraws when it runs out.
+let cdAt=0;
+const cdLeft=()=>Math.max(0,Math.ceil((cdAt-performance.now())/1000));
+const dur=s=>{const h=s/3600|0,m=s/60%60|0,x=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`};
+const cdB=()=>`<b id="cd">${dur(cdLeft())}</b>`;
+function cdTick(){
+  if(!cdAt)return;
+  const e=$('cd'),s=cdLeft();
+  if(!s){cdAt=0;if(e&&redraw)redraw()}else if(e&&e.textContent!==dur(s))e.textContent=dur(s);
+}
+// the server said too many openings: how long to wait, and back to where the player came from
+function waitCard(s,back){
+  cdAt=performance.now()+s*1000;
+  const c=()=>show(`<h2>${t('waitH')}</h2><p>${cdAt?t('waitP',cdB()):t('waitOk')}</p><div class="row">${actBtn(back,'go',t('back'))}${actBtn('home','alt',t('home'))}</div>`,false,c);
+  c();
+}
+const rvLeft=n=>t(n===1?'rvOne':'rvLeft',n);
 function chErr(k,h=t('chal')){show(`<h2>${h}</h2><p>${t(k)}</p><div class="row">${actBtn('home','go',t('home'))}</div>`)}
 function chJoin(code){CO=null;CH={code};show(`<h2>${t('chal')}</h2><p>${t('wait')}</p>`);chFetch(chCard)}
 function chCard(){
@@ -667,17 +700,17 @@ function chDone(){fanfare();CH.lg=S.log;ME?chSend():chResult()}
 function chSend(){
   CH.err='';chResult();
   post('challenge',{run:CH.run,log:CH.lg,token:ME.token}).then(r=>{
-    if(r.top)Object.assign(CH,{code:r.code,top:r.top,res:r});else{if(r.status===401)forget();CH.err='notSaved'}
+    if(r.top){Object.assign(CH,{code:r.code,top:r.top,res:r});cdAt=r.again?performance.now()+r.again.secs*1000:0}else{if(r.status===401)forget();CH.err='notSaved'}
   },()=>{CH.err='notSaved'}).then(()=>{if(redraw===chResult)chResult()});
 }
 // play first, name after: a player without a name picks one here, and the score goes out once it is taken
 function chResult(){
-  const url=CH.code&&GAME+'/?c='+CH.code,tl=CH.tl||[];
+  const url=CH.code&&GAME+'/?c='+CH.code,tl=CH.tl||[],rv=CH.res&&CH.res.again&&cdAt>performance.now();
   show(`<h2>${t('doneH',nm(LV[CH.level]))}</h2><div class="stars" aria-label="${t('starsAria',S.stars)}">${starHtml(S.stars)}</div>
   <p>${t('chYou',S.score)}${CH.name?' '+t('chVs',esc(CH.name),tl.length?tl[tl.length-1][1]:0):''}</p>
   ${!ME?`<p>${t(nameMsg||'chNameP')}</p>${nameForm(t('nameSave'))}`:!CH.res?`<p class="small">${t(CH.err||'saving')}</p>`:CH.name?'':`<p>${t('chReady')}</p><p class="small"><a href="${url}">${url}</a></p>`}
-  ${chBoard(CH.res&&CH.top)}<p class="small" id="net"></p>
-  <div class="row">${CH.res?actBtn('chLink','go',t('chLink')):''}${actBtn('chAgain','alt',t('retry'))}${actBtn('home','alt',t('home'))}</div>`,false,chResult);
+  ${chBoard(CH.res&&CH.top)}${rv?`<p>${t('rvTime',cdB())} ${rvLeft(CH.res.again.left)}</p>`:''}<p class="small" id="net"></p>
+  <div class="row">${rv?actBtn('chRv','go',t('rv')):''}${CH.res?actBtn('chLink',rv?'alt':'go',t('chLink')):''}${actBtn('chAgain','alt',t('retry'))}${actBtn('home','alt',t('home'))}</div>`,false,chResult);
 }
 function chShare(){
   const url=GAME+'/?c='+CH.code,text=t('chText',nm(LV[CH.level]),S.score);
@@ -784,6 +817,7 @@ const onAct=e=>{
   else if(a==='chGo')enter(chPlay);
   else if(a==='chAgain')hop(()=>chFetch(chPlay));
   else if(a==='chLink')chShare();
+  else if(a==='chRv'){CH={level:CH.level,rm:CH.code};hop(()=>chFetch(chPlay))}
   else if(a==='coop')hop(()=>levels('co'));
   else if(a==='coGo')enter(coPlay);
   else if(a==='levels')hop(levels);
@@ -983,7 +1017,9 @@ const KEY=Math.random().toString(36).slice(2),PC=['#ff4fa3','#33d6c8']; // this 
 let ws=null,wsRef=0,hb=0,LOB=null,RM=null,rmMode='race',rmPub=true,rmList=[],rmEr='';
 const CHS={};
 // closes the socket: the free plan counts open connections (200), so nothing stays open outside the rooms
-function rmOff(){for(const k in CHS)delete CHS[k];clearInterval(hb);if(ws){ws.onclose=null;ws.close();ws=null}RM=LOB=null}
+function rmOff(){
+  if(RM&&!RM.side&&!RM.n)post('room',{code:RM.code,close:true,token:ME&&ME.token}).catch(()=>{}); // a host who never started: the room stops counting as open
+  for(const k in CHS)delete CHS[k];clearInterval(hb);if(ws){ws.onclose=null;ws.close();ws=null}RM=LOB=null}
 // a channel: h.msg gets the other page's broadcasts, h.who the other members' presence after every change, h.fail a lost connection
 function chan(name,meta,h){
   if(!ws){
@@ -1040,6 +1076,7 @@ const myName=()=>ME?ME.name:'';
 function rmMake(li){
   rmWait('wait');
   post('room',{mode:rmMode,level:li,token:ME&&ME.token}).then(r=>{
+    if(r.status===429)return waitCard(r.wait,rmMode==='race'?'race':'coopNet');
     if(!r.code)return rmErr('netErr');
     RM={mode:rmMode,side:0,code:r.code,run:r.run,li:r.level,seed:r.seed,total:0,n:0};
     if(rmPub&&LOB)LOB.track({c:r.code,m:rmMode,n:myName(),l:r.level});
@@ -1066,12 +1103,12 @@ function rmChan(){
 function rmGo(){if(LOB){LOB.leave();LOB=null}RM.ch.send({e:'go',li:RM.li,seed:RM.seed});rmPlay()}
 function rmPlay(){
   clearTimeout(RM.wait);RM.n++;
-  Object.assign(RM,{live:0,q:[],qi:0,ht:0,G:null,seen:performance.now(),rv:null,ls:'',at:0,rend:0,res:null,last:null,ok:0,note:'',err:0});
+  Object.assign(RM,{live:0,q:[],qi:0,ht:0,G:null,seen:performance.now(),rv:null,ls:'',at:0,rend:0,res:null,last:null,ok:0,note:'',err:0,ag:0,ao:0,rvSet:0,rvErr:0});
   enter(()=>{if(!RM)return;playBare(RM.li,RM.seed,tip(RM.li),RM.mode);Object.assign(RM,{live:1,sent:0,st:-1,tu:-1})});
 }
 // the other player left (or this page lost its connection): before the start that ends the room, in a race the one still in wins
 function rmGone(lost){
-  if(!RM||RM.mode==='race'&&RM.rend)return; // a rival who has finished may go
+  if(!RM||RM.mode==='race'&&RM.rend){if(RM&&redraw===rcCard)rcCard();return} // a rival who has finished may go, the rematch goes with them
   if(!RM.n)return rmErr(lost?'rmLost':'rmNoHost');
   const live=S.mode==='play'||S.mode==='pause';
   if(RM.mode==='race'){if(lost)return void banner(t('rmLost'));RM.left=1;if(live)S.mode='end';return rcCard()}
@@ -1083,6 +1120,7 @@ function rmMsg(m){
   if(m.e==='go'&&RM.side&&(co||!RM.n)){if(co&&Number.isInteger(m.li)&&LV[m.li]){RM.li=m.li;RM.seed=m.seed>>>0}rmPlay()} // a race guest keeps the seed the server gave
   else if(m.e==='s'&&!co){RM.rv={s:m.s|0,b:m.b|0,l:m.l|0};hud()}
   else if(m.e==='f'&&!co&&live){S.log.push([S.tick,-3]);S.pend++} // the rival's five in a row: a stuck switch here, logged for the replay
+  else if(m.e==='rv'&&!co&&!live){RM.ao=1;rvGo()}
   else if(m.e==='end'&&!co){RM.rend=1;post('room',{run:RM.run}).then(rcRes,()=>{})}
   else if(m.e==='end'&&RM.side){RM.last={over:!!m.over,sc:m.sc|0};RM.total=m.tot|0;if(live)S.mode='end';cbCard()}
   else if(m.e==='tap'&&!RM.side&&live&&S.cd<=0&&S.turn===1&&G.sw.includes(m.n)){if(flip(m.n))S.log.push([S.tick,m.n,1])}
@@ -1132,15 +1170,23 @@ function rmEnd(){
 function rcRes(r){
   if(!RM||!r||!r.race)return;
   RM.res=r.race;const live=S.mode==='play'||S.mode==='pause',o=RM.res.rows[1-RM.side];
+  if(r.race.win!=null&&!RM.rvSet){RM.rvSet=1;cdAt=performance.now()+r.race.rv*1000} // the rematch window, as the server counts it
   if(live&&RM.res.win===RM.side){S.mode='end';hush()} // the rival lost every life: the race is won here and now
   if(!live||S.mode==='end')rcCard();else if(o&&o.done)banner(t('rcDone'),4);
 }
 function rcCard(){
-  const r=RM.res,me=RM.side,w=RM.left?me:r?r.win:null;
+  const r=RM.res,me=RM.side,w=RM.left?me:r?r.win:null,rv=r&&r.win!=null&&!RM.left&&RM.on&&r.left>0&&!RM.rvErr&&cdAt>performance.now();
   const row=(x,k)=>{const mine=k===me;return`<li${mine?' class="me"':''}><span>${mine?t('rcYou'):esc(x.name||RM.rn||t('rcRival'))}${x.first?' · +100':''}${x.done===false?' · '+t('rcOut'):x.done==null&&!mine&&!RM.left?' · '+t('rcOn'):''}</span><b>${x.done!=null?x.score:mine?S.score:RM.rv?RM.rv.s:0}</b></li>`};
   show(`<h2>${t(w==null?'rcWait':w<0?'coTie':w===me?'rcWin':'rcLose')}</h2>${RM.left?`<p>${t('rmLeft')}</p>`:''}
   ${r?`<ol class="lb">${r.rows.map(row).join('')}</ol>`:''}<p class="small">${t(RM.err?'notSaved':r||RM.left?'rcRule':'saving')}</p>
-  <div class="row">${actBtn('home','go',t('home'))}</div>`,false,rcCard);
+  ${rv?`<p>${RM.ag?t('rvWait')+' ':RM.ao?t('rvAsk')+' ':''}${t('rvTime',cdB())} ${rvLeft(r.left)}</p>`:RM.rvErr?`<p>${t('rvNo')}</p>`:''}
+  <div class="row">${rv&&!RM.ag?actBtn('rv','go',t('rv')):''}${actBtn('home',rv?'alt':'go',t('home'))}</div>`,false,rcCard);
+}
+// a rematch once both have asked: each side gets its own run of the new race from the server, then both start
+function rvGo(){
+  if(!RM.ag||!RM.ao)return rcCard();
+  const no=()=>{if(RM){RM.rvErr=1;rcCard()}};
+  post('room',{run:RM.run,rematch:true}).then(r=>{if(!RM)return;if(!r.run)return no();Object.assign(RM,{run:r.run,seed:r.seed,li:r.level});rmPlay()},no);
 }
 function cbCard(){
   const l=RM.last,end=RM.gone||!l||l.over||RM.li>=LV.length-1,host=!RM.side;
@@ -1158,7 +1204,7 @@ function coLbCard(){
   show(`<h2>${t('coLb')}</h2><p>${t('coLbInfo')}</p><ol class="lb" id="lbl"><li>${t('wait')}</li></ol><div class="row">${actBtn('lb','go',t('back'))}</div>`,false,coLbCard);
   fetch(API+'top?coop=1').then(r=>r.json()).then(d=>{if($('lbl'))$('lbl').innerHTML=d.top.map((p,k)=>`<li><span>${k+1}. ${esc(p.a)} + ${esc(p.b)}</span><b>${p.total}</b></li>`).join('')||`<li>${t('lbEmpty')}</li>`},()=>{if($('lbl'))$('lbl').innerHTML=`<li>${t('netErr')}</li>`});
 }
-const ROOM={race:()=>hop(()=>rooms('race')),coopNet:()=>hop(()=>rooms('coop')),rmJoin:()=>rmJoin($('rc').value),cbNext,coLb:()=>hop(coLbCard),
+const ROOM={rv:()=>{RM.ag=1;RM.ch.send({e:'rv'});rvGo()},race:()=>hop(()=>rooms('race')),coopNet:()=>hop(()=>rooms('coop')),rmJoin:()=>rmJoin($('rc').value),cbNext,coLb:()=>hop(coLbCard),
   rmPub:()=>{rmPub=true;rmMode==='race'?hop(()=>levels('rc')):rmMake(0)},rmPriv:()=>{rmPub=false;rmMode==='race'?hop(()=>levels('rc')):rmMake(0)}};
 function rr(x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h)}
 function tx(s,x,y,size,col,wt,al,mw){ctx.font=`${wt||700} ${size}px "Barlow Condensed",Barlow,sans-serif`;ctx.fillStyle=col;ctx.textAlign=al||'center';ctx.textBaseline='middle';ctx.fillText(s,x,y,mw)}
@@ -1338,6 +1384,7 @@ function loop(t){
     rmTick();
     if(banT>0){banT-=dt;if(banT<=0)ban.classList.add('old')}
   }
+  cdTick();
   if(!document.body.classList.contains('home'))draw();requestAnimationFrame(loop);
 }
 

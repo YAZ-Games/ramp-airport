@@ -176,6 +176,7 @@ function loop(t){
     rmTick();
     if(banT>0){banT-=dt;if(banT<=0)ban.classList.add('old')}
   }
+  cdTick();
   if(!document.body.classList.contains('home'))draw();requestAnimationFrame(loop);
 }
 

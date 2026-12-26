@@ -157,14 +157,35 @@ function begin(i){
 // Meydan Okuma, Co-op and the rooms: no items, no surprise packs, nothing for the career, the stars or the prim
 let CH=null,CO=null;
 const tip=i=>`${nm(LV[i])}: ${LV[i].tip[lang==='tr'?0:1]}`;
-function playBare(i,seed,line,bare=true){S.li=i;S.base=CO?CO.sc[CO.p]:RM?RM.total:0;S.run=null;S.loc=false;launch(LV[i],seed,{},bare);banner(line,6)}
+function playBare(i,seed,line,bare=true){cdAt=0;S.li=i;S.base=CO?CO.sc[CO.p]:RM?RM.total:0;S.run=null;S.loc=false;launch(LV[i],seed,{},bare);banner(line,6)}
 const fanfare=()=>{beep(523,.12);setTimeout(()=>beep(784,.2),130)};
 const chBoard=top=>top&&top.length?`<p><b>${t('chTop')}</b></p><ol class="lb">${top.map((p,k)=>`<li${ME&&p.name.toLowerCase()===ME.name.toLowerCase()?' class="me"':''}><span>${k+1}. ${esc(p.name)}</span><b>${p.score}</b></li>`).join('')}</ol>`:'';
 const chLevels=()=>levels('ch');
 // every try needs a run of its own: the server closes a run once it is finished. A challenge's run also brings the ghost and the board.
+// CH.rm: the challenge this new one answers as a rematch
 function chFetch(then){
-  post('challenge',CH.code?{code:CH.code}:{level:CH.level}).then(r=>{if(!r.run)return chErr(r.error==='code'?'chGone':'chNet');Object.assign(CH,r);then()},()=>chErr('chNet'));
+  const tk=ME&&ME.token;
+  post('challenge',CH.code?{code:CH.code}:CH.rm?{code:CH.rm,rematch:true,token:tk}:{level:CH.level,token:tk}).then(r=>{
+    if(r.status===429)return waitCard(r.wait,'chal');
+    if(!r.run)return chErr(r.error==='code'?'chGone':CH.rm?'rvNo':'chNet');Object.assign(CH,r);then()},()=>chErr('chNet'));
 }
+// a countdown shown in <b id="cd">: the limit's wait, or the rematch button's time. The card redraws when it runs out.
+let cdAt=0;
+const cdLeft=()=>Math.max(0,Math.ceil((cdAt-performance.now())/1000));
+const dur=s=>{const h=s/3600|0,m=s/60%60|0,x=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`};
+const cdB=()=>`<b id="cd">${dur(cdLeft())}</b>`;
+function cdTick(){
+  if(!cdAt)return;
+  const e=$('cd'),s=cdLeft();
+  if(!s){cdAt=0;if(e&&redraw)redraw()}else if(e&&e.textContent!==dur(s))e.textContent=dur(s);
+}
+// the server said too many openings: how long to wait, and back to where the player came from
+function waitCard(s,back){
+  cdAt=performance.now()+s*1000;
+  const c=()=>show(`<h2>${t('waitH')}</h2><p>${cdAt?t('waitP',cdB()):t('waitOk')}</p><div class="row">${actBtn(back,'go',t('back'))}${actBtn('home','alt',t('home'))}</div>`,false,c);
+  c();
+}
+const rvLeft=n=>t(n===1?'rvOne':'rvLeft',n);
 function chErr(k,h=t('chal')){show(`<h2>${h}</h2><p>${t(k)}</p><div class="row">${actBtn('home','go',t('home'))}</div>`)}
 function chJoin(code){CO=null;CH={code};show(`<h2>${t('chal')}</h2><p>${t('wait')}</p>`);chFetch(chCard)}
 function chCard(){
@@ -186,17 +207,17 @@ function chDone(){fanfare();CH.lg=S.log;ME?chSend():chResult()}
 function chSend(){
   CH.err='';chResult();
   post('challenge',{run:CH.run,log:CH.lg,token:ME.token}).then(r=>{
-    if(r.top)Object.assign(CH,{code:r.code,top:r.top,res:r});else{if(r.status===401)forget();CH.err='notSaved'}
+    if(r.top){Object.assign(CH,{code:r.code,top:r.top,res:r});cdAt=r.again?performance.now()+r.again.secs*1000:0}else{if(r.status===401)forget();CH.err='notSaved'}
   },()=>{CH.err='notSaved'}).then(()=>{if(redraw===chResult)chResult()});
 }
 // play first, name after: a player without a name picks one here, and the score goes out once it is taken
 function chResult(){
-  const url=CH.code&&GAME+'/?c='+CH.code,tl=CH.tl||[];
+  const url=CH.code&&GAME+'/?c='+CH.code,tl=CH.tl||[],rv=CH.res&&CH.res.again&&cdAt>performance.now();
   show(`<h2>${t('doneH',nm(LV[CH.level]))}</h2><div class="stars" aria-label="${t('starsAria',S.stars)}">${starHtml(S.stars)}</div>
   <p>${t('chYou',S.score)}${CH.name?' '+t('chVs',esc(CH.name),tl.length?tl[tl.length-1][1]:0):''}</p>
   ${!ME?`<p>${t(nameMsg||'chNameP')}</p>${nameForm(t('nameSave'))}`:!CH.res?`<p class="small">${t(CH.err||'saving')}</p>`:CH.name?'':`<p>${t('chReady')}</p><p class="small"><a href="${url}">${url}</a></p>`}
-  ${chBoard(CH.res&&CH.top)}<p class="small" id="net"></p>
-  <div class="row">${CH.res?actBtn('chLink','go',t('chLink')):''}${actBtn('chAgain','alt',t('retry'))}${actBtn('home','alt',t('home'))}</div>`,false,chResult);
+  ${chBoard(CH.res&&CH.top)}${rv?`<p>${t('rvTime',cdB())} ${rvLeft(CH.res.again.left)}</p>`:''}<p class="small" id="net"></p>
+  <div class="row">${rv?actBtn('chRv','go',t('rv')):''}${CH.res?actBtn('chLink',rv?'alt':'go',t('chLink')):''}${actBtn('chAgain','alt',t('retry'))}${actBtn('home','alt',t('home'))}</div>`,false,chResult);
 }
 function chShare(){
   const url=GAME+'/?c='+CH.code,text=t('chText',nm(LV[CH.level]),S.score);
@@ -303,6 +324,7 @@ const onAct=e=>{
   else if(a==='chGo')enter(chPlay);
   else if(a==='chAgain')hop(()=>chFetch(chPlay));
   else if(a==='chLink')chShare();
+  else if(a==='chRv'){CH={level:CH.level,rm:CH.code};hop(()=>chFetch(chPlay))}
   else if(a==='coop')hop(()=>levels('co'));
   else if(a==='coGo')enter(coPlay);
   else if(a==='levels')hop(levels);
