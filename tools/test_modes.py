@@ -38,7 +38,7 @@ try:
     px=os.environ.get('HTTPS_PROXY');br=p.chromium.launch(**({'proxy':{'server':px,'bypass':'localhost'}} if px else {}))
     # a player without a name makes a challenge: every airport is open, the shift has no items, the name comes after
     a=context(br).new_page();home(a);a.click('[data-act=anon]');a.click('[data-act=modes]')
-    assert a.locator('#hNav button').count()==6 and a.locator('#hNav button:disabled').count()==0,'every mode is out'
+    assert a.locator('#hNav button').count()==7 and a.locator('#hNav button:disabled').count()==0,'every mode is out'
     a.click('[data-act=chal]');a.wait_for_selector('.lvs');assert a.locator('[data-ch]:disabled').count()==0
     a.click('[data-ch="0"]');mode,score=shift(a);assert mode=='done',mode
     assert not any(a.evaluate('T.S.have').values()),'no surprise packs in a challenge'
