@@ -38,7 +38,7 @@ const call=async(name,body,query={},headers={},method='POST')=>{let code,out;hdr
   assert.equal((await call('finish',{token:b.token,run:'x',log:fx.log})).code,400);
 
   const t=await call('top',{},{me:'FURKAN'});
-  assert.deepEqual(t.top[0],{name:'Furkan',total:fx.score,stars:fx.stars,pack:false});assert.deepEqual(t.me,{rank:1,total:fx.score});
+  assert.deepEqual(t.top[0],{name:'Furkan',total:fx.score,stars:fx.stars});assert.deepEqual(t.me,{rank:1,total:fx.score});
   assert.equal((await call('top',{},{me:'nobody'})).me,null);
 
   // market: prim comes from finished shifts, a buy needs enough of it, and a shift that used an item earns prim but isn't ranked
@@ -238,7 +238,7 @@ const call=async(name,body,query={},headers={},method='POST')=>{let code,out;hdr
   assert.deepEqual([m.code,m.done,m.score,m.ranked,m.total],[200,true,fx.score,true,fx.score],'the owner can still use it, and it counts');
   assert.equal((await call('finish',{token:d.token,run:s1.run,log:fx.log})).code,404,'the same shift is not counted twice');
   await ago(s2.run,'8 days');assert.equal((await call('finish',{token:d.token,run:s2.run,log:fx.log})).code,404,'an expired seed is refused');
-  assert.deepEqual((await call('top',{},{me:'pilot'})).top.find(p=>p.name==='pilot'),{name:'pilot',total:fx.score,stars:fx.stars,pack:true},'✈ on the leaderboard');
+  assert.deepEqual((await call('top',{},{me:'pilot'})).top.find(p=>p.name==='pilot'),{name:'pilot',total:fx.score,stars:fx.stars},'on the leaderboard like any other score');
   // the server opens airports from its own records: a finished Sinop opens the next two; a dropped seed (burn) makes room
   k=await call('pack',{token:d.token,level:49});
   assert.deepEqual(k.pack.map(s=>s.level),[1,1,1],'refilled at most once a minute');

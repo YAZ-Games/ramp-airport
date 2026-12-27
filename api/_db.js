@@ -19,7 +19,6 @@ create table if not exists challenges(code text primary key,level int not null,s
 create table if not exists chruns(id uuid primary key default gen_random_uuid(),code text references challenges,level int not null,seed bigint not null,started_at timestamptz not null default now(),done_at timestamptz);
 create table if not exists chscores(code text not null references challenges,player bigint not null references players,score int not null,primary key(code,player));
 alter table runs add column if not exists pack boolean not null default false;
-alter table best add column if not exists pack boolean not null default false;
 create table if not exists moves(code text primary key,player bigint not null references players,exp timestamptz not null);
 alter table players enable row level security;alter table runs enable row level security;alter table best enable row level security;alter table moves enable row level security;
 alter table challenges enable row level security;alter table chruns enable row level security;alter table chscores enable row level security;
@@ -34,7 +33,7 @@ alter table challenges add column if not exists prev text;alter table challenges
 alter table chscores add column if not exists at timestamptz not null default now();
 alter table challenges add column if not exists who text;create index if not exists challenges_who on challenges(who,created_at);`;
 // rooms, rruns: Faz 5's rooms and their shifts (side 0 is the host); rooms.level is a co-op room's next airport. cobest: a co-op pair's best per airport.
-// runs.pack: a seed handed out ahead for a shift played offline (flight pack); best.pack: that best score came from one. moves: name transfer codes.
+// runs.pack: a seed handed out ahead for a shift played offline (flight pack). moves: name transfer codes.
 // who (rooms, chruns, challenges): who opened it, for the limits in _limits.js. prev: the room or challenge this one is a rematch of; rematch: how many in a row.
 // chscores.at: the player's last finish there, which starts the rematch window.
 // RLS on with no policies: Supabase's public API keys can't read or write these tables; only this server can.

@@ -202,7 +202,8 @@ Furkan dört yön arasından "Valiz etiketi"ni seçti. Kurallar `docs/kimlik.md`
 - [x] Seviye listesinde her havalimanı kendi koduyla.
 - [x] Rastgele kodlarda ve uçuş kodlarında yasaklı liste (`api/_code.js`). Uçuşlarda Amsterdam'ın yerine Oslo geldi.
 - [x] Her havalimanının sabit rengi, resimli "Nasıl oynanır", etiket menüler, yatay telefonda büyük pano.
-- [ ] Birleştirme Furkan'da, canlı site onunla değişir. Mağaza ekran görüntüleri ve yükleme bundan sonra.
+- [x] Birleştirildi, iki canlı site de yeni görünümde.
+- [ ] Mağaza ekran görüntüleri ve TestFlight yüklemesi.
 - Reddit sürümüne dokunulmadı.
 
 ## Sezon 1
@@ -225,7 +226,7 @@ Ayrıntılar `docs/ios.md`'de, Mac'te derleme README'de. Sunucu, uçuş paketi, 
 - [x] **Tek kaynak:** `build.py` aynı `index.html`'i `www/`'ye de yazar. `npm run ios` derler ve Xcode projesine kopyalar. `tools/test_app.js` uygulama dosyalarının web oyunuyla bayt bayt aynı olduğunu kontrol eder.
 - [x] **Capacitor 9, iOS:** `app.yazgames.rampairport`, "Ramp: Airport". Oyun dosyaları uygulamanın içinde. Fontlar depoda, Google Fonts yok. `ios/` depoda.
 - [x] **API:** Uygulamada `https://ramp-airport.yazgames.app/api`, web'de göreli. CORS yalnızca `capacitor://localhost`.
-- [x] **Uçuş paketi:** Her açık havalimanı ve bir sonraki için 3 tek kullanımlık tohum, oyuncuya bağlı, 7 gün geçerli. İnternetsiz vardiya kayıt olarak bekler, internet gelince gider, sıralamada ✈ ile çıkar.
+- [x] **Uçuş paketi:** Her açık havalimanı ve bir sonraki için 3 tek kullanımlık tohum, oyuncuya bağlı, 7 gün geçerli. İnternetsiz vardiya kayıt olarak bekler, internet gelince gider. Beklerken kendi satırında ✈ görünür, gidince kalkar (Furkan, 27 Aralık).
   - Sunucu tohumun bu oyuncuya ait, kullanılmamış ve süresi geçmemiş olduğunu kontrol eder. Telefonun saatine bakılmaz.
   - Market internetsiz kapalı, internetsiz vardiyada eşya yok. Orada kazanılan sürpriz eşya kayıt kabul edilince eklenir.
   - Meydan Okuma internetsiz girişte "internet ister" der. Co-op Yerel internetsiz çalışır.
