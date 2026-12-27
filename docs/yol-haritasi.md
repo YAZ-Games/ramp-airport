@@ -196,7 +196,16 @@ Mobil sürümle gelecek özellikler. Hepsi web'de de çalışır ve çevrimdış
 - Jeton, ekstra can, görünüm (uçak boyası, havalimanı teması) ve reklam kaldırma paketi.
 - App Store için Apple geliştirici hesabı 5 Ocak 2027 haftasında açılacak.
 
-### Sezon 1
+### Görsel kimlik (27 Aralık, dal `claude/valiz-etiketi`)
+Furkan dört yön arasından "Valiz etiketi"ni seçti. Kurallar `docs/kimlik.md`'de.
+- [x] Oyun, ana sayfa, kartlar, paylaşım görseli, gizlilik sayfası, uygulama ikonu.
+- [x] Seviye listesinde her havalimanı kendi koduyla.
+- [x] Rastgele kodlarda ve uçuş kodlarında yasaklı liste (`api/_code.js`). Uçuşlarda Amsterdam'ın yerine Oslo geldi.
+- [x] Her havalimanının sabit rengi, resimli "Nasıl oynanır", etiket menüler, yatay telefonda büyük pano.
+- [ ] Birleştirme Furkan'da, canlı site onunla değişir. Mağaza ekran görüntüleri ve yükleme bundan sonra.
+- Reddit sürümüne dokunulmadı.
+
+## Sezon 1
 - Sezon 1 sıfırlaması mobil sürüm çıkınca yapılacak (aşağıdaki "Sezon 1" bölümü).
 
 ### YAZ Games ana sayfası
@@ -214,7 +223,7 @@ Mobil sürümle gelecek özellikler. Hepsi web'de de çalışır ve çevrimdış
  web tarafı yayında, 9 Aralık, 23:29 TSİ)
 Ayrıntılar `docs/ios.md`'de, Mac'te derleme README'de. Sunucu, uçuş paketi, silme, taşıma ve gizlilik sayfası web'de canlı. Uygulama Xcode'da derlenince aynı sunucuyu kullanır.
 - [x] **Tek kaynak:** `build.py` aynı `index.html`'i `www/`'ye de yazar. `npm run ios` derler ve Xcode projesine kopyalar. `tools/test_app.js` uygulama dosyalarının web oyunuyla bayt bayt aynı olduğunu kontrol eder.
-- [x] **Capacitor 9, iOS:** `app.yazgames.rampairport`, "Ramp: Airport". Oyun dosyaları uygulamanın içinde. Barlow fontları depoda, Google Fonts yok. `ios/` depoda.
+- [x] **Capacitor 9, iOS:** `app.yazgames.rampairport`, "Ramp: Airport". Oyun dosyaları uygulamanın içinde. Fontlar depoda, Google Fonts yok. `ios/` depoda.
 - [x] **API:** Uygulamada `https://ramp-airport.yazgames.app/api`, web'de göreli. CORS yalnızca `capacitor://localhost`.
 - [x] **Uçuş paketi:** Her açık havalimanı ve bir sonraki için 3 tek kullanımlık tohum, oyuncuya bağlı, 7 gün geçerli. İnternetsiz vardiya kayıt olarak bekler, internet gelince gider, sıralamada ✈ ile çıkar.
   - Sunucu tohumun bu oyuncuya ait, kullanılmamış ve süresi geçmemiş olduğunu kontrol eder. Telefonun saatine bakılmaz.

@@ -130,3 +130,14 @@ Reddit sürümünden çıkan dersler claude.ai'daki Ramp projesinde (`claude/ram
 - **Düz SHA-256 IP özeti gizlilik sağlamıyor.** IPv4'te 4 milyar adres var, hepsi denenip özet geri çözülebilir. Özet artık gizli anahtarlı HMAC, anahtar yoksa `_db.js` yüklenirken hata veriyor.
 - **Temizlik için zamanlanmış iş gerekmedi.** Her açma isteği 7 günden eski IP özetlerini siliyor. İstek gelmezse yeni özet de yazılmıyor.
 - **"Açma" sayımı oluşan kayda bakmalı.** İlk sürüm her yeni denemeyi sayıyordu, kaybedip tekrar deneyen oyuncu saatlik hakkını bitiriyordu.
+
+## Görsel kimlik (27 Aralık)
+- **Ünlüsü atılmış kısaltma tehlikeli.** Dock'un üç harfli kısaltması müstehcen okunuyordu. İkonlarda artık oyunun adı var, kodlar `api/_code.js`'teki listeden geçiyor.
+- **Uçuş listesinin uzunluğu ve sırası değişmemeli.** `DEST` tohumla karılıyor. Uzunluk değişirse aynı tohum başka vardiya verir. Amsterdam bu yüzden silinmedi, yerine Oslo kondu.
+- **CSS'te `data:` adresi `test_app.js`'i düşürüyor.** Barkod bu yüzden `linear-gradient` ile çiziliyor.
+- **Canvas yazı ölçüsü fonta bağlı.** Yeni font daha dar, kısa telefonda etiketin sayısı taşıyordu. 360×640 her değişiklikte görülmeli.
+- **Renk vardiyaya değil koda bağlı.** Renk eskiden zar atılarak seçiliyordu. Artık sabit, ama zar yine atılıyor (`rand()` boşa çağrılıyor), yoksa aynı tohum başka vardiya verirdi. Ana daldaki sürümle 50 seviyede 400 vardiya karşılaştırıldı, hepsi aynı.
+- **Valiz, makasın üstünden geçer.** Makas valizin kodunu tam karar anında örtüyordu. Yolu zaten beyaz bant gösteriyor. X-ray'in ve arabanın altından geçmeye devam ediyor.
+- **Kare hızı ölçümü:** 390×844, işlemci 6 kat yavaşlatılmış, ekran kartsız. `main` 27 kare, bu dal 37 kare.
+- **Eski kayıtlar yeni sürümde aynı sonucu veriyor.** `main` ile bu dalda aynı 300 kayıt yeniden oynatıldı, puanlar aynı. Oslo'nun Amsterdam'ın yerine geçmesi çevrimdışı kayıtları bozmuyor.
+- **`test_offline.py` ana sayfaya vardiyayı bitirerek dönmeli.** Yalnızca `intro()` çağrılınca arkada süren vardiya bitip kartını sonraki ekranın üstüne açıyordu.

@@ -3,14 +3,14 @@ const $=id=>document.getElementById(id);
 const cv=$('cv'),ctx=cv.getContext('2d'),board=$('board'),ov=$('ov'),card=$('card'),ban=$('ban');
 
 const TX={tr:{
- title:'Ramp: Airport',sub:'Sarı makaslara dokun, her valizi kendi uçuşunun arabasına gönder.',
+ title:'Ramp: Airport',sub:'Siyah makaslara dokun, her valizi kendi uçuşunun arabasına gönder.',
  lv:'Seviye',time:'Saat',score:'Puan',combo:'Çarpan',bags:'Valiz',lives:'Hak',next:'Sıradaki',slow:'Yavaşlat',menu:'Menü',snd:'Ses: {0}',on:'açık',off:'kapalı',done:'Bitti',
  keys:'Klavye: <kbd>1</kbd>–<kbd>7</kbd> makasları çevirir, <kbd>Y</kbd> bantları yavaşlatır, <kbd>Boşluk</kbd> ya da <kbd>Esc</kbd> mola verir, <kbd>M</kbd> sesi kapatır.',
- aria:'Ramp: Airport — check-in kontuarları, X-ray, makaslar ve uçuş arabaları',langAria:'Switch to English',queueAria:'Sıradaki valizler',
+ aria:'Ramp: Airport — check-in kontuarları, X-ray, makaslar ve uçuş arabaları',langAria:'EN, switch to English',queueAria:'Sıradaki valizler',
  empty:'Boş',ctrl:'KONTROL',ctrlRoom:'Kontrol odası',bulky:'BÜYÜK',bulkyBelt:'Büyük boy',santa:'Noel Baba',gifts:'Hediye',pets:'Hayvan',petRoom:'Canlı hayvan',winter:'❄ Kış Yaması',srch:'Arama',blk:'Boy',bagsL:'valiz',
  fBreach:'Güvenlik ihlali!',fBig:'Sığmadı!',fBelt:'Yanlış bant!',fFlight:'Yanlış uçak!',fCart:'Araba yok!',
  bGate:'Kapı {0}: {1} {2} açıldı',bFault:'Arıza: {0} numaralı makas kilitlendi, dokunup sıfırla',bSlow:'Bantlar {0} saniye yavaşladı',bFast:'Bantlar birkaç saniye hızlı akacak',bStorm:'Tipi başladı, etiketler karla kaplanıyor',
- introH:'Valizleri uçağa yetiştir',introP:"Valizler kontuardan banda çıkar ve X-ray'den geçer. Sarı makaslara dokunarak her valizi, kodu ve rengi aynı olan uçuşun arabasına gönder.",
+ introH:'Valizleri uçağa yetiştir',introP:"Valizler kontuardan banda çıkar ve X-ray'den geçer. Siyah makaslara dokunarak her valizi, kodu ve rengi aynı olan uçuşun arabasına gönder.",
  intro1:'Araba tabeladaki saatte kalkar, yerine yeni uçuş gelir',intro2:"X-ray'de alarm veren valiz Kontrol odasına gider",intro3:'5 valiz yanlış giderse vardiya durur',
  lvBtn:'Seviye {0}: {1}',levels:'Seviyeler',
  
@@ -19,9 +19,10 @@ const TX={tr:{
  doneH:'{0} vardiyası tamam',starsAria:'{0} yıldız',doneP:'{0} valizden {1} tanesi doğru yere ulaştı (%{2}).',perfect:' Kusursuz vardiya: +50 puan.',
  nextUp:'Sırada {0}:',allDone:'Bütün havalimanları tamam.',allDone2:'Eksik yıldızlar için vardiyaları tekrar oynayabilirsin.',doneScore:'Vardiya puanı {0} · Toplam puan {1}',
  overH:'Vardiya durduruldu',overP:'{0} vardiyasında 5 valiz yanlış yere gitti. {1} valiz yerine ulaşmıştı.',retry:'Tekrar dene',
+ hgBase:'Temel',hgBags:'Özel valizler',hgBelt:'Makaslar ve bantlar',hgItem:'Eşyalar ve sıralama',hgTwo:'İki kişi',
  pauseH:'Mola',pauseP:'Bantlar durdu. Hazır olduğunda devam et.',resume:'Devam et',quit:'Vardiyayı bırak',restart:'Baştan başla',settings:'Ayarlar',homeStatsH:'<b>{0}</b> puan · <b>{1}</b>/{2} yıldız · sıradaki havalimanı {3}',about:'Hakkında',annItem:'Anons: {0}',
  aboutTag:'Valizim nerede?',aboutLead:'Havalimanında bagaj rampasının ardındaki sır perdesi aralanıyor. Her valizi doğru uçağa yetiştirebilecek misin, yoksa sen de valizleri kaybedenlerden mi olacaksın?',series:'Ramp serisinin ilk oyunu.',fbLine:'Geri bildirimini istediğin yerden bırakmayı unutma.',by:'Tasarım ve geliştirme',ver:'Sürüm',verVal:'8 Aralık 2026',
- fonts:'Yazı tipleri: Barlow ve Barlow Condensed (SIL Open Font License).',privacy:'İlerlemen ve ayarların bu tarayıcıda saklanır. Sunucuda yalnızca seçtiğin kullanıcı adı, vardiya puanların, primin, eşyaların, meydan okumalarındaki hamlelerin ve oda puanların tutulur.',
+ fonts:'Yazı tipleri: Sofia Sans Condensed ve Sofia Sans Extra Condensed (SIL Open Font License).',privacy:'İlerlemen ve ayarların bu tarayıcıda saklanır. Sunucuda yalnızca seçtiğin kullanıcı adı, vardiya puanların, primin, eşyaların, meydan okumalarındaki hamlelerin ve oda puanların tutulur.',
  lb:'Sıralama',share:'Paylaş',shSave:'Görseli indir',shAlt:'Paylaşım görseli',shHint:'Paylaş’a bas, Instagram ya da WhatsApp’ı seç; hikâye ya da durum olarak paylaş. LinkedIn düğmesi oyunun linkini paylaşır.',shHintPc:'Görseli indirip telefonundan hikâye olarak paylaşabilirsin. LinkedIn düğmesi oyunun linkini paylaşır.',shRank:'SIRALAMADA',shPts:'{0} kariyer puanı',shPtsH:'KARİYER PUANI',shSum:'{0}/{2} havalimanı · {1}/{3} yıldız',shTry:'Sen de dene',shAnon:'Bir bagaj görevlisi',lbInfo:'Her havalimanındaki en iyi vardiya puanının toplamı.',lbEmpty:'Henüz kimse yok. İlk sen ol.',lbYou:'{0}: {1}. sıradasın, {2} puan.',lbNone:'{0}: sıralamaya girmek için bir vardiyayı bitir.',lbAnon:'Sıralamaya girmek için bir kullanıcı adı al.',lbName:'Kullanıcı adı al',nameP:'Sıralamada görünecek kullanıcı adını seç.',namePh:'Kullanıcı adı',nameGo:'Başla',nameSkip:'İsimsiz oyna',nameTaken:'Bu ad alınmış, başka bir ad dene.',nameRude:'Bu ad kullanılamaz, başka bir ad dene.',nameBad:'Ad 3–16 karakter olmalı: harf, rakam ya da _ . -',offline:'Sunucuya ulaşılamadı. İsimsiz oynayabilir ya da biraz sonra tekrar deneyebilirsin.',wait:'Yükleniyor…',saving:'Puan sıralamaya gönderiliyor…',saved:'Sıralamaya kaydedildi. Kariyer puanın: {0}.',notSaved:'Bu vardiya sıralamaya kaydedilemedi.',
  feedback:'Öneri ya da hata bildirimi için Reddit:',thanks:'Oynadığın için teşekkürler.',rights:'© 2026 YAZ Games. Tüm hakları saklıdır.',
  aOpen:'Sayın yolcularımız, {0} sefer sayılı {1} uçuşunun bagajları {2} numaralı kapıda yükleniyor.',
@@ -57,14 +58,14 @@ const TX={tr:{
  coLb:'Co-op sıralaması',coLbInfo:'Bir ikilinin her havalimanındaki en iyi ortak puanlarının toplamı.',
  badge:'BİR YAZ GAMES OYUNU',homeBadge:'BİR YAZ GAMES OYUNUDUR',loading:'YÜKLENİYOR'
 },en:{
- title:'Ramp: Airport',sub:'Tap the yellow switches to send every bag to its own flight.',
+ title:'Ramp: Airport',sub:'Tap the black switches to send every bag to its own flight.',
  lv:'Level',time:'Time',score:'Score',combo:'Combo',bags:'Bags',lives:'Lives',next:'Next',slow:'Slow',menu:'Menu',snd:'Sound: {0}',on:'on',off:'off',done:'Done',
  keys:'Keys: <kbd>1</kbd>–<kbd>7</kbd> flip switches, <kbd>Y</kbd> slows the belts, <kbd>Space</kbd> or <kbd>Esc</kbd> pauses, <kbd>M</kbd> mutes.',
- aria:'Ramp: Airport — check-in desks, X-ray, switches and flight carts',langAria:'Türkçeye geç',queueAria:'Next bags',
+ aria:'Ramp: Airport — check-in desks, X-ray, switches and flight carts',langAria:'TR, Türkçeye geç',queueAria:'Next bags',
  empty:'Empty',ctrl:'SECURITY',ctrlRoom:'Security',bulky:'XL',bulkyBelt:'Oversize',santa:'Santa',gifts:'Gifts',pets:'Pets',petRoom:'Live animals',winter:'❄ Winter Patch',srch:'Search',blk:'Oversize',bagsL:'bags',
  fBreach:'Security breach!',fBig:'Too big!',fBelt:'Wrong belt!',fFlight:'Wrong plane!',fCart:'No cart!',
  bGate:'Gate {0}: {1} to {2} is open',bFault:'Fault: switch {0} is stuck, tap it to reset',bSlow:'Belts slowed for {0} seconds',bFast:'The belts are running fast for a few seconds',bStorm:'A blizzard is snowing over the tags',
- introH:'Get every bag on its flight',introP:'Bags leave the check-in desks and pass through the X-ray. Tap the yellow switches to send each bag to the cart with the same code and colour.',
+ introH:'Get every bag on its flight',introP:'Bags leave the check-in desks and pass through the X-ray. Tap the black switches to send each bag to the cart with the same code and colour.',
  intro1:'A cart leaves at the time on its sign, then a new flight takes the gate',intro2:'A bag that sets off the X-ray alarm goes to Security',intro3:'Five wrong bags end the shift',
  lvBtn:'Level {0}: {1}',levels:'Levels',
  
@@ -73,9 +74,10 @@ const TX={tr:{
  doneH:'{0} shift complete',starsAria:'{0} stars',doneP:'{1} of {0} bags reached the right place ({2}%).',perfect:' Flawless shift: +50 points.',
  nextUp:'Next up, {0}:',allDone:'Every airport is done.',allDone2:'Replay shifts to collect the stars you missed.',doneScore:'Shift score {0} · Total score {1}',
  overH:'Shift stopped',overP:'Five bags went astray on the {0} shift. {1} bags had made it.',retry:'Try again',
+ hgBase:'Basics',hgBags:'Special bags',hgBelt:'Switches and belts',hgItem:'Items and ranking',hgTwo:'Two players',
  pauseH:'Paused',pauseP:'The belts have stopped. Carry on when you are ready.',resume:'Resume',quit:'Leave the shift',restart:'Restart',settings:'Settings',homeStatsH:'<b>{0}</b> points · <b>{1}</b>/{2} stars · next airport {3}',about:'About',annItem:'Announcements: {0}',
  aboutTag:'Where\u2019s my bag?',aboutLead:'The curtain lifts on what happens behind the baggage ramp. Can you get every bag onto the right plane, or will you be one more reason bags go missing?',series:'The first game in the Ramp series.',fbLine:'Don\u2019t forget to leave your feedback wherever you like.',by:'Design and development',ver:'Version',verVal:'8 December 2026',
- fonts:'Fonts: Barlow and Barlow Condensed (SIL Open Font License).',privacy:'Your progress and settings stay in this browser. The server keeps only the username you pick, your shift scores, your bonus, your items, your moves in challenges and your room scores.',
+ fonts:'Fonts: Sofia Sans Condensed and Sofia Sans Extra Condensed (SIL Open Font License).',privacy:'Your progress and settings stay in this browser. The server keeps only the username you pick, your shift scores, your bonus, your items, your moves in challenges and your room scores.',
  lb:'Leaderboard',share:'Share',shSave:'Download image',shAlt:'Share image',shHint:'Tap Share, pick Instagram or WhatsApp and post it to your story or status. The LinkedIn button shares the game’s link.',shHintPc:'Download the image and post it to your story from your phone. The LinkedIn button shares the game’s link.',shRank:'LEADERBOARD',shPts:'{0} career points',shPtsH:'CAREER POINTS',shSum:'{0}/{2} airports · {1}/{3} stars',shTry:'Your turn',shAnon:'A baggage handler',lbInfo:'The sum of your best shift score at each airport.',lbEmpty:'Nobody here yet. Be the first.',lbYou:'{0}: you are #{1} with {2} points.',lbNone:'{0}: finish a shift to get on the board.',lbAnon:'Pick a username to get on the leaderboard.',lbName:'Pick a username',nameP:'Pick the username others will see on the leaderboard.',namePh:'Username',nameGo:'Start',nameSkip:'Play without a name',nameTaken:'That name is taken, try another.',nameRude:'That name isn’t allowed, try another.',nameBad:'Use 3–16 letters, digits or _ . -',offline:'Could not reach the server. Play without a name, or try again in a moment.',wait:'Loading…',saving:'Sending your score to the leaderboard…',saved:'Saved to the leaderboard. Career score: {0}.',notSaved:'This shift could not be saved to the leaderboard.',
  feedback:'Ideas or bugs? Reach me on Reddit:',thanks:'Thanks for playing.',rights:'© 2026 YAZ Games. All rights reserved.',
  aOpen:'Ladies and gentlemen, baggage for flight {0} to {1} is now loading at gate {2}.',
@@ -116,12 +118,12 @@ const t=(k,...a)=>(TX[lang][k]??TX.tr[k]??k).replace(/\{(\d)\}/g,(m,i)=>a[i]);
 const LOGO='<svg viewBox="0 0 662.70 236.53" role="img" aria-label="YAZ Games" class="lg"><path d="M70.2 150.0V89.8L0.0 0.0H51.2L93.4 54.0L135.4 0.0H186.60L116.80 89.0V150.0ZM309.8 0.0 377.0 150.0H327.20L315.8 123.0H242.20L230.8 150.0H181.20L248.2 0.0ZM300.20 85.8 279.0 35.19 257.8 85.8ZM379.2 150.0V116.6L463.8 36.0H380.0V-0.20H525.40V33.19L441.0 114.0H526.0V150.0Z" fill="#15131C"></path><rect x="550.20" y="0.00" width="112.50" height="48.75" fill="#FFC93C"></rect><rect x="550.20" y="48.75" width="112.50" height="41.25" fill="#FF5B22"></rect><rect x="550.20" y="97.50" width="112.50" height="18.75" fill="#FF5B22"></rect><rect x="550.20" y="123.75" width="112.50" height="13.12" fill="#FF5B22"></rect><rect x="550.20" y="144.38" width="112.50" height="5.62" fill="#FF5B22"></rect><rect x="0.00" y="176.00" width="97.63" height="60.53" fill="#FFC93C"></rect><path d="M50.49 212.56V205.37H68.43V222.90H61.19L60.70 218.91Q60.66 219.00 60.57 219.04Q58.53 221.22 55.42 222.44Q52.31 223.66 48.14 223.66Q44.24 223.66 40.82 222.53Q37.40 221.39 34.78 219.20Q32.16 217.00 30.68 213.76Q29.19 210.52 29.19 206.26Q29.19 202.00 30.68 198.76Q32.16 195.52 34.85 193.32Q37.53 191.12 41.06 189.99Q44.59 188.86 48.67 188.86Q54.31 188.86 58.37 190.55Q62.43 192.23 64.92 195.21Q67.41 198.18 68.12 202.04H57.73Q57.33 200.58 56.07 199.53Q54.80 198.49 52.94 197.94Q51.07 197.38 48.76 197.38Q45.92 197.38 43.86 198.36Q41.79 199.33 40.68 201.29Q39.58 203.24 39.58 206.26Q39.58 209.28 40.80 211.32Q42.02 213.36 44.30 214.38Q46.59 215.40 49.70 215.40Q52.71 215.40 55.07 214.60Q57.15 213.89 58.48 212.56Z" fill="#15131C"></path><rect x="107.09" y="176.00" width="97.63" height="60.53" fill="#FFC93C"></rect><path d="M162.71 189.61 177.63 222.90H166.58L164.05 216.91H147.71L145.18 222.90H134.17L149.04 189.61ZM160.58 208.66 155.88 197.43 151.17 208.66Z" fill="#15131C"></path><rect x="214.19" y="176.00" width="97.63" height="60.53" fill="#FF5B22"></rect><path d="M287.98 189.61V222.90H278.13V198.62L268.14 222.90H257.85L247.81 198.67V222.90H238.01V189.61H253.94L263.0 212.65L272.01 189.61Z" fill="#15131C"></path><rect x="321.28" y="176.00" width="97.63" height="60.53" fill="#FF5B22"></rect><rect x="354.31" y="189.62" width="9.78" height="33.29" fill="#15131C"></rect><rect x="354.31" y="189.62" width="31.56" height="8.32" fill="#15131C"></rect><rect x="354.31" y="202.10" width="27.77" height="8.32" fill="#15131C"></rect><rect x="354.31" y="214.59" width="31.56" height="8.32" fill="#15131C"></rect><rect x="430.49" y="178.12" width="93.39" height="56.29" fill="none" stroke="#15131C" stroke-width="4.24"></rect><path d="M459.69 211.98H470.17Q470.35 213.14 471.30 214.00Q472.26 214.87 473.90 215.34Q475.54 215.80 477.76 215.80Q480.82 215.80 482.53 215.09Q484.24 214.38 484.24 212.92Q484.24 211.90 483.26 211.25Q482.29 210.61 479.40 210.39L473.54 209.90Q466.35 209.37 463.13 206.77Q459.92 204.17 459.92 199.78Q459.92 196.18 462.00 193.76Q464.09 191.34 467.82 190.10Q471.55 188.86 476.61 188.86Q481.49 188.86 485.28 190.24Q489.08 191.61 491.32 194.12Q493.56 196.63 493.78 199.96H483.31Q483.13 198.98 482.31 198.25Q481.49 197.51 479.98 197.12Q478.47 196.72 476.38 196.72Q473.63 196.72 472.01 197.38Q470.39 198.05 470.39 199.38Q470.39 200.36 471.35 200.98Q472.30 201.60 474.87 201.82L481.31 202.35Q486.10 202.71 489.06 203.84Q492.01 204.97 493.34 206.90Q494.67 208.83 494.67 211.76Q494.67 215.31 492.54 218.00Q490.41 220.68 486.57 222.17Q482.73 223.66 477.58 223.66Q472.30 223.66 468.30 222.19Q464.31 220.73 462.05 218.09Q459.78 215.45 459.69 211.98Z" fill="#15131C"></path></svg>';
 const AUTHOR='Necati Furkan Koçak',REDDIT='necatifurkankocak',LINKEDIN='furkn',GITHUB='necatifurkankocak'; // REDDIT: username without u/; the About line appears once it is set
 const RULES={tr:[
- "Valizler kontuardan çıkıp X-ray'den geçer. Sarı makasa dokununca ok yön değiştirir.",
+ "Valizler kontuardan çıkıp X-ray'den geçer. Siyah makasa dokununca ok yön değiştirir.",
  'Her valiz, kodu ve rengi aynı olan uçuşun arabasına gider. Araba tabeladaki saatte kalkar, yerine yeni uçuş gelir.',
  "X-ray'de kırmızı yanıp sönen valiz Kontrol odasına gider.",
  "Hediye paketleri Noel Baba'nın kızağına gider.",
  'Uzun valizler (BÜYÜK) Büyük boy bandına gider.',
- 'Altın etiketli öncelikli valiz iki kat puan verir.',
+ 'Üstünde 2× yazan öncelikli valiz iki kat puan verir.',
  'Kırmızı makas arızalıdır. Dokun, bir saniyede düzelir.',
  'Gri "???" valizin uçuşu X-ray\'den geçince görünür.',
  'Kafesteki evcil hayvanlar Canlı hayvan bandına gider.',
@@ -160,12 +162,12 @@ const RULES={tr:[
  'Meydan Okuma, Yarış ve Co-op\'ta eşya ve sürpriz yok, kariyer sıralamasına da sayılmaz.',
  'Meydan Okuma, Yarış ve Co-op Bulut internet ister, Co-op Yerel internetsiz de oynanır.'
 ],en:[
- 'Bags leave the check-in desks and pass through the X-ray. Tap a yellow switch to flip its arrow.',
+ 'Bags leave the check-in desks and pass through the X-ray. Tap a black switch to flip its arrow.',
  'Each bag goes to the cart with the same code and colour. A cart leaves at the time on its sign, then a new flight takes the exit.',
  'A bag that flashes red at the X-ray goes to Security.',
  "Gift boxes go to Santa's sleigh.",
  'Long bags (XL) go to the Oversize belt.',
- 'Gold-tagged priority bags score double.',
+ 'Priority bags with a 2× sticker score double.',
  'A red switch is stuck. Tap it and it works again a second later.',
  'A grey "???" bag shows its flight once it passes the X-ray.',
  'Pet carriers go to the Live animals belt.',
@@ -208,7 +210,10 @@ const nm=o=>lang==='tr'?o.n:o.en;
 const itN=id=>(TX[lang]||TX.tr).it[id][0],itD=id=>(TX[lang]||TX.tr).it[id][1];
 const badge=()=>`<p class="small"><span class="yaz">${t('badge')}</span></p>`;
 
-const BIGCOL='#3d4654',PETCOL='#2e7d6b';
+// the series look (docs/kimlik.md): green stock, white paper, black ink. GREY: the special loads
+const GREEN='#0B7A55',DARK='#075C41',PAPER='#FFFFFF',INK='#17171A',RED='#E4382B',LIME='#D9F06B',SKY='#74C6F0',GREY='#5B6068';
+const lum=c=>{const n=parseInt(c.slice(1),16),f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(n>>16)+.7152*f(n>>8&255)+.0722*f(n&255)};
+const inkOn=c=>(lum(c)+.05)/(lum(INK)+.05)>1.05/(lum(c)+.05)?INK:PAPER; // the ink that reads better on a colour
 const coarse=matchMedia('(pointer:coarse)').matches;
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let scale=1,phase=0,last=0,banT=0,AC=null,redraw=null;
@@ -235,8 +240,11 @@ const clock=t=>{const m=S.L.h+Math.floor(t);return String(m/60%24|0).padStart(2,
 
 /* The shift simulation, shared by the game and the score server so both get the same result.
    Nothing here touches the page: sounds, banners and the HUD go through fx, which the game fills in. */
-const DEST=[['LHR','Londra','London'],['JFK','New York','New York'],['DXB','Dubai','Dubai'],['FRA','Frankfurt','Frankfurt'],['CDG','Paris','Paris'],['NRT','Tokyo','Tokyo'],['AMS','Amsterdam','Amsterdam'],['BER','Berlin','Berlin'],['FCO','Roma','Rome'],['MAD','Madrid','Madrid'],['VIE','Viyana','Vienna'],['DOH','Doha','Doha'],['GYD','Bakü','Baku'],['BCN','Barselona','Barcelona'],['ATH','Atina','Athens'],['ZRH','Zürih','Zurich'],['CPH','Kopenhag','Copenhagen'],['IST','İstanbul','Istanbul'],['ESB','Ankara','Ankara'],['ADB','İzmir','Izmir'],['AYT','Antalya','Antalya'],['JED','Cidde','Jeddah'],['MED','Medine','Medina']];
-const COLS=['#e63946','#2f6fe4','#ef8a00','#139a4b','#8a4fe0','#e2448a','#0a9ea5','#9a6a3a'];
+const DEST=[['LHR','Londra','London'],['JFK','New York','New York'],['DXB','Dubai','Dubai'],['FRA','Frankfurt','Frankfurt'],['CDG','Paris','Paris'],['NRT','Tokyo','Tokyo'],['OSL','Oslo','Oslo'],['BER','Berlin','Berlin'],['FCO','Roma','Rome'],['MAD','Madrid','Madrid'],['VIE','Viyana','Vienna'],['DOH','Doha','Doha'],['GYD','Bakü','Baku'],['BCN','Barselona','Barcelona'],['ATH','Atina','Athens'],['ZRH','Zürih','Zurich'],['CPH','Kopenhag','Copenhagen'],['IST','İstanbul','Istanbul'],['ESB','Ankara','Ankara'],['ADB','İzmir','Izmir'],['AYT','Antalya','Antalya'],['JED','Cidde','Jeddah'],['MED','Medine','Medina']];
+const COLS=['#E4382B','#2247C9','#FFB000','#D9F06B','#6B1F5C','#FF9EB5','#74C6F0','#17171A'];
+// every code keeps one colour in the whole game: one row per colour, in COLS order (tools/test_codes.js)
+const TINT=['NRT FCO ADB MQM PEK SYD MEX NBO','IST JFK ATH PVG MEL BOG CAI','DXB MAD ESB BXN HKG AKL GRU','AYT VIE MED SIN GZT VAN','LHR DOH BCN NAV DLM BKK HNL CMN','CDG JED CPH ADA DEL YVR LOS','OSL ZRH GYD NOP KSY SPL ERZ LAX CPT','BER FRA TZX ICN PER ORD JNB'];
+const tint=c=>COLS[TINT.findIndex(g=>g.includes(c))];
 const LUG=['#2a2d34','#2c4268','#6b2530','#46553b','#7a6349','#666b73','#3a3555'];
 const F=1,X='S',O='O',N='N',A='A',GIFT=.15,PET=.12,FAST=4,STORM=8,QUICK=1.35; // N: Santa's sleigh, A: live animals; GIFT, PET: share of those bags where the chute exists
 // FAST, STORM: seconds at the end of each L.fast / L.storm cycle when the belts run 1.4x / new plain bags have snowed-over tags
@@ -339,12 +347,13 @@ function plan(L){
   const sinks=kinds.map(k=>({sp:k===F?0:k,sched:[],cnt:0,fl:0,fc:'',last:undefined}));
   const fs=sinks.filter(g=>!g.sp);
   shuffle(fs.slice()).forEach((g,i)=>{let s=-1;for(let r=0;r<L.rot;r++){const acc=Math.max(s,0)+L.acc*(r?1:.55+.45*(i+1)/fs.length);g.sched.push({k:sinks.indexOf(g),start:s,acc,end:acc+T,no:'YZ'+(100+rnd(900)),cnt:0});s=acc+T+3}});
-  const all=fs.flatMap(g=>g.sched).sort((a,b)=>a.start-b.start),ds=shuffle(DEST.filter(d=>d[1]!==L.n));
+  const all=fs.flatMap(g=>g.sched).sort((a,b)=>a.start-b.start),ds=shuffle(DEST.filter(d=>d[1]!==(L.n==='Amsterdam'?'Oslo':L.n))); // Oslo took Amsterdam's place in DEST: left out there too, a seed keeps giving the same shift
   all.forEach((f,i)=>{
     const g=sinks[f.k],pv=g.sched[g.sched.indexOf(f)-1],used=all.filter(o=>o.col&&o.end>f.start).map(o=>o.col);
     if(pv)used.push(pv.col);
-    const free=COLS.filter(c=>!used.includes(c)),pool=free.length?free:COLS;
-    f.col=pool[rnd(pool.length)];[f.c,f.n,f.en]=ds[i%ds.length];
+    rand(); // the colour used to be drawn here: the draw stays, so old seeds and logs still give the same shift
+    const nx=ds.map((_,k)=>ds[(i+k)%ds.length]);
+    [f.c,f.n,f.en]=nx.find(d=>!used.includes(tint(d[0])))||nx[0];f.col=tint(f.c);
   });
   const hasX=kinds.includes(X),hasO=kinds.includes(O),hasN=kinds.includes(N),hasA=kinds.includes(A),tEnd=Math.max(...all.map(f=>f.acc)),bags=[];
   for(let t=1.2;t<=tEnd;t+=L.gap*1.25*(!L.wave?1:t%L.wave<L.wave*.4?.6:1.25)){ // 1.25: bags 25% further apart (9 Dec 2026)
@@ -424,14 +433,14 @@ function step(dt){
 
 function deliver(b,k){
   const g=S.sinks[k],f=g.sp?null:cur(g),w=want(b),ok=w?g.sp===w:!g.sp&&f===b.f;
-  if(S.mode==='demo'){if(ok)(f||g).cnt++;g.fl=.35;g.fc='#3ddc84';return}
+  if(S.mode==='demo'){if(ok)(f||g).cnt++;g.fl=.35;g.fc='#D9F06B';return}
   if(S.mode!=='play')return;
   let p=0;
   if(ok){S.combo++;S.ok++;
     // surprise: every 15 right in a row wins a market pack, drawn with the shift's own rand() so a replay draws the same one
     if(S.combo%15===0&&!S.bare){const[id,,n]=ITEMS[rnd(ITEMS.length)];S.have[id]+=n;fx.surprise(id)}
-    (f||g).cnt++;p=(w?20:10)*(b.rush?2:1)*(1+Math.floor(S.combo/5));S.score+=p;g.fl=.45;g.fc='#3ddc84'}
-  else{if(S.ins)S.ins=0;else S.combo=0;S.wrong++;S.lives--;g.fl=.6;g.fc='#ff4d4d'}
+    (f||g).cnt++;p=(w?20:10)*(b.rush?2:1)*(1+Math.floor(S.combo/5));S.score+=p;g.fl=.45;g.fc='#D9F06B'}
+  else{if(S.ins)S.ins=0;else S.combo=0;S.wrong++;S.lives--;g.fl=.6;g.fc='#E4382B'}
   fx.deliver(b,k,p,f);
   if(S.lives<=0){S.mode='over';fx.over()}
 }
@@ -482,8 +491,8 @@ if(typeof module!=='undefined')module.exports={LV,ITEMS,replay,DT};
 function fit(force){
   // the board is laid out at real pixel size so labels stay readable; it only scales on very wide or very narrow screens
   const w=board.clientWidth||800,portrait=w<640,cl=(v,a,b)=>Math.round(Math.max(a,Math.min(b,v)));
-  const maxH=innerHeight-(board.getBoundingClientRect().top+scrollY)-24-parseFloat(getComputedStyle(document.body).paddingBottom); // 24: the page's bottom padding; then the iPhone home bar (safe area)
-  const W=portrait?cl(w,330,480):cl(w,640,1000),H=portrait?cl(maxH,500,740):cl(maxH,480,600);
+  const maxH=innerHeight-(board.getBoundingClientRect().top+scrollY)-24-$('keys').offsetHeight-parseFloat(getComputedStyle(document.body).paddingBottom); // 24: the page's bottom padding; the key hints below the board; then the iPhone home bar (safe area)
+  const H=portrait?cl(maxH,500,740):cl(maxH,480,600),W=portrait?cl(w,330,480):cl(w*Math.max(1,H/maxH),640,1000); // a landscape phone scales the board down to its height: more board units keep it wide
   if(force||!G||G.pt!==portrait||G.W!==W||G.H!==H){G=geo(S.L,portrait,W,H);if(S.mode==='play'||S.mode==='pause')S.log.push([S.tick,-1,+portrait,W,H])}
   const s=Math.min(w/W,maxH/H),cw=W*s,ch=H*s;
   cv.style.width=cw+'px';cv.style.height=ch+'px';
@@ -555,26 +564,27 @@ function shareCard(){
 // 1080x1920: the size Instagram and WhatsApp stories use
 async function drawShare(me){
   const W=1080,c=document.createElement('canvas');c.width=W;c.height=1920;const g=c.getContext('2d');
-  await Promise.all(['700 64px "Barlow Condensed"','800 64px "Barlow Condensed"'].map(f=>document.fonts.load(f))).catch(()=>{});
-  // maxWidth squeezes long text (a long name, or a fallback font if Barlow hasn't loaded) instead of cutting it
-  const txt=(s,x,y,w,px,col,mw=W-80)=>{g.font=`${w} ${px}px "Barlow Condensed",sans-serif`;g.fillStyle=col;g.fillText(s,x,y,mw)};
+  await Promise.all([document.fonts.load('900 64px "Sofia Sans Extra Condensed"')]).catch(()=>{});
+  // maxWidth squeezes long text (a long name, or a fallback font if ours hasn't loaded) instead of cutting it
+  const txt=(s,x,y,px,col,mw=W-180)=>{g.font=`900 ${px}px "Sofia Sans Extra Condensed",sans-serif`;g.fillStyle=col;g.fillText(s,x,y,mw)};
   const num=n=>n.toLocaleString(lang==='tr'?'tr-TR':'en-US');
-  g.textAlign='center';g.fillStyle='#15171d';g.fillRect(0,0,W,1920);
-  g.fillStyle='#ffd200';g.fillRect(0,0,W,300);
-  txt('RAMP: AIRPORT',W/2,180,800,140,'#15171d');txt(t('homeBadge'),W/2,255,700,40,'#15171d');
-  txt(ME?ME.name:t('shAnon'),W/2,420,700,76,'#f3f3f1');
-  if(me){txt(t('shRank'),W/2,530,700,46,'#9aa0aa');txt('#'+me.rank,W/2,800,800,300,'#ffd200');txt(t('shPts',num(me.total)),W/2,910,700,64,'#f3f3f1')}
-  else{txt(t('shPtsH'),W/2,530,700,46,'#9aa0aa');txt(num(total()),W/2,780,800,240,'#ffd200')}
+  // the picture is a bag tag: the white strip with a bar code, the rank in the flight-code place
+  const box=(x,y,w,h,r,col)=>{g.fillStyle=col;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
+  g.textAlign='center';g.fillStyle=GREEN;g.fillRect(0,0,W,1920);
+  box(40,40,W-80,1840,48,PAPER);box(40,40,W-80,270,[48,48,0,0],RED);
+  txt('RAMP: AIRPORT',W/2,215,190,PAPER);txt(t('homeBadge'),W/2,278,46,PAPER);
+  txt(ME?ME.name:t('shAnon'),W/2,430,96,INK);
+  if(me){txt(t('shRank'),W/2,510,54,'#4B4B52');txt('#'+me.rank,W/2,800,340,INK);txt(t('shPts',num(me.total)),W/2,900,76,INK)}
+  else{txt(t('shPtsH'),W/2,510,54,'#4B4B52');txt(num(total()),W/2,800,300,INK)}
   // one tile per airport, brighter with more stars
-  const cw=192,ch=62,gap=8,x0=(W-5*cw-4*gap)/2;let sum=0,done=0;
+  const cw=180,ch=58,gap=7,x0=(W-5*cw-4*gap)/2;let sum=0,done=0;
   LV.forEach((L,i)=>{
-    const s=stars(i),x=x0+i%5*(cw+gap),y=990+(i/5|0)*(ch+gap);sum+=s;done+=s>0;
-    g.fillStyle=['#232733','#3a3a22','#6b5a12','#ffd200'][s];g.beginPath();g.roundRect(x,y,cw,ch,10);g.fill();
-    txt(nm(L),x+cw/2,y+29,700,28,s===3?'#15171d':'#f3f3f1',cw-12);
-    txt('★'.repeat(s)+'☆'.repeat(3-s),x+cw/2,y+54,700,22,s===3?'#15171d':'#ffd200');
+    const s=stars(i),x=x0+i%5*(cw+gap),y=950+(i/5|0)*(ch+gap),col=['#E3E8E5','#D9F06B','#74C6F0',GREEN][s];sum+=s;done+=s>0;
+    box(x,y,cw,ch,8,col);txt(nm(L),x+cw/2,y+28,31,inkOn(col),cw-12);txt('★'.repeat(s)+'☆'.repeat(3-s),x+cw/2,y+51,20,inkOn(col));
   });
-  txt(t('shSum',done,sum,LV.length,LV.length*3),W/2,1730,700,46,'#c7cbd2');
-  txt(t('shTry'),W/2,1805,700,48,'#ffd200');txt(GAME.slice(8),W/2,1872,800,60,'#f3f3f1');
+  for(let p=90,i=0;p<W-90;i++){const b=Math.min(BW[i%22]*7,W-90-p);if(i%2===0){g.fillStyle=INK;g.fillRect(p,1625,b,90)}p+=b}
+  txt(t('shSum',done,sum,LV.length,LV.length*3),W/2,1770,48,INK);
+  txt(t('shTry')+' '+GAME.slice(8),W/2,1835,48,INK);
   return new Promise(r=>c.toBlob(r,'image/png'));
 }
 function shareGo(){if(shot)navigator.share({files:[shFile()]}).catch(()=>{})}
@@ -586,17 +596,17 @@ function gameOverCard(){
 }
 // home: a full-screen airport scene; sub-screens (levels, help, settings, about) open as cards above it
 function intro(){
-  rmOff();redraw=intro;ov.hidden=true;document.body.classList.add('home');$('home').classList.remove('go');
+  rmOff();redraw=intro;ov.hidden=true;document.body.classList.add('home');land();
   const i=nextLv(),st=LV.reduce((a,l,k)=>a+stars(k),0),hb='hb2';
   $('hStats').innerHTML=st?t('homeStatsH',total(),st,LV.length*3,`${i+1} · ${nm(LV[i])}`):t('sub');
   $('hNav').innerHTML=actBtn('modes','go',t('playBtn'))
     +[['levels','levels'],['shop','market'],['lb','lb'],['help','help'],['settings','settings'],['about','about']].map(([a,k])=>actBtn(a,hb,t(k))).join('');
   if(!ME&&!anon){
-    $('hStats').textContent=t(nameMsg||'nameP');
+    $('hStats').innerHTML=nameMsg?t(nameMsg):`<b class="what">${t('sub')}</b>${t('nameP')}`;
     $('hNav').innerHTML=nameForm(t('nameGo'),actBtn('anon','hb2',t('nameSkip'))+actBtn('code','hb2',t('codeBtn')));
   }
   $('hBadge').textContent=t('homeBadge');$('hLang').textContent=lang==='tr'?'EN':'TR';$('hLang').setAttribute('aria-label',t('langAria'));
-  const f=$('hNav').querySelector('input,button');if(f)f.focus({preventScroll:true});
+  const f=$('hNav').querySelector(coarse?'button':'input,button');if(f)f.focus({preventScroll:true});
 }
 const nameForm=(go,more='')=>`<form class="nf"><input class="hin" maxlength="16" autocomplete="nickname" spellcheck="false" aria-label="${t('namePh')}" placeholder="${t('namePh')}" value="${esc(nameVal)}"><button class="go" data-act="claim" type="submit">${go}</button>${more}</form>`;
 // Play opens the modes in place of the menu buttons
@@ -609,7 +619,6 @@ function modesCard(){
 function settingsCard(){
   if(S.mode==='demo'){intro();redraw=settingsCard;$('hNav').innerHTML=(OPTS()+ACC()+actBtn('intro','go',t('back'))).replaceAll('class="alt"','class="hb2"');return}
   show(`<div class="mc"><h2>${t('settings')}</h2><div class="mstack">${OPTS()}${actBtn(S.mode==='demo'?'intro':'menu','go',t('back'))}</div></div>`,false,settingsCard)}
-// from the home screen, starting a shift first zooms the camera into the belt loader
 // short YAZ loading bar between screens; the screen swaps under it halfway
 function hop(go){
   if(calm)return go();
@@ -617,17 +626,28 @@ function hop(go){
 
   h.classList.remove('out');setTimeout(go,300);setTimeout(()=>h.classList.add('out'),560);setTimeout(()=>{h.hidden=true},720);
 }
-function fromHome(go){
+// where the countdown label hangs, in screen pixels: the home screen's label flies there and the board draws it there, so nothing jumps
+const labelAt=()=>({x:innerWidth/2,y:innerHeight*.62,h:innerHeight*.48});
+let FX=[];
+// a wide code is squeezed to the same width the board's countdown gives it
+function label(c){const e=$('ramp').firstElementChild;e.removeAttribute('textLength');e.textContent=c;if(e.getComputedTextLength()>210){e.setAttribute('textLength',210);e.setAttribute('lengthAdjust','spacingAndGlyphs')}}
+const land=()=>{FX.forEach(a=>a.cancel());FX=[];$('home').classList.remove('go');label('AYT')};
+// from the home screen, starting a shift scans the suitcase tag, and the tag becomes the countdown
+function fromHome(go,i){
   const h=$('home');
   if(!document.body.classList.contains('home')||calm||h.classList.contains('go'))return go();
-  const r=$('ramp').getBoundingClientRect(),sc=h.querySelector('.scene').getBoundingClientRect();
-  h.querySelector('.scene').style.transformOrigin=`${r.left+r.width*.62-sc.left}px ${r.top+r.height*.35-sc.top}px`;
-  hush();chime();h.classList.add('go');setTimeout(go,950);
+  const a=labelAt(),m=h.querySelector('.scene').getScreenCTM(),fly=(q,to,o)=>{const e=h.querySelector(q);FX.push(e.animate([{transform:getComputedStyle(e).transform},{transform:to}],{fill:'both',...o}))};
+  hush();chime();ov.hidden=true;
+  fly('.sway','none',{duration:300});
+  fly('.tg',`translate(${(a.x-m.e)/m.a-600}px,${(a.y-m.f)/m.a-381}px) scale(${a.h/702/m.a})`,{delay:220,duration:560,easing:'cubic-bezier(.5,0,.2,1)'});
+  h.classList.add('go');setTimeout(label,170,CODE[i]);setTimeout(go,800);
 }
 // the airports: the career's, or all of them open for Meydan Okuma (ch), Co-op Yerel (co) and a race room (rc)
+// the code on each airport's tag in the list, in LV order (tools/test_codes.js checks them)
+const CODE='NOP NAV KSY TZX MQM BXN DLM ADA ADB AYT ESB IST ATH VIE SPL FRA CDG LHR DXB NRT ICN PEK PVG HKG BKK SIN DEL MED JED ERZ PER SYD MEL AKL GZT HNL YVR LAX ORD JFK MEX BOG GRU VAN CMN LOS CPT JNB NBO CAI'.split(' ');
 function levels(ch){
   const nx=nextLv(),open=k=>ch||k===0||stars(k-1)>0||stars(k)>0,tot=LV.reduce((a,l,k)=>a+stars(k),0);
-  show(`<h2>${t(ch?{ch:'chal',co:'coop',rc:'race'}[ch]:'pickH')}</h2><div class="lvs">${LV.map((l,k)=>`<button class="lvb${!ch&&k===nx&&open(k)?' next':''}" data-${ch||'lv'}="${k}" type="button"${open(k)?'':` disabled aria-label="${t('lockedAria',nm(l))}"`}><b>${k+1}</b><span>${nm(l)}</span>${ch?'':open(k)?'<i>'+starHtml(stars(k))+'</i>':`<i class="lk"><svg class="lki" viewBox="0 0 12 14" aria-hidden="true"><path d="M3 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="1" y="6" width="10" height="8" rx="1.5" fill="currentColor"/></svg></i>`}</button>`).join('')}</div>
+  show(`<h2>${t(ch?{ch:'chal',co:'coop',rc:'race'}[ch]:'pickH')}</h2><div class="lvs">${LV.map((l,k)=>`<button class="lvb${!ch&&k===nx&&open(k)?' next':''}" data-${ch||'lv'}="${k}" type="button"${open(k)?'':` disabled aria-label="${t('lockedAria',nm(l))}"`}><b style="background:${tint(CODE[k])};color:${inkOn(tint(CODE[k]))}">${CODE[k]}</b><span>${k+1} ${nm(l)}</span>${ch?'':open(k)?'<i>'+starHtml(stars(k))+'</i>':`<i class="lk"><svg class="lki" viewBox="0 0 12 14" aria-hidden="true"><path d="M3 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="1" y="6" width="10" height="8" rx="1.5" fill="currentColor"/></svg></i>`}</button>`).join('')}</div>
   <p class="small">${ch?t(ch+'PickP'):t('pickInfo',total(),tot,LV.length*3)}</p>
   <div class="row">${actBtn('home','alt',t('home'))}<button class="alt" data-act="real" type="button" aria-pressed="${P.real}">${t('look',t(P.real?'lookReal':'lookCol'))}</button></div>`,true,()=>levels(ch));
   card.classList.add('lvcard');const n=card.querySelector('.lvb.next');if(n){n.focus({preventScroll:true});n.scrollIntoView({block:'center'})}
@@ -760,7 +780,8 @@ function lbCard(){
   },()=>{if($('lbl'))$('lbl').innerHTML=`<li>${t('netErr')}</li>`});
 }
 // one menu for pausing, leaving the shift and the settings; opens from the HUD at any time
-const OPTS=()=>`${actBtn('lang','alt',t('langItem'))}<button class="alt" data-act="snd" type="button" aria-pressed="${!P.muted}">${t('snd',t(P.muted?'off':'on'))}</button><button class="alt" data-act="ann" type="button" aria-pressed="${P.ann}">${t('annItem',t(P.ann?'on':'off'))}</button><button class="alt" data-act="real" type="button" aria-pressed="${P.real}">${t('look',t(P.real?'lookReal':'lookCol'))}</button>`;
+const kv=s=>s.replace(/^(.*?:) (.*)$/,'<span>$1</span> <b>$2</b>'); // "Sound: on" as a row with its value on the right
+const OPTS=()=>`${actBtn('lang','alt',kv(t('langItem')))}<button class="alt" data-act="snd" type="button" aria-pressed="${!P.muted}">${kv(t('snd',t(P.muted?'off':'on')))}</button><button class="alt" data-act="ann" type="button" aria-pressed="${P.ann}">${kv(t('annItem',t(P.ann?'on':'off')))}</button><button class="alt" data-act="real" type="button" aria-pressed="${P.real}">${kv(t('look',t(P.real?'lookReal':'lookCol')))}</button>`;
 // pause menu: one stacked list in Furkan's order; toggles live in Settings
 function menuCard(){
   const paused=S.mode==='pause';
@@ -768,11 +789,18 @@ function menuCard(){
   <div class="mstack">${paused?actBtn('resume','go',t('resume'))+(CO||RM?'':CH?actBtn('chAgain','alt',t('restart')):`<button class="alt" data-lv="${S.li}" type="button">${t('restart')}</button>`):''}${actBtn(paused&&(CH||CO||RM)?'home':'levels',paused?'alt':'go',t(paused?'quit':'levels'))}${actBtn('home','alt',t('home'))}${actBtn('help','alt',t('help'))}${actBtn('settings','alt',t('settings'))}${actBtn('about','alt',t('about'))}</div>
   <p class="mbadge"><span class="yaz">${t('homeBadge')}</span></p></div>`,false,menuCard);
 }
-function helpCard(){show(`<h2>${t('help')}</h2><ul>${RULES[lang].map(r=>`<li>${r}</li>`).join('')}</ul><div class="row">${actBtn(S.mode==='demo'?'intro':'menu','go',t('back'))}</div>`,true,helpCard)}
+// the rules in groups, the first ones open; each picture is the thing as it looks on the board: [rule's place in RULES, text, background, ink, shape]
+const ARW='<svg viewBox="-10 -10 20 20" width="22"><path d="M8-0L-4-7-1 0-4 7z" fill="currentColor"/></svg>';
+const HELP=()=>[[0,'hgBase',[[0,ARW,INK,PAPER,'o'],[1,'IST',tint('IST'),PAPER],[2,'X-RAY',INK,PAPER,'x'],[20,'+10',LIME,INK],[21,'5',RED,PAPER]]],
+ [1,'hgBags',[[3,'✚',GREY,LIME],[4,t('bulky'),GREY,PAPER],[8,'🐾',GREY,PAPER,'e'],[5,'2×',PAPER,INK,'l'],[7,'???','#C9CDD0',INK],[11,'❄',PAPER,INK,'l']]],
+ [2,'hgBelt',[[6,'!',RED,PAPER,'o'],[9,'',PAPER,INK,'f'],[10,'',PAPER,INK,'q'],[12,'½',SKY,INK]]],
+ [3,'hgItem',[[13,'15',LIME,INK],[14,'1',tint('IST'),PAPER],[15,ARW,LIME,INK,'o'],[16,'+',tint('DXB'),INK],[17,'0',GREY,PAPER],[18,'✈',SKY,INK],[19,'✈',SKY,INK]]],
+ [4,'hgTwo',RULES[lang].map((_,k)=>[k]).slice(22)]];
+function helpCard(){show(`<h2>${t('help')}</h2>${HELP().map(([k,h,rs])=>`<details${k<2?' open':''}><summary>${t(h)}</summary><ul class="hp">${rs.map(([i,s,c,f,x=''])=>`<li>${c?`<i class="ri ${x}" style="background:${c};color:${f}" aria-hidden="true">${s}</i>`:''}<span>${RULES[lang][i]}</span></li>`).join('')}</ul></details>`).join('')}<div class="row">${actBtn(S.mode==='demo'?'intro':'menu','go',t('back'))}</div>`,true,helpCard)}
 function aboutCard(){show(`<h2>${t('about')}</h2><p class="atag"><b>Ramp: Airport</b><br>${t('aboutTag')}</p><p>${t('aboutLead')}</p><p>${t('series')}</p>
   <dl class="about"><dt>${t('by')}</dt><dd>${AUTHOR}</dd>${REDDIT?`<dt>Reddit</dt><dd><a href="https://www.reddit.com/user/${REDDIT}" target="_blank" rel="noopener">u/${REDDIT}</a></dd>`:''}${LINKEDIN?`<dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/${LINKEDIN}/" target="_blank" rel="noopener">linkedin.com/in/${LINKEDIN}</a></dd>`:''}${GITHUB?`<dt>GitHub</dt><dd><a href="https://github.com/${GITHUB}" target="_blank" rel="noopener">github.com/${GITHUB}</a></dd>`:''}<dt>YAZ Games</dt><dd><a href="https://github.com/YAZ-Games" target="_blank" rel="noopener">github.com/YAZ-Games</a></dd></dl>
   <p class="small">${t('privacy')} <a href="${GAME}/gizlilik" target="_blank" rel="noopener">${t('privLink')}</a></p><p class="small">${t('thanks')} ${t('fbLine')}</p><p class="small">${t('rights')}</p>
-  <div class="row">${actBtn(S.mode==='demo'?'intro':'menu','go',t('back'))}</div><div class="alogo">${LOGO}</div>`,false,aboutCard)}
+  <div class="alogo">${LOGO}</div><div class="row">${actBtn(S.mode==='demo'?'intro':'menu','go',t('back'))}</div>`,false,aboutCard)}
 const onScreen=()=>redraw&&(!ov.hidden||document.body.classList.contains('home'));
 function toggleMute(){P.muted=!P.muted;save();if(P.muted)hush();if(onScreen())redraw()}
 // airport announcements: a three-note chime, then the line read aloud in the game's language when the device has such a voice
@@ -807,19 +835,19 @@ const onAct=e=>{
   beep(440,.05);
   const a=b.dataset.act;
   if(b.dataset.buy)buy(b.dataset.buy);
-  else if(b.dataset.lv){const i=+b.dataset.lv;enter(()=>begin(i))}
+  else if(b.dataset.lv){const i=+b.dataset.lv;enter(()=>begin(i),i)}
   else if(b.dataset.ch){CO=null;CH={level:+b.dataset.ch};hop(()=>chFetch(chPlay))}
   else if(b.dataset.co)hop(()=>coStart(+b.dataset.co));
   else if(b.dataset.rc)rmMake(+b.dataset.rc);
   else if(b.dataset.rj)rmJoin(b.dataset.rj);
   else if(a==='modes')modesCard();
   else if(a==='chal')hop(navigator.onLine?chLevels:()=>chErr('chNet'));
-  else if(a==='chGo')enter(chPlay);
+  else if(a==='chGo')enter(chPlay,CH.level);
   else if(a==='chAgain')hop(()=>chFetch(chPlay));
   else if(a==='chLink')chShare();
   else if(a==='chRv'){CH={level:CH.level,rm:CH.code};hop(()=>chFetch(chPlay))}
   else if(a==='coop')hop(()=>levels('co'));
-  else if(a==='coGo')enter(coPlay);
+  else if(a==='coGo')enter(coPlay,CO.li);
   else if(a==='levels')hop(levels);
   else if(a==='real'){P.real=!P.real;save();if(redraw)redraw()}
   else if(a==='snd')toggleMute();
@@ -844,7 +872,7 @@ const onAct=e=>{
   else if(NET[a])NET[a]();
   else if(ROOM[a])ROOM[a]();
 };
-const enter=go=>document.body.classList.contains('home')?fromHome(go):hop(go);
+const enter=(go,i)=>document.body.classList.contains('home')?fromHome(go,i):hop(go);
 card.addEventListener('click',onAct);card.addEventListener('submit',e=>e.preventDefault());$('home').addEventListener('click',onAct);
 $('home').addEventListener('submit',e=>e.preventDefault()); // Enter in the name field clicks Start
 $('bPause').addEventListener('click',()=>{if(S.mode==='play'||S.mode==='pause')pause();else if(redraw===menuCard||redraw===helpCard)intro();else menuCard()});
@@ -880,9 +908,9 @@ function hud(){
   const rv=!demo&&(CO||CH&&CH.tl||RM),co=S.bare==='coop'&&RM,v=RM&&RM.rv||{s:0,b:0,l:5};$('hRvW').hidden=!rv;
   if(rv){$('hRvL').textContent=co?t('turnN'):RM?t('rvL',RM.rn||t('rcRival'),v.b,v.l):CO?t('turn'):CH.name;$('hRv').textContent=co?(S.turn===RM.side?t('rcYou'):RM.rn||t('coPl',S.turn+1)):RM?v.s:CO?CO.p+1:CH.gi?CH.tl[CH.gi-1][1]:0;$('hRv').style.color=co?PC[S.turn]:''}
   $('hLf').innerHTML=Array.from({length:Math.max(5,S.lives)},(_,k)=>k).map(k=>`<i class="${k<S.lives?'':'off'}"></i>`).join('');
-  $('hQ').innerHTML=demo?'':(S.plan.slice(S.si,S.si+3).map(q=>`<span class="chip" data-c="${q.gift?'#c62828':q.pet?PETCOL:q.big?BIGCOL:q.nr?'#7b808a':q.f.col}">${q.gift?'🎁':q.pet?'🐾':q.big?t('bulky'):q.nr?'???':q.f.c}</span>`).join('')||`<span class="qlab">${t('done')}</span>`);
+  $('hQ').innerHTML=demo?'':(S.plan.slice(S.si,S.si+3).map(q=>`<span class="chip" data-c="${q.gift||q.pet||q.big?GREY:q.nr?'#C9CDD0':q.f.col}">${q.gift?'🎁':q.pet?'🐾':q.big?t('bulky'):q.nr?'???':q.f.c}</span>`).join('')||`<span class="qlab">${t('done')}</span>`);
   // set through the style object, which works even where a strict content policy ignores inline style attributes
-  for(const c of $('hQ').querySelectorAll('.chip'))c.style.background=c.dataset.c;
+  for(const c of $('hQ').querySelectorAll('.chip')){c.style.background=c.dataset.c;c.style.color=inkOn(c.dataset.c)}
   $('bSlow').textContent=`${t('slow')} ×${demo?2:S.slowN}`;$('bSlow').disabled=S.mode!=='play'||!S.slowN||S.slow>0;
   // an item's button stays once it has shown up in the shift, so the board doesn't jump when the last one is used
   for(const[k]of ITEMS)if(S.have[k]>0&&!S.fly)shown.add(k); // an offline shift has no items, not even a surprise pack won in it
@@ -922,15 +950,15 @@ addEventListener('keydown',e=>{
 Object.assign(fx,{
   layout:()=>fit(true),clock:()=>{$('hCl').textContent=clock(S.time)},hud,done:()=>{hud();CH?chDone():CO?coDone():RM?rmEnd():levelDone()}, // hud: the +50 of a flawless shift
   over:()=>{if(CH)chOver();else if(CO){CO.lost=CO.p;coEnd()}else if(RM)rmEnd();else{settle();gameOverCard()}},
-  surprise:id=>{banner(t('surprise',itN(id)),5);S.floats.push({x:G.W/2,y:G.H*.45,s:t('surpriseF'),c:'#ffd200',t:0});[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.16,'triangle'),i*90));hud()},fixed:()=>beep(700,.1),
+  surprise:id=>{banner(t('surprise',itN(id)),5);S.floats.push({x:G.W/2,y:G.H*.45,s:t('surpriseF'),c:LIME,t:0});[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.16,'triangle'),i*90));hud()},fixed:()=>beep(700,.1),
   alarm:()=>{beep(980,.09,'square');setTimeout(()=>beep(980,.09,'square'),130)},
   gate:(c,k)=>{if(c&&c.start>0){banner(t('bGate',k+1,c.no,nm(c)));if(S.annLast>15)announce('aOpen',c.no,nm(c),k+1);else beep(880,.12)}else if(!c)beep(330,.15)},
   fault:(n,r)=>{banner(t(r?'bFaultR':'bFault',G.sw.indexOf(n)+1));beep(200,.25,'sawtooth')},
   fast:()=>{if(S.fast){banner(t('bFast'),3);beep(880,.08,'square')}},storm:()=>{if(S.storm)banner(t('bStorm'))},
   deliver:(b,k,p,f)=>{
     const g=S.sinks[k];
-    if(p){S.floats.push({k,s:'+'+p,c:b.rush?'#ffd200':'#5cf29b',t:0});beep(620+Math.min(S.combo,10)*40,.12)}
-    else{S.floats.push({k,s:t(b.fl?'fBreach':b.big?'fBig':g.sp?'fBelt':f?'fFlight':'fCart'),c:'#ff7a7a',t:0});beep(150,.3,'sawtooth')}
+    if(p){S.floats.push({k,s:'+'+p,c:LIME,t:0});beep(620+Math.min(S.combo,10)*40,.12)}
+    else{S.floats.push({k,s:t(b.fl?'fBreach':b.big?'fBig':g.sp?'fBelt':f?'fFlight':'fCart'),c:RED,t:0});beep(150,.3,'sawtooth')}
     // Gerçek Zamanlı Yarış: every five in a row jams one of the rival's switches
     if(p&&!(S.combo%5)&&RM&&RM.ch&&S.bare==='race'){RM.ch.send({e:'f'});banner(t('rcSent'),3)}
     hud();
@@ -1104,7 +1132,7 @@ function rmGo(){if(LOB){LOB.leave();LOB=null}RM.ch.send({e:'go',li:RM.li,seed:RM
 function rmPlay(){
   clearTimeout(RM.wait);RM.n++;
   Object.assign(RM,{live:0,q:[],qi:0,ht:0,G:null,seen:performance.now(),rv:null,ls:'',at:0,rend:0,res:null,last:null,ok:0,note:'',err:0,ag:0,ao:0,rvSet:0,rvErr:0});
-  enter(()=>{if(!RM)return;playBare(RM.li,RM.seed,tip(RM.li),RM.mode);Object.assign(RM,{live:1,sent:0,st:-1,tu:-1})});
+  enter(()=>{if(!RM)return;playBare(RM.li,RM.seed,tip(RM.li),RM.mode);Object.assign(RM,{live:1,sent:0,st:-1,tu:-1})},RM.li);
 }
 // the other player left (or this page lost its connection): before the start that ends the room, in a race the one still in wins
 function rmGone(lost){
@@ -1206,164 +1234,149 @@ function coLbCard(){
 }
 const ROOM={rv:()=>{RM.ag=1;RM.ch.send({e:'rv'});rvGo()},race:()=>hop(()=>rooms('race')),coopNet:()=>hop(()=>rooms('coop')),rmJoin:()=>rmJoin($('rc').value),cbNext,coLb:()=>hop(coLbCard),
   rmPub:()=>{rmPub=true;rmMode==='race'?hop(()=>levels('rc')):rmMake(0)},rmPriv:()=>{rmPub=false;rmMode==='race'?hop(()=>levels('rc')):rmMake(0)}};
-function rr(x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h)}
-function tx(s,x,y,size,col,wt,al,mw){ctx.font=`${wt||700} ${size}px "Barlow Condensed",Barlow,sans-serif`;ctx.fillStyle=col;ctx.textAlign=al||'center';ctx.textBaseline='middle';ctx.fillText(s,x,y,mw)}
-function stripes(x,y,w,h){ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.fillStyle='#ffd200';ctx.fillRect(x,y,w,h);ctx.fillStyle='#111';for(let k=-h;k<w+h;k+=14){ctx.beginPath();ctx.moveTo(x+k,y+h);ctx.lineTo(x+k+7,y+h);ctx.lineTo(x+k+7+h,y);ctx.lineTo(x+k+h,y);ctx.fill()}ctx.restore()}
-function belt(e,on){
-  ctx.beginPath();ctx.moveTo(e.pts[0][0],e.pts[0][1]);for(let k=1;k<e.pts.length;k++)ctx.lineTo(e.pts[k][0],e.pts[k][1]);
-  ctx.setLineDash([]);ctx.strokeStyle=e.q?(on?'#a66bff':'#5b3f8a'):on?'#8d949e':'#4a4e56';ctx.lineWidth=G.belt+6;ctx.stroke(); // purple rails: a quick belt
-  ctx.strokeStyle=on?'#1b1d21':'#25272c';ctx.lineWidth=G.belt;ctx.stroke();
-  if(on){ctx.setLineDash([2,10]);ctx.lineDashOffset=calm?0:-phase*(e.q||1);ctx.strokeStyle='rgba(255,255,255,.3)';ctx.lineWidth=G.belt-6;ctx.stroke();ctx.setLineDash([])}
-}
-
-function drawBag(b,x,y){
-  if(b.gift){const s=G.bh*1.05,l=x-s/2,tp=y-s/2;
-    rr(l+2,tp+4,s,s,4);ctx.fillStyle='rgba(0,0,0,.4)';ctx.fill();
-    rr(l,tp,s,s,4);ctx.fillStyle=b.k===1?'#1f8a4c':'#d62828';ctx.fill();
-    ctx.fillStyle='#ffd200';ctx.fillRect(x-2.5,tp,5,s);ctx.fillRect(l,y-2.5,s,5);
-    ctx.beginPath();ctx.ellipse(x-5,tp-2,5,3.5,-.5,0,7);ctx.ellipse(x+5,tp-2,5,3.5,.5,0,7);ctx.fill();return}
-  // pet carrier: a box with a barred door and a handle
-  if(b.pet){const w=G.bw*1.1,h=G.bh*1.05,l=x-w/2,tp=y-h/2;
-    rr(l+2,tp+4,w,h,6);ctx.fillStyle='rgba(0,0,0,.4)';ctx.fill();
-    ctx.strokeStyle='#0b0c0e';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(x-7,tp+1);ctx.lineTo(x-7,tp-5);ctx.lineTo(x+7,tp-5);ctx.lineTo(x+7,tp+1);ctx.stroke();
-    rr(l,tp,w,h,6);ctx.fillStyle=PETCOL;ctx.fill();
-    rr(x-w*.3,tp+4,w*.6,h-8,3);ctx.fillStyle='#10261f';ctx.fill();
-    ctx.fillStyle='#e9f2ee';for(const k of[-1,0,1])ctx.fillRect(x+k*w*.15-1,tp+4,2,h-8);
-    return}
-  const big=b.big,w=G.bw*(big?1.45:1),h=G.bh*(big?.7:1),l=x-w/2,tp=y-h/2,r=big||b.k===1?h/2:5,real=P.real&&!big,unk=b.nr&&!b.sc,code=big?t('bulky'):unk?'???':b.f.c;
-  rr(l+2,tp+4,w,h,r);ctx.fillStyle='rgba(0,0,0,.4)';ctx.fill();
-  if(!big&&b.k!==1){ctx.strokeStyle='#0b0c0e';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(x-6,tp+1);ctx.lineTo(x-6,tp-5);ctx.lineTo(x+6,tp-5);ctx.lineTo(x+6,tp+1);ctx.stroke()}
-  rr(l,tp,w,h,r);ctx.fillStyle=big?BIGCOL:real?LUG[b.lc]:unk?'#7b808a':b.f.col;ctx.fill();
-  ctx.save();rr(l,tp,w,h,r);ctx.clip();ctx.fillStyle='rgba(0,0,0,.22)';
-  if(big||b.k===1){ctx.fillRect(l+7,tp,4,h);ctx.fillRect(l+w-11,tp,4,h)}
-  else if(b.k===0){ctx.fillRect(l+5,tp,2,h);ctx.fillRect(l+w-7,tp,2,h)}
-  else ctx.fillRect(l,tp+h-6,w,6);
-  ctx.fillStyle='rgba(255,255,255,.2)';ctx.fillRect(l,tp,w,3);ctx.restore();
-  rr(l,tp,w,h,r);ctx.lineWidth=b.rush?2.5:1.5;ctx.strokeStyle=b.rush?'#ffd200':real?'rgba(255,255,255,.4)':'rgba(0,0,0,.5)';ctx.stroke();
-  if(real){const tw=w-8,th=15;rr(x-tw/2,y-th/2,tw,th,3);ctx.fillStyle=unk?'#e9e9e4':b.f.col;ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='#fff';ctx.stroke();tx(code,x,y+1,12,unk?'#111':'#fff',800)}
-  else{tx(code,x,y+1,big?12:G.pt?13:15,'#fff',800);ctx.fillStyle=b.rush?'#ffd200':'#f4f4f0';ctx.fillRect(l+w-5,tp-4,6,9)}
-  if(b.fl){
-    rr(l-3,tp-3,w+6,h+6,r+3);ctx.lineWidth=3;ctx.strokeStyle=Math.floor(S.time*6)%2?'#ff3b30':'#fff';ctx.stroke();
-    ctx.beginPath();ctx.arc(l,tp,8,0,7);ctx.fillStyle='#ff3b30';ctx.fill();tx('!',l,tp+1,13,'#fff',800);
+const F9='"Sofia Sans Extra Condensed",sans-serif';
+const pil=(x,y,w,h,r,c)=>{ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);ctx.fillStyle=c;ctx.fill()};
+function tx(s,x,y,size,col,al,mw){ctx.font=`900 ${size}px ${F9}`;ctx.fillStyle=col;ctx.textAlign=al||'center';ctx.textBaseline='middle';ctx.fillText(s,x,y+size*.03,mw)}
+// a bar code; the bars past `left` are used up. The cart's time left is read from it.
+const BW=[3,1,2,1,1,3,1,2,4,1,1,2,3,1,1,1,2,4,1,2,1,3];
+function bars(x,y,w,h,left,col,u=1.15){let p=x;for(let i=0;p<x+w-.5;i++){const b=Math.min(BW[i%22]*u,x+w-p);if(i%2===0){ctx.fillStyle=(p-x)/w<left?col:'#D5DAD7';ctx.fillRect(p,y,b,h)}p+=b}}
+// the clerk's punch: every flight has its own hole shape, so colour is never the only cue
+function punch(k,x,y,r,c){
+  ctx.beginPath();ctx.fillStyle=c;const a=r*.42;
+  if(k===0)ctx.arc(x,y,r,0,7);
+  else if(k===1)ctx.rect(x-r*.9,y-r*.9,r*1.8,r*1.8);
+  else if(k===2){ctx.moveTo(x,y-r*1.1);ctx.lineTo(x+r*1.1,y+r*.9);ctx.lineTo(x-r*1.1,y+r*.9)}
+  else if(k===3){ctx.moveTo(x,y-r*1.25);ctx.lineTo(x+r*1.25,y);ctx.lineTo(x,y+r*1.25);ctx.lineTo(x-r*1.25,y)}
+  else if(k===4){ctx.rect(x-a,y-r*1.1,2*a,r*2.2);ctx.rect(x-r*1.1,y-a,r*2.2,2*a)}
+  else if(k===5)ctx.arc(x,y+r*.45,r*1.15,Math.PI,0);
+  else if(k===6)ctx.rect(x-r*.5,y-r*1.15,r,r*2.3);
+  else for(let i=0;i<10;i++){const q=i%2?r*.52:r*1.3,b=-Math.PI/2+i*Math.PI/5;ctx.lineTo(x+q*Math.cos(b),y+q*Math.sin(b))}
+  ctx.closePath();ctx.fill()}
+const path=e=>{ctx.beginPath();ctx.moveTo(e.pts[0][0],e.pts[0][1]);for(let k=1;k<e.pts.length;k++)ctx.lineTo(e.pts[k][0],e.pts[k][1])};
+const stroke=(c,w)=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke()};
+// belts are strips of tag paper; the one the bags take is white, the rest lie in the shade
+function belts(es,on){
+  if(!on)for(const e of es){path(e);stroke(e.q?'#5E4A8C':DARK,G.belt-4)}
+  else{
+    for(const e of es)if(e.q){path(e);stroke('#C79BEA',G.belt+10)} // purple edges: a quick belt
+    for(const e of es){path(e);stroke(PAPER,G.belt+1)}
+    for(const e of es){path(e);ctx.setLineDash([3,3,1,4,2,15]);ctx.lineDashOffset=calm?0:-phase*(e.q||1);stroke('#C3D3CB',G.belt-9);ctx.setLineDash([])}
   }
+}
+function drawBag(b,x,y){
+  const big=b.big,unk=b.nr&&!b.sc,c=big||b.gift||b.pet?GREY:unk?'#C9CDD0':b.f.col,ink=inkOn(c),plain=!b.gift&&!b.pet&&!big&&!unk,w=big?74:b.gift||b.pet?44:64,h=34,l=x-w/2,tp=y-h/2;
+  if(P.real&&!big&&!b.gift&&!b.pet){pil(x-9,tp-13,18,12,4,INK);pil(x-5,tp-9,10,8,2,LUG[b.lc]);pil(l-5,tp-7,w+10,h+14,8,LUG[b.lc])} // realistic look: the suitcase behind the tag
+  else{pil(x-11,tp-9,22,12,4,INK);pil(x-6,tp-5,12,8,2,PAPER);pil(l-3,tp-3,w+6,h+6,9,INK)} // the handle: a tag that is a suitcase too
+  pil(l,tp,w,h,6,c);
+  if(plain)punch(COLS.indexOf(c),l+9.500,y,5.500,ink);
+  if(b.pet)paw(x,y,9);
+  else if(b.gift){ctx.fillStyle=LIME;ctx.fillRect(x-3,tp,6,h);ctx.fillRect(l,y-3,w,6)}
+  else tx(big?t('bulky'):unk?'???':b.f.c,x+(plain?8:0),y+1,plain?31:25,ink,'center',w-(plain?20:8));
+  if(b.rush){pil(l-9,tp-10,24,18,4,LIME);tx('2×',l+3,tp-1,17,INK)}
+  if(b.fl){ctx.beginPath();ctx.rect(l-7,tp-7,w+14,h+14);stroke(Math.floor(S.time*6)%2?RED:PAPER,4);pil(l-15,tp-15,18,18,9,RED);tx('!',l-6,tp-6,17,PAPER)}
 }
 
 // a paw print in white
 function paw(cx,cy,s){ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(cx,cy+s*.3,s*.5,s*.4,0,0,7);ctx.fill();for(const[dx,dy]of[[-.55,-.2],[-.2,-.55],[.2,-.55],[.55,-.2]]){ctx.beginPath();ctx.arc(cx+dx*s,cy+dy*s,s*.2,0,7);ctx.fill()}}
 // Santa's sleigh in white: a seat with a high back on a runner that curls up at the front
 function sleigh(cx,cy,s){
-  ctx.fillStyle='#fff';rr(cx-s,cy-s*.45,s*1.7,s*.75,s*.2);ctx.fill();rr(cx-s,cy-s,s*.5,s*.7,s*.15);ctx.fill();
+  pil(cx-s,cy-s*.45,s*1.7,s*.75,s*.2,'#fff');pil(cx-s,cy-s,s*.5,s*.7,s*.15,'#fff');
   ctx.strokeStyle='#fff';ctx.lineWidth=Math.max(2,s*.16);ctx.beginPath();ctx.moveTo(cx-s*1.1,cy+s*.65);ctx.lineTo(cx+s*.85,cy+s*.65);ctx.quadraticCurveTo(cx+s*1.3,cy+s*.65,cx+s*1.2,cy+s*.15);ctx.stroke();
   ctx.lineWidth=Math.max(1.5,s*.1);ctx.beginPath();ctx.moveTo(cx-s*.6,cy+s*.3);ctx.lineTo(cx-s*.6,cy+s*.65);ctx.moveTo(cx+s*.4,cy+s*.3);ctx.lineTo(cx+s*.4,cy+s*.65);ctx.stroke();
 }
+// a gate is a long tag hanging from the belt: code on top, departure time, bar code, bags in, punch
 function drawSink(k){
   const g=S.sinks[k],n=G.nd[G.leaves[k]],P=G.pt;let x,y,w,h;
-  if(P){w=Math.min(84,G.sp*.86);h=G.H-10-n.y;x=n.x-w/2;y=n.y}else{h=Math.min(92,G.sp*.84);w=G.W-12-n.x;x=n.x;y=n.y-h/2}
-  ctx.setLineDash([7,6]);rr(x,y,w,h,7);ctx.lineWidth=2;ctx.strokeStyle='rgba(255,210,0,.3)';ctx.stroke();ctx.setLineDash([]);
+  if(P){w=Math.min(84,G.sp*.88);h=G.H-14-n.y;x=n.x-w/2;y=n.y}else{h=Math.min(92,G.sp*.84);w=G.W-14-n.x;x=n.x;y=n.y-h/2}
+  pil(x,y,w,h,8,'rgba(255,255,255,.14)');
   let f=g.sp?g:cur(g),off=0;
   if(!g.sp){if(f)off=1-Math.min(1,(S.time-f.start)/.5);else if(f=g.sched.find(o=>S.time>=o.end&&S.time<o.end+.8))off=(S.time-f.end)/.8}
-  if(!f){tx(t('empty'),x+w/2,y+h/2,14,'#8b8e96',600);return}
+  if(!f){tx(t('empty'),x+w/2,y+h/2,18,PAPER,'center',w-6);return}
   ctx.save();ctx.translate(P?0:off*(w+30),P?off*(h+30):0);
-  ctx.fillStyle='#0b0c0e';
-  if(P){for(const yy of[y+14,y+h-26]){ctx.fillRect(x-4,yy,4,12);ctx.fillRect(x+w,yy,4,12)}ctx.fillRect(x+w/2-2,y+h,4,8)}
-  else{for(const xx of[x+14,x+w-26]){ctx.fillRect(xx,y-4,12,4);ctx.fillRect(xx,y+h,12,4)}ctx.fillRect(x+w,y+h/2-2,8,4)}
-  rr(x,y,w,h,7);ctx.fillStyle='#17191c';ctx.fill();
-  const bw=P?w:Math.min(64,w*.42),bh=P?40:h,cx=x+bw/2,cy=y+bh/2,small=P&&w<56;
-  ctx.save();rr(x,y,w,h,7);ctx.clip();
-  if(g.sp===X)stripes(x,y,bw,bh);else{ctx.fillStyle=g.sp===N?'#c62828':g.sp===A?PETCOL:g.sp?BIGCOL:f.col;ctx.fillRect(x,y,bw,bh)}
-  ctx.restore();
-  if(g.sp===X){const pw=small?22:Math.min(58,bw-4);ctx.fillStyle='#111';rr(cx-pw/2,cy-10,pw,20,4);ctx.fill();tx(small?'!':t('ctrl'),cx,cy+1,small?16:13,'#ffd200',800,'center',pw-4)}
-  else if(g.sp===N)sleigh(cx,cy,Math.min(bw,bh)*.26);
+  const c=g.sp?GREY:f.col,ink=inkOn(c),bw=P?w:Math.min(64,w*.42),low=P&&h<106,bh=low?34:P?42:h,cx=x+bw/2,cy=y+bh/2,small=P&&w<56;
+  pil(x,y,w,h,8,PAPER);
+  if(g.fl>0){ctx.beginPath();ctx.rect(x-1,y-1,w+2,h+2);stroke(g.fc,5)}
+  pil(x,y,bw,bh,P?[8,8,0,0]:[8,0,0,8],c);
+  if(g.sp===N)sleigh(cx,cy,Math.min(bw,bh)*.26);
   else if(g.sp===A)paw(cx,cy,Math.min(bw,bh)*.28);
-  else tx(g.sp?t('bulky'):f.c,cx,cy+1,g.sp?(small?13:16):P?(small?16:19):(h>=70?25:22),'#fff',800,'center',bw-4);
-  const left=g.sp?0:Math.max(0,(f.end-S.time)/(f.end-Math.max(f.start,0))),lastCall=!g.sp&&S.time>f.acc;
-  const bar=(bx,by,bl)=>{if(g.sp)return;ctx.fillStyle='#34373d';ctx.fillRect(bx,by,bl,4);ctx.fillStyle=lastCall?(Math.floor(S.time*4)%2?'#ffd200':'#7a6500'):'#e9e9e4';ctx.fillRect(bx,by,bl*left,4)};
+  else tx(g.sp===X?small?'!':t('ctrl'):g.sp?t('bulky'):f.c,cx,cy+1,g.sp?small?g.sp===X?27:18:20:P?small?23:29:h>=70?38:h<48?24:30,ink,'center',bw-6);
+  const left=g.sp?0:Math.max(0,(f.end-S.time)/(f.end-Math.max(f.start,0))),last=!g.sp&&S.time>f.acc,bar=(bx,by,bl,bt)=>{if(!g.sp)bars(bx,by,bl,bt,left,last&&Math.floor(S.time*4)%2?RED:INK)};
   if(P){
-    tx(g.sp===X?t('srch'):g.sp===N?t('gifts'):g.sp===A?t('pets'):g.sp?t('blk'):clock(f.end),n.x,y+bh+16,14,'#c9cbd0',600,'center',w-4);bar(x+5,y+bh+28,w-10);
-    tx(String(f.cnt),n.x,y+bh+50,22,'#f3f3f1',700);if(h>=bh+86)tx(t('bagsL'),n.x,y+bh+71,13,'#9a9ca2',600);
+    tx(g.sp===X?t('srch'):g.sp===N?t('gifts'):g.sp===A?t('pets'):g.sp?t('blk'):clock(f.end),n.x,y+bh+(low?13:15),17.5,INK,'center',w-6);if(!low)bar(x+7,y+bh+24,w-14,10); // a short phone has no room for the bar code
+    tx(String(f.cnt),n.x,y+bh+(low?(h-bh)/2+11:50),low?26:29,INK);if(!g.sp&&h>bh+80)punch(COLS.indexOf(c),n.x,y+h-13,5.5,INK);
   }else{
-    const lx=x+bw+9,mw=x+w-lx-7;
-    ctx.font='600 15px Barlow,sans-serif';ctx.fillStyle='#ececE6';ctx.textAlign='left';ctx.textBaseline='middle';
-    ctx.fillText(g.sp?t(g.sp===X?'ctrlRoom':g.sp===N?'santa':g.sp===A?'petRoom':'bulkyBelt'):nm(f),lx,y+h/2-(g.sp?9:h<56?11:13),mw);
-    ctx.font='600 13px Barlow,sans-serif';ctx.fillStyle='#a9abb0';
-    ctx.fillText(g.sp?f.cnt+' '+t('bagsL'):mw<84?clock(f.end):`${f.no} · ${clock(f.end)}`,lx,y+h/2+(g.sp?10:h<56?5:6),mw);
-    bar(lx,y+h-(h<56?8:10),mw);
+    const lx=x+bw+9,mw=x+w-lx-7,tight=h<56;
+    tx(g.sp?t(g.sp===X?'ctrlRoom':g.sp===N?'santa':g.sp===A?'petRoom':'bulkyBelt'):nm(f),lx,y+h*(tight?.27:.24),tight?18:22,INK,'left',mw-(g.sp?0:18));
+    tx(g.sp?f.cnt+' '+t('bagsL'):mw<84?clock(f.end):`${f.no} · ${clock(f.end)}`,lx,y+h*(tight?.6:.52),tight?15:18,'#4B4B52','left',mw);
+    bar(lx,y+h-(tight?9:16),mw,tight?5:9);
+    if(!g.sp)punch(COLS.indexOf(c),x+w-13,y+h*(tight?.27:.24),4.5,INK);
   }
-  let bc='#3a3d44',lw=2;if(g.fl>0){bc=g.fc;lw=4}
-  rr(x,y,w,h,7);ctx.lineWidth=lw;ctx.strokeStyle=bc;ctx.stroke();
   ctx.restore();
 }
 
 function drawScan(){
-  const[x,y]=G.scan,P=G.pt,a=P?24:32,c=P?32:30,w=P?c*2:a*2,h=P?a*2:c*2,l=x-w/2,t=y-h/2,m=G.belt/2+3;
-  rr(l+3,t+5,w,h,6);ctx.fillStyle='rgba(0,0,0,.4)';ctx.fill();
-  rr(l,t,w,h,6);ctx.fillStyle='#c3c8d0';ctx.fill();
-  rr(l+5,t+5,w-10,h-10,4);ctx.fillStyle='#9ba2ac';ctx.fill();
-  ctx.fillStyle='#121316';
-  if(P){ctx.fillRect(x-m,t,m*2,5);ctx.fillRect(x-m,t+h-5,m*2,5)}else{ctx.fillRect(l,y-m,5,m*2);ctx.fillRect(l+w-5,y-m,5,m*2)}
-  tx('X-RAY',x,y+1,13,'#15171a',800);
-  ctx.beginPath();ctx.arc(l+w-11,t+11,5,0,7);ctx.fillStyle=S.scan.t>0?(S.scan.bad?'#ff3b30':'#3ddc84'):'#3f6b50';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='#15171a';ctx.stroke();
+  const[x,y]=G.scan,P=G.pt,w=P?92:70,h=P?48:70,l=x-w/2,tp=y-h/2;
+  pil(l,tp,w,h,9,INK);tx('X-RAY',x,y-4,24,PAPER);ctx.fillStyle=S.scan.t>0&&!S.scan.bad?LIME:RED;ctx.fillRect(l+9,tp+h-14,w-18,6);
 }
 
 function drawDesks(){
-  const P=G.pt,ps=G.desks.map(e=>e.pts[0]);
-  ps.forEach(([x,y],i)=>{
-    const l=P?x-24:x-34,t=P?y-30:y-24,w=P?48:30,h=P?26:48;
-    rr(l+2,t+3,w,h,5);ctx.fillStyle='rgba(0,0,0,.35)';ctx.fill();
-    rr(l,t,w,h,5);ctx.fillStyle='#d9dbd6';ctx.fill();
-    ctx.fillStyle='#ffd200';if(P)ctx.fillRect(l,t,w,5);else ctx.fillRect(l,t,5,h);
-    tx(String(i+1),l+w/2+(P?0:2),t+h/2+(P?3:1),17,'#15171a',800);
-  });
-  // portrait: the label goes beside the desk row, on the roomier side; with three wide-set desks there's no room, and the numbered desks speak for themselves
-  if(P){const right=G.W-ps[ps.length-1][0]>ps[0][0],room=(right?G.W-ps[ps.length-1][0]:ps[0][0])-24-14;if(room>=62)tx('Check-in',right?G.W-14:14,22,15,'#ffd200',700,right?'right':'left')}
-  else tx('Check-in',14,ps[0][1]-38,15,'#ffd200',700,'left');
+  const P=G.pt;G.desks.forEach((e,i)=>{const[x,y]=e.pts[0],w=P?46:32,h=P?30:48,l=P?x-23:x-34,tp=P?Math.max(3,y-32):y-24;pil(l,tp,w,h,7,INK);tx(String(i+1),l+w/2,tp+h/2+1,24,PAPER)});
 }
 
 // Kış Yaması: flakes in board fractions, drifting with Math.random (the simulation never sees them)
 const SNOW=Array.from({length:60},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*1.8,v:.0004+Math.random()*.0007,d:Math.random()*6}));
 function drawSnow(){
-  ctx.fillStyle='rgba(255,255,255,.55)';
+  ctx.fillStyle='rgba(255,255,255,.45)';
   for(const f of SNOW){
     if(!calm&&S.mode!=='pause'){f.y+=f.v;f.x+=Math.sin(f.d+=.02)*.0005;if(f.y>1){f.y=0;f.x=Math.random()}}
     ctx.beginPath();ctx.arc(f.x*G.W,f.y*G.H,f.r,0,7);ctx.fill();
   }
 }
+function arrow(x,y,r,a,c){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.beginPath();ctx.moveTo(r*.72,0);ctx.lineTo(-r*.32,-r*.58);ctx.lineTo(-r*.08,0);ctx.lineTo(-r*.32,r*.58);ctx.closePath();ctx.fillStyle=c;ctx.fill();ctx.restore()}
+// the countdown is the suitcase tag from the home screen (viewBox units); at zero it drops onto the first counter
+function drawCount(){
+  const r=cv.getBoundingClientRect(),u=G.W/r.width,a=labelAt(),d=G.desks[0].pts[0],k=calm?0:Math.max(0,1-S.cd/.3)**2,mix=(p,q)=>p+(q-p)*k,s=mix(a.h*u,34)/702;
+  ctx.save();ctx.translate(mix((a.x-r.left)*u,d[0]),mix((a.y-r.top)*u,d[1]));ctx.scale(s,s);
+  pil(-100,-333,228,702,[34,34,22,22],'rgba(23,23,26,.3)');pil(-114,-351,228,702,[34,34,22,22],PAPER);pil(-114,-351,228,72,[34,34,0,0],'#DDE3E0');
+  ctx.fillStyle=LIME;ctx.fillRect(-114,-259,228,178);tx(CODE[S.li],0,-173,164,INK,'center',210);
+  tx(String(Math.ceil(S.cd)),0,90,360,INK);bars(-98,281,196,48,1,INK,3);ctx.restore();
+}
 function draw(){
   if(!G)return;
   ctx.setTransform(scale,0,0,scale,0,0);
-  const{W,H}=G,lf=G.nd[G.leaves[0]];
-  ctx.fillStyle='#2f3237';ctx.fillRect(0,0,W,H);
-  ctx.strokeStyle='rgba(255,255,255,.04)';ctx.lineWidth=1;ctx.beginPath();
-  for(let x=40;x<W;x+=40){ctx.moveTo(x,0);ctx.lineTo(x,H)}for(let y=40;y<H;y+=40){ctx.moveTo(0,y);ctx.lineTo(W,y)}ctx.stroke();
-  ctx.fillStyle='#202226';if(G.pt)ctx.fillRect(0,lf.y-10,W,H);else ctx.fillRect(lf.x-10,0,W,H);
-  ctx.fillStyle='rgba(255,210,0,.55)';if(G.pt)ctx.fillRect(0,lf.y-10,W,2);else ctx.fillRect(lf.x-10,0,2,H);
-  if(S.bare==='coop'&&S.mode!=='demo'){ctx.lineWidth=6;ctx.strokeStyle=PC[S.turn];ctx.strokeRect(6,6,W-12,H-12)} // Co-op Bulut: the board wears the colour of whoever's turn it is, under the belts and desks
+  const{W,H}=G;
+  ctx.fillStyle=GREEN;ctx.fillRect(0,0,W,H);
+  // the airport's code painted on the apron, the way a stand is marked
+  if(S.mode!=='demo'){ctx.save();ctx.translate(W/2,H/2);if(G.pt)ctx.rotate(-Math.PI/2);tx(CODE[S.li],0,0,G.pt?Math.min(W*1.1,H*.72):Math.min(H*1.15,W*.72),'#0F8660');ctx.restore()}
+  drawSnow();
+  // the shift starts like a label leaving the printer
+  const pr=S.mode==='demo'||calm?1:Math.min(1,(3-S.cd)/.7);ctx.save();if(pr<1){ctx.beginPath();ctx.rect(0,0,G.pt?W:W*pr,G.pt?H*pr:H);ctx.clip()}
+  if(S.bare==='coop'&&S.mode!=='demo'){ctx.beginPath();ctx.rect(6,6,W-12,H-12);stroke(PC[S.turn],6)} // Co-op Bulut: the board wears the colour of whoever's turn it is, under the belts and desks
   ctx.lineJoin='round';ctx.lineCap='butt';
-  G.desks.forEach(e=>belt(e,true));
-  G.nd.map((o,i)=>i).filter(i=>i).sort((a,b)=>active(a)-active(b)).forEach(i=>belt(G.nd[i].edge,active(i)));
+  const ed=G.nd.map((o,i)=>i).filter(i=>i),es=on=>ed.filter(i=>active(i)===on).map(i=>G.nd[i].edge);
+  belts(es(false),false);belts([...G.desks,...es(true)],true);
   drawDesks();
+  // bags pass under the X-ray and the carts, but over the switches: the code is what the player reads there, the belts already show the way
+  const over=S.bags.filter(b=>{const p=at(edgeOf(b),Math.max(0,b.t)),low=G.nd[b.node].leaf>=0?b.t>.5:Math.abs(p[0]-G.scan[0])+Math.abs(p[1]-G.scan[1])<90;if(low)drawBag(b,p[0],p[1]);return!low});
   for(let k=0;k<G.leaves.length;k++)drawSink(k);
-  for(const b of S.bags){const p=at(edgeOf(b),Math.max(0,b.t));drawBag(b,p[0],p[1])}
   drawScan();
   G.sw.forEach((n,i)=>{
-    const o=G.nd[n],x=o.x,y=o.y,r=G.sr,bad=S.flt&&S.flt.n===n;
-    ctx.beginPath();ctx.arc(x,y+3,r,0,7);ctx.fillStyle='rgba(0,0,0,.4)';ctx.fill();
-    ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=bad?'#ff3b30':S.sm>0&&n===S.smN?'#4da3ff':'#ffd200';ctx.fill();
-    ctx.lineWidth=3;ctx.strokeStyle=S.hover===n||(bad&&Math.floor(S.time*5)%2)?'#fff':'#111';ctx.stroke();
-    if(bad){tx('!',x,y+1,22,'#fff',800);if(S.flt.r>=0){ctx.beginPath();ctx.arc(x,y,r+5,-Math.PI/2,-Math.PI/2+S.flt.r*2*Math.PI);ctx.lineWidth=4;ctx.strokeStyle='#fff';ctx.stroke()}}
-    else{
-      const q=G.nd[o.kids[S.sw[n]]],dx=G.pt?Math.sign(q.x-x):0,dy=G.pt?0:Math.sign(q.y-y);
-      ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(dy,dx));ctx.beginPath();ctx.moveTo(r*.66,0);ctx.lineTo(-r*.3,-r*.52);ctx.lineTo(-r*.08,0);ctx.lineTo(-r*.3,r*.52);ctx.closePath();ctx.fillStyle='#111';ctx.fill();ctx.restore();
-    }
-    if(!coarse&&S.mode!=='demo'){const kx=x+r*.9,ky=y-r*.9;ctx.beginPath();ctx.arc(kx,ky,8,0,7);ctx.fillStyle='#111';ctx.fill();tx(String(i+1),kx,ky+1,12,'#fff',700)}
+    const o=G.nd[n],x=o.x,y=o.y,r=G.sr,bad=S.flt&&S.flt.n===n,smart=S.sm>0&&n===S.smN;
+    pil(x-r-5,y-r-5,2*r+10,2*r+10,r+5,S.hover===n?LIME:PAPER);
+    pil(x-r,y-r,2*r,2*r,r,bad?RED:smart?LIME:INK);
+    if(bad){tx('!',x,y+1,30,PAPER);if(S.flt.r>=0){ctx.beginPath();ctx.arc(x,y,r+4,-Math.PI/2,-Math.PI/2+S.flt.r*2*Math.PI);stroke(INK,4)}}
+    else{const q=G.nd[o.kids[S.sw[n]]];arrow(x,y,r,Math.atan2(G.pt?0:Math.sign(q.y-y),G.pt?Math.sign(q.x-x):0),smart?INK:PAPER)}
+    if(!coarse&&S.mode!=='demo'){pil(x+r*.95,y-r-14,22,20,5,INK);tx(String(i+1),x+r*.95+11,y-r-3.5,18,PAPER)}
   });
+  for(const b of over){const p=at(edgeOf(b),Math.max(0,b.t));drawBag(b,p[0],p[1])}
+  ctx.restore();
   for(const f of S.floats){
-    const n=f.k>=0&&G.nd[G.leaves[f.k]],fx=Math.max(60,Math.min(W-60,n?G.pt?n.x:n.x+40:f.x)),fy=(n?G.pt?n.y+20:n.y-2:f.y)-f.t*34; // a chute's float sits by its cart
-    ctx.globalAlpha=1-f.t;ctx.font='800 22px "Barlow Condensed",sans-serif';ctx.lineWidth=4;ctx.strokeStyle='#111';ctx.textAlign='center';ctx.textBaseline='middle';ctx.strokeText(f.s,fx,fy);tx(f.s,fx,fy,22,f.c,800);ctx.globalAlpha=1}
-  drawSnow();
-  if(S.fast&&S.mode!=='demo'){ctx.lineWidth=6;ctx.strokeStyle='rgba(255,140,0,.9)';ctx.strokeRect(3,3,W-6,H-6)}
-  if(S.slow>0){ctx.lineWidth=6;ctx.strokeStyle='rgba(77,163,255,.8)';ctx.strokeRect(9,9,W-18,H-18)}
-  if(S.mode!=='demo'&&S.cd>0){ctx.fillStyle='rgba(10,12,18,.45)';ctx.fillRect(0,0,W,H);tx(String(Math.ceil(S.cd)),W/2,H/2,Math.min(W,H)*.32,'#ffd200',800)}
+    const n=f.k>=0&&G.nd[G.leaves[f.k]],fx=Math.max(60,Math.min(W-60,n?G.pt?n.x:n.x+40:f.x)),fy=(n?G.pt?n.y-20:n.y-2:f.y)-f.t*22; // a chute's float sits by its cart
+    ctx.globalAlpha=Math.min(1,2.2-f.t*2.2);ctx.font='900 27px '+F9;const w=ctx.measureText(f.s).width+20,l=Math.max(4,Math.min(W-w-4,fx-w/2));
+    pil(l-2.5,fy-18.5,w+5,37,9,INK);pil(l,fy-16,w,32,7,f.c);tx(f.s,l+w/2,fy+1,27,inkOn(f.c));ctx.globalAlpha=1}
+  if(S.fast&&S.mode!=='demo'){ctx.beginPath();ctx.rect(3,3,W-6,H-6);stroke('#FF8A00',6)}
+  if(S.slow>0){ctx.beginPath();ctx.rect(9,9,W-18,H-18);stroke(SKY,6)}
+  if(S.mode!=='demo'&&S.cd>0)drawCount();
 }
 
 let acc=0;

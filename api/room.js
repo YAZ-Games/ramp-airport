@@ -9,8 +9,7 @@
 // POST {run, rematch:true} -> {run, seed, level, code}: a decided race's rematch, for either side; the first call makes it, the second gets the same.
 // Opening a room is limited per person (_limits.js, 429 with wait in seconds); a rematch is not an opening, it has its own limit.
 const crypto=require('crypto'),{api,player,who,wait,busy}=require('./_db'),{LV,replay}=require('../parts/sim.js'),{room:LIM,rematch:RE}=require('./_limits');
-const ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789',ID=/^[0-9a-f-]{36}$/; // no I/1, L, O/0: a private room's code gets read out and typed
-const newCode=()=>Array.from({length:6},()=>ABC[crypto.randomInt(ABC.length)]).join('');
+const{newCode}=require('./_code'),ID=/^[0-9a-f-]{36}$/;
 // who won a race: a player who lost every life loses, otherwise the higher score (the first to finish has +100). null: not decided yet
 const verdict=([a,b])=>{
   if(!a||!b)return null;
@@ -32,7 +31,7 @@ module.exports=api(async({mode,level,code,run,log,next,close,rematch,token},sql,
     const li=mode==='coop'?0:level;
     if(mode!=='race'&&mode!=='coop')return{status:400,error:'mode'};
     if(!Number.isInteger(li)||!LV[li])return{status:400,error:'level'};
-    const p=await player(sql,token),c=newCode(),seed=crypto.randomInt(2**32),me=who(req,p);
+    const p=await player(sql,token),c=newCode(6),seed=crypto.randomInt(2**32),me=who(req,p);
     const w=await wait(sql,'rooms','created_at',me,[[LIM.perMin,60],[LIM.perHour,3600],[LIM.open,LIM.openMins*60,sql`and not joined`]]);
     if(w)return busy(res,w);
     await sql`insert into rooms(code,mode,level,host,who) values(${c},${mode},${li},${p?p.id:null},${me})`;
@@ -68,7 +67,7 @@ module.exports=api(async({mode,level,code,run,log,next,close,rematch,token},sql,
     if(rc.left<=0)return{status:403,error:'max'};
     if(rc.rv<=0)return{status:410,error:'late'};
     // the unique prev makes one rematch per race, even when both sides ask at once: the second waits for the first and finds its room
-    const seed=crypto.randomInt(2**32),c=newCode();
+    const seed=crypto.randomInt(2**32),c=newCode(6);
     await sql.begin(async sql=>{
       const[m]=await sql`insert into rooms(code,mode,level,host,guest,joined,prev,rematch) values(${c},'race',${o.level},${o.host},${o.guest},true,${o.code},${o.rematch+1})
         on conflict(prev) do nothing returning code`;

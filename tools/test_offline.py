@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 root=pathlib.Path(__file__).resolve().parent.parent
 db=os.environ.setdefault('POSTGRES_URL','postgres://postgres:pw@localhost/ramp')
 def psql(q):subprocess.run(['psql',db,'-qc',q],check=True,capture_output=True)
-page=pagebot.rep(pagebot.page((root/'index.html').read_text()),'window.T={S,','window.T={S,FL:()=>FL,t,hop,intro,lbCard,')
+page=pagebot.rep(pagebot.page((root/'index.html').read_text()),'window.T={S,','window.T={S,FL:()=>FL,t,hop,intro,goHome,lbCard,')
 with socket.socket() as s:s.bind(('127.0.0.1',0));port=s.getsockname()[1]
 srv=subprocess.Popen(['node','tools/dev.js',str(port)],cwd=root,stdout=subprocess.DEVNULL)
 url=f'http://localhost:{port}/'
@@ -80,7 +80,7 @@ try:
         print('ok  unranked shifts say so at the start')
 
         # 4b. offline, Challenge and the rooms say they need the internet at their door; Local Co-op still plays
-        pg.evaluate("T.hop(T.intro)");pg.click('[data-act=modes]');pg.click('[data-act=chal]')
+        pg.evaluate("T.hop(T.goHome)");pg.click('[data-act=modes]');pg.click('[data-act=chal]')  # the way the menu goes home: it ends the shift, which would otherwise finish on top of the next cards
         pg.wait_for_function("document.getElementById('card').innerText.includes(T.t('chNet'))",timeout=5000)
         for m in ('race','coopNet'):
             pg.evaluate("T.hop(T.intro)");pg.click('[data-act=modes]');pg.click(f'[data-act={m}]')

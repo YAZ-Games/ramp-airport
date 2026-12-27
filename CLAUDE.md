@@ -5,6 +5,7 @@ Game by YAZ Games (Necati Furkan Koçak). Live at https://ramp-airport.yazgames.
 Read these first:
 - `docs/yol-haritasi.md`: the plan, the decisions already made, and what each phase must do.
 - `docs/dersler.md`: lessons learned and the traps already hit.
+- `docs/kimlik.md`: the series look (colours, type, codes, icons). Any new screen, code or icon follows it.
 - `docs/ios.md`: the iOS app, the flight pack (offline ranking) and what every feature does offline.
 
 ## How Furkan works

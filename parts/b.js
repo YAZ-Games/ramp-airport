@@ -62,26 +62,27 @@ function shareCard(){
 // 1080x1920: the size Instagram and WhatsApp stories use
 async function drawShare(me){
   const W=1080,c=document.createElement('canvas');c.width=W;c.height=1920;const g=c.getContext('2d');
-  await Promise.all(['700 64px "Barlow Condensed"','800 64px "Barlow Condensed"'].map(f=>document.fonts.load(f))).catch(()=>{});
-  // maxWidth squeezes long text (a long name, or a fallback font if Barlow hasn't loaded) instead of cutting it
-  const txt=(s,x,y,w,px,col,mw=W-80)=>{g.font=`${w} ${px}px "Barlow Condensed",sans-serif`;g.fillStyle=col;g.fillText(s,x,y,mw)};
+  await Promise.all([document.fonts.load('900 64px "Sofia Sans Extra Condensed"')]).catch(()=>{});
+  // maxWidth squeezes long text (a long name, or a fallback font if ours hasn't loaded) instead of cutting it
+  const txt=(s,x,y,px,col,mw=W-180)=>{g.font=`900 ${px}px "Sofia Sans Extra Condensed",sans-serif`;g.fillStyle=col;g.fillText(s,x,y,mw)};
   const num=n=>n.toLocaleString(lang==='tr'?'tr-TR':'en-US');
-  g.textAlign='center';g.fillStyle='#15171d';g.fillRect(0,0,W,1920);
-  g.fillStyle='#ffd200';g.fillRect(0,0,W,300);
-  txt('RAMP: AIRPORT',W/2,180,800,140,'#15171d');txt(t('homeBadge'),W/2,255,700,40,'#15171d');
-  txt(ME?ME.name:t('shAnon'),W/2,420,700,76,'#f3f3f1');
-  if(me){txt(t('shRank'),W/2,530,700,46,'#9aa0aa');txt('#'+me.rank,W/2,800,800,300,'#ffd200');txt(t('shPts',num(me.total)),W/2,910,700,64,'#f3f3f1')}
-  else{txt(t('shPtsH'),W/2,530,700,46,'#9aa0aa');txt(num(total()),W/2,780,800,240,'#ffd200')}
+  // the picture is a bag tag: the white strip with a bar code, the rank in the flight-code place
+  const box=(x,y,w,h,r,col)=>{g.fillStyle=col;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
+  g.textAlign='center';g.fillStyle=GREEN;g.fillRect(0,0,W,1920);
+  box(40,40,W-80,1840,48,PAPER);box(40,40,W-80,270,[48,48,0,0],RED);
+  txt('RAMP: AIRPORT',W/2,215,190,PAPER);txt(t('homeBadge'),W/2,278,46,PAPER);
+  txt(ME?ME.name:t('shAnon'),W/2,430,96,INK);
+  if(me){txt(t('shRank'),W/2,510,54,'#4B4B52');txt('#'+me.rank,W/2,800,340,INK);txt(t('shPts',num(me.total)),W/2,900,76,INK)}
+  else{txt(t('shPtsH'),W/2,510,54,'#4B4B52');txt(num(total()),W/2,800,300,INK)}
   // one tile per airport, brighter with more stars
-  const cw=192,ch=62,gap=8,x0=(W-5*cw-4*gap)/2;let sum=0,done=0;
+  const cw=180,ch=58,gap=7,x0=(W-5*cw-4*gap)/2;let sum=0,done=0;
   LV.forEach((L,i)=>{
-    const s=stars(i),x=x0+i%5*(cw+gap),y=990+(i/5|0)*(ch+gap);sum+=s;done+=s>0;
-    g.fillStyle=['#232733','#3a3a22','#6b5a12','#ffd200'][s];g.beginPath();g.roundRect(x,y,cw,ch,10);g.fill();
-    txt(nm(L),x+cw/2,y+29,700,28,s===3?'#15171d':'#f3f3f1',cw-12);
-    txt('★'.repeat(s)+'☆'.repeat(3-s),x+cw/2,y+54,700,22,s===3?'#15171d':'#ffd200');
+    const s=stars(i),x=x0+i%5*(cw+gap),y=950+(i/5|0)*(ch+gap),col=['#E3E8E5','#D9F06B','#74C6F0',GREEN][s];sum+=s;done+=s>0;
+    box(x,y,cw,ch,8,col);txt(nm(L),x+cw/2,y+28,31,inkOn(col),cw-12);txt('★'.repeat(s)+'☆'.repeat(3-s),x+cw/2,y+51,20,inkOn(col));
   });
-  txt(t('shSum',done,sum,LV.length,LV.length*3),W/2,1730,700,46,'#c7cbd2');
-  txt(t('shTry'),W/2,1805,700,48,'#ffd200');txt(GAME.slice(8),W/2,1872,800,60,'#f3f3f1');
+  for(let p=90,i=0;p<W-90;i++){const b=Math.min(BW[i%22]*7,W-90-p);if(i%2===0){g.fillStyle=INK;g.fillRect(p,1625,b,90)}p+=b}
+  txt(t('shSum',done,sum,LV.length,LV.length*3),W/2,1770,48,INK);
+  txt(t('shTry')+' '+GAME.slice(8),W/2,1835,48,INK);
   return new Promise(r=>c.toBlob(r,'image/png'));
 }
 function shareGo(){if(shot)navigator.share({files:[shFile()]}).catch(()=>{})}
@@ -93,17 +94,17 @@ function gameOverCard(){
 }
 // home: a full-screen airport scene; sub-screens (levels, help, settings, about) open as cards above it
 function intro(){
-  rmOff();redraw=intro;ov.hidden=true;document.body.classList.add('home');$('home').classList.remove('go');
+  rmOff();redraw=intro;ov.hidden=true;document.body.classList.add('home');land();
   const i=nextLv(),st=LV.reduce((a,l,k)=>a+stars(k),0),hb='hb2';
   $('hStats').innerHTML=st?t('homeStatsH',total(),st,LV.length*3,`${i+1} · ${nm(LV[i])}`):t('sub');
   $('hNav').innerHTML=actBtn('modes','go',t('playBtn'))
     +[['levels','levels'],['shop','market'],['lb','lb'],['help','help'],['settings','settings'],['about','about']].map(([a,k])=>actBtn(a,hb,t(k))).join('');
   if(!ME&&!anon){
-    $('hStats').textContent=t(nameMsg||'nameP');
+    $('hStats').innerHTML=nameMsg?t(nameMsg):`<b class="what">${t('sub')}</b>${t('nameP')}`;
     $('hNav').innerHTML=nameForm(t('nameGo'),actBtn('anon','hb2',t('nameSkip'))+actBtn('code','hb2',t('codeBtn')));
   }
   $('hBadge').textContent=t('homeBadge');$('hLang').textContent=lang==='tr'?'EN':'TR';$('hLang').setAttribute('aria-label',t('langAria'));
-  const f=$('hNav').querySelector('input,button');if(f)f.focus({preventScroll:true});
+  const f=$('hNav').querySelector(coarse?'button':'input,button');if(f)f.focus({preventScroll:true});
 }
 const nameForm=(go,more='')=>`<form class="nf"><input class="hin" maxlength="16" autocomplete="nickname" spellcheck="false" aria-label="${t('namePh')}" placeholder="${t('namePh')}" value="${esc(nameVal)}"><button class="go" data-act="claim" type="submit">${go}</button>${more}</form>`;
 // Play opens the modes in place of the menu buttons
@@ -116,7 +117,6 @@ function modesCard(){
 function settingsCard(){
   if(S.mode==='demo'){intro();redraw=settingsCard;$('hNav').innerHTML=(OPTS()+ACC()+actBtn('intro','go',t('back'))).replaceAll('class="alt"','class="hb2"');return}
   show(`<div class="mc"><h2>${t('settings')}</h2><div class="mstack">${OPTS()}${actBtn(S.mode==='demo'?'intro':'menu','go',t('back'))}</div></div>`,false,settingsCard)}
-// from the home screen, starting a shift first zooms the camera into the belt loader
 // short YAZ loading bar between screens; the screen swaps under it halfway
 function hop(go){
   if(calm)return go();
@@ -124,17 +124,28 @@ function hop(go){
 
   h.classList.remove('out');setTimeout(go,300);setTimeout(()=>h.classList.add('out'),560);setTimeout(()=>{h.hidden=true},720);
 }
-function fromHome(go){
+// where the countdown label hangs, in screen pixels: the home screen's label flies there and the board draws it there, so nothing jumps
+const labelAt=()=>({x:innerWidth/2,y:innerHeight*.62,h:innerHeight*.48});
+let FX=[];
+// a wide code is squeezed to the same width the board's countdown gives it
+function label(c){const e=$('ramp').firstElementChild;e.removeAttribute('textLength');e.textContent=c;if(e.getComputedTextLength()>210){e.setAttribute('textLength',210);e.setAttribute('lengthAdjust','spacingAndGlyphs')}}
+const land=()=>{FX.forEach(a=>a.cancel());FX=[];$('home').classList.remove('go');label('AYT')};
+// from the home screen, starting a shift scans the suitcase tag, and the tag becomes the countdown
+function fromHome(go,i){
   const h=$('home');
   if(!document.body.classList.contains('home')||calm||h.classList.contains('go'))return go();
-  const r=$('ramp').getBoundingClientRect(),sc=h.querySelector('.scene').getBoundingClientRect();
-  h.querySelector('.scene').style.transformOrigin=`${r.left+r.width*.62-sc.left}px ${r.top+r.height*.35-sc.top}px`;
-  hush();chime();h.classList.add('go');setTimeout(go,950);
+  const a=labelAt(),m=h.querySelector('.scene').getScreenCTM(),fly=(q,to,o)=>{const e=h.querySelector(q);FX.push(e.animate([{transform:getComputedStyle(e).transform},{transform:to}],{fill:'both',...o}))};
+  hush();chime();ov.hidden=true;
+  fly('.sway','none',{duration:300});
+  fly('.tg',`translate(${(a.x-m.e)/m.a-600}px,${(a.y-m.f)/m.a-381}px) scale(${a.h/702/m.a})`,{delay:220,duration:560,easing:'cubic-bezier(.5,0,.2,1)'});
+  h.classList.add('go');setTimeout(label,170,CODE[i]);setTimeout(go,800);
 }
 // the airports: the career's, or all of them open for Meydan Okuma (ch), Co-op Yerel (co) and a race room (rc)
+// the code on each airport's tag in the list, in LV order (tools/test_codes.js checks them)
+const CODE='NOP NAV KSY TZX MQM BXN DLM ADA ADB AYT ESB IST ATH VIE SPL FRA CDG LHR DXB NRT ICN PEK PVG HKG BKK SIN DEL MED JED ERZ PER SYD MEL AKL GZT HNL YVR LAX ORD JFK MEX BOG GRU VAN CMN LOS CPT JNB NBO CAI'.split(' ');
 function levels(ch){
   const nx=nextLv(),open=k=>ch||k===0||stars(k-1)>0||stars(k)>0,tot=LV.reduce((a,l,k)=>a+stars(k),0);
-  show(`<h2>${t(ch?{ch:'chal',co:'coop',rc:'race'}[ch]:'pickH')}</h2><div class="lvs">${LV.map((l,k)=>`<button class="lvb${!ch&&k===nx&&open(k)?' next':''}" data-${ch||'lv'}="${k}" type="button"${open(k)?'':` disabled aria-label="${t('lockedAria',nm(l))}"`}><b>${k+1}</b><span>${nm(l)}</span>${ch?'':open(k)?'<i>'+starHtml(stars(k))+'</i>':`<i class="lk"><svg class="lki" viewBox="0 0 12 14" aria-hidden="true"><path d="M3 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="1" y="6" width="10" height="8" rx="1.5" fill="currentColor"/></svg></i>`}</button>`).join('')}</div>
+  show(`<h2>${t(ch?{ch:'chal',co:'coop',rc:'race'}[ch]:'pickH')}</h2><div class="lvs">${LV.map((l,k)=>`<button class="lvb${!ch&&k===nx&&open(k)?' next':''}" data-${ch||'lv'}="${k}" type="button"${open(k)?'':` disabled aria-label="${t('lockedAria',nm(l))}"`}><b style="background:${tint(CODE[k])};color:${inkOn(tint(CODE[k]))}">${CODE[k]}</b><span>${k+1} ${nm(l)}</span>${ch?'':open(k)?'<i>'+starHtml(stars(k))+'</i>':`<i class="lk"><svg class="lki" viewBox="0 0 12 14" aria-hidden="true"><path d="M3 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="1" y="6" width="10" height="8" rx="1.5" fill="currentColor"/></svg></i>`}</button>`).join('')}</div>
   <p class="small">${ch?t(ch+'PickP'):t('pickInfo',total(),tot,LV.length*3)}</p>
   <div class="row">${actBtn('home','alt',t('home'))}<button class="alt" data-act="real" type="button" aria-pressed="${P.real}">${t('look',t(P.real?'lookReal':'lookCol'))}</button></div>`,true,()=>levels(ch));
   card.classList.add('lvcard');const n=card.querySelector('.lvb.next');if(n){n.focus({preventScroll:true});n.scrollIntoView({block:'center'})}
@@ -267,7 +278,8 @@ function lbCard(){
   },()=>{if($('lbl'))$('lbl').innerHTML=`<li>${t('netErr')}</li>`});
 }
 // one menu for pausing, leaving the shift and the settings; opens from the HUD at any time
-const OPTS=()=>`${actBtn('lang','alt',t('langItem'))}<button class="alt" data-act="snd" type="button" aria-pressed="${!P.muted}">${t('snd',t(P.muted?'off':'on'))}</button><button class="alt" data-act="ann" type="button" aria-pressed="${P.ann}">${t('annItem',t(P.ann?'on':'off'))}</button><button class="alt" data-act="real" type="button" aria-pressed="${P.real}">${t('look',t(P.real?'lookReal':'lookCol'))}</button>`;
+const kv=s=>s.replace(/^(.*?:) (.*)$/,'<span>$1</span> <b>$2</b>'); // "Sound: on" as a row with its value on the right
+const OPTS=()=>`${actBtn('lang','alt',kv(t('langItem')))}<button class="alt" data-act="snd" type="button" aria-pressed="${!P.muted}">${kv(t('snd',t(P.muted?'off':'on')))}</button><button class="alt" data-act="ann" type="button" aria-pressed="${P.ann}">${kv(t('annItem',t(P.ann?'on':'off')))}</button><button class="alt" data-act="real" type="button" aria-pressed="${P.real}">${kv(t('look',t(P.real?'lookReal':'lookCol')))}</button>`;
 // pause menu: one stacked list in Furkan's order; toggles live in Settings
 function menuCard(){
   const paused=S.mode==='pause';
@@ -275,11 +287,18 @@ function menuCard(){
   <div class="mstack">${paused?actBtn('resume','go',t('resume'))+(CO||RM?'':CH?actBtn('chAgain','alt',t('restart')):`<button class="alt" data-lv="${S.li}" type="button">${t('restart')}</button>`):''}${actBtn(paused&&(CH||CO||RM)?'home':'levels',paused?'alt':'go',t(paused?'quit':'levels'))}${actBtn('home','alt',t('home'))}${actBtn('help','alt',t('help'))}${actBtn('settings','alt',t('settings'))}${actBtn('about','alt',t('about'))}</div>
   <p class="mbadge"><span class="yaz">${t('homeBadge')}</span></p></div>`,false,menuCard);
 }
-function helpCard(){show(`<h2>${t('help')}</h2><ul>${RULES[lang].map(r=>`<li>${r}</li>`).join('')}</ul><div class="row">${actBtn(S.mode==='demo'?'intro':'menu','go',t('back'))}</div>`,true,helpCard)}
+// the rules in groups, the first ones open; each picture is the thing as it looks on the board: [rule's place in RULES, text, background, ink, shape]
+const ARW='<svg viewBox="-10 -10 20 20" width="22"><path d="M8-0L-4-7-1 0-4 7z" fill="currentColor"/></svg>';
+const HELP=()=>[[0,'hgBase',[[0,ARW,INK,PAPER,'o'],[1,'IST',tint('IST'),PAPER],[2,'X-RAY',INK,PAPER,'x'],[20,'+10',LIME,INK],[21,'5',RED,PAPER]]],
+ [1,'hgBags',[[3,'✚',GREY,LIME],[4,t('bulky'),GREY,PAPER],[8,'🐾',GREY,PAPER,'e'],[5,'2×',PAPER,INK,'l'],[7,'???','#C9CDD0',INK],[11,'❄',PAPER,INK,'l']]],
+ [2,'hgBelt',[[6,'!',RED,PAPER,'o'],[9,'',PAPER,INK,'f'],[10,'',PAPER,INK,'q'],[12,'½',SKY,INK]]],
+ [3,'hgItem',[[13,'15',LIME,INK],[14,'1',tint('IST'),PAPER],[15,ARW,LIME,INK,'o'],[16,'+',tint('DXB'),INK],[17,'0',GREY,PAPER],[18,'✈',SKY,INK],[19,'✈',SKY,INK]]],
+ [4,'hgTwo',RULES[lang].map((_,k)=>[k]).slice(22)]];
+function helpCard(){show(`<h2>${t('help')}</h2>${HELP().map(([k,h,rs])=>`<details${k<2?' open':''}><summary>${t(h)}</summary><ul class="hp">${rs.map(([i,s,c,f,x=''])=>`<li>${c?`<i class="ri ${x}" style="background:${c};color:${f}" aria-hidden="true">${s}</i>`:''}<span>${RULES[lang][i]}</span></li>`).join('')}</ul></details>`).join('')}<div class="row">${actBtn(S.mode==='demo'?'intro':'menu','go',t('back'))}</div>`,true,helpCard)}
 function aboutCard(){show(`<h2>${t('about')}</h2><p class="atag"><b>Ramp: Airport</b><br>${t('aboutTag')}</p><p>${t('aboutLead')}</p><p>${t('series')}</p>
   <dl class="about"><dt>${t('by')}</dt><dd>${AUTHOR}</dd>${REDDIT?`<dt>Reddit</dt><dd><a href="https://www.reddit.com/user/${REDDIT}" target="_blank" rel="noopener">u/${REDDIT}</a></dd>`:''}${LINKEDIN?`<dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/${LINKEDIN}/" target="_blank" rel="noopener">linkedin.com/in/${LINKEDIN}</a></dd>`:''}${GITHUB?`<dt>GitHub</dt><dd><a href="https://github.com/${GITHUB}" target="_blank" rel="noopener">github.com/${GITHUB}</a></dd>`:''}<dt>YAZ Games</dt><dd><a href="https://github.com/YAZ-Games" target="_blank" rel="noopener">github.com/YAZ-Games</a></dd></dl>
   <p class="small">${t('privacy')} <a href="${GAME}/gizlilik" target="_blank" rel="noopener">${t('privLink')}</a></p><p class="small">${t('thanks')} ${t('fbLine')}</p><p class="small">${t('rights')}</p>
-  <div class="row">${actBtn(S.mode==='demo'?'intro':'menu','go',t('back'))}</div><div class="alogo">${LOGO}</div>`,false,aboutCard)}
+  <div class="alogo">${LOGO}</div><div class="row">${actBtn(S.mode==='demo'?'intro':'menu','go',t('back'))}</div>`,false,aboutCard)}
 const onScreen=()=>redraw&&(!ov.hidden||document.body.classList.contains('home'));
 function toggleMute(){P.muted=!P.muted;save();if(P.muted)hush();if(onScreen())redraw()}
 // airport announcements: a three-note chime, then the line read aloud in the game's language when the device has such a voice
@@ -314,19 +333,19 @@ const onAct=e=>{
   beep(440,.05);
   const a=b.dataset.act;
   if(b.dataset.buy)buy(b.dataset.buy);
-  else if(b.dataset.lv){const i=+b.dataset.lv;enter(()=>begin(i))}
+  else if(b.dataset.lv){const i=+b.dataset.lv;enter(()=>begin(i),i)}
   else if(b.dataset.ch){CO=null;CH={level:+b.dataset.ch};hop(()=>chFetch(chPlay))}
   else if(b.dataset.co)hop(()=>coStart(+b.dataset.co));
   else if(b.dataset.rc)rmMake(+b.dataset.rc);
   else if(b.dataset.rj)rmJoin(b.dataset.rj);
   else if(a==='modes')modesCard();
   else if(a==='chal')hop(navigator.onLine?chLevels:()=>chErr('chNet'));
-  else if(a==='chGo')enter(chPlay);
+  else if(a==='chGo')enter(chPlay,CH.level);
   else if(a==='chAgain')hop(()=>chFetch(chPlay));
   else if(a==='chLink')chShare();
   else if(a==='chRv'){CH={level:CH.level,rm:CH.code};hop(()=>chFetch(chPlay))}
   else if(a==='coop')hop(()=>levels('co'));
-  else if(a==='coGo')enter(coPlay);
+  else if(a==='coGo')enter(coPlay,CO.li);
   else if(a==='levels')hop(levels);
   else if(a==='real'){P.real=!P.real;save();if(redraw)redraw()}
   else if(a==='snd')toggleMute();
@@ -351,7 +370,7 @@ const onAct=e=>{
   else if(NET[a])NET[a]();
   else if(ROOM[a])ROOM[a]();
 };
-const enter=go=>document.body.classList.contains('home')?fromHome(go):hop(go);
+const enter=(go,i)=>document.body.classList.contains('home')?fromHome(go,i):hop(go);
 card.addEventListener('click',onAct);card.addEventListener('submit',e=>e.preventDefault());$('home').addEventListener('click',onAct);
 $('home').addEventListener('submit',e=>e.preventDefault()); // Enter in the name field clicks Start
 $('bPause').addEventListener('click',()=>{if(S.mode==='play'||S.mode==='pause')pause();else if(redraw===menuCard||redraw===helpCard)intro();else menuCard()});
@@ -387,9 +406,9 @@ function hud(){
   const rv=!demo&&(CO||CH&&CH.tl||RM),co=S.bare==='coop'&&RM,v=RM&&RM.rv||{s:0,b:0,l:5};$('hRvW').hidden=!rv;
   if(rv){$('hRvL').textContent=co?t('turnN'):RM?t('rvL',RM.rn||t('rcRival'),v.b,v.l):CO?t('turn'):CH.name;$('hRv').textContent=co?(S.turn===RM.side?t('rcYou'):RM.rn||t('coPl',S.turn+1)):RM?v.s:CO?CO.p+1:CH.gi?CH.tl[CH.gi-1][1]:0;$('hRv').style.color=co?PC[S.turn]:''}
   $('hLf').innerHTML=Array.from({length:Math.max(5,S.lives)},(_,k)=>k).map(k=>`<i class="${k<S.lives?'':'off'}"></i>`).join('');
-  $('hQ').innerHTML=demo?'':(S.plan.slice(S.si,S.si+3).map(q=>`<span class="chip" data-c="${q.gift?'#c62828':q.pet?PETCOL:q.big?BIGCOL:q.nr?'#7b808a':q.f.col}">${q.gift?'🎁':q.pet?'🐾':q.big?t('bulky'):q.nr?'???':q.f.c}</span>`).join('')||`<span class="qlab">${t('done')}</span>`);
+  $('hQ').innerHTML=demo?'':(S.plan.slice(S.si,S.si+3).map(q=>`<span class="chip" data-c="${q.gift||q.pet||q.big?GREY:q.nr?'#C9CDD0':q.f.col}">${q.gift?'🎁':q.pet?'🐾':q.big?t('bulky'):q.nr?'???':q.f.c}</span>`).join('')||`<span class="qlab">${t('done')}</span>`);
   // set through the style object, which works even where a strict content policy ignores inline style attributes
-  for(const c of $('hQ').querySelectorAll('.chip'))c.style.background=c.dataset.c;
+  for(const c of $('hQ').querySelectorAll('.chip')){c.style.background=c.dataset.c;c.style.color=inkOn(c.dataset.c)}
   $('bSlow').textContent=`${t('slow')} ×${demo?2:S.slowN}`;$('bSlow').disabled=S.mode!=='play'||!S.slowN||S.slow>0;
   // an item's button stays once it has shown up in the shift, so the board doesn't jump when the last one is used
   for(const[k]of ITEMS)if(S.have[k]>0&&!S.fly)shown.add(k); // an offline shift has no items, not even a surprise pack won in it
@@ -429,15 +448,15 @@ addEventListener('keydown',e=>{
 Object.assign(fx,{
   layout:()=>fit(true),clock:()=>{$('hCl').textContent=clock(S.time)},hud,done:()=>{hud();CH?chDone():CO?coDone():RM?rmEnd():levelDone()}, // hud: the +50 of a flawless shift
   over:()=>{if(CH)chOver();else if(CO){CO.lost=CO.p;coEnd()}else if(RM)rmEnd();else{settle();gameOverCard()}},
-  surprise:id=>{banner(t('surprise',itN(id)),5);S.floats.push({x:G.W/2,y:G.H*.45,s:t('surpriseF'),c:'#ffd200',t:0});[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.16,'triangle'),i*90));hud()},fixed:()=>beep(700,.1),
+  surprise:id=>{banner(t('surprise',itN(id)),5);S.floats.push({x:G.W/2,y:G.H*.45,s:t('surpriseF'),c:LIME,t:0});[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.16,'triangle'),i*90));hud()},fixed:()=>beep(700,.1),
   alarm:()=>{beep(980,.09,'square');setTimeout(()=>beep(980,.09,'square'),130)},
   gate:(c,k)=>{if(c&&c.start>0){banner(t('bGate',k+1,c.no,nm(c)));if(S.annLast>15)announce('aOpen',c.no,nm(c),k+1);else beep(880,.12)}else if(!c)beep(330,.15)},
   fault:(n,r)=>{banner(t(r?'bFaultR':'bFault',G.sw.indexOf(n)+1));beep(200,.25,'sawtooth')},
   fast:()=>{if(S.fast){banner(t('bFast'),3);beep(880,.08,'square')}},storm:()=>{if(S.storm)banner(t('bStorm'))},
   deliver:(b,k,p,f)=>{
     const g=S.sinks[k];
-    if(p){S.floats.push({k,s:'+'+p,c:b.rush?'#ffd200':'#5cf29b',t:0});beep(620+Math.min(S.combo,10)*40,.12)}
-    else{S.floats.push({k,s:t(b.fl?'fBreach':b.big?'fBig':g.sp?'fBelt':f?'fFlight':'fCart'),c:'#ff7a7a',t:0});beep(150,.3,'sawtooth')}
+    if(p){S.floats.push({k,s:'+'+p,c:LIME,t:0});beep(620+Math.min(S.combo,10)*40,.12)}
+    else{S.floats.push({k,s:t(b.fl?'fBreach':b.big?'fBig':g.sp?'fBelt':f?'fFlight':'fCart'),c:RED,t:0});beep(150,.3,'sawtooth')}
     // Gerçek Zamanlı Yarış: every five in a row jams one of the rival's switches
     if(p&&!(S.combo%5)&&RM&&RM.ch&&S.bare==='race'){RM.ch.send({e:'f'});banner(t('rcSent'),3)}
     hud();
