@@ -10,9 +10,9 @@ Her oyunun tek bir zemin rengi ve tek bir belgesi var. Yeni oyun başka bir oyun
 | Airport | valiz etiketi | `#0B7A55` yeşil | beyaz |
 | Port | konteyner kapısı | `#F2672A` turuncu | siyah |
 | Gate | biniş kartı | `#2247C9` mavi | beyaz |
-| Dock | teslim fişi | `#74C6F0` açık mavi | siyah |
+| Dock | palet etiketi | `#74C6F0` açık mavi | siyah |
 | Tower | uçuş şeridi | `#FFB000` kehribar | siyah |
-| Hub | kargo etiketi | `#FF9EB5` pembe | siyah |
+| Hub | koli etiketi | `#FF9EB5` pembe | siyah |
 
 ## Ortak renkler
 | Renk | Değer | Nerede |
