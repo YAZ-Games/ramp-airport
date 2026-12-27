@@ -50,7 +50,7 @@ Read these first:
 - `node tools/test_api.js`: the API against a local Postgres. Set `POSTGRES_URL` or use the default `postgres://postgres:pw@localhost/ramp`.
 - `python3 tools/test_modes.py`: Meydan Okuma (make, share, join, ghost, name after), Gerçek Zamanlı Yarış, Co-op Bulut and Co-op Yerel in a real browser against `tools/dev.js` and the same Postgres. The rooms use the real Supabase Realtime; in a cloud session the browser goes through `HTTPS_PROXY`, and the environment must allow `fbiclnctzehljwutfpnf.supabase.co`.
 - `node tools/test_app.js`: the app's files are the web game, byte for byte, and load nothing remote.
-- `python3 tools/test_offline.py`: airplane mode in a real browser (flight pack seed, waiting record, ✈ once sent, no double count), bad seeds, CORS, deleting and moving a name.
+- `python3 tools/test_offline.py`: airplane mode in a real browser (flight pack seed, waiting record with ✈, ✈ gone once sent, no double count), bad seeds, CORS, deleting and moving a name.
 - `npm test` runs the build and all of these.
 - When you change the UI: take screenshots on desktop, at 390×844 and 360×640, and with a landscape phone. Check that nothing overflows the screen.
 

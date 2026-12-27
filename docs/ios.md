@@ -35,7 +35,7 @@ Ramp: Airport'un iPhone sürümü. Capacitor 9 ile yapıldı. Mac'te derleme ve 
   - Sunucu tohumun bu oyuncuya verildiğini, kullanılmadığını ve süresinin geçmediğini kontrol eder, vardiyayı `sim.js` ile yeniden oynatır.
   - Telefonun saatine bakılmaz. Tohumun verildiği andan bu yana geçen süre, simüle edilen süreden kısa olamaz.
   - Cevap gelmezse kayıt kuyrukta kalır. Cevap gelen kayıt (ret dahil) bir daha gönderilmez. Sunucuda `finish` tek işlemdir, aynı kayıt iki kez sayılmaz.
-- İnternetsiz oynanmış en iyi puanı olan oyuncunun adının yanında sıralamada ✈ görünür (`best.pack`).
+- Puan telefonda beklerken oyuncunun kendi adının yanında sıralamada ✈ görünür. İnternet yoksa yalnız kendi satırı çıkar. Puan sunucuya ulaşınca açık sıralama yenilenir, ✈ kalkar. Bunu başka oyuncular görmez.
 - Kod: `parts/net.js` (istemci), `api/pack.js`, `api/finish.js`.
 
 ## Çevrimdışı davranış

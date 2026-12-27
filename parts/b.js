@@ -29,7 +29,7 @@ function levelDone(){
 function settle(){
   const run=S.run||S.fly&&S.fly.run,done=S.mode==='done';S.run=S.fly=null;
   if(S.loc){P.prim+=done?S.score:0;P.inv={...S.have};save()}
-  else if(run)queue(run,S.log);
+  else if(run)queue(run,S.log,done&&!S.used);
 }
 // a nameless player's wallet is in this browser; a named one's comes from the server (null until it answers)
 let SHOP=null,shopErr=false;
@@ -267,15 +267,18 @@ function claim(box){
     setMe(r);nameMsg='';redraw===chResult?chSend():hop(intro); // the form is on a challenge's result card or on the home screen
   },()=>{nameMsg='offline';redraw()});
 }
+// ✈: a score still waits on this device; it goes once the server has it (net.js opens this card again then)
 function lbCard(){
+  const w=!!ME&&FL.q.some(q=>q.pts);
   show(`<h2>${t('lb')}</h2><p>${t('lbInfo')}</p><ol class="lb" id="lbl"><li>${t('wait')}</li></ol><p class="small" id="lbMe">${ME?'':t('lbAnon')}</p>
   <div class="row">${ME?'':actBtn('name','go',t('lbName'))}${actBtn('share',ME?'go':'alt',t('share'))}${actBtn('coLb','alt',t('coLb'))}${actBtn('intro','alt',t('back'))}</div>`,false,lbCard);
-  fetch(API+'top'+(ME?'?me='+encodeURIComponent(ME.name):'')).then(r=>r.json()).then(d=>{
-    if(!$('lbl'))return;
-    $('lbl').innerHTML=d.top.map((p,k)=>`<li${ME&&p.name.toLowerCase()===ME.name.toLowerCase()?' class="me"':''}><span>${k+1}. ${esc(p.name)}${p.pack?' ✈':''}</span><b>${p.total}</b></li>`).join('')||`<li>${t('lbEmpty')}</li>`;
-    if(d.top.some(p=>p.pack))$('lbl').insertAdjacentHTML('afterend',`<p class="small">${t('lbFly')}</p>`);
-    if(ME)$('lbMe').textContent=d.me?t('lbYou',ME.name,d.me.rank,d.me.total):t('lbNone',ME.name);
-  },()=>{if($('lbl'))$('lbl').innerHTML=`<li>${t('netErr')}</li>`});
+  const l=$('lbl'),y=$('lbMe');
+  if(w){l.insertAdjacentHTML('afterend',`<p class="small">${t('lbFly')}</p>`);sync()}
+  // &w keeps the list read while waiting out of the server's 10 s cache for the one read after sending
+  fetch(API+'top'+(ME?'?me='+encodeURIComponent(ME.name)+(w?'&w=1':''):'')).then(r=>r.json()).then(d=>{
+    l.innerHTML=d.top.map((p,k)=>{const me=ME&&p.name.toLowerCase()===ME.name.toLowerCase();return`<li${me?' class="me"':''}><span>${k+1}. ${esc(p.name)}${me&&w?' ✈':''}</span><b>${p.total}</b></li>`}).join('')||`<li>${t('lbEmpty')}</li>`;
+    if(ME)y.textContent=d.me?t('lbYou',ME.name,d.me.rank,d.me.total):t('lbNone',ME.name);
+  },()=>{l.innerHTML=(w?`<li class="me"><span>${esc(ME.name)} ✈</span><b>${total()}</b></li>`:'')+`<li>${t('netErr')}</li>`});
 }
 // one menu for pausing, leaving the shift and the settings; opens from the HUD at any time
 const kv=s=>s.replace(/^(.*?:) (.*)$/,'<span>$1</span> <b>$2</b>'); // "Sound: on" as a row with its value on the right

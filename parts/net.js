@@ -12,21 +12,22 @@ function flySeed(i){
   return s||null;
 }
 let cardRun=null; // the shift whose end card is open, so its line can say how the send went
-function queue(run,log){FL.burn=FL.burn.filter(r=>r!==run);FL.q.push({run,log});flySave();cardRun=run;sync()}
+// pts: the shift brings a leaderboard score (finished, no item used)
+function queue(run,log,pts){FL.burn=FL.burn.filter(r=>r!==run);FL.q.push({run,log,pts});flySave();cardRun=run;sync()}
 // sends the queue in order: an answer settles a shift for good (a refusal too, so nothing is counted twice); no answer keeps it for next time
 let busy=0;
 async function sync(){
-  if(busy)return void(busy=2);busy=1;
+  if(busy)return void(busy=2);busy=1;let sent=0;
   try{
     for(let q;ME&&(q=FL.q[0]);){
       const r=await post('finish',{token:ME.token,run:q.run,log:q.log}).catch(()=>null);
       if(!r||r.status>=500){if(q.run===cardRun)note(t('flyWait'));break}
       if(q.run===cardRun)note(r.total==null?t('notSaved'):r.ranked?t('saved',r.total):t('unranked'));
       if(r.status===401){forget();break}
-      FL.q.shift();flySave();if(r.inv)SHOP={prim:r.prim,inv:r.inv};
+      FL.q.shift();flySave();sent=1;if(r.inv)SHOP={prim:r.prim,inv:r.inv};
     }
     if(ME)await refill();
-  }finally{const again=busy===2;busy=0;if(again)sync()}
+  }finally{const again=busy===2;busy=0;if(sent&&redraw===lbCard)lbCard();if(again)sync()}
 }
 // tops up the pack; which airports are open is the server's call. A seed in a shift being played now isn't burnt.
 async function refill(){

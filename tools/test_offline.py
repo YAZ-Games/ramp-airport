@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Offline play end to end in a real browser, against tools/dev.js and a local Postgres: a shift in airplane mode plays a flight-pack
-seed and waits, goes to the leaderboard with ✈ once the network is back, and is never counted twice. Also: seeds that are someone
+seed and waits with ✈, goes to the leaderboard and loses the ✈ once the network is back, and is never counted twice. Also: seeds that are someone
 else's, used or expired are refused, CORS lets only the iOS app's origin in, and deleting and moving a name work from Settings.
 Usage: python3 tools/test_offline.py (POSTGRES_URL defaults to postgres://postgres:pw@localhost/ramp)"""
 import json,os,pathlib,socket,subprocess,time,urllib.request,pagebot
@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 root=pathlib.Path(__file__).resolve().parent.parent
 db=os.environ.setdefault('POSTGRES_URL','postgres://postgres:pw@localhost/ramp')
 def psql(q):subprocess.run(['psql',db,'-qc',q],check=True,capture_output=True)
-page=pagebot.rep(pagebot.page((root/'index.html').read_text()),'window.T={S,','window.T={S,FL:()=>FL,t,hop,intro,goHome,lbCard,')
+page=pagebot.rep(pagebot.page((root/'index.html').read_text()),'window.T={S,','window.T={S,FL:()=>FL,t,hop,intro,goHome,lbCard,total,')
 with socket.socket() as s:s.bind(('127.0.0.1',0));port=s.getsockname()[1]
 srv=subprocess.Popen(['node','tools/dev.js',str(port)],cwd=root,stdout=subprocess.DEVNULL)
 url=f'http://localhost:{port}/'
@@ -48,19 +48,21 @@ try:
         f=fl(pg);assert len(f['q'])==1 and f['q'][0]['run']==seed['run'] and f['burn']==[],f
         assert pg.inner_text('#net')==pg.evaluate("T.t('flyWait')"),pg.inner_text('#net')
         assert api(f'top?me={name}')[2]['me'] is None,'nothing reached the server yet'
-        print('ok  offline shift played on a pack seed, record waits')
+        pg.evaluate("T.hop(T.lbCard)");pg.wait_for_selector('#lbl li.me',timeout=10000)
+        mine=pg.evaluate("T.total()");assert pg.inner_text('#lbl li.me').split('\n')==[name+' ✈',str(mine)] and mine>0,pg.inner_text('#lbl')
+        assert pg.evaluate("T.t('lbFly')") in pg.inner_text('#card')
+        print('ok  offline shift played on a pack seed, record waits, ✈ on the leaderboard')
 
-        # 2. back online: the record is sent, ranked with ✈, and the same record can't be counted again
+        # 2. back online: the record is sent and ranked, the open leaderboard drops the ✈, and the same record can't be counted again
         ctx.set_offline(False)
         pg.wait_for_function("T.FL().q.length===0",timeout=10000)
-        assert pg.inner_text('#net').startswith(pg.evaluate("T.t('saved',0)")[:12]),pg.inner_text('#net')
         top=api(f'top?me={name}')[2];row=[r for r in top['top'] if r['name']==name][0]
-        assert row['pack'] is True and top['me']['total']==row['total']>0,top
+        assert top['me']['total']==row['total']==mine,top
         q=f['q'][0];code,_,again=api('finish',{'token':me['token'],'run':q['run'],'log':q['log']})
         assert code==404 and api(f'top?me={name}')[2]['me']['total']==row['total'],'sent twice, counted once'
-        pg.evaluate("T.hop(T.lbCard)");pg.wait_for_selector('#lbl li.me',timeout=10000)
-        assert pg.inner_text('#lbl li.me span').endswith(name+' ✈'),pg.inner_text('#lbl li.me')
-        print('ok  sent when back online, ✈ on the leaderboard, not counted twice')
+        pg.wait_for_selector('#lbl li.me',timeout=10000)
+        assert pg.inner_text('#lbl li.me span').endswith(name) and '✈' not in pg.inner_text('#card'),pg.inner_text('#card')
+        print('ok  sent when back online, ✈ gone from the open leaderboard, not counted twice')
 
         # 3. seeds that are another player's, already used or expired are refused
         _,_,other=api('claim',{'name':'oth'+tag})
