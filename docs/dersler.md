@@ -130,3 +130,9 @@ Reddit sürümünden çıkan dersler claude.ai'daki Ramp projesinde (`claude/ram
 - **Düz SHA-256 IP özeti gizlilik sağlamıyor.** IPv4'te 4 milyar adres var, hepsi denenip özet geri çözülebilir. Özet artık gizli anahtarlı HMAC, anahtar yoksa `_db.js` yüklenirken hata veriyor.
 - **Temizlik için zamanlanmış iş gerekmedi.** Her açma isteği 7 günden eski IP özetlerini siliyor. İstek gelmezse yeni özet de yazılmıyor.
 - **"Açma" sayımı oluşan kayda bakmalı.** İlk sürüm her yeni denemeyi sayıyordu, kaybedip tekrar deneyen oyuncu saatlik hakkını bitiriyordu.
+
+## Görsel kimlik (27 Aralık)
+- **Ünlüsü atılmış kısaltma tehlikeli.** Dock'un üç harfli kısaltması müstehcen okunuyordu. İkonlarda artık oyunun adı var, kodlar `api/_code.js`'teki listeden geçiyor.
+- **Uçuş listesinin uzunluğu ve sırası değişmemeli.** `DEST` tohumla karılıyor. Uzunluk değişirse aynı tohum başka vardiya verir. Amsterdam bu yüzden silinmedi, yerine Oslo kondu.
+- **CSS'te `data:` adresi `test_app.js`'i düşürüyor.** Barkod bu yüzden `linear-gradient` ile çiziliyor.
+- **Canvas yazı ölçüsü fonta bağlı.** Yeni font daha dar, kısa telefonda etiketin sayısı taşıyordu. 360×640 her değişiklikte görülmeli.

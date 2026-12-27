@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Draws the iOS app icon and launch image from the YAZ Games logo outlines (no font): "YA" on top, "Z" and the sun block below.
+"""Draws the iOS launch image from the YAZ Games logo outlines (no font): "YA" on top, "Z" and the sun block below.
+The launch image matches the loading screen that follows it. The app icon is tools/icon.svg, exported at 1024 px without alpha.
 Colours: Gece #15131C ground, Kağıt #F4F2EE letters, Limon #FFC93C and Güneş #FF5B22 block. Usage: python3 tools/icons.py"""
 import pathlib
 from PIL import Image,ImageDraw
@@ -24,6 +25,5 @@ def mark(size,width):
     for t,b,c in BLOCK:d.rectangle([x0+bx*s,y0+(dy+t)*s,x0+(bx+112.5)*s-1,y0+(dy+b)*s-1],fill=c)
     return im.resize((size,size),Image.LANCZOS)
 
-mark(1024,600).save(root/'AppIcon.appiconset/AppIcon-512@2x.png') # no alpha: the App Store refuses icons with one
 sp=mark(2732,620) # the launch image is cropped to the screen (aspect fill), so the mark stays small and central
 for n in ['splash-2732x2732.png','splash-2732x2732-1.png','splash-2732x2732-2.png']:sp.save(root/'Splash.imageset'/n)

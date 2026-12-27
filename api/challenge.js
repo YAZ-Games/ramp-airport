@@ -7,8 +7,7 @@
 // POST {run, log, token} -> {code, score, top, again}: again is {left, secs} when the player may answer with a rematch. replays the shift with no items or surprise packs. The first finish of a
 // new run creates the challenge with that log as its ghost. Never touches the career (best, prim, items).
 const crypto=require('crypto'),{api,player,who,wait,busy}=require('./_db'),{LV,replay}=require('../parts/sim.js'),{challenge:LIM,rematch:RE}=require('./_limits');
-const ABC='abcdefghjkmnpqrstuvwxyz23456789'; // no 0/o, 1/l/i: codes get read out and typed
-const newCode=()=>Array.from(crypto.randomBytes(8),b=>ABC[b%ABC.length]).join('');
+const{newCode}=require('./_code');
 const top=(sql,code)=>sql`select p.name,s.score from chscores s join players p on p.id=s.player where s.code=${code} order by s.score desc,p.id limit 20`;
 // rematches p has left on challenge c: never on their own, and the next in a chain only by the one it answered
 const left=async(sql,c,p)=>{
@@ -28,7 +27,7 @@ module.exports=api(async({level,code,run,log,rematch,token},sql,req,res)=>{
     if(!out.done)return{status:400,error:'over'};
     if(out.secs>r.secs+1)return{status:400,error:'fast'};
     let c=r.code;
-    if(!c){c=newCode();await sql`insert into challenges(code,level,seed,player,log,prev,who,rematch)
+    if(!c){c=newCode(8).toLowerCase();await sql`insert into challenges(code,level,seed,player,log,prev,who,rematch)
       values(${c},${r.level},${r.seed},${p.id},${sql.json(log)},${r.prev},${r.who},coalesce((select rematch+1 from challenges where code=${r.prev}),0))`}
     await sql`insert into chscores(code,player,score) values(${c},${p.id},${out.score})
       on conflict(code,player) do update set score=greatest(chscores.score,excluded.score),at=now()`;

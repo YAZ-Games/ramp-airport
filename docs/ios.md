@@ -13,11 +13,11 @@ Ramp: Airport'un iPhone sürümü. Capacitor 9 ile yapıldı. Mac'te derleme ve 
 - Uygulamaya özel her şey `parts/` içinde, küçük bir kontrolle:
   - `location.protocol==='capacitor:'` ise API adresi `https://ramp-airport.yazgames.app/api/`, web'de `/api/` (`parts/b.js`, `API`).
   - Çentik ve ana ekran çubuğu için `env(safe-area-inset-*)` ve `viewport-fit=cover` (`parts/head.html`). Web'de bunlar 0, bir şey değişmez.
-- Fontlar `fonts/` içinde (Barlow ve Barlow Condensed, OFL). Google Fonts kullanılmıyor.
+- Fontlar `fonts/` içinde (Sofia Sans Condensed ve Sofia Sans Extra Condensed, OFL). Google Fonts kullanılmıyor.
 - Kimlik: `app.yazgames.rampairport`, ad "Ramp: Airport", iOS 16 ve üstü, yalnızca iPhone (`TARGETED_DEVICE_FAMILY = 1`).
 - Sürüm 1.0. Her TestFlight yüklemesinde build sayısı (`CURRENT_PROJECT_VERSION`) bir artar.
-- İkon ve açılış ekranı `python3 tools/icons.py` ile çizilir (YAZ Games işareti, Gece zemin). Harfler fontla değil çokgenle çizilir.
-- Durum çubuğu: arkasında Gece rengi bir şerit, yazısı açık renk (`Info.plist`).
+- İkon `tools/icon.svg`: yeşil zeminde valiz etiketi (`docs/kimlik.md`). 1024 piksele, saydamlık olmadan aktarılır. Açılış ekranı `python3 tools/icons.py` ile çizilir (YAZ Games işareti, Gece zemin), çünkü ardından gelen yükleme ekranı da öyle.
+- Durum çubuğu: arkasında oyunun yeşili bir şerit, yazısı açık renk (`Info.plist`).
 
 ## Sunucu
 - CORS yalnızca `capacitor://localhost` için açık (`api/_db.js`, `api()`). Başka kökene izin yok.
