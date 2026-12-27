@@ -141,3 +141,4 @@ Reddit sürümünden çıkan dersler claude.ai'daki Ramp projesinde (`claude/ram
 - **Kare hızı ölçümü:** 390×844, işlemci 6 kat yavaşlatılmış, ekran kartsız. `main` 27 kare, bu dal 37 kare.
 - **Eski kayıtlar yeni sürümde aynı sonucu veriyor.** `main` ile bu dalda aynı 300 kayıt yeniden oynatıldı, puanlar aynı. Oslo'nun Amsterdam'ın yerine geçmesi çevrimdışı kayıtları bozmuyor.
 - **`test_offline.py` ana sayfaya vardiyayı bitirerek dönmeli.** Yalnızca `intro()` çağrılınca arkada süren vardiya bitip kartını sonraki ekranın üstüne açıyordu.
+- **Kart düğmeleri yazısına göre genişlemeli.** `flex:1` dört düğmeyi eşit ve dar yapıp yazıyı kesiyordu, satır da alta geçmiyordu. `flex:1 1 auto` ile sığmayan düğme alt satıra iniyor. Yeni düğme eklenince Türkçe ve İngilizce 360 piksel genişlikte görülmeli.

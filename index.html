@@ -136,7 +136,7 @@ canvas{display:block;margin:0 auto;user-select:none;-webkit-user-select:none}
 /* a card is a label too: its title sits on a bar code, its last row stays in reach while the text scrolls */
 .card h2::after{content:"";display:block;height:10px;margin-top:10px;background:var(--bars) 0 0/82px 100% repeat-x}
 .card .mc h2,.mc h2{text-align:left}
-.card>.row:last-child{position:sticky;bottom:-22px;background:var(--paper);margin-bottom:-22px;padding:10px 0 22px}.card>.row:last-child button{flex:1}
+.card>.row:last-child{position:sticky;bottom:-22px;background:var(--paper);margin-bottom:-22px;padding:10px 0 22px}.card>.row:last-child button{flex:1 1 auto}
 .what{display:block}
 /* a landscape phone: two columns of buttons, so the first screen fits without scrolling */
 @media(max-height:500px){.what,.home .hw,.home .hb{display:none}.hm{padding-top:12px;padding-bottom:12px;gap:8px}.hl{font-size:64px}.hn{grid-template-columns:1fr 1fr}.hn .go,.hn .hin{min-height:54px}.hn .go{font-size:36px}#hNav>.go,.nf .hin,.nf .hb2:nth-child(3):last-child,#hNav>button:last-child:nth-child(even){grid-column:1/-1}.nf .go{grid-column:1/-1}.hn button{min-height:44px;font-size:22px}}

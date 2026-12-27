@@ -196,7 +196,7 @@ Mobil sürümle gelecek özellikler. Hepsi web'de de çalışır ve çevrimdış
 - Jeton, ekstra can, görünüm (uçak boyası, havalimanı teması) ve reklam kaldırma paketi.
 - App Store için Apple geliştirici hesabı 5 Ocak 2027 haftasında açılacak.
 
-### Görsel kimlik (27 Aralık, dal `claude/valiz-etiketi`)
+### Görsel kimlik (yayında, 27 Aralık, 11:24 TSİ)
 Furkan dört yön arasından "Valiz etiketi"ni seçti. Kurallar `docs/kimlik.md`'de.
 - [x] Oyun, ana sayfa, kartlar, paylaşım görseli, gizlilik sayfası, uygulama ikonu.
 - [x] Seviye listesinde her havalimanı kendi koduyla.
