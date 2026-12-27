@@ -172,7 +172,19 @@ Yapılanlar:
   - Sınır dolunca 429, `wait` (saniye) ve `Retry-After`. Kart "Biraz bekle" der ve kalan süreyi geri sayar.
 - [x] **Testler:** `test_api.js` her sınırı ve rövanşın süresini ve sayısını deniyor. `test_modes.py` iki tarayıcıda rövanşı ve "Biraz bekle" kartını deniyor.
 
-## Mobil hazırlık (Furkan, 12 Aralık; yalnız plan, kod yok)
+## 1.1: günlük mod, seri ve can (Furkan, 27 Aralık; taslak PR, yayında değil)
+Furkan 1.0'ın bunlarsız çıkmasını, üçünün bir sonraki güncellemede gelmesini istedi. Birleştirme 1.0 mağazada yayınlandıktan sonra.
+- [x] **Günün vardiyası:** Herkese aynı havalimanı ve aynı tohum, günde tek deneme, eşya yok. Mardin ile Tokyo arasındaki 16 havalimanı sırayla gelir. Kilitli havalimanı da oynanır, kariyere ve prime dokunmaz. Ad ister.
+  - 03.00 TSİ'de (00.00 UTC) yenilenir, saat veritabanının saati.
+  - Hakları biten oyuncunun o ana kadarki puanı sayılır. Yarıda bırakan puan almaz, denemesi biter.
+  - Sıralama puan, sonra süre, sonra kim önce başladı. Süre, sunucunun gördüğü başlangıç ile bitiş arası, mola da sayılır.
+- [x] **Seri ve rozet:** Günün vardiyasını bitirdiğin art arda günler. Kaçan gün seriyi sıfırlar. 3, 7, 30 ve 100 günde rozet, en uzun seriye bakar, bir kez alınınca kalır.
+- [x] **Can:** Kariyerde 5 can, 30 dakikada 1. Vardiya başlarken 1 can alınır, bitirince geri verilir. Böylece kaybetmek, bırakmak, baştan başlamak ve uygulamayı kapatmak aynı sonucu verir.
+  - Can cihazda durur, adı olan oyuncuda da. Satın alım gelince sunucuya taşınır.
+- [ ] **Yayından önce:** Furkan `docs/gunluk.sql`'i Supabase'de bir kez çalıştırır.
+- Günlük giriş ödülü yok: jeton olmadan ne vereceği belli değil.
+
+## Mobil hazırlık (Furkan, 12 Aralık; can ve günlük mod 1.1'de kodlandı)
 Mobil sürümle gelecek özellikler. Hepsi web'de de çalışır ve çevrimdışı davranışı `docs/ios.md`'deki tabloya yazılır.
 
 ### Can
@@ -214,9 +226,6 @@ Furkan dört yön arasından "Valiz etiketi"ni seçti. Kurallar `docs/kimlik.md`
 - yazgames.app. Oyunların web sürümleri burada.
 
 ### Açık sorular
-- Günlük mod hangi saatte yenilenir (TSİ gece yarısı mı)?
-- Günlük deneme ve giriş ödülü takvimi de sunucu saatiyle mi sayılır? Çevrimdışı günlük deneme olur mu?
-- Can Meydan Okuma, Yarış ve Co-op'ta da gider mi, yalnızca Kariyer'de mi?
 - Çevrimdışı ve saati ileri alınmış telefonda yerel bildirim yine erken "Canın yenilendi" der. Bağlanınca düzeltilecek can, bildirimle çelişebilir. Kabul mü?
 - 7 günlük takvimin her gününün ödülü ve 7. günün büyük ödülü ne?
 - Jeton ne ile kazanılır, ne alır? Fiyatlar ve reklam kaldırma paketinin içeriği ne?
@@ -238,13 +247,13 @@ Ayrıntılar `docs/ios.md`'de, Mac'te derleme README'de. Sunucu, uçuş paketi, 
 - [x] **Testler:** `tools/test_offline.py` (uçak modu, ✈, ikinci gönderim, kötü tohumlar, CORS, silme, taşıma) ve `tools/test_app.js`. `npm test` hepsini çalıştırır.
 - [ ] **Xcode derlemesi ve iPhone'a kurulum:** Furkan'ın Mac'inde, README'deki adımlarla. Bulut oturumu derleyemiyor.
 - [ ] **App Store:** Hesap 13 Aralık'ta açıldı. Hazırlık yapıldı (25 Aralık): şifreleme beyanı, arm64, gizlilik bildirimi, ad süzgeci, gizlilik sayfasında iletişim. Kayıt ve yükleme Furkan'da (README, "TestFlight'a yükleme").
-  - 1.0 ücretsiz ve satın alımsız. Can, günlük mod ve satın alımlar 1.1'de.
+  - 1.0 ücretsiz ve satın alımsız. Can ve günlük mod 1.1'de, satın alımlar şirket kurulunca (Furkan, 27 Aralık).
   - Mağaza ekran görüntüleri henüz çekilmedi.
 
 ## Sezon 1
 Furkan'ın kararı (9 Aralık 22:06): Sıralama multiplayer modları (Faz 4 ve 5) çıktıktan sonra sıfırlanacak ve "Sezon 1" o zaman başlayacak.
 - Furkan, 12 Aralık: Sıfırlama mobil sürüm çıkınca yapılacak.
-- Sıfırlama Supabase SQL Editor'da yapılır: `truncate table cobest, rruns, rooms, chscores, chruns, challenges, best, runs, moves, players restart identity;`
+- Sıfırlama Supabase SQL Editor'da yapılır: `truncate table daily, days, cobest, rruns, rooms, chscores, chruns, challenges, best, runs, moves, players restart identity;`
   - Market ayrı tablo açmadı. Prim ve envanter `players` tablosunda, onlar da sıfırlanır.
   - Faz 4'ün tabloları (`challenges`, `chruns`, `chscores`) eklendi. Meydan okumalar da sıfırlanır, eski linkler "bulunamadı" der.
   - iOS'un tablosu (`moves`, ad taşıma kodları) eklendi. Uçuş paketi tohumları `runs`'ta durur, onlar da sıfırlanır. Telefonlarda bekleyen kayıtlar sıfırlamadan sonra reddedilir.

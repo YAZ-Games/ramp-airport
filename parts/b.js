@@ -18,7 +18,7 @@ function levelDone(){
   const head=h=>`<h2>${h}</h2><div class="stars" aria-label="${t('starsAria',st)}">${starHtml(st)}</div><p>${t('doneP',tot,S.ok,Math.round(S.ok/tot*100))}${perfect?t('perfect'):''}</p>`;
   beep(523,.12);setTimeout(()=>beep(784,.2),130);
   const i=S.li,nx=LV[i+1];
-  P.st[L.n]=Math.max(stars(i),st);if(!S.used)P.best[L.n]=Math.max(best(i),S.score);save();hud();
+  heart(-1);P.st[L.n]=Math.max(stars(i),st);if(!S.used)P.best[L.n]=Math.max(best(i),S.score);save();hud();
   show(`${head(t('doneH',nm(L)))}
   <p>${nx?`<b>${t('nextUp',nm(nx))}</b> ${nx.tip[lang==='tr'?0:1]}`:`<b>${t('allDone')}</b> ${t('allDone2')}`}</p>
   <div class="row">${nx?lvBtn(i+1,'go'):''}${actBtn('levels','alt',t('levels'))}${actBtn('shop','alt',t('market'))}${actBtn('share','alt',t('share'))}${actBtn('home','alt',t('home'))}</div>
@@ -89,14 +89,19 @@ function shareGo(){if(shot)navigator.share({files:[shFile()]}).catch(()=>{})}
 function shareSave(){if(!shot)return;const l=document.createElement('a');l.href=URL.createObjectURL(shot);l.download='ramp-airport.png';l.click()}
 const note=s=>{const e=$('net');if(e)e.textContent=s};
 function gameOverCard(){
-  show(`<h2>${t('overH')}</h2><p>${t('overP',nm(S.L),S.ok)}</p>
+  show(`<h2>${t('overH')}</h2><p>${t('overP',nm(S.L),S.ok)}</p><p>${t('heartLost',hearts())}</p>
   <div class="row"><button class="go" data-lv="${S.li}" type="button">${t('retry')}</button>${actBtn('levels','alt',t('levels'))}${actBtn('shop','alt',t('market'))}${actBtn('home','alt',t('home'))}</div>`,false,gameOverCard);
 }
 // home: a full-screen airport scene; sub-screens (levels, help, settings, about) open as cards above it
+function homeStats(){
+  $('hHeart').textContent='♥ '+hearts();$('hHeart').setAttribute('aria-label',t('heartAria',hearts()));
+  if(!ME&&!anon)return; // the name form has these lines
+  const i=nextLv(),st=LV.reduce((a,l,k)=>a+stars(k),0),d=ME&&DAY&&DAY.streak;
+  $('hStats').innerHTML=(st?t('homeStatsH',total(),st,LV.length*3,`${i+1} · ${nm(LV[i])}`):t('sub'))+(d?t('streakH',d):'');
+}
 function intro(){
   rmOff();redraw=intro;ov.hidden=true;document.body.classList.add('home');land();
-  const i=nextLv(),st=LV.reduce((a,l,k)=>a+stars(k),0),hb='hb2';
-  $('hStats').innerHTML=st?t('homeStatsH',total(),st,LV.length*3,`${i+1} · ${nm(LV[i])}`):t('sub');
+  const hb='hb2';homeStats();
   $('hNav').innerHTML=actBtn('modes','go',t('playBtn'))
     +[['levels','levels'],['shop','market'],['lb','lb'],['help','help'],['settings','settings'],['about','about']].map(([a,k])=>actBtn(a,hb,t(k))).join('');
   if(!ME&&!anon){
@@ -110,7 +115,7 @@ const nameForm=(go,more='')=>`<form class="nf"><input class="hin" maxlength="16"
 // Play opens the modes in place of the menu buttons
 function modesCard(){
   intro();redraw=modesCard;
-  $('hNav').innerHTML=`<button class="go" data-lv="${nextLv()}" type="button">${t('career')}</button>${['chal','race','coop','coopNet'].map(k=>actBtn(k,'hb2',t(k))).join('')}${actBtn('intro','hb2',t('back'))}`;
+  $('hNav').innerHTML=`<button class="go" data-lv="${nextLv()}" type="button">${t('career')}</button>${['day','chal','race','coop','coopNet'].map(k=>actBtn(k,'hb2',t(k))).join('')}${actBtn('intro','hb2',t('back'))}`;
   $('hNav').querySelector('button').focus({preventScroll:true});
 }
 // on the home screen Settings takes the place of the menu buttons; in a shift it is a card
@@ -151,12 +156,13 @@ function levels(ch){
   card.classList.add('lvcard');const n=card.querySelector('.lvb.next');if(n){n.focus({preventScroll:true});n.scrollIntoView({block:'center'})}
 }
 function launch(L,seed,inv,bare){
+  redraw=null;cdAt=0; // no countdown or late answer may open the last card over the shift
   S.score=0;S.lives=5;S.mode='play';S.cd=3;document.body.classList.remove('home');S.annLast=99;S.annNext=14+Math.random()*10;setup(L,seed,inv,bare);shown.clear();pick=false;fx.clock();ov.hidden=true;hud();
 }
 function begin(i){
-  CH=CO=null;rmOff();S.li=i;S.base=total()-best(i);S.run=S.fly=null;S.loc=!ME;
+  CH=CO=DY=null;rmOff();S.li=i;S.base=total()-best(i);S.run=S.fly=null;S.loc=!ME;
   const go=(seed,inv)=>{
-    launch(LV[i],seed,inv);if(S.run||S.fly)return banner(tip(i),6);
+    heart(1);launch(LV[i],seed,inv);if(S.run||S.fly)return banner(tip(i),6);
     // a shift that can't be ranked says so first, then gives the tip
     banner(t(ME?'noSeed':'noName'),3);setTimeout(()=>{if(S.mode==='play'&&S.li===i&&!CH&&!CO)banner(tip(i),6)},3000);
   };
@@ -286,8 +292,8 @@ const OPTS=()=>`${actBtn('lang','alt',kv(t('langItem')))}<button class="alt" dat
 // pause menu: one stacked list in Furkan's order; toggles live in Settings
 function menuCard(){
   const paused=S.mode==='pause';
-  show(`<div class="mc"><h2>${t(paused?'pauseH':'menu')}</h2>${paused?`<p>${t('pauseP')}</p>`:''}
-  <div class="mstack">${paused?actBtn('resume','go',t('resume'))+(CO||RM?'':CH?actBtn('chAgain','alt',t('restart')):`<button class="alt" data-lv="${S.li}" type="button">${t('restart')}</button>`):''}${actBtn(paused&&(CH||CO||RM)?'home':'levels',paused?'alt':'go',t(paused?'quit':'levels'))}${actBtn('home','alt',t('home'))}${actBtn('help','alt',t('help'))}${actBtn('settings','alt',t('settings'))}${actBtn('about','alt',t('about'))}</div>
+  show(`<div class="mc"><h2>${t(paused?'pauseH':'menu')}</h2>${paused?`<p>${t('pauseP')}${DY?' '+t('dayQuit'):CH||CO||RM?'':' '+t('heartQuit')}</p>`:''}
+  <div class="mstack">${paused?actBtn('resume','go',t('resume'))+(CO||RM||DY?'':CH?actBtn('chAgain','alt',t('restart')):`<button class="alt" data-lv="${S.li}" type="button">${t('restart')}</button>`):''}${actBtn(paused&&(CH||CO||RM||DY)?'home':'levels',paused?'alt':'go',t(paused?'quit':'levels'))}${actBtn('home','alt',t('home'))}${actBtn('help','alt',t('help'))}${actBtn('settings','alt',t('settings'))}${actBtn('about','alt',t('about'))}</div>
   <p class="mbadge"><span class="yaz">${t('homeBadge')}</span></p></div>`,false,menuCard);
 }
 // the rules in groups, the first ones open; each picture is the thing as it looks on the board: [rule's place in RULES, text, background, ink, shape]
@@ -296,7 +302,8 @@ const HELP=()=>[[0,'hgBase',[[0,ARW,INK,PAPER,'o'],[1,'IST',tint('IST'),PAPER],[
  [1,'hgBags',[[3,'✚',GREY,LIME],[4,t('bulky'),GREY,PAPER],[8,'🐾',GREY,PAPER,'e'],[5,'2×',PAPER,INK,'l'],[7,'???','#C9CDD0',INK],[11,'❄',PAPER,INK,'l']]],
  [2,'hgBelt',[[6,'!',RED,PAPER,'o'],[9,'',PAPER,INK,'f'],[10,'',PAPER,INK,'q'],[12,'½',SKY,INK]]],
  [3,'hgItem',[[13,'15',LIME,INK],[14,'1',tint('IST'),PAPER],[15,ARW,LIME,INK,'o'],[16,'+',tint('DXB'),INK],[17,'0',GREY,PAPER],[18,'✈',SKY,INK],[19,'✈',SKY,INK]]],
- [4,'hgTwo',RULES[lang].map((_,k)=>[k]).slice(22)]];
+ [4,'hgTwo',RULES[lang].map((_,k)=>[k]).slice(22,43)],
+ [5,'hgDay',[[43,'1',tint('IST'),PAPER],...[44,45,46].map(k=>[k]),[47,'7',LIME,INK],[48,'★',INK,LIME],[49,'♥',RED,PAPER],[50,'+♥',PAPER,RED,'l']]]];
 function helpCard(){show(`<h2>${t('help')}</h2>${HELP().map(([k,h,rs])=>`<details${k<2?' open':''}><summary>${t(h)}</summary><ul class="hp">${rs.map(([i,s,c,f,x=''])=>`<li>${c?`<i class="ri ${x}" style="background:${c};color:${f}" aria-hidden="true">${s}</i>`:''}<span>${RULES[lang][i]}</span></li>`).join('')}</ul></details>`).join('')}<div class="row">${actBtn(S.mode==='demo'?'intro':'menu','go',t('back'))}</div>`,true,helpCard)}
 function aboutCard(){show(`<h2>${t('about')}</h2><p class="atag"><b>Ramp: Airport</b><br>${t('aboutTag')}</p><p>${t('aboutLead')}</p><p>${t('series')}</p>
   <dl class="about"><dt>${t('by')}</dt><dd>${AUTHOR}</dd>${REDDIT?`<dt>Reddit</dt><dd><a href="https://www.reddit.com/user/${REDDIT}" target="_blank" rel="noopener">u/${REDDIT}</a></dd>`:''}${LINKEDIN?`<dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/${LINKEDIN}/" target="_blank" rel="noopener">linkedin.com/in/${LINKEDIN}</a></dd>`:''}${GITHUB?`<dt>GitHub</dt><dd><a href="https://github.com/${GITHUB}" target="_blank" rel="noopener">github.com/${GITHUB}</a></dd>`:''}<dt>YAZ Games</dt><dd><a href="https://github.com/YAZ-Games" target="_blank" rel="noopener">github.com/YAZ-Games</a></dd></dl>
@@ -336,7 +343,7 @@ const onAct=e=>{
   beep(440,.05);
   const a=b.dataset.act;
   if(b.dataset.buy)buy(b.dataset.buy);
-  else if(b.dataset.lv){const i=+b.dataset.lv;enter(()=>begin(i),i)}
+  else if(b.dataset.lv){const i=+b.dataset.lv;hearts()?enter(()=>begin(i),i):hop(heartCard)}
   else if(b.dataset.ch){CO=null;CH={level:+b.dataset.ch};hop(()=>chFetch(chPlay))}
   else if(b.dataset.co)hop(()=>coStart(+b.dataset.co));
   else if(b.dataset.rc)rmMake(+b.dataset.rc);
@@ -370,6 +377,7 @@ const onAct=e=>{
   else if(a==='help')hop(helpCard);
   else if(a==='menu')hop(menuCard);
   else if(a==='resume')pause();
+  else if(DAILY[a])DAILY[a]();
   else if(NET[a])NET[a]();
   else if(ROOM[a])ROOM[a]();
 };
@@ -388,7 +396,7 @@ function useItem(id,n){
 }
 $('hIt').addEventListener('click',e=>{const b=e.target.closest('button');if(b)useItem(b.dataset.it)});
 // back to the start card; a running shift is dropped, like leaving it
-function goHome(){CH=CO=null;hush();shown.clear();S.mode='demo';S.lives=5;S.combo=0;setup(DEMO);hud();intro()}
+function goHome(){CH=CO=DY=null;hush();shown.clear();S.mode='demo';S.lives=5;S.combo=0;setup(DEMO);hud();intro()}
 function toggleLang(){lang=lang==='tr'?'en':'tr';try{localStorage.setItem('lang',lang)}catch(e){}applyLang();if(onScreen())redraw()}
 $('bLang').addEventListener('click',toggleLang);
 
@@ -449,8 +457,8 @@ addEventListener('keydown',e=>{
 
 // what the simulation's events look and sound like on this page
 Object.assign(fx,{
-  layout:()=>fit(true),clock:()=>{$('hCl').textContent=clock(S.time)},hud,done:()=>{hud();CH?chDone():CO?coDone():RM?rmEnd():levelDone()}, // hud: the +50 of a flawless shift
-  over:()=>{if(CH)chOver();else if(CO){CO.lost=CO.p;coEnd()}else if(RM)rmEnd();else{settle();gameOverCard()}},
+  layout:()=>fit(true),clock:()=>{$('hCl').textContent=clock(S.time)},hud,done:()=>{hud();CH?chDone():CO?coDone():RM?rmEnd():DY?dayDone():levelDone()}, // hud: the +50 of a flawless shift
+  over:()=>{if(CH)chOver();else if(CO){CO.lost=CO.p;coEnd()}else if(RM)rmEnd();else if(DY)dayDone();else{settle();gameOverCard()}},
   surprise:id=>{banner(t('surprise',itN(id)),5);S.floats.push({x:G.W/2,y:G.H*.45,s:t('surpriseF'),c:LIME,t:0});[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.16,'triangle'),i*90));hud()},fixed:()=>beep(700,.1),
   alarm:()=>{beep(980,.09,'square');setTimeout(()=>beep(980,.09,'square'),130)},
   gate:(c,k)=>{if(c&&c.start>0){banner(t('bGate',k+1,c.no,nm(c)));if(S.annLast>15)announce('aOpen',c.no,nm(c),k+1);else beep(880,.12)}else if(!c)beep(330,.15)},

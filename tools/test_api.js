@@ -6,7 +6,7 @@ let hdr; // the last reply's headers
 const call=async(name,body,query={},headers={},method='POST')=>{let code,out;hdr={};const res={setHeader(k,v){hdr[k.toLowerCase()]=v},status(c){code=c;return this},json(o){out=o},end(){}};
   await require(`../api/${name}`)({body,query,headers,method},res);return{code,...out}};
 (async()=>{
-  await sql`drop table if exists cobest,rruns,rooms,chscores,chruns,challenges,best,runs,moves,players`;
+  await sql`drop table if exists daily,days,cobest,rruns,rooms,chscores,chruns,challenges,best,runs,moves,players`;
   const a=await call('claim',{name:' Furkan '});assert.equal(a.name,'Furkan');assert.match(a.token,/^[0-9a-f]{64}$/);
   assert.equal((await call('claim',{name:'furkan'})).code,409,'names are unique ignoring case');
   for(const bad of['ab','<script>','x'.repeat(17),42])assert.equal((await call('claim',{name:bad})).code,400,bad);
@@ -292,5 +292,39 @@ const call=async(name,body,query={},headers={},method='POST')=>{let code,out;hdr
   for(let i=0;i<10;i++)await call('start',{token:a.token,level:0});
   assert.equal((await call('start',{token:a.token,level:0})).code,429,'start is rate limited');
   assert.ok((await call('pack',{token:a.token})).pack.length,'the pack does not care');
+
+  // the daily shift: before docs/gunluk.sql has run it only answers an error, and everything else works
+  assert.equal((await call('daily',{})).code,500);
+  await sql.unsafe(require('fs').readFileSync(require('path').join(__dirname,'../docs/gunluk.sql'),'utf8'));
+  const u=[];for(const n of['gun_a','gun_b','gun_c'])u.push(await call('claim',{name:n}));
+  let y=await call('daily',{});
+  assert.deepEqual([y.code,y.top,y.mine,y.tried,y.streak,y.best],[200,[],null,false,0,0],'anyone can look');
+  assert(Math.abs(y.now-Date.now())<5000&&y.day===new Date(y.now).toISOString().slice(0,10)&&require('../parts/sim.js').LV[y.level],'the clock, the day and a level');
+  assert.equal((await call('daily',{go:true})).code,401,'playing needs a name');
+  const g1=await call('daily',{token:u[0].token,go:true}),g2=await call('daily',{token:u[1].token,go:true});
+  assert.deepEqual([g1.seed,g1.level,g1.day],[g2.seed,g2.level,g2.day],'the same shift for everyone');assert.equal(g1.level,y.level);
+  assert.equal((await call('daily',{token:u[0].token,go:true})).seed,g1.seed,'a start whose answer got lost can ask again');
+  const back=(k,secs)=>sql`update daily set started_at=now()-${secs}::int*interval '1 second' where player=(select id from players where name=${k})`;
+  await back('gun_a',900);
+  assert.equal((await call('daily',{token:u[0].token,go:true})).error,'played','one try');
+  y=await call('daily',{token:u[0].token});assert.deepEqual([y.tried,y.mine],[true,null]);
+  const dl=[[0,-1,1,400,700]],pts=require('../parts/sim.js').replay(g1.level,g1.seed,dl,{},true).score;
+  y=await call('daily',{token:u[0].token,day:g1.day,log:dl});
+  assert.deepEqual([y.mine.score,y.mine.rank,y.streak,y.best],[pts,1,1,1],'the server replays the shift');
+  const secs=y.mine.secs;y=await call('daily',{token:u[0].token,day:g1.day,log:[]});assert.deepEqual([y.mine.score,y.mine.secs],[pts,secs],'sent twice, counted once');
+  // equal scores: the shorter time is ahead; faster than the shift itself doesn't count
+  await back('gun_b',800);y=await call('daily',{token:u[1].token,day:g1.day,log:dl});assert.deepEqual(y.top.map(r=>r.name),['gun_b','gun_a']);
+  await call('daily',{token:u[2].token,go:true});y=await call('daily',{token:u[2].token,day:g1.day,log:dl});
+  assert.deepEqual([y.mine,y.tried,y.streak,y.top.length],[null,true,0,2],'too fast');
+  // the streak: yesterday and the two days before, then a gap
+  const past=async(k,...ds)=>{for(const d of ds){await sql`insert into days select ${g1.day}::date-${d}::int,0,1 on conflict do nothing`;
+    await sql`insert into daily(day,player,done_at,score) select ${g1.day}::date-${d}::int,id,now(),5 from players where name=${k}`}};
+  await past('gun_a',1,2,3,5,6,7,8,9);y=await call('daily',{token:u[0].token});assert.deepEqual([y.streak,y.best],[4,5]);
+  await past('gun_c',1,2);y=await call('daily',{token:u[2].token});assert.deepEqual([y.streak,y.best],[2,2],'today is not over, so the streak is alive');
+  await sql`delete from daily where day=${g1.day}::date-1`;y=await call('daily',{token:u[2].token});assert.deepEqual([y.streak,y.best],[0,1],'a missed day ends it');
+  // deleting the name takes its daily shifts too, in the released version of delete.js as well (on delete cascade)
+  assert.equal((await call('delete',{token:u[0].token})).ok,true);
+  assert.deepEqual((await call('daily',{})).top.map(r=>r.name),['gun_b']);
+
   console.log('api ok');await sql.end();
 })().catch(e=>{console.error(e);process.exit(1)});

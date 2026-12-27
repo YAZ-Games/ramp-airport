@@ -19,7 +19,7 @@ const TX={tr:{
  doneH:'{0} vardiyası tamam',starsAria:'{0} yıldız',doneP:'{0} valizden {1} tanesi doğru yere ulaştı (%{2}).',perfect:' Kusursuz vardiya: +50 puan.',
  nextUp:'Sırada {0}:',allDone:'Bütün havalimanları tamam.',allDone2:'Eksik yıldızlar için vardiyaları tekrar oynayabilirsin.',doneScore:'Vardiya puanı {0} · Toplam puan {1}',
  overH:'Vardiya durduruldu',overP:'{0} vardiyasında 5 valiz yanlış yere gitti. {1} valiz yerine ulaşmıştı.',retry:'Tekrar dene',
- hgBase:'Temel',hgBags:'Özel valizler',hgBelt:'Makaslar ve bantlar',hgItem:'Eşyalar ve sıralama',hgTwo:'İki kişi',
+ hgBase:'Temel',hgBags:'Özel valizler',hgBelt:'Makaslar ve bantlar',hgItem:'Eşyalar ve sıralama',hgTwo:'İki kişi',hgDay:'Günün vardiyası ve canlar',
  pauseH:'Mola',pauseP:'Bantlar durdu. Hazır olduğunda devam et.',resume:'Devam et',quit:'Vardiyayı bırak',restart:'Baştan başla',settings:'Ayarlar',homeStatsH:'<b>{0}</b> puan · <b>{1}</b>/{2} yıldız · sıradaki havalimanı {3}',about:'Hakkında',annItem:'Anons: {0}',
  aboutTag:'Valizim nerede?',aboutLead:'Havalimanında bagaj rampasının ardındaki sır perdesi aralanıyor. Her valizi doğru uçağa yetiştirebilecek misin, yoksa sen de valizleri kaybedenlerden mi olacaksın?',series:'Ramp serisinin ilk oyunu.',fbLine:'Geri bildirimini istediğin yerden bırakmayı unutma.',by:'Tasarım ve geliştirme',ver:'Sürüm',verVal:'8 Aralık 2026',
  fonts:'Yazı tipleri: Sofia Sans Condensed ve Sofia Sans Extra Condensed (SIL Open Font License).',privacy:'İlerlemen ve ayarların bu tarayıcıda saklanır. Sunucuda yalnızca seçtiğin kullanıcı adı, vardiya puanların, primin, eşyaların, meydan okumalarındaki hamlelerin ve oda puanların tutulur.',
@@ -56,6 +56,10 @@ const TX={tr:{
  turnN:'Sıra',coWait:'Diğer oyuncu bekleniyor…',cbDone:'Bu vardiyada {0} puan aldınız. Toplam puanınız {1}.',cbOver:'Bir vardiyada bütün haklarınız bitti. Toplam puanınız {0}.',cbTot:'Toplam puanınız {0}.',
  cbNext:'Sıradaki vardiya',cbWait:'Odayı açan sıradaki vardiyayı başlatınca devam edersiniz.',cbBoard:'İkinizin de adı olduğu için puanınız co-op sıralamasına sayılır.',cbNoBoard:'Co-op sıralamasına girmek için ikinizin de kullanıcı adı olmalı.',
  coLb:'Co-op sıralaması',coLbInfo:'Bir ikilinin her havalimanındaki en iyi ortak puanlarının toplamı.',
+ day:'Günün vardiyası',dayP:'Bugün herkes {0} vardiyasını aynı valizlerle oynuyor. Günde tek denemen var.',dayName:'Oynamak için bir kullanıcı adı seç.',dayNet:'Günün vardiyası internet ister. Bağlanınca tekrar dene.',
+ dayWait:'Puanın bu cihazda bekliyor. İnternet gelince sıralamaya gidecek.',dayUsed:'Bugünkü denemeni kullandın.',dayYou:'Bugün {0} puan aldın, {1}. sıradasın.',dayStreak:'<b>{0} gündür</b> üst üste oynuyorsun. En uzun serin {1} gün.',dayNone:'Her gün oyna, günlük serini uzat.',
+ dayEmpty:'Bugün henüz oynayan yok. İlk sen ol.',dayNext:'Yeni vardiyaya {0} kaldı.',dayQuit:'Bırakırsan bugünkü denemen biter.',badges:['Stajyer','Rampa görevlisi','Vardiya amiri','Apron şefi'],streakH:' · <b>{0}</b> günlük seri',
+ hearts:'Canların',heartNo:'Canın kalmadı',heartAria:'{0} canın var',heartNext:'Sıradaki cana {0} kaldı.',heartFull:'Bütün canların dolu.',heartP:'Kariyerde bir vardiyayı bitiremezsen 1 can gider. Her 30 dakikada 1 can gelir. Diğer modlar can istemez.',heartLost:'1 can gitti, {0} canın kaldı.',heartQuit:'Bırakırsan ya da baştan başlarsan 1 can gider.',heartOne:'Canın yenilendi.',heartAll:'Bütün canların doldu.',bell:'Canım gelince haber ver',
  badge:'BİR YAZ GAMES OYUNU',homeBadge:'BİR YAZ GAMES OYUNUDUR',loading:'YÜKLENİYOR'
 },en:{
  title:'Ramp: Airport',sub:'Tap the black switches to send every bag to its own flight.',
@@ -74,7 +78,7 @@ const TX={tr:{
  doneH:'{0} shift complete',starsAria:'{0} stars',doneP:'{1} of {0} bags reached the right place ({2}%).',perfect:' Flawless shift: +50 points.',
  nextUp:'Next up, {0}:',allDone:'Every airport is done.',allDone2:'Replay shifts to collect the stars you missed.',doneScore:'Shift score {0} · Total score {1}',
  overH:'Shift stopped',overP:'Five bags went astray on the {0} shift. {1} bags had made it.',retry:'Try again',
- hgBase:'Basics',hgBags:'Special bags',hgBelt:'Switches and belts',hgItem:'Items and ranking',hgTwo:'Two players',
+ hgBase:'Basics',hgBags:'Special bags',hgBelt:'Switches and belts',hgItem:'Items and ranking',hgTwo:'Two players',hgDay:'Daily shift and hearts',
  pauseH:'Paused',pauseP:'The belts have stopped. Carry on when you are ready.',resume:'Resume',quit:'Leave the shift',restart:'Restart',settings:'Settings',homeStatsH:'<b>{0}</b> points · <b>{1}</b>/{2} stars · next airport {3}',about:'About',annItem:'Announcements: {0}',
  aboutTag:'Where\u2019s my bag?',aboutLead:'The curtain lifts on what happens behind the baggage ramp. Can you get every bag onto the right plane, or will you be one more reason bags go missing?',series:'The first game in the Ramp series.',fbLine:'Don\u2019t forget to leave your feedback wherever you like.',by:'Design and development',ver:'Version',verVal:'8 December 2026',
  fonts:'Fonts: Sofia Sans Condensed and Sofia Sans Extra Condensed (SIL Open Font License).',privacy:'Your progress and settings stay in this browser. The server keeps only the username you pick, your shift scores, your bonus, your items, your moves in challenges and your room scores.',
@@ -111,6 +115,10 @@ const TX={tr:{
  turnN:'Turn',coWait:'Waiting for the other player…',cbDone:'You scored {0} on this shift. Your total is {1}.',cbOver:'You lost every life on a shift. Your total is {0}.',cbTot:'Your total is {0}.',
  cbNext:'Next shift',cbWait:'You carry on when the host starts the next shift.',cbBoard:'You both have names, so your score counts on the co-op board.',cbNoBoard:'You both need a username to get on the co-op board.',
  coLb:'Co-op board',coLbInfo:'The sum of a pair’s best shared score at each airport.',
+ day:'Daily shift',dayP:'Today everyone plays the {0} shift with the same bags. You get one try a day.',dayName:'Pick a username to play.',dayNet:'The daily shift needs the internet. Try again once you are online.',
+ dayWait:'Your score is waiting on this device. It goes to the board once you are online.',dayUsed:'You have used today’s try.',dayYou:'You scored {0} today, you are #{1}.',dayStreak:'Your streak is <b>{0}</b>. Your longest is {1}.',dayNone:'Play every day to build a streak.',
+ dayEmpty:'Nobody has played today yet. Be the first.',dayNext:'Next shift in {0}.',dayQuit:'If you leave, today’s try is over.',badges:['Trainee','Ramp agent','Shift lead','Apron chief'],streakH:' · <b>{0}</b>-day streak',
+ hearts:'Your hearts',heartNo:'Out of hearts',heartAria:'You have {0} hearts',heartNext:'Next heart in {0}.',heartFull:'All your hearts are full.',heartP:'A career shift you don’t finish costs 1 heart. You get 1 back every 30 minutes. Other modes need no hearts.',heartLost:'You lost 1 heart, {0} left.',heartQuit:'Leaving or restarting costs 1 heart.',heartOne:'You got a heart back.',heartAll:'All your hearts are full.',bell:'Tell me when I get a heart',
  badge:'A YAZ GAMES GAME',homeBadge:'A YAZ GAMES GAME',loading:'LOADING'
 }};
 let lang=(()=>{try{const v=localStorage.getItem('lang');if(v==='tr'||v==='en')return v}catch(e){}return''})();
@@ -160,7 +168,15 @@ const RULES={tr:[
  'Co-op Bulut her zaman Sinop\'tan başlar.',
  'İkinizin de kullanıcı adı varsa puanınız co-op sıralamasına girer.',
  'Meydan Okuma, Yarış ve Co-op\'ta eşya ve sürpriz yok, kariyer sıralamasına da sayılmaz.',
- 'Meydan Okuma, Yarış ve Co-op Bulut internet ister, Co-op Yerel internetsiz de oynanır.'
+ 'Meydan Okuma, Yarış ve Co-op Bulut internet ister, Co-op Yerel internetsiz de oynanır.',
+ 'Günün vardiyasını herkes aynı valizlerle oynar. Yenisi her gün saat 03.00’te gelir.',
+ 'Günün vardiyasında tek denemen var ve eşya yok.',
+ 'Günün vardiyasında hakların biterse o ana kadarki puanın sayılır.',
+ 'Günün sıralamasında puanlar eşitse kısa sürede bitiren öne geçer. Süre de eşitse önce oynayan öndedir.',
+ 'Günün vardiyasını her gün bitirirsen günlük serin uzar. Bir gün kaçırırsan baştan başlar.',
+ '3, 7, 30 ve 100 günlük serilerde rozet kazanırsın.',
+ 'Kariyerde 5 canın var. Bitiremediğin ya da yarıda bıraktığın vardiya 1 can götürür.',
+ 'Her 30 dakikada 1 can gelir. Diğer modlar can istemez.'
 ],en:[
  'Bags leave the check-in desks and pass through the X-ray. Tap a black switch to flip its arrow.',
  'Each bag goes to the cart with the same code and colour. A cart leaves at the time on its sign, then a new flight takes the exit.',
@@ -204,7 +220,15 @@ const RULES={tr:[
  'Online Co-op always starts at Sinop.',
  'If you both have usernames, your score goes on the co-op board.',
  'Challenge, Race and Co-op have no items or surprises and stay off the career leaderboard.',
- 'Challenge, Race and Online Co-op need the internet, Local Co-op works offline too.'
+ 'Challenge, Race and Online Co-op need the internet, Local Co-op works offline too.',
+ 'Everyone plays the daily shift with the same bags. A new one comes every day at midnight UTC.',
+ 'You get one try at the daily shift, with no items.',
+ 'If you run out of lives in the daily shift, the points you had still count.',
+ 'When daily scores are equal, the shorter time wins. If that is equal too, whoever played first is ahead.',
+ 'Finish the daily shift every day and your streak grows. Miss a day and it starts over.',
+ 'Streaks of 3, 7, 30 and 100 days earn a badge.',
+ 'You have 5 hearts in the career. A shift you don’t finish or leave halfway costs 1.',
+ 'You get 1 heart back every 30 minutes. Other modes need no hearts.'
 ]};
 const nm=o=>lang==='tr'?o.n:o.en;
 const itN=id=>(TX[lang]||TX.tr).it[id][0],itD=id=>(TX[lang]||TX.tr).it[id][1];
@@ -218,11 +242,11 @@ const coarse=matchMedia('(pointer:coarse)').matches;
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let scale=1,phase=0,last=0,banT=0,AC=null,redraw=null;
 const OLD=['Sinop','Kapadokya','Trabzon','Bodrum','Dalaman','Adana','İzmir','Antalya','Ankara','İstanbul'];
-let P={st:{},best:{},real:false,lang:'',muted:false,ann:true,prim:0,inv:{}};
+let P={st:{},best:{},real:false,lang:'',muted:false,ann:true,prim:0,inv:{},full:0,off:0};
 function load(q){
   if(!q||!q.st||!q.best||typeof q.st!=='object'||typeof q.best!=='object')return;
   if(Array.isArray(q.st))OLD.forEach((n,i)=>{P.st[n]=q.st[i];P.best[n]=q.best[i]}); // saved by the 10-level version, which keyed progress by index
-  else P={st:q.st,best:q.best,real:!!q.real,lang:q.lang==='tr'||q.lang==='en'?q.lang:'',muted:!!q.muted,ann:q.ann!==false,prim:Math.max(0,q.prim|0),inv:q.inv&&typeof q.inv==='object'?q.inv:{}};
+  else P={st:q.st,best:q.best,real:!!q.real,lang:q.lang==='tr'||q.lang==='en'?q.lang:'',muted:!!q.muted,ann:q.ann!==false,prim:Math.max(0,q.prim|0),inv:q.inv&&typeof q.inv==='object'?q.inv:{},full:+q.full||0,off:+q.off||0};
 }
 // saves moved from the old 'bagaj-seviye' key when the game was renamed
 try{load(JSON.parse(localStorage.getItem('ramp-airport')||localStorage.getItem('bagaj-seviye')))}catch(e){}

@@ -220,6 +220,10 @@ body:not(.home)::before{content:'';position:fixed;z-index:99;top:0;left:0;right:
 /* a tablet held upright: the phone layout, larger */
 @media(min-width:701px) and (orientation:portrait){#home .scene{height:min(47%,calc(100% - 640px - env(safe-area-inset-bottom)))}.hud{gap:8px 14px}.ql{display:none}.btns{margin-left:auto}.hm{gap:16px;padding-bottom:calc(5vh + env(safe-area-inset-bottom))}.hl{font-size:clamp(104px,18vw,190px)}.hs{font-size:24px;max-width:none}.hn{width:min(100%,640px);gap:10px}.hn button{min-height:62px;font-size:30px;padding:0 16px}.hn .go{min-height:88px;font-size:58px}}
 .hlang{top:calc(16px + env(safe-area-inset-top));right:calc(16px + env(safe-area-inset-right))}
+.hheart{right:calc(74px + env(safe-area-inset-right));font:900 23px/1 "Sofia Sans Extra Condensed",sans-serif}
+.hn [data-act=race]{letter-spacing:-.03em}
+.hts{color:var(--red)}.hts s,.lb i{font-style:normal}.lb b i{font-weight:400;color:var(--mut);margin-left:4px}.dres{background:var(--lime);padding:7px 10px;font-weight:700}
+.card .bdg{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 12px}.bdg li{margin:0;padding:6px 4px 5px;border-radius:6px;background:var(--soft);color:var(--mut);text-align:center;font-size:14px;line-height:1.05}.bdg b{display:block;font:900 32px/1 "Sofia Sans Extra Condensed",sans-serif}.bdg .on{background:var(--ink);color:var(--paper)}.bdg .on b{color:var(--lime)}
 .ov{padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
 </style>
 </head>
@@ -277,5 +281,6 @@ body:not(.home)::before{content:'';position:fixed;z-index:99;top:0;left:0;right:
   <nav class="hn" id="hNav"></nav>
   <p class="hb"><span class="yaz" id="hBadge"></span></p>
 </div>
+<button class="lang hlang hheart" id="hHeart" type="button" data-act="heart"></button>
 <button class="lang hlang" id="hLang" type="button" data-act="lang">EN</button>
 </section>

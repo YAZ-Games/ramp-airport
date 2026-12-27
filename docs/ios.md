@@ -23,6 +23,7 @@ Ramp: Airport'un iPhone ve iPad sürümü. Capacitor 9 ile yapıldı. Mac'te der
 ## Sunucu
 - CORS yalnızca `capacitor://localhost` için açık (`api/_db.js`, `api()`). Başka kökene izin yok.
 - Uygulama da web ile aynı API'yi ve aynı veritabanını kullanır. Sıralama ortak.
+- Can bildirimleri `@capacitor/local-notifications` ile telefonda kurulur (`parts/heart.js`). Oyun açıkken bildirim çıkmaz (`capacitor.config.json`, `presentationOptions`). İzin ilk açılışta değil, can kartındaki düğmeyle istenir.
 - Odalar Supabase Realtime'a doğrudan WebSocket ile bağlanır (`parts/room.js`). Realtime `capacitor://localhost` kökeniyle gelen bağlantıyı kabul ediyor (9 Aralık'ta denendi, 101). Uygulama arka plana geçince soket kopabilir, oda o zaman "Bağlantı koptu." der.
 
 ## Uçuş paketi (internetsiz sıralama)
@@ -51,12 +52,14 @@ Ramp: Airport'un iPhone ve iPad sürümü. Capacitor 9 ile yapıldı. Mac'te der
 | Gerçek Zamanlı Yarış, Co-op Bulut | Girişte "Bu mod internet ister." der. Oyun sırasında bağlantı koparsa yarışçı kendi vardiyasını bitirir ve sonuç HTTP ile gider. Co-op o an biter. |
 | Rövanş (Yarış, Meydan Okuma) | Sunucu ister. Yarışta bağlantı koparsa rakip gider ve düğme kaybolur. Meydan Okuma'da istek gitmezse "internet ister" der. |
 | Oda ve meydan okuma açma sınırı | Sunucuda sayılır. İnternetsiz zaten açılamaz. Sınır dolunca "Biraz bekle" kartı kalan süreyi sayar, sayaç telefonun saatiyle değil sunucunun verdiği saniyeyle başlar. |
+| Günün vardiyası | Başlamak internet ister. Vardiya sırasında bağlantı koparsa puan telefonda bekler ve internet gelince gider, günü ve serisi kaybolmaz. |
+| Can | Çalışır, telefonun saatiyle sayar. Bağlanınca sunucunun saatine döner, saati ileri almak can kazandırmaz. Bildirimler telefonda kurulur, internet gerekmez. |
 | Sıralama | "Sunucuya ulaşılamadı" der. |
 | Ad alma, silme, taşıma | Sunucu ister, "Sunucuya ulaşılamadı" der. |
 
 ## Hesap silme (App Store kuralı 5.1.1(v))
 - Ayarlar'da "Adımı ve kayıtlarımı sil". Onay ister. Web'de ve uygulamada aynı.
-- Silinenler: ad, sıralama puanları, vardiya kayıtları, paket tohumları, taşıma kodları, meydan okuma puanları. Oyuncunun açtığı meydan okumalar da tablolarıyla birlikte silinir. Ad yeniden alınabilir.
+- Silinenler: ad, sıralama puanları, vardiya kayıtları, günün vardiyasındaki kayıtlar, paket tohumları, taşıma kodları, meydan okuma puanları. Oyuncunun açtığı meydan okumalar da tablolarıyla birlikte silinir. Ad yeniden alınabilir.
 - `api/delete.js`. Yeni tablo eklenince buraya da eklenir.
 
 ## Adı başka cihaza taşıma
