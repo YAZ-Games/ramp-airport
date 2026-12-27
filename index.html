@@ -60,7 +60,7 @@ body{background:var(--p);color:var(--on);font:17px/1.45 "Sofia Sans Condensed",s
 .home #home{display:block}
 .home .ov{position:fixed;inset:0;z-index:30;background:var(--veil)}
 #home .scene{position:absolute;right:0;top:0;width:58%;height:100%}
-@media(min-width:701px){#home .scene{overflow:visible}.ph{display:none}}
+@media(min-width:701px) and (orientation:landscape){#home .scene{overflow:visible}.ph{display:none}}
 .hm{position:relative;width:46%;height:100%;display:flex;flex-direction:column;justify-content:safe center;align-items:flex-start;gap:14px;padding:max(24px,4vh) max(16px,2vw) max(24px,4vh) 6vw;transition:opacity .4s,transform .4s}
 .hl{margin:0;font:900 clamp(60px,7.5vw,126px)/.8 "Sofia Sans Extra Condensed",sans-serif;letter-spacing:-.025em;white-space:nowrap}
 .hl span:first-child{color:var(--hi)}.hl span+span,.sign .ttl span+span{margin-left:0}
@@ -98,7 +98,7 @@ body{background:var(--p);color:var(--on);font:17px/1.45 "Sofia Sans Condensed",s
 .n3,.sc{opacity:0}.rest,.inf,.n3{transition:transform .5s cubic-bezier(.6,0,.9,.5),opacity .2s}
 #home.go .scene{overflow:visible}#home.go .rest{transform:translateY(1100px)}#home.go .inf{opacity:0;transition-delay:.3s}#home.go .n3{opacity:1;transition-delay:.3s}
 /* phones: the picture on top, the menu under it; the picture gives way on a short screen */
-@media(max-width:700px){#home .scene{width:100%;height:min(47%,calc(100% - 452px))}.hm{width:100%;justify-content:safe flex-end;align-items:center;text-align:center;gap:12px;padding:0 16px 20px}.hl{font-size:clamp(60px,19.5vw,104px)}.hs{font-size:17px}.hn{grid-template-columns:1fr 1fr;width:100%}.hn .go,.hn .hin,#hNav>button:last-child:nth-child(even),.nf .hb2:nth-child(3):last-child{grid-column:1/-1}.hn .go{min-height:66px}.hn button{min-height:46px;font-size:23px;padding:0 8px}.hn .go{font-size:44px;padding:0 118px 0 22px}}
+@media(max-width:700px),(orientation:portrait){#home .scene{width:100%;height:min(47%,calc(100% - 452px))}.hm{width:100%;justify-content:safe flex-end;align-items:center;text-align:center;gap:12px;padding:0 16px 20px}.hl{font-size:clamp(60px,19.5vw,104px)}.hs{font-size:17px}.hn{grid-template-columns:1fr 1fr;width:100%}.hn .go,.hn .hin,#hNav>button:last-child:nth-child(even),.nf .hb2:nth-child(3):last-child{grid-column:1/-1}.hn .go{min-height:66px}.hn button{min-height:46px;font-size:23px;padding:0 8px}.hn .go{font-size:44px;padding:0 118px 0 22px}}
 @media(prefers-reduced-motion:reduce){.sway{animation:none}.rest,.inf,.n3,.hn button,.mstack button,.row button{transition:none}}
 .card p.small+.row{margin-top:14px}
 button{font:900 21px "Sofia Sans Extra Condensed",sans-serif;white-space:nowrap;min-height:44px;padding:0 16px;border-radius:8px;border:0;cursor:pointer}
@@ -216,7 +216,9 @@ kbd{font:700 14px "Sofia Sans Condensed",sans-serif;border:1px solid;border-radi
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 body:not(.home)::before{content:'';position:fixed;z-index:99;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--p)} /* behind the status bar during a shift */
 .hm{padding-top:calc(max(24px,4vh) + env(safe-area-inset-top));padding-bottom:calc(max(24px,4vh) + env(safe-area-inset-bottom));padding-left:calc(6vw + env(safe-area-inset-left))}
-@media(max-width:700px){.hm{padding:0 16px calc(20px + env(safe-area-inset-bottom))}}
+@media(max-width:700px),(orientation:portrait){.hm{padding:0 16px calc(20px + env(safe-area-inset-bottom))}}
+/* a tablet held upright: the phone layout, larger */
+@media(min-width:701px) and (orientation:portrait){.hud{gap:8px 14px}.ql{display:none}.btns{margin-left:auto}.hm{gap:16px;padding-bottom:calc(5vh + env(safe-area-inset-bottom))}.hl{font-size:clamp(104px,18vw,190px)}.hs{font-size:24px;max-width:none}.hn{width:min(100%,640px);gap:10px}.hn button{min-height:62px;font-size:30px;padding:0 16px}.hn .go{min-height:88px;font-size:58px}}
 .hlang{top:calc(16px + env(safe-area-inset-top));right:calc(16px + env(safe-area-inset-right))}
 .ov{padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
 </style>
@@ -770,9 +772,11 @@ function replay(li,seed,log,inv,bare){
 if(typeof module!=='undefined')module.exports={LV,ITEMS,replay,DT};
 function fit(force){
   // the board is laid out at real pixel size so labels stay readable; it only scales on very wide or very narrow screens
-  const w=board.clientWidth||800,portrait=w<640,cl=(v,a,b)=>Math.round(Math.max(a,Math.min(b,v)));
+  const w=board.clientWidth||800,cl=(v,a,b)=>Math.round(Math.max(a,Math.min(b,v)));
   const maxH=innerHeight-(board.getBoundingClientRect().top+scrollY)-24-$('keys').offsetHeight-parseFloat(getComputedStyle(document.body).paddingBottom); // 24: the page's bottom padding; the key hints below the board; then the iPhone home bar (safe area)
-  const H=portrait?cl(maxH,500,740):cl(maxH,480,600),W=portrait?cl(w,330,480):cl(w*Math.max(1,H/maxH),640,1000); // a landscape phone scales the board down to its height: more board units keep it wide
+  const portrait=w<640||maxH>w; // a phone, or a tablet held upright
+  // the board takes the shape of the space it has: more board units on a short phone, fewer and larger ones on a tablet
+  const pw=cl(w,330,480),H=portrait?cl(maxH*Math.min(1,pw/w),500,740):cl(maxH,480,600),W=portrait?pw:cl(w*H/maxH,640,1000);
   if(force||!G||G.pt!==portrait||G.W!==W||G.H!==H){G=geo(S.L,portrait,W,H);if(S.mode==='play'||S.mode==='pause')S.log.push([S.tick,-1,+portrait,W,H])}
   const s=Math.min(w/W,maxH/H),cw=W*s,ch=H*s;
   cv.style.width=cw+'px';cv.style.height=ch+'px';
