@@ -1,6 +1,6 @@
 # iOS uygulaması
 
-Ramp: Airport'un iPhone sürümü. Capacitor 9 ile yapıldı. Mac'te derleme ve telefona kurma adımları README'de ("Mac'te derleme ve iPhone'a kurma").
+Ramp: Airport'un iPhone ve iPad sürümü. Capacitor 9 ile yapıldı. Mac'te derleme ve telefona kurma adımları README'de ("Mac'te derleme ve iPhone'a kurma").
 
 ## Kural
 **Her yeni özellik hem web'de hem uygulamada çalışır ve çevrimdışı davranışı tanımlıdır.** Aşağıdaki tabloya bir satır eklenir.
@@ -14,7 +14,8 @@ Ramp: Airport'un iPhone sürümü. Capacitor 9 ile yapıldı. Mac'te derleme ve 
   - `location.protocol==='capacitor:'` ise API adresi `https://ramp-airport.yazgames.app/api/`, web'de `/api/` (`parts/b.js`, `API`).
   - Çentik ve ana ekran çubuğu için `env(safe-area-inset-*)` ve `viewport-fit=cover` (`parts/head.html`). Web'de bunlar 0, bir şey değişmez.
 - Fontlar `fonts/` içinde (Sofia Sans Condensed ve Sofia Sans Extra Condensed, OFL). Google Fonts kullanılmıyor.
-- Kimlik: `app.yazgames.rampairport`, ad "Ramp: Airport", iOS 16 ve üstü, yalnızca iPhone (`TARGETED_DEVICE_FAMILY = 1`).
+- Kimlik: `app.yazgames.rampairport`, ad "Ramp: Airport", iOS 16 ve üstü, iPhone ve iPad (`TARGETED_DEVICE_FAMILY = "1,2"`).
+- iPad: tam ekran, dört yön, bölünmüş ekran. Dik tutunca telefon düzeni büyütülür, yan tutunca bilgisayar düzeni gelir (`orientation:portrait`, `parts/head.html` ve `parts/geo.js`).
 - Sürüm 1.0. Her TestFlight yüklemesinde build sayısı (`CURRENT_PROJECT_VERSION`) bir artar.
 - İkon `tools/icon.svg`: yeşil zeminde valiz etiketi (`docs/kimlik.md`). 1024 piksele, saydamlık olmadan aktarılır. Açılış ekranı `python3 tools/icons.py` ile çizilir (YAZ Games işareti, Gece zemin), çünkü ardından gelen yükleme ekranı da öyle.
 - Durum çubuğu: arkasında oyunun yeşili bir şerit, yazısı açık renk (`Info.plist`).
