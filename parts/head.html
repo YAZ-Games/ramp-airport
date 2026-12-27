@@ -24,7 +24,7 @@
    PICTURE a well-travelled suitcase with today's tag round its handle; on the board, paper belts, black switches, tags hanging at the gates
    COLOUR apron green, white paper, black ink; one stock colour and one punch shape per flight
    TYPE Sofia Sans Extra Condensed 900 for codes and titles, Sofia Sans Condensed for the rest */
-:root{color-scheme:light;--ink:#17171A;--paper:#FFFFFF;--mut:#4B4B52;--red:#E4382B;--blue:#2247C9;--lime:#D9F06B;--link:#2247C9;--soft:#EDF0EE;--soft2:#D9DEDB;--p:#0B7A55;--d:#075C41;--on:#FFFFFF;--ond:#FFFFFF;--hi:#D9F06B;--focus:#FFB000;--veil:rgba(7,52,38,.75);--bars:linear-gradient(90deg,#17171A 0px 6px,transparent 6px 8px,#17171A 8px 12px,transparent 12px 14px,#17171A 14px 16px,transparent 16px 22px,#17171A 22px 24px,transparent 24px 28px,#17171A 28px 36px,transparent 36px 38px,#17171A 38px 40px,transparent 40px 44px,#17171A 44px 50px,transparent 50px 52px,#17171A 52px 54px,transparent 54px 56px,#17171A 56px 60px,transparent 60px 68px,#17171A 68px 70px,transparent 70px 74px,#17171A 74px 76px,transparent 76px 82px)}
+:root{color-scheme:light;--ink:#17171A;--paper:#FFFFFF;--mut:#4B4B52;--red:#E4382B;--blue:#2247C9;--lime:#D9F06B;--link:#2247C9;--soft:#EDF0EE;--soft2:#D9DEDB;--p:#0B7A55;--d:#075C41;--on:#FFFFFF;--ond:#FFFFFF;--hi:#D9F06B;--focus:#FFB000;--veil:rgba(7,52,38,.75);--bars:linear-gradient(90deg,#17171A 0px 6px,transparent 6px 8px,#17171A 8px 12px,transparent 12px 14px,#17171A 14px 16px,transparent 16px 22px,#17171A 22px 24px,transparent 24px 28px,#17171A 28px 36px,transparent 36px 38px,#17171A 38px 40px,transparent 40px 44px,#17171A 44px 50px,transparent 50px 52px,#17171A 52px 54px,transparent 54px 56px,#17171A 56px 60px,transparent 60px 68px,#17171A 68px 70px,transparent 70px 74px,#17171A 74px 76px,transparent 76px 82px);--barsw:linear-gradient(90deg,#fff 0px 6px,transparent 6px 8px,#fff 8px 12px,transparent 12px 14px,#fff 14px 16px,transparent 16px 22px,#fff 22px 24px,transparent 24px 28px,#fff 28px 36px,transparent 36px 38px,#fff 38px 40px,transparent 40px 44px,#fff 44px 50px,transparent 50px 52px,#fff 52px 54px,transparent 54px 56px,#fff 56px 60px,transparent 60px 68px,#fff 68px 70px,transparent 70px 74px,#fff 74px 76px,transparent 76px 82px)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 html{touch-action:manipulation} /* no double-tap zoom on fast taps */
@@ -76,7 +76,7 @@ body{background:var(--p);color:var(--on);font:17px/1.45 "Sofia Sans Condensed",s
 /* a pressed tag slides along the belt */
 .hn button,.mstack button,.row button{transition:background-color .16s,translate .16s cubic-bezier(.2,.8,.2,1)}
 @media(hover:hover){.hn button:hover,.mstack button:hover,.row button:hover{translate:5px 0;background-color:var(--lime);color:var(--ink)}}.hn button:active,.mstack button:active,.row button:active{translate:12px 0}
-.hn button{min-height:52px;text-align:center;padding:0 18px;font-size:25px;border-radius:10px;background:var(--d);color:var(--ond)}
+.hn button{min-height:52px;text-align:left;padding:0 18px;font-size:25px;border-radius:10px;background:var(--d);color:var(--ond)}
 .hn .go{min-height:72px;font-size:46px;text-align:left;padding:0 118px 0 22px;color:var(--ink);background:var(--bars) right 18px center/82px 60% no-repeat,var(--paper)}
 .hn .go{transition:translate .16s cubic-bezier(.2,.8,.2,1),background-size .16s,background-color .16s}@media(hover:hover){.hn .go:hover{background-size:82px 100%,auto}}
 .hb{margin:4px 0 0}
@@ -122,14 +122,28 @@ canvas{display:block;margin:0 auto;user-select:none;-webkit-user-select:none}
 .card p{margin:0 0 12px}
 .card ul{margin:0 0 16px;padding-left:20px;text-align:left}
 .card li{margin:3px 0}
+/* rules: a drawing beside each one */
+.card ul.hp{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:9px}.hp li{display:grid;grid-template-columns:66px 1fr;gap:12px;align-items:center;margin:0;line-height:1.25}.hp li>span:only-child{grid-column:1/-1}
+.ri{display:grid;place-items:center;box-sizing:border-box;min-height:32px;padding:1px 4px 0;border-radius:7px;font:900 23px/1 "Sofia Sans Extra Condensed",sans-serif;white-space:nowrap}
+.ri.e{font-size:20px;color:transparent!important;text-shadow:0 0 0 #fff}.ri.o{width:36px;height:36px;border-radius:50%;justify-self:center;padding:0}.ri.l{border:2.5px solid var(--ink)}.ri.x{border-bottom:5px solid var(--red)}
+.ri.f,.ri.q{background:var(--bars) 0 50%/82px 30% repeat-x,var(--paper)!important;border:5px solid #FF8A00;border-radius:4px}.ri.q{border-color:#B98AF0;border-width:5px 0;border-radius:0}
+.rs{display:grid;gap:2px;font-style:normal;position:relative}.rs .ri{border:2.5px solid var(--ink);border-radius:3px;min-height:30px;font-size:21px}.rs:has(.ri+.ri) .ri{min-height:23px;font-size:18px}.rs.s{grid-template-columns:1fr 1fr}.rs.w::after{content:"\00d7";position:absolute;right:-9px;top:-9px;width:21px;height:21px;border-radius:50%;background:var(--red);color:#fff;font:900 23px/20px "Sofia Sans Extra Condensed",sans-serif;text-align:center}
+.card summary{cursor:pointer;font:900 27px/1 "Sofia Sans Extra Condensed",sans-serif;padding:11px 0 9px;border-top:2.5px solid var(--ink)}.card summary:focus-visible{outline:3px solid var(--focus)}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .card{max-height:100%;overflow:auto}
 /* a card is a label too: its title sits on a bar code, its last row stays in reach while the text scrolls */
 .card h2::after{content:"";display:block;height:10px;margin-top:10px;background:var(--bars) 0 0/82px 100% repeat-x}
 .card .mc h2,.mc h2{text-align:left}
 .card>.row:last-child{position:sticky;bottom:-22px;background:var(--paper);margin-bottom:-22px;padding:10px 0 22px}.card>.row:last-child button{flex:1}
-.what{display:block}@media(max-height:500px){.what{display:none}}
-.mc{text-align:center}.mstack{display:grid;gap:8px;margin-top:4px}.mstack button{width:100%;min-height:50px;font-size:24px;text-align:center}
+.what{display:block}
+/* a landscape phone: two columns of buttons, so the first screen fits without scrolling */
+@media(max-height:500px){.what,.home .hw,.home .hb{display:none}.hm{padding-top:12px;padding-bottom:12px;gap:8px}.hl{font-size:64px}.hn{grid-template-columns:1fr 1fr}.hn .go,.hn .hin{min-height:54px}.hn .go{font-size:36px}#hNav>.go,.nf .hin,.nf .hb2:nth-child(3):last-child,#hNav>button:last-child:nth-child(even){grid-column:1/-1}.nf .go{grid-column:1/-1}.hn button{min-height:44px;font-size:22px}}
+.mc{text-align:center}.mstack{display:grid;gap:8px;margin-top:4px}
+/* every row of a menu is a label: name on the left, its bar code or its value on the right */
+.mstack button{width:100%;min-height:50px;font-size:25px;text-align:left;padding:0 74px 0 14px;border:2.5px solid var(--ink);background:var(--bars) right 12px center/46px 46% no-repeat,var(--paper);transition:background-color .16s,background-size .16s,translate .16s cubic-bezier(.2,.8,.2,1)}
+.mstack .go{background:var(--barsw) right 12px center/46px 46% no-repeat,var(--ink)}
+@media(hover:hover){.mstack button:hover{background-image:var(--bars);background-size:46px 100%,auto}}
+.hn button:has(>span+b),.mstack button:has(>span+b){display:flex;justify-content:space-between;align-items:center}.mstack button:has(>span+b){background-image:none;padding:0 14px}:is(.hn,.mstack) button>span+b{font:inherit;padding:1px 9px;border-radius:5px;background:var(--ink);color:var(--paper)}.hn button>span+b{background:var(--paper);color:var(--ink)}
 .mbadge{margin:16px 0 0!important}
 @media(max-height:900px){.mc .mstack button{min-height:44px;font-size:22px}.mc .mstack{gap:6px}.mc h2{font-size:42px}.mc p{margin-bottom:8px}}
 .lb{list-style:none;margin:0 0 12px!important;padding:0!important;max-height:46vh;overflow:auto;text-align:left}
@@ -174,7 +188,8 @@ kbd{font:700 14px "Sofia Sans Condensed",sans-serif;border:1px solid;border-radi
 .btns button{flex:none;min-height:36px;padding:0 10px;font-size:16px}
 .msg{font-size:17px;line-height:1.1;padding:15px 10px 4px;min-height:0;height:58px;overflow:hidden}
 }
-@media(max-height:560px){.msg{height:38px}}
+/* a landscape phone: one row of HUD, the message floats over the foot of the board and leaves when it is old */
+@media(max-height:560px){.wrap{position:relative;padding-bottom:6px}.hud{flex-wrap:nowrap;padding:3px 10px 11px;border-radius:14px 14px 0 0;background:var(--bars) 0 100%/82px 8px repeat-x,var(--paper)}.stat{white-space:nowrap}.msg{position:absolute;z-index:5;left:10px;bottom:10px;max-width:46%;height:auto;padding:6px 12px;border-radius:8px;background:var(--paper);transition:opacity .4s;pointer-events:none}.msg.old{opacity:0}}
 /* Market */
 .its{display:flex;gap:6px;flex-basis:100%;overflow-x:auto;scrollbar-width:none} /* one row that scrolls sideways, so items never take board height */.its:empty{display:none}
 .its button{flex:none;min-height:34px;padding:0 10px;font-size:16px;background:var(--blue)}.itph{height:34px}.its button:hover{background:#1B389F}.its button:disabled{background:#D5DAD7}
@@ -192,7 +207,8 @@ kbd{font:700 14px "Sofia Sans Condensed",sans-serif;border:1px solid;border-radi
 /* name transfer code */
 .card .code{font:900 56px/1 "Sofia Sans Extra Condensed",sans-serif;letter-spacing:.08em;text-align:center;margin:6px 0 14px}
 .cin{flex:1 1 150px;min-height:44px;padding:0 12px;font:700 20px "Sofia Sans Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink)}
-.lvb:nth-child(8n+1){--c:#E4382B;--ci:#fff}.lvb:nth-child(8n+2){--c:#2247C9;--ci:#fff}.lvb:nth-child(8n+3){--c:#FFB000;--ci:#17171A}.lvb:nth-child(8n+4){--c:#6B1F5C;--ci:#fff}.lvb:nth-child(8n+5){--c:#74C6F0;--ci:#17171A}.lvb:nth-child(8n+6){--c:#0B7A55;--ci:#fff}.lvb:nth-child(8n+7){--c:#FF9EB5;--ci:#17171A}.lvb:nth-child(8n+8){--c:#17171A;--ci:#fff}
+@media(min-width:900px) and (min-height:561px){.its{flex:0 1 auto;max-width:250px}.itph{height:0}}
+.alogo{background:#F4F2EE;border:2px solid var(--ink)}
 /* iPhone notch and home bar (viewport-fit=cover), the same in the iOS app and in Safari; every inset is 0 elsewhere */
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 body:not(.home)::before{content:'';position:fixed;z-index:99;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--p)} /* behind the status bar during a shift */
@@ -244,7 +260,7 @@ body:not(.home)::before{content:'';position:fixed;z-index:99;top:0;left:0;right:
  <g transform="rotate(6 330 730)"><rect x="222" y="668" width="230" height="118" rx="59" fill="#FFFFFF"/><rect x="230" y="676" width="214" height="102" rx="51" fill="#17171A"/><text x="337" y="756" font-size="86" fill="#D9F06B" text-anchor="middle">BER</text></g>
  <g class="sway" style="transform-origin:600px 96px"><g transform="rotate(5 600 120)"><path d="M462 -20h276v790H462z" fill="#000" opacity="0"/><path transform="translate(14 18)" d="M486 64q0-34 34-34h160q34 0 34 34v646a22 22 0 0 1-22 22H508a22 22 0 0 1-22-22z" fill="#17171A" opacity=".3"/>
   <path d="M486 64h228v646a22 22 0 0 1-22 22H508a22 22 0 0 1-22-22z" fill="#FFFFFF"/><path d="M486 64q0-34 34-34h160q34 0 34 34v38H486z" fill="#DDE3E0"/>
-  <rect x="486" y="122" width="228" height="178" fill="#075C41"/><g id="ramp"><text x="600" y="268" font-size="164" fill="#FFFFFF" text-anchor="middle">AYT</text></g>
+  <rect x="486" y="122" width="228" height="178" fill="#D9F06B"/><g id="ramp"><text x="600" y="268" font-size="164" fill="#17171A" text-anchor="middle">AYT</text></g>
   <text x="502" y="346" font-size="44" fill="#17171A" text-anchor="start">YZ 126</text><text x="698" y="346" font-size="44" fill="#17171A" text-anchor="end">21 KG</text><path d="M502 366h196v5H502zM502 388h196v12H502zM502 404h196v8H502zM502 416h196v4H502zM502 432h196v4H502zM502 444h196v16H502zM502 464h196v4H502zM502 476h196v12H502zM502 492h196v4H502zM502 500h196v8H502zM502 524h196v4H502zM502 536h196v4H502zM502 552h196v12H502zM502 568h196v8H502zM502 580h196v4H502zM502 596h196v4H502zM502 662h9v48H502zM514 662h6v48H514zM523 662h3v48H523zM535 662h3v48H535zM544 662h12v48H544zM559 662h3v48H559zM568 662h9v48H568zM580 662h3v48H580zM586 662h6v48H586zM604 662h3v48H604zM613 662h3v48H613zM625 662h9v48H625zM637 662h6v48H637zM646 662h3v48H646zM658 662h3v48H658zM667 662h12v48H667zM682 662h3v48H682zM691 662h7v48H691z"/><text x="600" y="644" font-size="42" fill="#17171A" text-anchor="middle">0126 338 052</text></g></g>
 </svg>
 <div class="snow" aria-hidden="true"></div>

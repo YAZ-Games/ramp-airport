@@ -201,6 +201,7 @@ Furkan dört yön arasından "Valiz etiketi"ni seçti. Kurallar `docs/kimlik.md`
 - [x] Oyun, ana sayfa, kartlar, paylaşım görseli, gizlilik sayfası, uygulama ikonu.
 - [x] Seviye listesinde her havalimanı kendi koduyla.
 - [x] Rastgele kodlarda ve uçuş kodlarında yasaklı liste (`api/_code.js`). Uçuşlarda Amsterdam'ın yerine Oslo geldi.
+- [x] Her havalimanının sabit rengi, resimli "Nasıl oynanır", etiket menüler, yatay telefonda büyük pano.
 - [ ] Birleştirme Furkan'da, canlı site onunla değişir. Mağaza ekran görüntüleri ve yükleme bundan sonra.
 - Reddit sürümüne dokunulmadı.
 

@@ -104,7 +104,7 @@ function intro(){
     $('hNav').innerHTML=nameForm(t('nameGo'),actBtn('anon','hb2',t('nameSkip'))+actBtn('code','hb2',t('codeBtn')));
   }
   $('hBadge').textContent=t('homeBadge');$('hLang').textContent=lang==='tr'?'EN':'TR';$('hLang').setAttribute('aria-label',t('langAria'));
-  const f=$('hNav').querySelector('input,button');if(f)f.focus({preventScroll:true});
+  const f=$('hNav').querySelector(coarse?'button':'input,button');if(f)f.focus({preventScroll:true});
 }
 const nameForm=(go,more='')=>`<form class="nf"><input class="hin" maxlength="16" autocomplete="nickname" spellcheck="false" aria-label="${t('namePh')}" placeholder="${t('namePh')}" value="${esc(nameVal)}"><button class="go" data-act="claim" type="submit">${go}</button>${more}</form>`;
 // Play opens the modes in place of the menu buttons
@@ -137,7 +137,7 @@ function fromHome(go){
 const CODE='NOP NAV KSY TZX MQM BXN DLM ADA ADB AYT ESB IST ATH VIE SPL FRA CDG LHR DXB NRT ICN PEK PVG HKG BKK SIN DEL MED JED ERZ PER SYD MEL AKL GZT HNL YVR LAX ORD JFK MEX BOG GRU VAN CMN LOS CPT JNB NBO CAI'.split(' ');
 function levels(ch){
   const nx=nextLv(),open=k=>ch||k===0||stars(k-1)>0||stars(k)>0,tot=LV.reduce((a,l,k)=>a+stars(k),0);
-  show(`<h2>${t(ch?{ch:'chal',co:'coop',rc:'race'}[ch]:'pickH')}</h2><div class="lvs">${LV.map((l,k)=>`<button class="lvb${!ch&&k===nx&&open(k)?' next':''}" data-${ch||'lv'}="${k}" type="button"${open(k)?'':` disabled aria-label="${t('lockedAria',nm(l))}"`}><b>${CODE[k]}</b><span>${k+1} ${nm(l)}</span>${ch?'':open(k)?'<i>'+starHtml(stars(k))+'</i>':`<i class="lk"><svg class="lki" viewBox="0 0 12 14" aria-hidden="true"><path d="M3 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="1" y="6" width="10" height="8" rx="1.5" fill="currentColor"/></svg></i>`}</button>`).join('')}</div>
+  show(`<h2>${t(ch?{ch:'chal',co:'coop',rc:'race'}[ch]:'pickH')}</h2><div class="lvs">${LV.map((l,k)=>`<button class="lvb${!ch&&k===nx&&open(k)?' next':''}" data-${ch||'lv'}="${k}" type="button"${open(k)?'':` disabled aria-label="${t('lockedAria',nm(l))}"`}><b style="background:${tint(CODE[k])};color:${inkOn(tint(CODE[k]))}">${CODE[k]}</b><span>${k+1} ${nm(l)}</span>${ch?'':open(k)?'<i>'+starHtml(stars(k))+'</i>':`<i class="lk"><svg class="lki" viewBox="0 0 12 14" aria-hidden="true"><path d="M3 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="1" y="6" width="10" height="8" rx="1.5" fill="currentColor"/></svg></i>`}</button>`).join('')}</div>
   <p class="small">${ch?t(ch+'PickP'):t('pickInfo',total(),tot,LV.length*3)}</p>
   <div class="row">${actBtn('home','alt',t('home'))}<button class="alt" data-act="real" type="button" aria-pressed="${P.real}">${t('look',t(P.real?'lookReal':'lookCol'))}</button></div>`,true,()=>levels(ch));
   card.classList.add('lvcard');const n=card.querySelector('.lvb.next');if(n){n.focus({preventScroll:true});n.scrollIntoView({block:'center'})}
@@ -270,7 +270,8 @@ function lbCard(){
   },()=>{if($('lbl'))$('lbl').innerHTML=`<li>${t('netErr')}</li>`});
 }
 // one menu for pausing, leaving the shift and the settings; opens from the HUD at any time
-const OPTS=()=>`${actBtn('lang','alt',t('langItem'))}<button class="alt" data-act="snd" type="button" aria-pressed="${!P.muted}">${t('snd',t(P.muted?'off':'on'))}</button><button class="alt" data-act="ann" type="button" aria-pressed="${P.ann}">${t('annItem',t(P.ann?'on':'off'))}</button><button class="alt" data-act="real" type="button" aria-pressed="${P.real}">${t('look',t(P.real?'lookReal':'lookCol'))}</button>`;
+const kv=s=>s.replace(/^(.*?:) (.*)$/,'<span>$1</span> <b>$2</b>'); // "Sound: on" as a row with its value on the right
+const OPTS=()=>`${actBtn('lang','alt',kv(t('langItem')))}<button class="alt" data-act="snd" type="button" aria-pressed="${!P.muted}">${kv(t('snd',t(P.muted?'off':'on')))}</button><button class="alt" data-act="ann" type="button" aria-pressed="${P.ann}">${kv(t('annItem',t(P.ann?'on':'off')))}</button><button class="alt" data-act="real" type="button" aria-pressed="${P.real}">${kv(t('look',t(P.real?'lookReal':'lookCol')))}</button>`;
 // pause menu: one stacked list in Furkan's order; toggles live in Settings
 function menuCard(){
   const paused=S.mode==='pause';
@@ -278,7 +279,14 @@ function menuCard(){
   <div class="mstack">${paused?actBtn('resume','go',t('resume'))+(CO||RM?'':CH?actBtn('chAgain','alt',t('restart')):`<button class="alt" data-lv="${S.li}" type="button">${t('restart')}</button>`):''}${actBtn(paused&&(CH||CO||RM)?'home':'levels',paused?'alt':'go',t(paused?'quit':'levels'))}${actBtn('home','alt',t('home'))}${actBtn('help','alt',t('help'))}${actBtn('settings','alt',t('settings'))}${actBtn('about','alt',t('about'))}</div>
   <p class="mbadge"><span class="yaz">${t('homeBadge')}</span></p></div>`,false,menuCard);
 }
-function helpCard(){show(`<h2>${t('help')}</h2><ul>${RULES[lang].map(r=>`<li>${r}</li>`).join('')}</ul><div class="row">${actBtn(S.mode==='demo'?'intro':'menu','go',t('back'))}</div>`,true,helpCard)}
+// the rules in groups, the first ones open; each picture is the thing as it looks on the board: [rule's place in RULES, text, background, ink, shape]
+const ARW='<svg viewBox="-10 -10 20 20" width="22"><path d="M8-0L-4-7-1 0-4 7z" fill="currentColor"/></svg>';
+const HELP=()=>[[0,'hgBase',[[0,ARW,INK,PAPER,'o'],[1,'IST',tint('IST'),PAPER],[2,'X-RAY',INK,PAPER,'x'],[20,'+10',LIME,INK],[21,'5',RED,PAPER]]],
+ [1,'hgBags',[[3,'✚',GREY,LIME],[4,t('bulky'),GREY,PAPER],[8,'🐾',GREY,PAPER,'e'],[5,'2×',PAPER,INK,'l'],[7,'???','#C9CDD0',INK],[11,'❄',PAPER,INK,'l']]],
+ [2,'hgBelt',[[6,'!',RED,PAPER,'o'],[9,'',PAPER,INK,'f'],[10,'',PAPER,INK,'q'],[12,'½',SKY,INK]]],
+ [3,'hgItem',[[13,'15',LIME,INK],[14,'1',tint('IST'),PAPER],[15,ARW,LIME,INK,'o'],[16,'+',tint('DXB'),INK],[17,'0',GREY,PAPER],[18,'✈',SKY,INK],[19,'✈',SKY,INK]]],
+ [4,'hgTwo',RULES[lang].map((_,k)=>[k]).slice(22)]];
+function helpCard(){show(`<h2>${t('help')}</h2>${HELP().map(([k,h,rs])=>`<details${k<2?' open':''}><summary>${t(h)}</summary><ul class="hp">${rs.map(([i,s,c,f,x=''])=>`<li>${c?`<i class="ri ${x}" style="background:${c};color:${f}" aria-hidden="true">${s}</i>`:''}<span>${RULES[lang][i]}</span></li>`).join('')}</ul></details>`).join('')}<div class="row">${actBtn(S.mode==='demo'?'intro':'menu','go',t('back'))}</div>`,true,helpCard)}
 function aboutCard(){show(`<h2>${t('about')}</h2><p class="atag"><b>Ramp: Airport</b><br>${t('aboutTag')}</p><p>${t('aboutLead')}</p><p>${t('series')}</p>
   <dl class="about"><dt>${t('by')}</dt><dd>${AUTHOR}</dd>${REDDIT?`<dt>Reddit</dt><dd><a href="https://www.reddit.com/user/${REDDIT}" target="_blank" rel="noopener">u/${REDDIT}</a></dd>`:''}${LINKEDIN?`<dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/${LINKEDIN}/" target="_blank" rel="noopener">linkedin.com/in/${LINKEDIN}</a></dd>`:''}${GITHUB?`<dt>GitHub</dt><dd><a href="https://github.com/${GITHUB}" target="_blank" rel="noopener">github.com/${GITHUB}</a></dd>`:''}<dt>YAZ Games</dt><dd><a href="https://github.com/YAZ-Games" target="_blank" rel="noopener">github.com/YAZ-Games</a></dd></dl>
   <p class="small">${t('privacy')} <a href="${GAME}/gizlilik" target="_blank" rel="noopener">${t('privLink')}</a></p><p class="small">${t('thanks')} ${t('fbLine')}</p><p class="small">${t('rights')}</p>

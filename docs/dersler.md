@@ -136,3 +136,4 @@ Reddit sürümünden çıkan dersler claude.ai'daki Ramp projesinde (`claude/ram
 - **Uçuş listesinin uzunluğu ve sırası değişmemeli.** `DEST` tohumla karılıyor. Uzunluk değişirse aynı tohum başka vardiya verir. Amsterdam bu yüzden silinmedi, yerine Oslo kondu.
 - **CSS'te `data:` adresi `test_app.js`'i düşürüyor.** Barkod bu yüzden `linear-gradient` ile çiziliyor.
 - **Canvas yazı ölçüsü fonta bağlı.** Yeni font daha dar, kısa telefonda etiketin sayısı taşıyordu. 360×640 her değişiklikte görülmeli.
+- **Renk vardiyaya değil koda bağlı.** Renk eskiden zar atılarak seçiliyordu. Artık sabit, ama zar yine atılıyor (`rand()` boşa çağrılıyor), yoksa aynı tohum başka vardiya verirdi. Ana daldaki sürümle 50 seviyede 400 vardiya karşılaştırıldı, hepsi aynı.

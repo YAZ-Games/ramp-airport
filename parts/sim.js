@@ -2,6 +2,9 @@
    Nothing here touches the page: sounds, banners and the HUD go through fx, which the game fills in. */
 const DEST=[['LHR','Londra','London'],['JFK','New York','New York'],['DXB','Dubai','Dubai'],['FRA','Frankfurt','Frankfurt'],['CDG','Paris','Paris'],['NRT','Tokyo','Tokyo'],['OSL','Oslo','Oslo'],['BER','Berlin','Berlin'],['FCO','Roma','Rome'],['MAD','Madrid','Madrid'],['VIE','Viyana','Vienna'],['DOH','Doha','Doha'],['GYD','Bakü','Baku'],['BCN','Barselona','Barcelona'],['ATH','Atina','Athens'],['ZRH','Zürih','Zurich'],['CPH','Kopenhag','Copenhagen'],['IST','İstanbul','Istanbul'],['ESB','Ankara','Ankara'],['ADB','İzmir','Izmir'],['AYT','Antalya','Antalya'],['JED','Cidde','Jeddah'],['MED','Medine','Medina']];
 const COLS=['#E4382B','#2247C9','#FFB000','#D9F06B','#6B1F5C','#FF9EB5','#74C6F0','#17171A'];
+// every code keeps one colour in the whole game: one row per colour, in COLS order (tools/test_codes.js)
+const TINT=['NRT FCO ADB MQM PEK SYD MEX NBO','IST JFK ATH PVG MEL BOG CAI','DXB MAD ESB BXN HKG AKL GRU','AYT VIE MED SIN GZT VAN','LHR DOH BCN NAV DLM BKK HNL CMN','CDG JED CPH ADA DEL YVR LOS','OSL ZRH GYD NOP KSY SPL ERZ LAX CPT','BER FRA TZX ICN PER ORD JNB'];
+const tint=c=>COLS[TINT.findIndex(g=>g.includes(c))];
 const LUG=['#2a2d34','#2c4268','#6b2530','#46553b','#7a6349','#666b73','#3a3555'];
 const F=1,X='S',O='O',N='N',A='A',GIFT=.15,PET=.12,FAST=4,STORM=8,QUICK=1.35; // N: Santa's sleigh, A: live animals; GIFT, PET: share of those bags where the chute exists
 // FAST, STORM: seconds at the end of each L.fast / L.storm cycle when the belts run 1.4x / new plain bags have snowed-over tags
@@ -104,12 +107,13 @@ function plan(L){
   const sinks=kinds.map(k=>({sp:k===F?0:k,sched:[],cnt:0,fl:0,fc:'',last:undefined}));
   const fs=sinks.filter(g=>!g.sp);
   shuffle(fs.slice()).forEach((g,i)=>{let s=-1;for(let r=0;r<L.rot;r++){const acc=Math.max(s,0)+L.acc*(r?1:.55+.45*(i+1)/fs.length);g.sched.push({k:sinks.indexOf(g),start:s,acc,end:acc+T,no:'YZ'+(100+rnd(900)),cnt:0});s=acc+T+3}});
-  const all=fs.flatMap(g=>g.sched).sort((a,b)=>a.start-b.start),ds=shuffle(DEST.filter(d=>d[1]!==L.n));
+  const all=fs.flatMap(g=>g.sched).sort((a,b)=>a.start-b.start),ds=shuffle(DEST.filter(d=>d[1]!==(L.n==='Amsterdam'?'Oslo':L.n))); // Oslo took Amsterdam's place in DEST: left out there too, a seed keeps giving the same shift
   all.forEach((f,i)=>{
     const g=sinks[f.k],pv=g.sched[g.sched.indexOf(f)-1],used=all.filter(o=>o.col&&o.end>f.start).map(o=>o.col);
     if(pv)used.push(pv.col);
-    const free=COLS.filter(c=>!used.includes(c)),pool=free.length?free:COLS;
-    f.col=pool[rnd(pool.length)];[f.c,f.n,f.en]=ds[i%ds.length];
+    rand(); // the colour used to be drawn here: the draw stays, so old seeds and logs still give the same shift
+    const nx=ds.map((_,k)=>ds[(i+k)%ds.length]);
+    [f.c,f.n,f.en]=nx.find(d=>!used.includes(tint(d[0])))||nx[0];f.col=tint(f.c);
   });
   const hasX=kinds.includes(X),hasO=kinds.includes(O),hasN=kinds.includes(N),hasA=kinds.includes(A),tEnd=Math.max(...all.map(f=>f.acc)),bags=[];
   for(let t=1.2;t<=tEnd;t+=L.gap*1.25*(!L.wave?1:t%L.wave<L.wave*.4?.6:1.25)){ // 1.25: bags 25% further apart (9 Dec 2026)

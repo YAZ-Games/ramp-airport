@@ -26,6 +26,8 @@ Her oyunun tek bir zemin rengi ve tek bir belgesi var. Yeni oyun başka bir oyun
 
 Uçuş renkleri (Airport, `COLS`): `#E4382B` `#2247C9` `#FFB000` `#D9F06B` `#6B1F5C` `#FF9EB5` `#74C6F0` `#17171A`. Her rengin bir delik biçimi var, renk tek başına bilgi taşımaz. Yazı rengini `inkOn()` seçer. Yeni renk eklenirse kırmızı-yeşil renk körlüğünde ayrışması ölçülür (bugün en yakın çift pembe ile açık mavi).
 
+**Her kodun rengi sabittir** (`TINT`, `parts/sim.js`). İstanbul her vardiyada mavi, Antalya her vardiyada fosforlu. Yeni kod eklenince bir gruba yazılır, Airport'ta `tools/test_codes.js` eksik ya da çift yazılanı yakalar. Port'ta renk aynı zamanda boşaltma sırasıdır: sarı, siyah, mavi.
+
 ## Yazı
 - **Sofia Sans Extra Condensed 900:** kodlar, başlıklar, düğmeler. Kod her zaman ekrandaki en büyük yazıdır.
 - **Sofia Sans Condensed 400 ve 700:** açıklamalar.
@@ -41,5 +43,7 @@ Uçuş renkleri (Airport, `COLS`): `#E4382B` `#2247C9` `#FFB000` `#D9F06B` `#6B1
 - Köşeler düğmede 10, kartta 18 piksel. Gölge ve renk geçişi yok, yalnızca düz renk.
 - Ana sayfada oyunun belgesi ekranın yarısını kaplar ve hafifçe sallanır. `prefers-reduced-motion` açıksa durur.
 - Liste kutuları da birer etiket: üstte renkli bantta kod, altta sıra, ad ve yıldızlar.
+- Menü satırları da etiket: solda ad, sağda barkod. Ayarlarda barkodun yerini o anki değer alır.
+- "Nasıl oynanır"da her kuralın solunda oyundaki hâlinin küçük bir resmi durur.
 - İkon: zemin rengi, belgenin kendisi, üstünde oyunun adı. Kaynağı `tools/icon.svg`, 1024 piksel, saydamlık yok.
 - Yükleme ekranı YAZ Games'in kendi ekranı olarak kalır, oyunun renklerine boyanmaz.

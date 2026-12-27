@@ -84,7 +84,7 @@ function drawScan(){
 }
 
 function drawDesks(){
-  const P=G.pt;G.desks.forEach((e,i)=>{const[x,y]=e.pts[0],w=P?46:32,h=P?30:48,l=P?x-23:x-34,tp=P?y-32:y-24;pil(l,tp,w,h,7,INK);tx(String(i+1),l+w/2,tp+h/2+1,24,PAPER)});
+  const P=G.pt;G.desks.forEach((e,i)=>{const[x,y]=e.pts[0],w=P?46:32,h=P?30:48,l=P?x-23:x-34,tp=P?Math.max(3,y-32):y-24;pil(l,tp,w,h,7,INK);tx(String(i+1),l+w/2,tp+h/2+1,24,PAPER)});
 }
 
 // Kış Yaması: flakes in board fractions, drifting with Math.random (the simulation never sees them)

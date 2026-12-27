@@ -6,4 +6,6 @@ const board=fs.readFileSync(path.join(__dirname,'../parts/sim.js'),'utf8').match
 assert.equal(board.length,23);for(const c of board)assert(clean(c),c);
 const tags=fs.readFileSync(path.join(__dirname,'../parts/b.js'),'utf8').match(/const CODE='([A-Z ]+)'/)[1].split(' ');
 assert.equal(tags.length,50);assert.equal(new Set(tags).size,50);for(const c of tags)assert(clean(c),c);
+const sim=new Function(fs.readFileSync(path.join(__dirname,'../parts/sim.js'),'utf8')+';return{TINT,tint}')();
+for(const c of[...board,...tags])assert.equal(sim.TINT.join(' ').split(' ').filter(x=>x===c).length,1,c+' needs exactly one colour');
 console.log('codes ok');
