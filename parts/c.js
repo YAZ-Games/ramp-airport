@@ -3,7 +3,7 @@ const pil=(x,y,w,h,r,c)=>{ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h
 function tx(s,x,y,size,col,al,mw){ctx.font=`900 ${size}px ${F9}`;ctx.fillStyle=col;ctx.textAlign=al||'center';ctx.textBaseline='middle';ctx.fillText(s,x,y+size*.03,mw)}
 // a bar code; the bars past `left` are used up. The cart's time left is read from it.
 const BW=[3,1,2,1,1,3,1,2,4,1,1,2,3,1,1,1,2,4,1,2,1,3];
-function bars(x,y,w,h,left,col){let p=x;for(let i=0;p<x+w-.5;i++){const b=Math.min(BW[i%22]*1.15,x+w-p);if(i%2===0){ctx.fillStyle=(p-x)/w<left?col:'#D5DAD7';ctx.fillRect(p,y,b,h)}p+=b}}
+function bars(x,y,w,h,left,col,u=1.15){let p=x;for(let i=0;p<x+w-.5;i++){const b=Math.min(BW[i%22]*u,x+w-p);if(i%2===0){ctx.fillStyle=(p-x)/w<left?col:'#D5DAD7';ctx.fillRect(p,y,b,h)}p+=b}}
 // the clerk's punch: every flight has its own hole shape, so colour is never the only cue
 function punch(k,x,y,r,c){
   ctx.beginPath();ctx.fillStyle=c;const a=r*.42;
@@ -28,14 +28,14 @@ function belts(es,on){
   }
 }
 function drawBag(b,x,y){
-  const big=b.big,unk=b.nr&&!b.sc,c=big||b.gift||b.pet?GREY:unk?'#C9CDD0':b.f.col,ink=inkOn(c),plain=!b.gift&&!b.pet&&!big&&!unk,w=big?70:b.gift||b.pet?40:58,h=30,l=x-w/2,tp=y-h/2;
+  const big=b.big,unk=b.nr&&!b.sc,c=big||b.gift||b.pet?GREY:unk?'#C9CDD0':b.f.col,ink=inkOn(c),plain=!b.gift&&!b.pet&&!big&&!unk,w=big?74:b.gift||b.pet?44:64,h=34,l=x-w/2,tp=y-h/2;
   if(P.real&&!big&&!b.gift&&!b.pet){pil(x-9,tp-13,18,12,4,INK);pil(x-5,tp-9,10,8,2,LUG[b.lc]);pil(l-5,tp-7,w+10,h+14,8,LUG[b.lc])} // realistic look: the suitcase behind the tag
-  else pil(l-2.5,tp-2.5,w+5,h+5,8,INK);
+  else{pil(x-11,tp-9,22,12,4,INK);pil(x-6,tp-5,12,8,2,PAPER);pil(l-3,tp-3,w+6,h+6,9,INK)} // the handle: a tag that is a suitcase too
   pil(l,tp,w,h,6,c);
-  if(plain)punch(COLS.indexOf(c),l+9,y,5,ink);
+  if(plain)punch(COLS.indexOf(c),l+9.500,y,5.500,ink);
   if(b.pet)paw(x,y,9);
   else if(b.gift){ctx.fillStyle=LIME;ctx.fillRect(x-3,tp,6,h);ctx.fillRect(l,y-3,w,6)}
-  else tx(big?t('bulky'):unk?'???':b.f.c,x+(plain?8:0),y+1,plain?27:23,ink,'center',w-(plain?20:8));
+  else tx(big?t('bulky'):unk?'???':b.f.c,x+(plain?8:0),y+1,plain?31:25,ink,'center',w-(plain?20:8));
   if(b.rush){pil(l-9,tp-10,24,18,4,LIME);tx('2×',l+3,tp-1,17,INK)}
   if(b.fl){ctx.beginPath();ctx.rect(l-7,tp-7,w+14,h+14);stroke(Math.floor(S.time*6)%2?RED:PAPER,4);pil(l-15,tp-15,18,18,9,RED);tx('!',l-6,tp-6,17,PAPER)}
 }
@@ -63,14 +63,14 @@ function drawSink(k){
   pil(x,y,bw,bh,P?[8,8,0,0]:[8,0,0,8],c);
   if(g.sp===N)sleigh(cx,cy,Math.min(bw,bh)*.26);
   else if(g.sp===A)paw(cx,cy,Math.min(bw,bh)*.28);
-  else tx(g.sp===X?small?'!':t('ctrl'):g.sp?t('bulky'):f.c,cx,cy+1,g.sp?small?g.sp===X?27:18:20:P?small?22:26:h>=70?34:h<48?24:30,ink,'center',bw-6);
+  else tx(g.sp===X?small?'!':t('ctrl'):g.sp?t('bulky'):f.c,cx,cy+1,g.sp?small?g.sp===X?27:18:20:P?small?23:29:h>=70?38:h<48?24:30,ink,'center',bw-6);
   const left=g.sp?0:Math.max(0,(f.end-S.time)/(f.end-Math.max(f.start,0))),last=!g.sp&&S.time>f.acc,bar=(bx,by,bl,bt)=>{if(!g.sp)bars(bx,by,bl,bt,left,last&&Math.floor(S.time*4)%2?RED:INK)};
   if(P){
     tx(g.sp===X?t('srch'):g.sp===N?t('gifts'):g.sp===A?t('pets'):g.sp?t('blk'):clock(f.end),n.x,y+bh+(low?13:15),17.5,INK,'center',w-6);if(!low)bar(x+7,y+bh+24,w-14,10); // a short phone has no room for the bar code
     tx(String(f.cnt),n.x,y+bh+(low?(h-bh)/2+11:50),low?26:29,INK);if(!g.sp&&h>bh+80)punch(COLS.indexOf(c),n.x,y+h-13,5.5,INK);
   }else{
     const lx=x+bw+9,mw=x+w-lx-7,tight=h<56;
-    tx(g.sp?t(g.sp===X?'ctrlRoom':g.sp===N?'santa':g.sp===A?'petRoom':'bulkyBelt'):nm(f),lx,y+h*(tight?.27:.24),tight?18:22,INK,'left',mw-(g.sp?0:14));
+    tx(g.sp?t(g.sp===X?'ctrlRoom':g.sp===N?'santa':g.sp===A?'petRoom':'bulkyBelt'):nm(f),lx,y+h*(tight?.27:.24),tight?18:22,INK,'left',mw-(g.sp?0:18));
     tx(g.sp?f.cnt+' '+t('bagsL'):mw<84?clock(f.end):`${f.no} · ${clock(f.end)}`,lx,y+h*(tight?.6:.52),tight?15:18,'#4B4B52','left',mw);
     bar(lx,y+h-(tight?9:16),mw,tight?5:9);
     if(!g.sp)punch(COLS.indexOf(c),x+w-13,y+h*(tight?.27:.24),4.5,INK);
@@ -80,7 +80,7 @@ function drawSink(k){
 
 function drawScan(){
   const[x,y]=G.scan,P=G.pt,w=P?92:70,h=P?48:70,l=x-w/2,tp=y-h/2;
-  pil(l,tp,w,h,9,INK);tx('X-RAY',x,y-3,21,PAPER);ctx.fillStyle=S.scan.t>0&&!S.scan.bad?LIME:RED;ctx.fillRect(l+9,tp+h-13,w-18,4);
+  pil(l,tp,w,h,9,INK);tx('X-RAY',x,y-4,24,PAPER);ctx.fillStyle=S.scan.t>0&&!S.scan.bad?LIME:RED;ctx.fillRect(l+9,tp+h-14,w-18,6);
 }
 
 function drawDesks(){
@@ -97,18 +97,32 @@ function drawSnow(){
   }
 }
 function arrow(x,y,r,a,c){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.beginPath();ctx.moveTo(r*.72,0);ctx.lineTo(-r*.32,-r*.58);ctx.lineTo(-r*.08,0);ctx.lineTo(-r*.32,r*.58);ctx.closePath();ctx.fillStyle=c;ctx.fill();ctx.restore()}
+// the countdown is the suitcase tag from the home screen (viewBox units); at zero it drops onto the first counter
+function drawCount(){
+  const r=cv.getBoundingClientRect(),u=G.W/r.width,a=labelAt(),d=G.desks[0].pts[0],k=calm?0:Math.max(0,1-S.cd/.3)**2,mix=(p,q)=>p+(q-p)*k,s=mix(a.h*u,34)/702;
+  ctx.save();ctx.translate(mix((a.x-r.left)*u,d[0]),mix((a.y-r.top)*u,d[1]));ctx.scale(s,s);
+  pil(-100,-333,228,702,[34,34,22,22],'rgba(23,23,26,.3)');pil(-114,-351,228,702,[34,34,22,22],PAPER);pil(-114,-351,228,72,[34,34,0,0],'#DDE3E0');
+  ctx.fillStyle=LIME;ctx.fillRect(-114,-259,228,178);tx(CODE[S.li],0,-173,164,INK,'center',210);
+  tx(String(Math.ceil(S.cd)),0,90,360,INK);bars(-98,281,196,48,1,INK,3);ctx.restore();
+}
 function draw(){
   if(!G)return;
   ctx.setTransform(scale,0,0,scale,0,0);
   const{W,H}=G;
-  ctx.fillStyle=GREEN;ctx.fillRect(0,0,W,H);drawSnow();
+  ctx.fillStyle=GREEN;ctx.fillRect(0,0,W,H);
+  // the airport's code painted on the apron, the way a stand is marked
+  if(S.mode!=='demo'){ctx.save();ctx.translate(W/2,H/2);if(G.pt)ctx.rotate(-Math.PI/2);tx(CODE[S.li],0,0,G.pt?Math.min(W*1.1,H*.72):Math.min(H*1.15,W*.72),'#0F8660');ctx.restore()}
+  drawSnow();
+  // the shift starts like a label leaving the printer
+  const pr=S.mode==='demo'||calm?1:Math.min(1,(3-S.cd)/.7);ctx.save();if(pr<1){ctx.beginPath();ctx.rect(0,0,G.pt?W:W*pr,G.pt?H*pr:H);ctx.clip()}
   if(S.bare==='coop'&&S.mode!=='demo'){ctx.beginPath();ctx.rect(6,6,W-12,H-12);stroke(PC[S.turn],6)} // Co-op Bulut: the board wears the colour of whoever's turn it is, under the belts and desks
   ctx.lineJoin='round';ctx.lineCap='butt';
   const ed=G.nd.map((o,i)=>i).filter(i=>i),es=on=>ed.filter(i=>active(i)===on).map(i=>G.nd[i].edge);
   belts(es(false),false);belts([...G.desks,...es(true)],true);
   drawDesks();
+  // bags pass under the X-ray and the carts, but over the switches: the code is what the player reads there, the belts already show the way
+  const over=S.bags.filter(b=>{const p=at(edgeOf(b),Math.max(0,b.t)),low=G.nd[b.node].leaf>=0?b.t>.5:Math.abs(p[0]-G.scan[0])+Math.abs(p[1]-G.scan[1])<90;if(low)drawBag(b,p[0],p[1]);return!low});
   for(let k=0;k<G.leaves.length;k++)drawSink(k);
-  for(const b of S.bags){const p=at(edgeOf(b),Math.max(0,b.t));drawBag(b,p[0],p[1])}
   drawScan();
   G.sw.forEach((n,i)=>{
     const o=G.nd[n],x=o.x,y=o.y,r=G.sr,bad=S.flt&&S.flt.n===n,smart=S.sm>0&&n===S.smN;
@@ -118,13 +132,15 @@ function draw(){
     else{const q=G.nd[o.kids[S.sw[n]]];arrow(x,y,r,Math.atan2(G.pt?0:Math.sign(q.y-y),G.pt?Math.sign(q.x-x):0),smart?INK:PAPER)}
     if(!coarse&&S.mode!=='demo'){pil(x+r*.95,y-r-14,22,20,5,INK);tx(String(i+1),x+r*.95+11,y-r-3.5,18,PAPER)}
   });
+  for(const b of over){const p=at(edgeOf(b),Math.max(0,b.t));drawBag(b,p[0],p[1])}
+  ctx.restore();
   for(const f of S.floats){
     const n=f.k>=0&&G.nd[G.leaves[f.k]],fx=Math.max(60,Math.min(W-60,n?G.pt?n.x:n.x+40:f.x)),fy=(n?G.pt?n.y-20:n.y-2:f.y)-f.t*22; // a chute's float sits by its cart
     ctx.globalAlpha=Math.min(1,2.2-f.t*2.2);ctx.font='900 27px '+F9;const w=ctx.measureText(f.s).width+20,l=Math.max(4,Math.min(W-w-4,fx-w/2));
     pil(l-2.5,fy-18.5,w+5,37,9,INK);pil(l,fy-16,w,32,7,f.c);tx(f.s,l+w/2,fy+1,27,inkOn(f.c));ctx.globalAlpha=1}
   if(S.fast&&S.mode!=='demo'){ctx.beginPath();ctx.rect(3,3,W-6,H-6);stroke('#FF8A00',6)}
   if(S.slow>0){ctx.beginPath();ctx.rect(9,9,W-18,H-18);stroke(SKY,6)}
-  if(S.mode!=='demo'&&S.cd>0){const w=Math.min(W,H)*.32,h=w*1.5,x=(W-w)/2,y=(H-h)/2;pil(x-4,y-4,w+8,h+8,20,INK);pil(x,y,w,h,17,PAPER);tx(String(Math.ceil(S.cd)),W/2,y+h*.42,w*1.15,INK);bars(x+w*.12,y+h*.8,w*.76,h*.12,1,INK)}
+  if(S.mode!=='demo'&&S.cd>0)drawCount();
 }
 
 let acc=0;

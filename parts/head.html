@@ -59,7 +59,7 @@ body{background:var(--p);color:var(--on);font:17px/1.45 "Sofia Sans Condensed",s
 #home{display:none;position:fixed;inset:0;z-index:20;overflow:hidden;background:var(--p);color:var(--on)}
 .home #home{display:block}
 .home .ov{position:fixed;inset:0;z-index:30;background:var(--veil)}
-#home .scene{position:absolute;right:0;top:0;width:58%;height:100%;transition:transform 1s cubic-bezier(.6,0,.35,1),opacity .9s}
+#home .scene{position:absolute;right:0;top:0;width:58%;height:100%}
 @media(min-width:701px){#home .scene{overflow:visible}.ph{display:none}}
 .hm{position:relative;width:46%;height:100%;display:flex;flex-direction:column;justify-content:safe center;align-items:flex-start;gap:14px;padding:max(24px,4vh) max(16px,2vw) max(24px,4vh) 6vw;transition:opacity .4s,transform .4s}
 .hl{margin:0;font:900 clamp(60px,7.5vw,126px)/.8 "Sofia Sans Extra Condensed",sans-serif;letter-spacing:-.025em;white-space:nowrap}
@@ -94,10 +94,12 @@ body{background:var(--p);color:var(--on);font:17px/1.45 "Sofia Sans Condensed",s
 @keyframes cell{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .alogo{display:flex;justify-content:center;margin-top:18px;padding:18px;border-radius:12px;background:#13131A}.alogo .lg{width:200px;height:auto}
 #home.go .hm,#home.go .hlang{opacity:0;transform:translateY(20px)}
-#home.go .scene{transform:scale(4.2);opacity:0}
+/* Start: the scanner reads the label, everything else falls away, and the label flies to the middle of the board, where it counts down (fromHome) */
+.n3,.sc{opacity:0}.rest,.inf,.n3{transition:transform .5s cubic-bezier(.6,0,.9,.5),opacity .2s}
+#home.go .scene{overflow:visible}#home.go .rest{transform:translateY(1100px)}#home.go .inf{opacity:0;transition-delay:.3s}#home.go .n3{opacity:1;transition-delay:.3s}
 /* phones: the picture on top, the menu under it; the picture gives way on a short screen */
 @media(max-width:700px){#home .scene{width:100%;height:min(47%,calc(100% - 452px))}.hm{width:100%;justify-content:safe flex-end;align-items:center;text-align:center;gap:12px;padding:0 16px 20px}.hl{font-size:clamp(60px,19.5vw,104px)}.hs{font-size:17px}.hn{grid-template-columns:1fr 1fr;width:100%}.hn .go,.hn .hin,#hNav>button:last-child:nth-child(even),.nf .hb2:nth-child(3):last-child{grid-column:1/-1}.hn .go{min-height:66px}.hn button{min-height:46px;font-size:23px;padding:0 8px}.hn .go{font-size:44px;padding:0 118px 0 22px}}
-@media(prefers-reduced-motion:reduce){.sway{animation:none}#home .scene,.hn button,.mstack button,.row button{transition:none}}
+@media(prefers-reduced-motion:reduce){.sway{animation:none}.rest,.inf,.n3,.hn button,.mstack button,.row button{transition:none}}
 .card p.small+.row{margin-top:14px}
 button{font:900 21px "Sofia Sans Extra Condensed",sans-serif;white-space:nowrap;min-height:44px;padding:0 16px;border-radius:8px;border:0;cursor:pointer}
 .ghost{background:var(--ink);color:var(--paper);font:700 17px "Sofia Sans Condensed",sans-serif}
@@ -209,6 +211,7 @@ kbd{font:700 14px "Sofia Sans Condensed",sans-serif;border:1px solid;border-radi
 .cin{flex:1 1 150px;min-height:44px;padding:0 12px;font:700 20px "Sofia Sans Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink)}
 @media(min-width:900px) and (min-height:561px){.its{flex:0 1 auto;max-width:250px}.itph{height:0}}
 .alogo{background:#F4F2EE;border:2px solid var(--ink)}
+.tg{transform-origin:600px 381px;transform:translate(-22.7px,-1px) rotate(5deg)}#home.go .sc{animation:scan .3s linear}@keyframes scan{0%{opacity:1}99%{opacity:1;transform:translateY(600px)}}
 /* iPhone notch and home bar (viewport-fit=cover), the same in the iOS app and in Safari; every inset is 0 elsewhere */
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 body:not(.home)::before{content:'';position:fixed;z-index:99;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--p)} /* behind the status bar during a shift */
@@ -249,6 +252,7 @@ body:not(.home)::before{content:'';position:fixed;z-index:99;top:0;left:0;right:
 <section id="home" aria-label="Ramp: Airport">
 <svg class="scene" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" font-family="Sofia Sans Extra Condensed" font-weight="900" letter-spacing="-.02em">
  <!-- a suitcase that has been everywhere, with today's tag round its handle -->
+ <g class="rest">
  <path d="M446 262V150q0-56 56-56h196q56 0 56 56v112" fill="none" stroke="#17171A" stroke-width="40"/>
  <rect x="196" y="232" width="808" height="660" rx="64" fill="#E4382B"/>
  <path d="M196 296a64 64 0 0 1 64-64h72a136 136 0 0 1-136 136zM1004 296a64 64 0 0 0-64-64h-72a136 136 0 0 0 136 136z" fill="#17171A"/>
@@ -257,11 +261,11 @@ body:not(.home)::before{content:'';position:fixed;z-index:99;top:0;left:0;right:
  <g transform="rotate(-9 330 520)"><circle cx="330" cy="520" r="122" fill="#FFFFFF"/><circle cx="330" cy="520" r="110" fill="#74C6F0"/><path d="M220 520a110 110 0 0 0 220 0z" fill="#2247C9"/><path d="M268 520a62 62 0 0 1 124 0z" fill="#FFB000"/><text x="330" y="606" font-size="96" fill="#FFFFFF" text-anchor="middle">IST</text></g>
  <g transform="translate(-22 0) rotate(11 860 470)"><path d="M860 338L992 470L860 602L728 470z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16" stroke-linejoin="round"/><path d="M860 346L984 470L860 594L736 470z" fill="#6B1F5C"/><path d="M736 470L860 346L984 470z" fill="#FF9EB5"/><text x="860" y="466" font-size="84" fill="#6B1F5C" text-anchor="middle">LHR</text><text x="860" y="518" font-size="46" fill="#FF9EB5" text-anchor="middle">YAZ</text></g>
  <g transform="translate(-22 0) rotate(-7 850 690)"><rect x="726" y="630" width="276" height="120" rx="14" fill="#FFFFFF"/><rect x="734" y="638" width="260" height="104" rx="8" fill="#FFB000"/><path d="M742 742l62-104h28l-62 104zM784 742l62-104h8l-62 104z" fill="#17171A"/><text x="980" y="720" font-size="84" fill="#17171A" text-anchor="end">DXB</text></g>
- <g transform="rotate(6 330 730)"><rect x="222" y="668" width="230" height="118" rx="59" fill="#FFFFFF"/><rect x="230" y="676" width="214" height="102" rx="51" fill="#17171A"/><text x="337" y="756" font-size="86" fill="#D9F06B" text-anchor="middle">BER</text></g>
- <g class="sway" style="transform-origin:600px 96px"><g transform="rotate(5 600 120)"><path d="M462 -20h276v790H462z" fill="#000" opacity="0"/><path transform="translate(14 18)" d="M486 64q0-34 34-34h160q34 0 34 34v646a22 22 0 0 1-22 22H508a22 22 0 0 1-22-22z" fill="#17171A" opacity=".3"/>
+ <g transform="rotate(6 330 730)"><rect x="222" y="668" width="230" height="118" rx="59" fill="#FFFFFF"/><rect x="230" y="676" width="214" height="102" rx="51" fill="#17171A"/><text x="337" y="756" font-size="86" fill="#D9F06B" text-anchor="middle">BER</text></g></g>
+ <g class="sway" style="transform-origin:600px 96px"><g class="tg"><path d="M462 -20h276v790H462z" fill="#000" opacity="0"/><path transform="translate(14 18)" d="M486 64q0-34 34-34h160q34 0 34 34v646a22 22 0 0 1-22 22H508a22 22 0 0 1-22-22z" fill="#17171A" opacity=".3"/>
   <path d="M486 64h228v646a22 22 0 0 1-22 22H508a22 22 0 0 1-22-22z" fill="#FFFFFF"/><path d="M486 64q0-34 34-34h160q34 0 34 34v38H486z" fill="#DDE3E0"/>
   <rect x="486" y="122" width="228" height="178" fill="#D9F06B"/><g id="ramp"><text x="600" y="268" font-size="164" fill="#17171A" text-anchor="middle">AYT</text></g>
-  <text x="502" y="346" font-size="44" fill="#17171A" text-anchor="start">YZ 126</text><text x="698" y="346" font-size="44" fill="#17171A" text-anchor="end">21 KG</text><path d="M502 366h196v5H502zM502 388h196v12H502zM502 404h196v8H502zM502 416h196v4H502zM502 432h196v4H502zM502 444h196v16H502zM502 464h196v4H502zM502 476h196v12H502zM502 492h196v4H502zM502 500h196v8H502zM502 524h196v4H502zM502 536h196v4H502zM502 552h196v12H502zM502 568h196v8H502zM502 580h196v4H502zM502 596h196v4H502zM502 662h9v48H502zM514 662h6v48H514zM523 662h3v48H523zM535 662h3v48H535zM544 662h12v48H544zM559 662h3v48H559zM568 662h9v48H568zM580 662h3v48H580zM586 662h6v48H586zM604 662h3v48H604zM613 662h3v48H613zM625 662h9v48H625zM637 662h6v48H637zM646 662h3v48H646zM658 662h3v48H658zM667 662h12v48H667zM682 662h3v48H682zM691 662h7v48H691z"/><text x="600" y="644" font-size="42" fill="#17171A" text-anchor="middle">0126 338 052</text></g></g>
+  <g class="inf"><text x="502" y="346" font-size="44" fill="#17171A" text-anchor="start">YZ 126</text><text x="698" y="346" font-size="44" fill="#17171A" text-anchor="end">21 KG</text><path d="M502 366h196v5H502zM502 388h196v12H502zM502 404h196v8H502zM502 416h196v4H502zM502 432h196v4H502zM502 444h196v16H502zM502 464h196v4H502zM502 476h196v12H502zM502 492h196v4H502zM502 500h196v8H502zM502 524h196v4H502zM502 536h196v4H502zM502 552h196v12H502zM502 568h196v8H502zM502 580h196v4H502zM502 596h196v4H502z"/><text x="600" y="644" font-size="42" fill="#17171A" text-anchor="middle">0126 338 052</text></g><path d="M502 662h9v48H502zM514 662h6v48H514zM523 662h3v48H523zM535 662h3v48H535zM544 662h12v48H544zM559 662h3v48H559zM568 662h9v48H568zM580 662h3v48H580zM586 662h6v48H586zM604 662h3v48H604zM613 662h3v48H613zM625 662h9v48H625zM637 662h6v48H637zM646 662h3v48H646zM658 662h3v48H658zM667 662h12v48H667zM682 662h3v48H682zM691 662h7v48H691z"/><g class="n3"><text x="600" y="601" font-size="360" fill="#17171A" text-anchor="middle">3</text></g><path class="sc" d="M476 118h248v9H476z" fill="#E4382B"/></g></g>
 </svg>
 <div class="snow" aria-hidden="true"></div>
 <div class="hm">

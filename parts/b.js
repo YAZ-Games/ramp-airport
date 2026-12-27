@@ -94,7 +94,7 @@ function gameOverCard(){
 }
 // home: a full-screen airport scene; sub-screens (levels, help, settings, about) open as cards above it
 function intro(){
-  rmOff();redraw=intro;ov.hidden=true;document.body.classList.add('home');$('home').classList.remove('go');
+  rmOff();redraw=intro;ov.hidden=true;document.body.classList.add('home');land();
   const i=nextLv(),st=LV.reduce((a,l,k)=>a+stars(k),0),hb='hb2';
   $('hStats').innerHTML=st?t('homeStatsH',total(),st,LV.length*3,`${i+1} · ${nm(LV[i])}`):t('sub');
   $('hNav').innerHTML=actBtn('modes','go',t('playBtn'))
@@ -117,7 +117,6 @@ function modesCard(){
 function settingsCard(){
   if(S.mode==='demo'){intro();redraw=settingsCard;$('hNav').innerHTML=(OPTS()+ACC()+actBtn('intro','go',t('back'))).replaceAll('class="alt"','class="hb2"');return}
   show(`<div class="mc"><h2>${t('settings')}</h2><div class="mstack">${OPTS()}${actBtn(S.mode==='demo'?'intro':'menu','go',t('back'))}</div></div>`,false,settingsCard)}
-// from the home screen, starting a shift first zooms the camera into the belt loader
 // short YAZ loading bar between screens; the screen swaps under it halfway
 function hop(go){
   if(calm)return go();
@@ -125,12 +124,21 @@ function hop(go){
 
   h.classList.remove('out');setTimeout(go,300);setTimeout(()=>h.classList.add('out'),560);setTimeout(()=>{h.hidden=true},720);
 }
-function fromHome(go){
+// where the countdown label hangs, in screen pixels: the home screen's label flies there and the board draws it there, so nothing jumps
+const labelAt=()=>({x:innerWidth/2,y:innerHeight*.62,h:innerHeight*.48});
+let FX=[];
+// a wide code is squeezed to the same width the board's countdown gives it
+function label(c){const e=$('ramp').firstElementChild;e.removeAttribute('textLength');e.textContent=c;if(e.getComputedTextLength()>210){e.setAttribute('textLength',210);e.setAttribute('lengthAdjust','spacingAndGlyphs')}}
+const land=()=>{FX.forEach(a=>a.cancel());FX=[];$('home').classList.remove('go');label('AYT')};
+// from the home screen, starting a shift scans the suitcase tag, and the tag becomes the countdown
+function fromHome(go,i){
   const h=$('home');
   if(!document.body.classList.contains('home')||calm||h.classList.contains('go'))return go();
-  const r=$('ramp').getBoundingClientRect(),sc=h.querySelector('.scene').getBoundingClientRect();
-  h.querySelector('.scene').style.transformOrigin=`${r.left+r.width*.62-sc.left}px ${r.top+r.height*.35-sc.top}px`;
-  hush();chime();h.classList.add('go');setTimeout(go,950);
+  const a=labelAt(),m=h.querySelector('.scene').getScreenCTM(),fly=(q,to,o)=>{const e=h.querySelector(q);FX.push(e.animate([{transform:getComputedStyle(e).transform},{transform:to}],{fill:'both',...o}))};
+  hush();chime();ov.hidden=true;
+  fly('.sway','none',{duration:300});
+  fly('.tg',`translate(${(a.x-m.e)/m.a-600}px,${(a.y-m.f)/m.a-381}px) scale(${a.h/702/m.a})`,{delay:220,duration:560,easing:'cubic-bezier(.5,0,.2,1)'});
+  h.classList.add('go');setTimeout(label,170,CODE[i]);setTimeout(go,800);
 }
 // the airports: the career's, or all of them open for Meydan Okuma (ch), Co-op Yerel (co) and a race room (rc)
 // the code on each airport's tag in the list, in LV order (tools/test_codes.js checks them)
@@ -325,19 +333,19 @@ const onAct=e=>{
   beep(440,.05);
   const a=b.dataset.act;
   if(b.dataset.buy)buy(b.dataset.buy);
-  else if(b.dataset.lv){const i=+b.dataset.lv;enter(()=>begin(i))}
+  else if(b.dataset.lv){const i=+b.dataset.lv;enter(()=>begin(i),i)}
   else if(b.dataset.ch){CO=null;CH={level:+b.dataset.ch};hop(()=>chFetch(chPlay))}
   else if(b.dataset.co)hop(()=>coStart(+b.dataset.co));
   else if(b.dataset.rc)rmMake(+b.dataset.rc);
   else if(b.dataset.rj)rmJoin(b.dataset.rj);
   else if(a==='modes')modesCard();
   else if(a==='chal')hop(navigator.onLine?chLevels:()=>chErr('chNet'));
-  else if(a==='chGo')enter(chPlay);
+  else if(a==='chGo')enter(chPlay,CH.level);
   else if(a==='chAgain')hop(()=>chFetch(chPlay));
   else if(a==='chLink')chShare();
   else if(a==='chRv'){CH={level:CH.level,rm:CH.code};hop(()=>chFetch(chPlay))}
   else if(a==='coop')hop(()=>levels('co'));
-  else if(a==='coGo')enter(coPlay);
+  else if(a==='coGo')enter(coPlay,CO.li);
   else if(a==='levels')hop(levels);
   else if(a==='real'){P.real=!P.real;save();if(redraw)redraw()}
   else if(a==='snd')toggleMute();
@@ -362,7 +370,7 @@ const onAct=e=>{
   else if(NET[a])NET[a]();
   else if(ROOM[a])ROOM[a]();
 };
-const enter=go=>document.body.classList.contains('home')?fromHome(go):hop(go);
+const enter=(go,i)=>document.body.classList.contains('home')?fromHome(go,i):hop(go);
 card.addEventListener('click',onAct);card.addEventListener('submit',e=>e.preventDefault());$('home').addEventListener('click',onAct);
 $('home').addEventListener('submit',e=>e.preventDefault()); // Enter in the name field clicks Start
 $('bPause').addEventListener('click',()=>{if(S.mode==='play'||S.mode==='pause')pause();else if(redraw===menuCard||redraw===helpCard)intro();else menuCard()});

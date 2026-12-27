@@ -137,3 +137,7 @@ Reddit sürümünden çıkan dersler claude.ai'daki Ramp projesinde (`claude/ram
 - **CSS'te `data:` adresi `test_app.js`'i düşürüyor.** Barkod bu yüzden `linear-gradient` ile çiziliyor.
 - **Canvas yazı ölçüsü fonta bağlı.** Yeni font daha dar, kısa telefonda etiketin sayısı taşıyordu. 360×640 her değişiklikte görülmeli.
 - **Renk vardiyaya değil koda bağlı.** Renk eskiden zar atılarak seçiliyordu. Artık sabit, ama zar yine atılıyor (`rand()` boşa çağrılıyor), yoksa aynı tohum başka vardiya verirdi. Ana daldaki sürümle 50 seviyede 400 vardiya karşılaştırıldı, hepsi aynı.
+- **Valiz, makasın üstünden geçer.** Makas valizin kodunu tam karar anında örtüyordu. Yolu zaten beyaz bant gösteriyor. X-ray'in ve arabanın altından geçmeye devam ediyor.
+- **Kare hızı ölçümü:** 390×844, işlemci 6 kat yavaşlatılmış, ekran kartsız. `main` 27 kare, bu dal 37 kare.
+- **Eski kayıtlar yeni sürümde aynı sonucu veriyor.** `main` ile bu dalda aynı 300 kayıt yeniden oynatıldı, puanlar aynı. Oslo'nun Amsterdam'ın yerine geçmesi çevrimdışı kayıtları bozmuyor.
+- **`test_offline.py` ana sayfaya vardiyayı bitirerek dönmeli.** Yalnızca `intro()` çağrılınca arkada süren vardiya bitip kartını sonraki ekranın üstüne açıyordu.
