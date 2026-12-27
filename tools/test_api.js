@@ -6,7 +6,7 @@ let hdr; // the last reply's headers
 const call=async(name,body,query={},headers={},method='POST')=>{let code,out;hdr={};const res={setHeader(k,v){hdr[k.toLowerCase()]=v},status(c){code=c;return this},json(o){out=o},end(){}};
   await require(`../api/${name}`)({body,query,headers,method},res);return{code,...out}};
 (async()=>{
-  await sql`drop table if exists daily,days,cobest,rruns,rooms,chscores,chruns,challenges,best,runs,moves,players`;
+  await sql`drop table if exists gifts,daily,days,cobest,rruns,rooms,chscores,chruns,challenges,best,runs,moves,players`;
   const a=await call('claim',{name:' Furkan '});assert.equal(a.name,'Furkan');assert.match(a.token,/^[0-9a-f]{64}$/);
   assert.equal((await call('claim',{name:'furkan'})).code,409,'names are unique ignoring case');
   for(const bad of['ab','<script>','x'.repeat(17),42])assert.equal((await call('claim',{name:bad})).code,400,bad);
@@ -322,6 +322,21 @@ const call=async(name,body,query={},headers={},method='POST')=>{let code,out;hdr
   await past('gun_a',1,2,3,5,6,7,8,9);y=await call('daily',{token:u[0].token});assert.deepEqual([y.streak,y.best],[4,5]);
   await past('gun_c',1,2);y=await call('daily',{token:u[2].token});assert.deepEqual([y.streak,y.best],[2,2],'today is not over, so the streak is alive');
   await sql`delete from daily where day=${g1.day}::date-1`;y=await call('daily',{token:u[2].token});assert.deepEqual([y.streak,y.best],[0,1],'a missed day ends it');
+  // the login gift: one a day, bigger while the streak of finished daily shifts lives, back to the first after a missed day
+  const{GIFTS,giftOf}=require('../parts/gift.js');for(const g of GIFTS)for(const[id]of g)assert(require('../parts/sim.js').ITEMS.map(i=>i[0]).includes(id),id);
+  assert.deepEqual([giftOf(1),giftOf(8)],[[['slow',1]],[['slow',2]]]);
+  assert.equal((await call('daily',{gift:true})).code,401);assert.equal((await call('daily',{})).gift,null,'a gift needs a name');
+  const hg=await call('claim',{name:'hediye'}),gift=()=>call('daily',{token:hg.token,gift:true}),day=async()=>(await call('daily',{token:hg.token})).gift;
+  assert.deepEqual(await day(),{n:1,taken:false});
+  const two=await Promise.all([gift(),gift()]);assert.deepEqual(two.map(r=>r.gift),[{n:1,taken:true},{n:1,taken:true}]);
+  assert.deepEqual((await call('daily',{token:hg.token})).inv,{slow:1},'asked twice, handed out once');
+  const anew=()=>sql`delete from gifts where player=(select id from players where name='hediye')`;
+  await past('hediye',1,2,3,4,5,6);await anew();assert.deepEqual(await day(),{n:7,taken:false});
+  const g7=await gift();assert.equal(g7.gift.n,7);for(const[id,k]of giftOf(7))assert.equal(g7.inv[id],k+(id==='slow'?1:0));assert.equal(g7.inv.slow,1,'the first gift is still there');
+  await sql`insert into daily(day,player,done_at,score) select ${g7.day}::date,id,now(),5 from players where name='hediye'`;
+  assert.deepEqual([(await day()).n,(await call('daily',{token:hg.token})).streak],[7,7],'playing today does not move the gift of today');
+  await anew();await sql`delete from daily where day=${g7.day}::date-1`;assert.equal((await day()).n,1,'a missed day starts over');
+  assert.equal((await call('delete',{token:hg.token})).ok,true);
   // deleting the name takes its daily shifts too, in the released version of delete.js as well (on delete cascade)
   assert.equal((await call('delete',{token:u[0].token})).ok,true);
   assert.deepEqual((await call('daily',{})).top.map(r=>r.name),['gun_b']);

@@ -28,6 +28,7 @@ try:
             ctx=br.new_context(viewport={'width':390,'height':844})
             pg=ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
             pg.route(url,lambda r:r.fulfill(body=page,content_type='text/html'))
+            pg.add_locator_handler(pg.locator('#card [data-act=giftGo]'),lambda b:pg.locator('#card [data-act=home]').click())  # the daily gift opens over the home screen when docs/gunluk.sql has run
             pg.goto(url);pg.wait_for_timeout(1600);return ctx,pg,errs
         def claim(pg,name):
             pg.fill('.hin',name);pg.click('[data-act=claim]')

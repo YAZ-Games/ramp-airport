@@ -59,6 +59,7 @@ const TX={tr:{
  day:'Günün vardiyası',dayP:'Bugün herkes {0} vardiyasını aynı valizlerle oynuyor. Günde tek denemen var.',dayName:'Oynamak için bir kullanıcı adı seç.',dayNet:'Günün vardiyası internet ister. Bağlanınca tekrar dene.',
  dayWait:'Puanın bu cihazda bekliyor. İnternet gelince sıralamaya gidecek.',dayUsed:'Bugünkü denemeni kullandın.',dayYou:'Bugün {0} puan aldın, {1}. sıradasın.',dayStreak:'<b>{0} gündür</b> üst üste oynuyorsun. En uzun serin {1} gün.',dayNone:'Her gün oyna, günlük serini uzat.',
  dayEmpty:'Bugün henüz oynayan yok. İlk sen ol.',dayNext:'Yeni vardiyaya {0} kaldı.',dayQuit:'Bırakırsan bugünkü denemen biter.',badges:['Stajyer','Rampa görevlisi','Vardiya amiri','Apron şefi'],streakH:' · <b>{0}</b> günlük seri',
+ gift:'Günün hediyesi',giftP:'Her gün bir hediyen var. Günlük serin uzadıkça hediyeler büyür.',giftGo:'Hediyemi al',giftGot:'Bugünkü hediyen: <b>{0}</b>.',giftNext:'Yarınki hediyen: <b>{0}</b>.',giftPlay:'Bugün günün vardiyasını de bitir, yarın <b>{0}</b> gelsin.',giftUse:'Hediyeleri kariyerde kullanırsın. Eşya kullandığın vardiya sıralamaya sayılmaz.',
  hearts:'Canların',heartNo:'Canın kalmadı',heartAria:'{0} canın var',heartNext:'Sıradaki cana {0} kaldı.',heartFull:'Bütün canların dolu.',heartP:'Kariyerde bir vardiyayı bitiremezsen 1 can gider. Her 30 dakikada 1 can gelir. Diğer modlar can istemez.',heartLost:'1 can gitti, {0} canın kaldı.',heartQuit:'Bırakırsan ya da baştan başlarsan 1 can gider.',heartOne:'Canın yenilendi.',heartAll:'Bütün canların doldu.',bell:'Canım gelince haber ver',
  badge:'BİR YAZ GAMES OYUNU',homeBadge:'BİR YAZ GAMES OYUNUDUR',loading:'YÜKLENİYOR'
 },en:{
@@ -118,6 +119,7 @@ const TX={tr:{
  day:'Daily shift',dayP:'Today everyone plays the {0} shift with the same bags. You get one try a day.',dayName:'Pick a username to play.',dayNet:'The daily shift needs the internet. Try again once you are online.',
  dayWait:'Your score is waiting on this device. It goes to the board once you are online.',dayUsed:'You have used today’s try.',dayYou:'You scored {0} today, you are #{1}.',dayStreak:'Your streak is <b>{0}</b>. Your longest is {1}.',dayNone:'Play every day to build a streak.',
  dayEmpty:'Nobody has played today yet. Be the first.',dayNext:'Next shift in {0}.',dayQuit:'If you leave, today’s try is over.',badges:['Trainee','Ramp agent','Shift lead','Apron chief'],streakH:' · <b>{0}</b>-day streak',
+ gift:'Daily gift',giftP:'There is a gift for you every day. It grows with your daily streak.',giftGo:'Take my gift',giftGot:'Today’s gift: <b>{0}</b>.',giftNext:'Tomorrow’s gift: <b>{0}</b>.',giftPlay:'Finish the daily shift today too and tomorrow brings <b>{0}</b>.',giftUse:'Gifts are for the career. A shift where you use an item stays off the leaderboard.',
  hearts:'Your hearts',heartNo:'Out of hearts',heartAria:'You have {0} hearts',heartNext:'Next heart in {0}.',heartFull:'All your hearts are full.',heartP:'A career shift you don’t finish costs 1 heart. You get 1 back every 30 minutes. Other modes need no hearts.',heartLost:'You lost 1 heart, {0} left.',heartQuit:'Leaving or restarting costs 1 heart.',heartOne:'You got a heart back.',heartAll:'All your hearts are full.',bell:'Tell me when I get a heart',
  badge:'A YAZ GAMES GAME',homeBadge:'A YAZ GAMES GAME',loading:'LOADING'
 }};
@@ -174,7 +176,7 @@ const RULES={tr:[
  'Günün vardiyasında hakların biterse o ana kadarki puanın sayılır.',
  'Günün sıralamasında puanlar eşitse kısa sürede bitiren öne geçer. Süre de eşitse önce oynayan öndedir.',
  'Günün vardiyasını her gün bitirirsen günlük serin uzar. Bir gün kaçırırsan baştan başlar.',
- '3, 7, 30 ve 100 günlük serilerde rozet kazanırsın.',
+ '3, 7, 30 ve 100 günlük serilerde rozet kazanırsın. Her gün bir hediyen var, serin uzadıkça hediyeler büyür.',
  'Kariyerde 5 canın var. Bitiremediğin ya da yarıda bıraktığın vardiya 1 can götürür.',
  'Her 30 dakikada 1 can gelir. Diğer modlar can istemez.'
 ],en:[
@@ -226,7 +228,7 @@ const RULES={tr:[
  'If you run out of lives in the daily shift, the points you had still count.',
  'When daily scores are equal, the shorter time wins. If that is equal too, whoever played first is ahead.',
  'Finish the daily shift every day and your streak grows. Miss a day and it starts over.',
- 'Streaks of 3, 7, 30 and 100 days earn a badge.',
+ 'Streaks of 3, 7, 30 and 100 days earn a badge. There is a gift for you every day, and it grows with your streak.',
  'You have 5 hearts in the career. A shift you don’t finish or leave halfway costs 1.',
  'You get 1 heart back every 30 minutes. Other modes need no hearts.'
 ]};

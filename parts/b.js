@@ -270,7 +270,7 @@ function claim(box){
   if(!/^[\p{L}\p{N}_.-]{3,16}$/u.test(v)){nameMsg='nameBad';return redraw()}
   post('claim',{name:v}).then(r=>{
     if(!r.token){nameMsg=r.error==='taken'?'nameTaken':r.error==='rude'?'nameRude':'nameBad';return redraw()}
-    setMe(r);nameMsg='';redraw===chResult?chSend():hop(intro); // the form is on a challenge's result card or on the home screen
+    setMe(r);nameMsg='';redraw===chResult?chSend():hop(()=>{intro();dayLoad()}); // the form is on a challenge's result card or on the home screen
   },()=>{nameMsg='offline';redraw()});
 }
 // ✈: a score still waits on this device; it goes once the server has it (net.js opens this card again then)
