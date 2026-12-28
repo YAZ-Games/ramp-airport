@@ -2,8 +2,8 @@
 const crypto=require('crypto'),{api,hash}=require('./_db');
 // Names are public on the boards (App Store rule 1.2). Folds Turkish letters and look-alike digits, then checks words.
 // shortcut: a short fixed list, widen it when players report names.
-const PART=['orospu','amcik','amcuk','yarrak','yarak','siktir','sikis','sikerim','pezevenk','gavat','kahpe','ibne','pust','fuck','nigger','nigga','faggot','cunt','whore','bitch','pussy','penis','vagina','hitler','nazi'];
-const WORD=new Set(['sik','sex','amk','aq','oc','ass','dick','cock','slut','porn','porno','rape']);
+const PART=['orospu','amcik','amcuk','yarrak','yarak','siktir','sikis','sikerim','pezevenk','gavat','kahpe','ibne','pust','fuck','nigger','nigga','faggot','cunt','whore','bitch','pussy','penis','vagina','hitler'];
+const WORD=new Set(['sik','sex','amk','aq','oc','ass','dick','cock','slut','porn','porno','rape','nazi','nazis','neonazi']);
 const one=x=>x.replace(/(.)\1+/g,'$1'),PARTS=PART.map(one),WORDS=new Set([...WORD].map(one));
 const fold=s=>one(s.toLocaleLowerCase('tr').replace(/[ıİ]/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c')
   .replace(/[013457@$]/g,c=>({0:'o',1:'i',3:'e',4:'a',5:'s',7:'t','@':'a','$':'s'})[c]));
