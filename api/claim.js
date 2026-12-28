@@ -7,7 +7,8 @@ const WORD=new Set(['sik','sex','amk','aq','oc','ass','dick','cock','slut','porn
 const one=x=>x.replace(/(.)\1+/g,'$1'),PARTS=PART.map(one),WORDS=new Set([...WORD].map(one));
 const fold=s=>one(s.toLocaleLowerCase('tr').replace(/[ıİ]/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c')
   .replace(/[013457@$]/g,c=>({0:'o',1:'i',3:'e',4:'a',5:'s',7:'t','@':'a','$':'s'})[c]));
-const rude=name=>{const w=fold(name).split(/[_.-]+/),all=w.join('');return PARTS.some(x=>all.includes(x))||w.some(x=>WORDS.has(x))||WORDS.has(all)};
+// a part made only of digits is a number, not a disguised word: Ahmet_45 must not read as "as"
+const rude=name=>{const w=name.split(/[_.-]+/).filter(x=>!/^\d+$/.test(x)).map(fold),all=w.join('');return PARTS.some(x=>all.includes(x))||w.some(x=>WORDS.has(x))||WORDS.has(all)};
 module.exports=api(async({name},sql)=>{
   name=typeof name==='string'?name.trim():'';
   if(!/^[\p{L}\p{N}_.-]{3,16}$/u.test(name))return{status:400,error:'name'};
