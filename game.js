@@ -501,7 +501,13 @@ function fit(force){
   const dpr=Math.min(2,devicePixelRatio||1);
   cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);scale=cv.width/G.W;
 }
-
+// where the countdown tag waits, in board units: the empty corner between the desks, the X-ray and the first switch, on its wider side.
+// Every cart, switch and belt has to stay in sight while it counts (Furkan); tools/test_levels.js checks all airports
+function countAt(g){
+  const P=g.pt,m=g.desks[0].pts[2],n=g.nd[0],[sx,sy]=g.scan,side=(c,half,end)=>c>end/2?[12,c-half]:[c+half,end-12];
+  const[x0,x1]=P?side(sx,54,g.W):[m[0]+17,n.x-17],[y0,y1]=P?[m[1]+15,n.y-20]:side(sy,43,g.H);
+  return{x:(x0+x1)/2,y:(y0+y1)/2,h:Math.min(y1-y0,(x1-x0)*3)};
+}
 
 
 function beep(f,d,type){
@@ -628,7 +634,7 @@ function hop(go){
 
   h.classList.remove('out');setTimeout(go,300);setTimeout(()=>h.classList.add('out'),560);setTimeout(()=>{h.hidden=true},720);
 }
-// where the countdown label hangs, in screen pixels: the home screen's label flies there and the board draws it there, so nothing jumps
+// where the countdown label starts, in screen pixels: the home screen's label flies there and the board picks it up there, so nothing jumps
 const labelAt=()=>({x:innerWidth/2,y:innerHeight*.62,h:innerHeight*.48});
 let FX=[];
 // a wide code is squeezed to the same width the board's countdown gives it
@@ -1339,10 +1345,10 @@ function drawSnow(){
   }
 }
 function arrow(x,y,r,a,c){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.beginPath();ctx.moveTo(r*.72,0);ctx.lineTo(-r*.32,-r*.58);ctx.lineTo(-r*.08,0);ctx.lineTo(-r*.32,r*.58);ctx.closePath();ctx.fillStyle=c;ctx.fill();ctx.restore()}
-// the countdown is the suitcase tag from the home screen (viewBox units); at zero it drops onto the first counter
+// the countdown is the suitcase tag from the home screen (viewBox units): it shrinks into its corner while the board prints, and at zero it drops onto the first counter
 function drawCount(){
-  const r=cv.getBoundingClientRect(),u=G.W/r.width,a=labelAt(),d=G.desks[0].pts[0],k=calm?0:Math.max(0,1-S.cd/.3)**2,mix=(p,q)=>p+(q-p)*k,s=mix(a.h*u,34)/702;
-  ctx.save();ctx.translate(mix((a.x-r.left)*u,d[0]),mix((a.y-r.top)*u,d[1]));ctx.scale(s,s);
+  const r=cv.getBoundingClientRect(),u=G.W/r.width,a=labelAt(),c=countAt(G),d=G.desks[0].pts[0],j=calm?1:1-Math.max(0,1-(3-S.cd)/.35)**2,k=calm?0:Math.max(0,1-S.cd/.3)**2,mix=(o,p,q)=>(o+=(p-o)*j)+(q-o)*k,s=mix(a.h*u,c.h,34)/702;
+  ctx.save();ctx.translate(mix((a.x-r.left)*u,c.x,d[0]),mix((a.y-r.top)*u,c.y,d[1]));ctx.scale(s,s);
   pil(-100,-333,228,702,[34,34,22,22],'rgba(23,23,26,.3)');pil(-114,-351,228,702,[34,34,22,22],PAPER);pil(-114,-351,228,72,[34,34,0,0],'#DDE3E0');
   ctx.fillStyle=LIME;ctx.fillRect(-114,-259,228,178);tx(CODE[S.li],0,-173,164,INK,'center',210);
   tx(String(Math.ceil(S.cd)),0,90,360,INK);bars(-98,281,196,48,1,INK,3);ctx.restore();
@@ -1356,7 +1362,7 @@ function draw(){
   if(S.mode!=='demo'){ctx.save();ctx.translate(W/2,H/2);if(G.pt)ctx.rotate(-Math.PI/2);tx(CODE[S.li],0,0,G.pt?Math.min(W*1.1,H*.72):Math.min(H*1.15,W*.72),'#0F8660');ctx.restore()}
   drawSnow();
   // the shift starts like a label leaving the printer
-  const pr=S.mode==='demo'||calm?1:Math.min(1,(3-S.cd)/.7);ctx.save();if(pr<1){ctx.beginPath();ctx.rect(0,0,G.pt?W:W*pr,G.pt?H*pr:H);ctx.clip()}
+  const pr=S.mode==='demo'||calm?1:Math.min(1,(3-S.cd)/.35);ctx.save();if(pr<1){ctx.beginPath();ctx.rect(0,0,G.pt?W:W*pr,G.pt?H*pr:H);ctx.clip()}
   if(S.bare==='coop'&&S.mode!=='demo'){ctx.beginPath();ctx.rect(6,6,W-12,H-12);stroke(PC[S.turn],6)} // Co-op Bulut: the board wears the colour of whoever's turn it is, under the belts and desks
   ctx.lineJoin='round';ctx.lineCap='butt';
   const ed=G.nd.map((o,i)=>i).filter(i=>i),es=on=>ed.filter(i=>active(i)===on).map(i=>G.nd[i].edge);

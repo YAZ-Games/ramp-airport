@@ -8,7 +8,7 @@ Furkan'ın 9 Aralık 2026 listesinin planı. Bu güncellemenin adı **Kış Yama
 
 ## Faz 1: küçük düzeltmeler (yayında, 9 Aralık)
 - [x] Her vardiya başında 3-2-1 geri sayım.
-  - Geri sayım boyunca pano görünür. Makaslar, Yavaşlat ve saat kilitlidir.
+  - Geri sayım boyunca pano görünür, geri sayımın kendisi de hiçbir çıkışı ya da makası örtmez (30 Aralık'ta düzeltildi). Makaslar, Yavaşlat ve saat kilitlidir.
   - Simülasyon bu sırada adım atmaz.
 - [x] Valizler %25 daha seyrek geliyor (`plan()` içinde `L.gap*1.25`).
 - [x] Kontuarlar birbirinden daha uzakta (`geo()` içinde `.3`, önceden `.2`).

@@ -46,6 +46,7 @@ Uçuş renkleri (Airport, `COLS`): `#E4382B` `#2247C9` `#FFB000` `#D9F06B` `#6B1
 - Menü satırları da etiket: solda ad, sağda barkod. Ayarlarda barkodun yerini o anki değer alır.
 - "Nasıl oynanır"da her kuralın solunda oyundaki hâlinin küçük bir resmi durur.
 - İkon: zemin rengi, belgenin kendisi, üstünde oyunun adı. Kaynağı `tools/icon.svg`, 1024 piksel, saydamlık yok.
-- **Başla'ya basınca kapaktaki belge geri sayıma dönüşür:** okuyucu çizgi geçer, kod seviyenin koduna döner, geri kalan her şey düşer, belge panonun ortasına gelip 3, 2, 1 sayar ve ilk yükün yerine iner. Yeri `labelAt()`, hareketi `fromHome()`, panodaki hâli `drawCount()`. `prefers-reduced-motion` açıksa hareket yok, geri sayım yerinde durur.
+- **Başla'ya basınca kapaktaki belge geri sayıma dönüşür:** okuyucu çizgi geçer, kod seviyenin koduna döner, geri kalan her şey düşer, belge panonun ortasına gelir, küçülüp köşesine çekilir, 3, 2, 1 sayar ve ilk yükün yerine iner. Başladığı yer `labelAt()`, saydığı yer `countAt()`, hareketi `fromHome()`, panodaki hâli `drawCount()`. `prefers-reduced-motion` açıksa hareket yok, geri sayım yerinde durur.
+- **Geri sayım hiçbir çıkışı, makası ya da bandı örtmez** (Furkan'ın şartı). O saniyeler çıkışları görüp makasları planlamak için var. Airport'ta `tools/test_levels.js` bunu 50 havalimanında ve bütün pano boylarında sınar.
 - Oyun zemininde seviyenin kodu dev harflerle, zeminden bir ton açık boyanır.
 - Yükleme ekranı YAZ Games'in kendi ekranı olarak kalır, oyunun renklerine boyanmaz.

@@ -144,3 +144,7 @@ Reddit sürümünden çıkan dersler claude.ai'daki Ramp projesinde (`claude/ram
 - **Kart düğmeleri yazısına göre genişlemeli.** `flex:1` dört düğmeyi eşit ve dar yapıp yazıyı kesiyordu, satır da alta geçmiyordu. `flex:1 1 auto` ile sığmayan düğme alt satıra iniyor. Yeni düğme eklenince Türkçe ve İngilizce 360 piksel genişlikte görülmeli.
 - **✈ sunucunun değil telefonun bilgisi.** Sunucu "bu puan internetsiz oynandı" diye saklayınca simge hiç gitmiyordu. Artık telefondaki kuyruğa bakılıyor. `best.pack` sütunu veritabanında duruyor ama kullanılmıyor.
 - **iPad dik tutulunca geniş ama uzundur.** Yalnız genişliğe bakan kural (`max-width:700px`) onu bilgisayar sanıyordu. Yöne de bakılıyor. Tahta kendi oranını boş yere uyduruyor (`fit`), oranlar sunucunun kabul ettiği sınırlarda kalıyor (`sim.js`, `lay`).
+
+## Geri sayım (30 Aralık)
+- **Yeni görünüm eski bir şartı bozdu.** Geri sayım çıkışları görüp hazırlanmak içindi. 27 Aralık'ta kapaktaki etiket geri sayıma dönüşünce panonun ortasını kapladı, İstanbul'da sekiz çıkışın dördü görünmüyordu. Etiket artık X-ray'in yanındaki boş köşede sayıyor (`countAt()`).
+- **Şart yalnız belgede durursa unutuluyor.** `test_levels.js` artık etiketin hiçbir arabayı, makası ve bandı örtmediğini her havalimanında ölçüyor.
