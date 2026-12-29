@@ -501,11 +501,12 @@ function fit(force){
   const dpr=Math.min(2,devicePixelRatio||1);
   cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);scale=cv.width/G.W;
 }
-// where the countdown tag waits, in board units: the empty corner between the desks, the X-ray and the first switch, on its wider side.
+// where the countdown tag waits, in board units: the empty corner between the desks, the X-ray and the first switch.
 // Every cart, switch and belt has to stay in sight while it counts (Furkan); tools/test_levels.js checks all airports
 function countAt(g){
-  const P=g.pt,m=g.desks[0].pts[2],n=g.nd[0],[sx,sy]=g.scan,side=(c,half,end)=>c>end/2?[12,c-half]:[c+half,end-12];
-  const[x0,x1]=P?side(sx,54,g.W):[m[0]+17,n.x-17],[y0,y1]=P?[m[1]+15,n.y-20]:side(sy,43,g.H);
+  const m=g.desks[0].pts[2],n=g.nd[0],[sx,sy]=g.scan;
+  // portrait: the wider side of the X-ray. landscape: above it, a landscape phone's message floats over the foot of the board
+  const[x0,x1]=!g.pt?[m[0]+17,n.x-17]:sx>g.W/2?[12,sx-54]:[sx+54,g.W-12],[y0,y1]=g.pt?[m[1]+15,n.y-20]:[12,sy-43];
   return{x:(x0+x1)/2,y:(y0+y1)/2,h:Math.min(y1-y0,(x1-x0)*3)};
 }
 
