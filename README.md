@@ -1,3 +1,5 @@
+<img src="logo/airport.png" width="160" alt="Ramp: Airport logo">
+
 # Ramp: Airport
 
 A baggage-hall game by YAZ Games. Bags come off the check-in desks; flip the switches so each one reaches its flight's cart before it leaves. 50 airports, from Sinop to Cairo.
@@ -22,6 +24,7 @@ Challenges (`POST /api/challenge`) work the same way on a shared seed: anyone wi
 - `index.html`, `game.js` built by `python3 build.py`. Commit them after changing `parts/`.
 - `api/` Vercel functions. They need `POSTGRES_URL` (Supabase sets it); tables are created on first use.
 - `tools/` tests and a local server.
+- `logo/` the logo as a 1024 px picture, exported from `tools/icon.svg`.
 
 ## Run locally
 
