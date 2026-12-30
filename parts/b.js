@@ -129,13 +129,13 @@ function hop(go){
 
   h.classList.remove('out');setTimeout(go,300);setTimeout(()=>h.classList.add('out'),560);setTimeout(()=>{h.hidden=true},720);
 }
-// where the countdown label hangs, in screen pixels: the home screen's label flies there and the board draws it there, so nothing jumps
+// where the home screen's label flies, in screen pixels: the board picks it up there (dropTag), so nothing jumps
 const labelAt=()=>({x:innerWidth/2,y:innerHeight*.62,h:innerHeight*.48});
 let FX=[];
-// a wide code is squeezed to the same width the board's countdown gives it
+// a wide code is squeezed to the same width the board's tag gives it
 function label(c){const e=$('ramp').firstElementChild;e.removeAttribute('textLength');e.textContent=c;if(e.getComputedTextLength()>210){e.setAttribute('textLength',210);e.setAttribute('lengthAdjust','spacingAndGlyphs')}}
 const land=()=>{FX.forEach(a=>a.cancel());FX=[];$('home').classList.remove('go');label('AYT')};
-// from the home screen, starting a shift scans the suitcase tag, and the tag becomes the countdown
+// from the home screen, starting a shift scans the suitcase tag, and the tag drops onto the board
 function fromHome(go,i){
   const h=$('home');
   if(!document.body.classList.contains('home')||calm||h.classList.contains('go'))return go();

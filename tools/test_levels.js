@@ -1,6 +1,7 @@
 // Autopilot: every airport must be finishable without a single wrong bag, in both layouts, on a few seeds.
 // The bot flips each switch for the bag closest to it and resets faults at once; its taps then go through replay()
-// so the log is also checked the way the server would score it. Usage: node tools/test_levels.js [seeds per level]
+// so the log is also checked the way the server would score it. It also checks that the countdown hides nothing.
+// Usage: node tools/test_levels.js [seeds per level]
 const fs=require('fs'),vm=require('vm'),path=require('path'),src=fs.readFileSync(path.join(__dirname,'../parts/sim.js'),'utf8');
 const sim=vm.runInNewContext(src+'\n;({LV,S,setup,step,flip,want,geo,fx,replay,DT,g:()=>G,set:v=>{G=v}})',{module:undefined,Math,Array,Object});
 const{LV,S,setup,step,flip,want,geo,fx,replay,DT}=sim;
@@ -43,6 +44,9 @@ if(require.main===module){
    if(!q.length||!q.every(o=>o.path.startsWith('1'))||g.nd.some(o=>o.edge&&!o.path.startsWith('1')&&o.edge.q))throw new Error('quick belts in the wrong place');
    const fast=play(LV.indexOf(L),7919,LAY[0]).secs,slow=(L.quick=[],play(LV.indexOf(L),7919,LAY[0]).secs);L.quick=['1'];
    if(!(fast<slow))throw new Error(`a shift with quick belts should end sooner (${fast} vs ${slow})`)}
+  // the player reads the carts and plans the switches while it counts: draw() paints the number before the first belt, never over the board
+  {const c=fs.readFileSync(path.join(__dirname,'../parts/c.js'),'utf8'),d=c.slice(c.indexOf('function draw(){'),c.indexOf('function loop(')),n=d.lastIndexOf('Math.ceil(S.cd)');
+   if(n<0||n>d.indexOf('belts('))throw new Error('the countdown must be painted under the board')}
   LV.forEach((L,li)=>{
     const bad=[];let secs=0;
     for(let s=1;s<=N;s++)for(const lay of LAY){
