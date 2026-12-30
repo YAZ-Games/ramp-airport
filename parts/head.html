@@ -193,7 +193,7 @@ kbd{font:700 14px "Sofia Sans Condensed",sans-serif;border:1px solid;border-radi
 .msg{font-size:17px;line-height:1.1;padding:15px 10px 4px;min-height:0;height:58px;overflow:hidden}
 }
 /* a landscape phone: one row of HUD, the message floats over the foot of the board and leaves when it is old */
-@media(max-height:560px){.wrap{position:relative;padding-bottom:6px}.hud{flex-wrap:nowrap;padding:3px 10px 11px;border-radius:14px 14px 0 0;background:var(--bars) 0 100%/82px 8px repeat-x,var(--paper)}.stat{white-space:nowrap}.msg{position:absolute;z-index:5;left:10px;bottom:10px;max-width:46%;height:auto;padding:6px 12px;border-radius:8px;background:var(--paper);transition:opacity .4s;pointer-events:none}.msg.old{opacity:0}}
+@media(max-height:560px){.wrap{position:relative;padding-bottom:6px}.hud{flex-wrap:nowrap;padding:3px 10px 11px;border-radius:14px 14px 0 0;background:var(--bars) 0 100%/82px 8px repeat-x,var(--paper)}.stat,.btns{flex:none}.stat{white-space:nowrap}.msg{position:absolute;z-index:5;left:10px;bottom:10px;max-width:46%;height:auto;padding:6px 12px;border-radius:8px;background:var(--paper);transition:opacity .4s;pointer-events:none}.msg.old{opacity:0}}
 /* Market */
 .its{display:flex;gap:6px;flex-basis:100%;overflow-x:auto;scrollbar-width:none} /* one row that scrolls sideways, so items never take board height */.its:empty{display:none}
 .its button{flex:none;min-height:34px;padding:0 10px;font-size:16px;background:var(--blue)}.itph{height:34px}.its button:hover{background:#1B389F}.its button:disabled{background:#D5DAD7}
@@ -211,7 +211,7 @@ kbd{font:700 14px "Sofia Sans Condensed",sans-serif;border:1px solid;border-radi
 /* name transfer code */
 .card .code{font:900 56px/1 "Sofia Sans Extra Condensed",sans-serif;letter-spacing:.08em;text-align:center;margin:6px 0 14px}
 .cin{flex:1 1 150px;min-height:44px;padding:0 12px;font:700 20px "Sofia Sans Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink)}
-@media(min-width:900px) and (min-height:561px){.its{flex:0 1 auto;max-width:250px}.itph{height:0}}
+@media(min-width:900px),(max-height:560px){.its{flex:0 1 auto;max-width:250px}.itph{height:0}} /* a landscape phone too: a full-width row here squeezed the HUD and covered Menü */
 .alogo{background:#F4F2EE;border:2px solid var(--ink)}
 .tg{transform-origin:600px 381px;transform:translate(-22.7px,-1px) rotate(5deg)}#home.go .sc{animation:scan .3s linear}@keyframes scan{0%{opacity:1}99%{opacity:1;transform:translateY(600px)}}
 /* iPhone notch and home bar (viewport-fit=cover), the same in the iOS app and in Safari; every inset is 0 elsewhere */
