@@ -501,14 +501,7 @@ function fit(force){
   const dpr=Math.min(2,devicePixelRatio||1);
   cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);scale=cv.width/G.W;
 }
-// where the countdown tag waits, in board units: the empty corner between the desks, the X-ray and the first switch.
-// Every cart, switch and belt has to stay in sight while it counts (Furkan); tools/test_levels.js checks all airports
-function countAt(g){
-  const m=g.desks[0].pts[2],n=g.nd[0],[sx,sy]=g.scan;
-  // portrait: the wider side of the X-ray. landscape: above it, a landscape phone's message floats over the foot of the board
-  const[x0,x1]=!g.pt?[m[0]+17,n.x-17]:sx>g.W/2?[12,sx-54]:[sx+54,g.W-12],[y0,y1]=g.pt?[m[1]+15,n.y-20]:[12,sy-43];
-  return{x:(x0+x1)/2,y:(y0+y1)/2,h:Math.min(y1-y0,(x1-x0)*3)};
-}
+
 
 
 function beep(f,d,type){
@@ -635,13 +628,13 @@ function hop(go){
 
   h.classList.remove('out');setTimeout(go,300);setTimeout(()=>h.classList.add('out'),560);setTimeout(()=>{h.hidden=true},720);
 }
-// where the countdown label starts, in screen pixels: the home screen's label flies there and the board picks it up there, so nothing jumps
+// where the home screen's label flies, in screen pixels: the board picks it up there (dropTag), so nothing jumps
 const labelAt=()=>({x:innerWidth/2,y:innerHeight*.62,h:innerHeight*.48});
 let FX=[];
-// a wide code is squeezed to the same width the board's countdown gives it
+// a wide code is squeezed to the same width the board's tag gives it
 function label(c){const e=$('ramp').firstElementChild;e.removeAttribute('textLength');e.textContent=c;if(e.getComputedTextLength()>210){e.setAttribute('textLength',210);e.setAttribute('lengthAdjust','spacingAndGlyphs')}}
 const land=()=>{FX.forEach(a=>a.cancel());FX=[];$('home').classList.remove('go');label('AYT')};
-// from the home screen, starting a shift scans the suitcase tag, and the tag becomes the countdown
+// from the home screen, starting a shift scans the suitcase tag, and the tag drops onto the board
 function fromHome(go,i){
   const h=$('home');
   if(!document.body.classList.contains('home')||calm||h.classList.contains('go'))return go();
@@ -1346,10 +1339,10 @@ function drawSnow(){
   }
 }
 function arrow(x,y,r,a,c){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.beginPath();ctx.moveTo(r*.72,0);ctx.lineTo(-r*.32,-r*.58);ctx.lineTo(-r*.08,0);ctx.lineTo(-r*.32,r*.58);ctx.closePath();ctx.fillStyle=c;ctx.fill();ctx.restore()}
-// the countdown is the suitcase tag from the home screen (viewBox units): it shrinks into its corner while the board prints, and at zero it drops onto the first counter
-function drawCount(){
-  const r=cv.getBoundingClientRect(),u=G.W/r.width,a=labelAt(),c=countAt(G),d=G.desks[0].pts[0],j=calm?1:1-Math.max(0,1-(3-S.cd)/.35)**2,k=calm?0:Math.max(0,1-S.cd/.3)**2,mix=(o,p,q)=>(o+=(p-o)*j)+(q-o)*k,s=mix(a.h*u,c.h,34)/702;
-  ctx.save();ctx.translate(mix((a.x-r.left)*u,c.x,d[0]),mix((a.y-r.top)*u,c.y,d[1]));ctx.scale(s,s);
+// the suitcase tag from the home screen (viewBox units) drops onto the first counter while the board prints
+function dropTag(){
+  const r=cv.getBoundingClientRect(),u=G.W/r.width,a=labelAt(),d=G.desks[0].pts[0],k=1-((S.cd-2.65)/.35)**2,mix=(p,q)=>p+(q-p)*k,s=mix(a.h*u,34)/702;
+  ctx.save();ctx.translate(mix((a.x-r.left)*u,d[0]),mix((a.y-r.top)*u,d[1]));ctx.scale(s,s);
   pil(-100,-333,228,702,[34,34,22,22],'rgba(23,23,26,.3)');pil(-114,-351,228,702,[34,34,22,22],PAPER);pil(-114,-351,228,72,[34,34,0,0],'#DDE3E0');
   ctx.fillStyle=LIME;ctx.fillRect(-114,-259,228,178);tx(CODE[S.li],0,-173,164,INK,'center',210);
   tx(String(Math.ceil(S.cd)),0,90,360,INK);bars(-98,281,196,48,1,INK,3);ctx.restore();
@@ -1359,8 +1352,10 @@ function draw(){
   ctx.setTransform(scale,0,0,scale,0,0);
   const{W,H}=G;
   ctx.fillStyle=GREEN;ctx.fillRect(0,0,W,H);
-  // the airport's code painted on the apron, the way a stand is marked
-  if(S.mode!=='demo'){ctx.save();ctx.translate(W/2,H/2);if(G.pt)ctx.rotate(-Math.PI/2);tx(CODE[S.li],0,0,G.pt?Math.min(W*1.1,H*.72):Math.min(H*1.15,W*.72),'#0F8660');ctx.restore()}
+  // the countdown is painted on the apron, as big as it gets: everything is drawn over it, so it hides no cart, switch or belt (Furkan)
+  if(S.mode!=='demo'&&S.cd>0)tx(String(Math.ceil(S.cd)),W/2,H*.53,G.pt?Math.min(W*1.9,H*1.15):H*1.25,'#66B780');
+  // then the airport's code, the way a stand is marked
+  else if(S.mode!=='demo'){ctx.save();ctx.translate(W/2,H/2);if(G.pt)ctx.rotate(-Math.PI/2);tx(CODE[S.li],0,0,G.pt?Math.min(W*1.1,H*.72):Math.min(H*1.15,W*.72),'#0F8660');ctx.restore()}
   drawSnow();
   // the shift starts like a label leaving the printer
   const pr=S.mode==='demo'||calm?1:Math.min(1,(3-S.cd)/.35);ctx.save();if(pr<1){ctx.beginPath();ctx.rect(0,0,G.pt?W:W*pr,G.pt?H*pr:H);ctx.clip()}
@@ -1389,7 +1384,7 @@ function draw(){
     pil(l-2.5,fy-18.5,w+5,37,9,INK);pil(l,fy-16,w,32,7,f.c);tx(f.s,l+w/2,fy+1,27,inkOn(f.c));ctx.globalAlpha=1}
   if(S.fast&&S.mode!=='demo'){ctx.beginPath();ctx.rect(3,3,W-6,H-6);stroke('#FF8A00',6)}
   if(S.slow>0){ctx.beginPath();ctx.rect(9,9,W-18,H-18);stroke(SKY,6)}
-  if(S.mode!=='demo'&&S.cd>0)drawCount();
+  if(S.mode!=='demo'&&!calm&&S.cd>2.65)dropTag();
 }
 
 let acc=0;

@@ -146,5 +146,6 @@ Reddit sürümünden çıkan dersler claude.ai'daki Ramp projesinde (`claude/ram
 - **iPad dik tutulunca geniş ama uzundur.** Yalnız genişliğe bakan kural (`max-width:700px`) onu bilgisayar sanıyordu. Yöne de bakılıyor. Tahta kendi oranını boş yere uyduruyor (`fit`), oranlar sunucunun kabul ettiği sınırlarda kalıyor (`sim.js`, `lay`).
 
 ## Geri sayım (30 Aralık)
-- **Yeni görünüm eski bir şartı bozdu.** Geri sayım çıkışları görüp hazırlanmak içindi. 27 Aralık'ta kapaktaki etiket geri sayıma dönüşünce panonun ortasını kapladı, İstanbul'da sekiz çıkışın dördü görünmüyordu. Etiket artık X-ray'in yanındaki boş köşede sayıyor (`countAt()`).
-- **Şart yalnız belgede durursa unutuluyor.** `test_levels.js` artık etiketin hiçbir arabayı, makası ve bandı örtmediğini her havalimanında ölçüyor.
+- **Yeni görünüm eski bir şartı bozdu.** Geri sayım çıkışları görüp hazırlanmak içindi. 27 Aralık'ta kapaktaki etiket geri sayıma dönüşünce panonun ortasını kapladı, İstanbul'da sekiz çıkışın dördü görünmüyordu.
+- **Küçültmek çözüm olmadı.** Etiket köşeye çekilince çıkışlar açıldı ama sayı belli olmadı. Üstte duran bir şey ya örtüyor ya küçük kalıyor. Rakam zemine, her şeyin altına boyanınca hem dev hem engelsiz oldu.
+- **Şart yalnız belgede durursa unutuluyor.** `test_levels.js` artık rakamın bantlardan önce çizildiğini sınıyor.
