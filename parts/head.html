@@ -30,7 +30,7 @@ html,body{margin:0}
 html{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} /* no double-tap zoom on fast taps, no text selection on a long press */
 input{-webkit-user-select:text;user-select:text}
 html:has(.home,#ov:not([hidden])){overflow:hidden} /* the page behind the home screen or an open card holds still */
-html,.hm,.ov,.card{overscroll-behavior:none}@media(min-height:501px){.lb,.lvs{overscroll-behavior:none}} /* no rubber band on iOS. In a short landscape window a list still hands its scroll on to the card */
+html,.hm,.ov,.card,.its{overscroll-behavior:none}@media(min-height:501px){.lb,.lvs{overscroll-behavior:none}} /* no rubber band on iOS. In a short landscape window a list still hands its scroll on to the card */
 #cv{touch-action:none} /* two fingers on the board is play, not a pinch-zoom */
 @media(max-width:640px),(max-height:560px){body:not(.home) .sign{display:none}} /* phones: the shift gets the whole screen */
 .hm{overflow:hidden auto} /* a short landscape phone scrolls the home menu instead of cutting it off */
@@ -216,6 +216,7 @@ kbd{font:700 14px "Sofia Sans Condensed",sans-serif;border:1px solid;border-radi
 .alogo{background:#F4F2EE;border:2px solid var(--ink)}
 .tg{transform-origin:600px 381px;transform:translate(-22.7px,-1px) rotate(5deg)}#home.go .sc{animation:scan .3s linear}@keyframes scan{0%{opacity:1}99%{opacity:1;transform:translateY(600px)}}
 @media(max-height:430px){.home .hl{font-size:50px}.hn{gap:6px}.home .hn button{min-height:40px}.home .hn .go{min-height:46px}} /* a landscape phone: four rows of menu fit */
+.bdg+.lb{max-height:36vh} /* the daily card has more above its list */
 /* achievements and the strip for a new star */
 .ast{text-align:center;flex:none}.ast .stars{font-size:26px;line-height:1;margin:0;white-space:nowrap}.ast s{text-decoration:none}
 .toast{position:fixed;z-index:98;top:calc(12px + env(safe-area-inset-top));left:50%;translate:-50% 0;width:max-content;max-width:calc(100% - 24px);padding:10px 16px;border-radius:10px;background:var(--ink);color:var(--lime);font:900 24px/1.1 "Sofia Sans Extra Condensed",sans-serif;text-align:center;box-shadow:0 0 0 3px var(--paper);pointer-events:none}.toast[hidden]{display:none}
