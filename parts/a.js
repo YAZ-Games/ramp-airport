@@ -22,7 +22,7 @@ const TX={tr:{
  hgBase:'Temel',hgBags:'Özel valizler',hgBelt:'Makaslar ve bantlar',hgItem:'Eşyalar ve sıralama',hgTwo:'İki kişi',hgDay:'Günün vardiyası ve canlar',
  pauseH:'Mola',pauseP:'Bantlar durdu. Hazır olduğunda devam et.',resume:'Devam et',quit:'Vardiyayı bırak',restart:'Baştan başla',settings:'Ayarlar',homeStatsH:'<b>{0}</b> puan · <b>{1}</b>/{2} yıldız · sıradaki havalimanı {3}',about:'Hakkında',annItem:'Anons: {0}',
  aboutTag:'Valizim nerede?',aboutLead:'Havalimanında bagaj rampasının ardındaki sır perdesi aralanıyor. Her valizi doğru uçağa yetiştirebilecek misin, yoksa sen de valizleri kaybedenlerden mi olacaksın?',series:'Ramp serisinin ilk oyunu.',fbLine:'Geri bildirimini istediğin yerden bırakmayı unutma.',by:'Tasarım ve geliştirme',ver:'Sürüm',verVal:'8 Aralık 2026',
- fonts:'Yazı tipleri: Sofia Sans Condensed ve Sofia Sans Extra Condensed (SIL Open Font License).',privacy:'İlerlemen ve ayarların bu tarayıcıda saklanır. Sunucuda yalnızca seçtiğin kullanıcı adı, vardiya puanların, primin, eşyaların, meydan okumalarındaki hamlelerin ve oda puanların tutulur.',
+ fonts:'Yazı tipleri: Sofia Sans Condensed ve Sofia Sans Extra Condensed (SIL Open Font License).',privacy:'İlerlemen ve ayarların bu tarayıcıda saklanır. Sunucuda yalnızca seçtiğin kullanıcı adı, vardiya puanların, serilerin, primin, eşyaların, başarıların, meydan okumalarındaki hamlelerin ve oda puanların tutulur.',
  lb:'Sıralama',share:'Paylaş',shSave:'Görseli indir',shAlt:'Paylaşım görseli',shHint:'Paylaş’a bas, Instagram ya da WhatsApp’ı seç; hikâye ya da durum olarak paylaş. LinkedIn düğmesi oyunun linkini paylaşır.',shHintPc:'Görseli indirip telefonundan hikâye olarak paylaşabilirsin. LinkedIn düğmesi oyunun linkini paylaşır.',shRank:'SIRALAMADA',shPts:'{0} kariyer puanı',shPtsH:'KARİYER PUANI',shSum:'{0}/{2} havalimanı · {1}/{3} yıldız',shTry:'Sen de dene',shAnon:'Bir bagaj görevlisi',lbInfo:'Her havalimanındaki en iyi vardiya puanının toplamı.',lbEmpty:'Henüz kimse yok. İlk sen ol.',lbYou:'{0}: {1}. sıradasın, {2} puan.',lbNone:'{0}: sıralamaya girmek için bir vardiyayı bitir.',lbAnon:'Sıralamaya girmek için bir kullanıcı adı al.',lbName:'Kullanıcı adı al',nameP:'Sıralamada görünecek kullanıcı adını seç.',namePh:'Kullanıcı adı',nameGo:'Başla',nameSkip:'İsimsiz oyna',nameTaken:'Bu ad alınmış, başka bir ad dene.',nameRude:'Bu ad kullanılamaz, başka bir ad dene.',nameBad:'Ad 3–16 karakter olmalı: harf, rakam ya da _ . -',offline:'Sunucuya ulaşılamadı. İsimsiz oynayabilir ya da biraz sonra tekrar deneyebilirsin.',wait:'Yükleniyor…',saving:'Puan sıralamaya gönderiliyor…',saved:'Sıralamaya kaydedildi. Kariyer puanın: {0}.',notSaved:'Bu vardiya sıralamaya kaydedilemedi.',
  feedback:'Öneri ya da hata bildirimi için Reddit:',thanks:'Oynadığın için teşekkürler.',rights:'© 2026 YAZ Games. Tüm hakları saklıdır.',
  aOpen:'Sayın yolcularımız, {0} sefer sayılı {1} uçuşunun bagajları {2} numaralı kapıda yükleniyor.',
@@ -31,7 +31,7 @@ const TX={tr:{
  
  
  
- market:'Market',pickSw:'Şimdi akıllı olacak makasa dokun.',shopPrim:'<b>{0}</b> primin var.',shopP:'Bitirdiğin her vardiyanın puanı kadar prim kazanırsın. Eşya kullandığın vardiya sıralamaya sayılmaz ama primini yine alırsın.',shopAnon:'İsimsiz oynadığın için primin ve eşyaların yalnızca bu tarayıcıda duruyor.',
+ market:'Market',pickSw:'Şimdi akıllı olacak makasa dokun.',shopPrim:'<b>{0}</b> primin var.',shopP:'Bitirdiğin her vardiyanın puanı kadar prim kazanırsın. Eşya kullandığın vardiya sıralamaya sayılmaz ama primini yine alırsın.',shopAnon:'İsimsiz oynadığın için primin ve eşyaların yalnızca bu cihazda duruyor.',
  owned:'Sende {0} tane var',price:'{0} prim',pack:'{0} adet',primPlus:'Prim +{0}',unranked:'Eşya kullandığın için bu vardiya sıralamaya sayılmadı. Primin hesabına geçti.',surprise:'Sürpriz! {0} kazandın.',surpriseF:'Sürpriz!',
  it:{slow:['Yavaşlatma hakkı','Vardiyada bir Yavaşlat hakkı daha.'],long:['Uzun yavaşlatma','Yavaşlat bu vardiya boyunca 5 yerine 8 saniye sürer.'],fix:['Hızlı tamir','Kilitlenen makas beklemeden düzelir.'],xray:['X-ray bozma','15 saniye boyunca hiçbir valiz alarm vermez.'],
   life:['Ekstra hak','Vardiyada bir hak daha.'],ins:['Kombo sigortası','Sıradaki yanlış valiz çarpanı sıfırlamaz.'],smart:['Akıllı makas','Dokunduğun makas 15 saniye boyunca valizleri kendisi yönlendirir.'],brk:['Kontuar molası','Kontuarlar 10 saniye valiz göndermez.']},
@@ -59,7 +59,9 @@ const TX={tr:{
  day:'Günün vardiyası',dayP:'Bugün herkes {0} vardiyasını aynı valizlerle oynuyor. Günde tek denemen var.',dayName:'Oynamak için bir kullanıcı adı seç.',dayNet:'Günün vardiyası internet ister. Bağlanınca tekrar dene.',
  dayWait:'Puanın bu cihazda bekliyor. İnternet gelince sıralamaya gidecek.',dayUsed:'Bugünkü denemeni kullandın.',dayYou:'Bugün {0} puan aldın, {1}. sıradasın.',dayStreak:'<b>{0} gündür</b> üst üste oynuyorsun. En uzun serin {1} gün.',dayNone:'Her gün oyna, günlük serini uzat.',
  dayEmpty:'Bugün henüz oynayan yok. İlk sen ol.',dayNext:'Yeni vardiyaya {0} kaldı.',dayQuit:'Bırakırsan bugünkü denemen biter.',badges:['Stajyer','Rampa görevlisi','Vardiya amiri','Apron şefi'],streakH:' · <b>{0}</b> günlük seri',
- gift:'Günün hediyesi',giftP:'Her gün bir hediyen var. Günlük serin uzadıkça hediyeler büyür.',giftGo:'Hediyemi al',giftGot:'Bugünkü hediyen: <b>{0}</b>.',giftNext:'Yarınki hediyen: <b>{0}</b>.',giftPlay:'Bugün günün vardiyasını de bitir, yarın <b>{0}</b> gelsin.',giftUse:'Hediyeleri kariyerde kullanırsın. Eşya kullandığın vardiya sıralamaya sayılmaz.',
+ ach:'Başarılar',canHas:'{0}/5 canın var.',canFull:'Dolu',can:['Can','Kariyerde bir deneme hakkı daha.'],achP:'Her yıldız sana prim kazandırır, primini Market’te harcarsın. Rota ve Kusursuz için eşyasız oynaman gerekir.',achNext:'Sıradaki yıldız {0} prim',achAll:'Üç yıldız da senin.',achAnon:'Başarılar ve ödülleri için bir ad seç.',achOff:'Başarılar internet ister. Bağlanınca tekrar dene.',won:'{0} {1} · +{2} prim',
+ achs:{shift:['Mesai','Kariyerde {0} vardiya bitir.'],lv:['Rota','{0} havalimanını yıldızla geç.'],full:['Kusursuz','{0} havalimanında üç yıldız al.'],day:['Günlük seri','Günün vardiyasını {0} gün üst üste bitir.'],login:['Giriş serisi','Oyuna {0} gün üst üste gir.']},
+ gift:'Günün hediyesi',giftGot:'Bugünkü hediyen: <b>{0}</b>.',giftOne:'Üst üste girdikçe hediyen büyür.',giftDay:'{0} gündür üst üste giriyorsun.',giftNext:'Yarın da gir, <b>{0}</b> senin olsun.',giftUse:'Hediyeleri kariyerde kullanırsın. Eşya kullandığın vardiya sıralamaya sayılmaz.',
  hearts:'Canların',heartNo:'Canın kalmadı',heartAria:'{0} canın var',heartNext:'Sıradaki cana {0} kaldı.',heartFull:'Bütün canların dolu.',heartP:'Kariyerde bir vardiyayı bitiremezsen 1 can gider. Her 30 dakikada 1 can gelir. Diğer modlar can istemez.',heartLost:'1 can gitti, {0} canın kaldı.',heartQuit:'Bırakırsan ya da baştan başlarsan 1 can gider.',heartOne:'Canın yenilendi.',heartAll:'Bütün canların doldu.',bell:'Canım gelince haber ver',
  badge:'BİR YAZ GAMES OYUNU',homeBadge:'BİR YAZ GAMES OYUNUDUR',loading:'YÜKLENİYOR'
 },en:{
@@ -82,7 +84,7 @@ const TX={tr:{
  hgBase:'Basics',hgBags:'Special bags',hgBelt:'Switches and belts',hgItem:'Items and ranking',hgTwo:'Two players',hgDay:'Daily shift and hearts',
  pauseH:'Paused',pauseP:'The belts have stopped. Carry on when you are ready.',resume:'Resume',quit:'Leave the shift',restart:'Restart',settings:'Settings',homeStatsH:'<b>{0}</b> points · <b>{1}</b>/{2} stars · next airport {3}',about:'About',annItem:'Announcements: {0}',
  aboutTag:'Where\u2019s my bag?',aboutLead:'The curtain lifts on what happens behind the baggage ramp. Can you get every bag onto the right plane, or will you be one more reason bags go missing?',series:'The first game in the Ramp series.',fbLine:'Don\u2019t forget to leave your feedback wherever you like.',by:'Design and development',ver:'Version',verVal:'8 December 2026',
- fonts:'Fonts: Sofia Sans Condensed and Sofia Sans Extra Condensed (SIL Open Font License).',privacy:'Your progress and settings stay in this browser. The server keeps only the username you pick, your shift scores, your bonus, your items, your moves in challenges and your room scores.',
+ fonts:'Fonts: Sofia Sans Condensed and Sofia Sans Extra Condensed (SIL Open Font License).',privacy:'Your progress and settings stay in this browser. The server keeps only the username you pick, your shift scores, your streaks, your bonus, your items, your achievements, your moves in challenges and your room scores.',
  lb:'Leaderboard',share:'Share',shSave:'Download image',shAlt:'Share image',shHint:'Tap Share, pick Instagram or WhatsApp and post it to your story or status. The LinkedIn button shares the game’s link.',shHintPc:'Download the image and post it to your story from your phone. The LinkedIn button shares the game’s link.',shRank:'LEADERBOARD',shPts:'{0} career points',shPtsH:'CAREER POINTS',shSum:'{0}/{2} airports · {1}/{3} stars',shTry:'Your turn',shAnon:'A baggage handler',lbInfo:'The sum of your best shift score at each airport.',lbEmpty:'Nobody here yet. Be the first.',lbYou:'{0}: you are #{1} with {2} points.',lbNone:'{0}: finish a shift to get on the board.',lbAnon:'Pick a username to get on the leaderboard.',lbName:'Pick a username',nameP:'Pick the username others will see on the leaderboard.',namePh:'Username',nameGo:'Start',nameSkip:'Play without a name',nameTaken:'That name is taken, try another.',nameRude:'That name isn’t allowed, try another.',nameBad:'Use 3–16 letters, digits or _ . -',offline:'Could not reach the server. Play without a name, or try again in a moment.',wait:'Loading…',saving:'Sending your score to the leaderboard…',saved:'Saved to the leaderboard. Career score: {0}.',notSaved:'This shift could not be saved to the leaderboard.',
  feedback:'Ideas or bugs? Reach me on Reddit:',thanks:'Thanks for playing.',rights:'© 2026 YAZ Games. All rights reserved.',
  aOpen:'Ladies and gentlemen, baggage for flight {0} to {1} is now loading at gate {2}.',
@@ -91,7 +93,7 @@ const TX={tr:{
  
  
  
- market:'Shop',pickSw:'Now tap the switch you want to make smart.',shopPrim:'You have <b>{0}</b> bonus.',shopP:'Every shift you finish adds its score to your bonus. A shift where you use an item stays off the leaderboard, but you still get the bonus.',shopAnon:'You play without a name, so your bonus and items live only in this browser.',
+ market:'Shop',pickSw:'Now tap the switch you want to make smart.',shopPrim:'You have <b>{0}</b> bonus.',shopP:'Every shift you finish adds its score to your bonus. A shift where you use an item stays off the leaderboard, but you still get the bonus.',shopAnon:'You play without a name, so your bonus and items stay on this device only.',
  owned:'You have {0}',price:'{0} bonus',pack:'pack of {0}',primPlus:'Bonus +{0}',unranked:'You used an item, so this shift stays off the leaderboard. Your bonus is in.',surprise:'Surprise! You won {0}.',surpriseF:'Surprise!',
  it:{slow:['Extra slow','One more Slow in the shift.'],long:['Longer slow','Slow lasts 8 seconds instead of 5 for the shift.'],fix:['Quick repair','A stuck switch works again at once.'],xray:['X-ray jam','No bag sets off the alarm for 15 seconds.'],
   life:['Extra life','One more life in the shift.'],ins:['Combo insurance','Your next wrong bag keeps the combo.'],smart:['Smart switch','The switch you tap routes the bags by itself for 15 seconds.'],brk:['Desk break','The desks send no bags for 10 seconds.']},
@@ -119,7 +121,9 @@ const TX={tr:{
  day:'Daily shift',dayP:'Today everyone plays the {0} shift with the same bags. You get one try a day.',dayName:'Pick a username to play.',dayNet:'The daily shift needs the internet. Try again once you are online.',
  dayWait:'Your score is waiting on this device. It goes to the board once you are online.',dayUsed:'You have used today’s try.',dayYou:'You scored {0} today, you are #{1}.',dayStreak:'Your streak is <b>{0}</b>. Your longest is {1}.',dayNone:'Play every day to build a streak.',
  dayEmpty:'Nobody has played today yet. Be the first.',dayNext:'Next shift in {0}.',dayQuit:'If you leave, today’s try is over.',badges:['Trainee','Ramp agent','Shift lead','Apron chief'],streakH:' · <b>{0}</b>-day streak',
- gift:'Daily gift',giftP:'There is a gift for you every day. It grows with your daily streak.',giftGo:'Take my gift',giftGot:'Today’s gift: <b>{0}</b>.',giftNext:'Tomorrow’s gift: <b>{0}</b>.',giftPlay:'Finish the daily shift today too and tomorrow brings <b>{0}</b>.',giftUse:'Gifts are for the career. A shift where you use an item stays off the leaderboard.',
+ ach:'Achievements',canHas:'You have {0} of 5.',canFull:'Full',can:['Heart','One more try in the career.'],achP:'Every star pays bonus to spend in the shop. Route and Flawless only count shifts without items.',achNext:'Next star pays {0} bonus',achAll:'All three stars are yours.',achAnon:'Pick a name to earn achievements and their rewards.',achOff:'Achievements need the internet. Try again once you are online.',won:'{0} {1} · +{2} bonus',
+ achs:{shift:['On the job','Finish {0} career shifts.'],lv:['Route','Pass {0} airports with a star.'],full:['Flawless','Get three stars at {0} airports.'],day:['Daily streak','Finish the daily shift {0} days in a row.'],login:['Login streak','Open the game {0} days in a row.']},
+ gift:'Daily gift',giftGot:'Today’s gift: <b>{0}</b>.',giftOne:'Your gift grows every day you come back.',giftDay:'You have come back {0} days in a row.',giftNext:'Come back tomorrow for <b>{0}</b>.',giftUse:'Gifts are for the career. A shift where you use an item stays off the leaderboard.',
  hearts:'Your hearts',heartNo:'Out of hearts',heartAria:'You have {0} hearts',heartNext:'Next heart in {0}.',heartFull:'All your hearts are full.',heartP:'A career shift you don’t finish costs 1 heart. You get 1 back every 30 minutes. Other modes need no hearts.',heartLost:'You lost 1 heart, {0} left.',heartQuit:'Leaving or restarting costs 1 heart.',heartOne:'You got a heart back.',heartAll:'All your hearts are full.',bell:'Tell me when I get a heart',
  badge:'A YAZ GAMES GAME',homeBadge:'A YAZ GAMES GAME',loading:'LOADING'
 }};
@@ -144,7 +148,7 @@ const RULES={tr:[
  'Art arda 15 valizi doğru gönderince sürpriz bir eşya kazanırsın.',
  'Vardiyada bir eşyayı kullanmak için üst çubuktaki düğmesine dokun.',
  'Akıllı makas için önce eşyaya, sonra makasa dokun.',
- 'Bitirdiğin her vardiyanın puanı kadar prim kazanır, primi Market’te harcarsın.',
+ 'Bitirdiğin her vardiyanın puanı kadar prim kazanırsın. Primle Market’ten can ve eşya alırsın, kariyer puanın düşmez.',
  'Eşya kullandığın vardiya sıralamaya sayılmaz.',
  'İnternetsiz oynadığın vardiya bu cihazda bekler, sıralamada adının yanında ✈ görünür. İnternet gelince puanın gider, ✈ kalkar.',
  'İnternetsiz vardiyada eşya kullanılmaz. Orada kazandığın sürpriz eşya, kayıt gidince eşyalarına eklenir.',
@@ -176,9 +180,11 @@ const RULES={tr:[
  'Günün vardiyasında hakların biterse o ana kadarki puanın sayılır.',
  'Günün sıralamasında puanlar eşitse kısa sürede bitiren öne geçer. Süre de eşitse önce oynayan öndedir.',
  'Günün vardiyasını her gün bitirirsen günlük serin uzar. Bir gün kaçırırsan baştan başlar.',
- '3, 7, 30 ve 100 günlük serilerde rozet kazanırsın. Her gün bir hediyen var, serin uzadıkça hediyeler büyür.',
+ '3, 7, 30 ve 100 günlük serilerde rozet kazanırsın.',
  'Kariyerde 5 canın var. Bitiremediğin ya da yarıda bıraktığın vardiya 1 can götürür.',
- 'Her 30 dakikada 1 can gelir. Diğer modlar can istemez.'
+ 'Her 30 dakikada 1 can gelir. Diğer modlar can istemez.',
+ 'Oyuna girdiğin her gün bir hediye alırsın. Üst üste girdikçe hediye büyür, bir gün kaçırırsan baştan başlar.',
+ 'Beş başarının üçer yıldızı var. Her yeni yıldız prim kazandırır.'
 ],en:[
  'Bags leave the check-in desks and pass through the X-ray. Tap a black switch to flip its arrow.',
  'Each bag goes to the cart with the same code and colour. A cart leaves at the time on its sign, then a new flight takes the exit.',
@@ -196,7 +202,7 @@ const RULES={tr:[
  'Fifteen right in a row wins a surprise item.',
  'To use an item in a shift, tap its button in the top bar.',
  'For the smart switch, tap the item first and then a switch.',
- 'Every shift you finish adds its score to your bonus, and you spend it in the Shop.',
+ 'Every shift you finish adds its score to your bonus. Spend it in the shop on hearts and items. Your career score never drops.',
  'A shift where you use an item stays off the leaderboard.',
  'A shift you play offline waits on this device, with ✈ next to your name on the leaderboard. Once you are back online the score is sent and ✈ goes away.',
  'Items stay off in an offline shift. A surprise item you win there joins your items once the shift is sent.',
@@ -228,9 +234,11 @@ const RULES={tr:[
  'If you run out of lives in the daily shift, the points you had still count.',
  'When daily scores are equal, the shorter time wins. If that is equal too, whoever played first is ahead.',
  'Finish the daily shift every day and your streak grows. Miss a day and it starts over.',
- 'Streaks of 3, 7, 30 and 100 days earn a badge. There is a gift for you every day, and it grows with your streak.',
+ 'Streaks of 3, 7, 30 and 100 days earn a badge.',
  'You have 5 hearts in the career. A shift you don’t finish or leave halfway costs 1.',
- 'You get 1 heart back every 30 minutes. Other modes need no hearts.'
+ 'You get 1 heart back every 30 minutes. Other modes need no hearts.',
+ 'You get a gift every day you open the game. It grows with every day in a row and starts over if you miss one.',
+ 'There are five achievements with three stars each. Every new star pays bonus.'
 ]};
 const nm=o=>lang==='tr'?o.n:o.en;
 const itN=id=>(TX[lang]||TX.tr).it[id][0],itD=id=>(TX[lang]||TX.tr).it[id][1];
@@ -244,11 +252,11 @@ const coarse=matchMedia('(pointer:coarse)').matches;
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let scale=1,phase=0,last=0,banT=0,AC=null,redraw=null;
 const OLD=['Sinop','Kapadokya','Trabzon','Bodrum','Dalaman','Adana','İzmir','Antalya','Ankara','İstanbul'];
-let P={st:{},best:{},real:false,lang:'',muted:false,ann:true,prim:0,inv:{},full:0,off:0};
+let P={st:{},best:{},real:false,lang:'',muted:false,ann:true,prim:0,inv:{},ord:'',seen:'',full:0,off:0};
 function load(q){
   if(!q||!q.st||!q.best||typeof q.st!=='object'||typeof q.best!=='object')return;
   if(Array.isArray(q.st))OLD.forEach((n,i)=>{P.st[n]=q.st[i];P.best[n]=q.best[i]}); // saved by the 10-level version, which keyed progress by index
-  else P={st:q.st,best:q.best,real:!!q.real,lang:q.lang==='tr'||q.lang==='en'?q.lang:'',muted:!!q.muted,ann:q.ann!==false,prim:Math.max(0,q.prim|0),inv:q.inv&&typeof q.inv==='object'?q.inv:{},full:+q.full||0,off:+q.off||0};
+  else P={st:q.st,best:q.best,real:!!q.real,lang:q.lang==='tr'||q.lang==='en'?q.lang:'',muted:!!q.muted,ann:q.ann!==false,prim:Math.max(0,q.prim|0),inv:q.inv&&typeof q.inv==='object'?q.inv:{},ord:String(q.ord||''),seen:String(q.seen||''),full:+q.full||0,off:+q.off||0};
 }
 // saves moved from the old 'bagaj-seviye' key when the game was renamed
 try{load(JSON.parse(localStorage.getItem('ramp-airport')||localStorage.getItem('bagaj-seviye')))}catch(e){}

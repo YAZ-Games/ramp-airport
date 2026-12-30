@@ -22,7 +22,7 @@ const TX={tr:{
  hgBase:'Temel',hgBags:'Özel valizler',hgBelt:'Makaslar ve bantlar',hgItem:'Eşyalar ve sıralama',hgTwo:'İki kişi',hgDay:'Günün vardiyası ve canlar',
  pauseH:'Mola',pauseP:'Bantlar durdu. Hazır olduğunda devam et.',resume:'Devam et',quit:'Vardiyayı bırak',restart:'Baştan başla',settings:'Ayarlar',homeStatsH:'<b>{0}</b> puan · <b>{1}</b>/{2} yıldız · sıradaki havalimanı {3}',about:'Hakkında',annItem:'Anons: {0}',
  aboutTag:'Valizim nerede?',aboutLead:'Havalimanında bagaj rampasının ardındaki sır perdesi aralanıyor. Her valizi doğru uçağa yetiştirebilecek misin, yoksa sen de valizleri kaybedenlerden mi olacaksın?',series:'Ramp serisinin ilk oyunu.',fbLine:'Geri bildirimini istediğin yerden bırakmayı unutma.',by:'Tasarım ve geliştirme',ver:'Sürüm',verVal:'8 Aralık 2026',
- fonts:'Yazı tipleri: Sofia Sans Condensed ve Sofia Sans Extra Condensed (SIL Open Font License).',privacy:'İlerlemen ve ayarların bu tarayıcıda saklanır. Sunucuda yalnızca seçtiğin kullanıcı adı, vardiya puanların, primin, eşyaların, meydan okumalarındaki hamlelerin ve oda puanların tutulur.',
+ fonts:'Yazı tipleri: Sofia Sans Condensed ve Sofia Sans Extra Condensed (SIL Open Font License).',privacy:'İlerlemen ve ayarların bu tarayıcıda saklanır. Sunucuda yalnızca seçtiğin kullanıcı adı, vardiya puanların, serilerin, primin, eşyaların, başarıların, meydan okumalarındaki hamlelerin ve oda puanların tutulur.',
  lb:'Sıralama',share:'Paylaş',shSave:'Görseli indir',shAlt:'Paylaşım görseli',shHint:'Paylaş’a bas, Instagram ya da WhatsApp’ı seç; hikâye ya da durum olarak paylaş. LinkedIn düğmesi oyunun linkini paylaşır.',shHintPc:'Görseli indirip telefonundan hikâye olarak paylaşabilirsin. LinkedIn düğmesi oyunun linkini paylaşır.',shRank:'SIRALAMADA',shPts:'{0} kariyer puanı',shPtsH:'KARİYER PUANI',shSum:'{0}/{2} havalimanı · {1}/{3} yıldız',shTry:'Sen de dene',shAnon:'Bir bagaj görevlisi',lbInfo:'Her havalimanındaki en iyi vardiya puanının toplamı.',lbEmpty:'Henüz kimse yok. İlk sen ol.',lbYou:'{0}: {1}. sıradasın, {2} puan.',lbNone:'{0}: sıralamaya girmek için bir vardiyayı bitir.',lbAnon:'Sıralamaya girmek için bir kullanıcı adı al.',lbName:'Kullanıcı adı al',nameP:'Sıralamada görünecek kullanıcı adını seç.',namePh:'Kullanıcı adı',nameGo:'Başla',nameSkip:'İsimsiz oyna',nameTaken:'Bu ad alınmış, başka bir ad dene.',nameRude:'Bu ad kullanılamaz, başka bir ad dene.',nameBad:'Ad 3–16 karakter olmalı: harf, rakam ya da _ . -',offline:'Sunucuya ulaşılamadı. İsimsiz oynayabilir ya da biraz sonra tekrar deneyebilirsin.',wait:'Yükleniyor…',saving:'Puan sıralamaya gönderiliyor…',saved:'Sıralamaya kaydedildi. Kariyer puanın: {0}.',notSaved:'Bu vardiya sıralamaya kaydedilemedi.',
  feedback:'Öneri ya da hata bildirimi için Reddit:',thanks:'Oynadığın için teşekkürler.',rights:'© 2026 YAZ Games. Tüm hakları saklıdır.',
  aOpen:'Sayın yolcularımız, {0} sefer sayılı {1} uçuşunun bagajları {2} numaralı kapıda yükleniyor.',
@@ -31,7 +31,7 @@ const TX={tr:{
  
  
  
- market:'Market',pickSw:'Şimdi akıllı olacak makasa dokun.',shopPrim:'<b>{0}</b> primin var.',shopP:'Bitirdiğin her vardiyanın puanı kadar prim kazanırsın. Eşya kullandığın vardiya sıralamaya sayılmaz ama primini yine alırsın.',shopAnon:'İsimsiz oynadığın için primin ve eşyaların yalnızca bu tarayıcıda duruyor.',
+ market:'Market',pickSw:'Şimdi akıllı olacak makasa dokun.',shopPrim:'<b>{0}</b> primin var.',shopP:'Bitirdiğin her vardiyanın puanı kadar prim kazanırsın. Eşya kullandığın vardiya sıralamaya sayılmaz ama primini yine alırsın.',shopAnon:'İsimsiz oynadığın için primin ve eşyaların yalnızca bu cihazda duruyor.',
  owned:'Sende {0} tane var',price:'{0} prim',pack:'{0} adet',primPlus:'Prim +{0}',unranked:'Eşya kullandığın için bu vardiya sıralamaya sayılmadı. Primin hesabına geçti.',surprise:'Sürpriz! {0} kazandın.',surpriseF:'Sürpriz!',
  it:{slow:['Yavaşlatma hakkı','Vardiyada bir Yavaşlat hakkı daha.'],long:['Uzun yavaşlatma','Yavaşlat bu vardiya boyunca 5 yerine 8 saniye sürer.'],fix:['Hızlı tamir','Kilitlenen makas beklemeden düzelir.'],xray:['X-ray bozma','15 saniye boyunca hiçbir valiz alarm vermez.'],
   life:['Ekstra hak','Vardiyada bir hak daha.'],ins:['Kombo sigortası','Sıradaki yanlış valiz çarpanı sıfırlamaz.'],smart:['Akıllı makas','Dokunduğun makas 15 saniye boyunca valizleri kendisi yönlendirir.'],brk:['Kontuar molası','Kontuarlar 10 saniye valiz göndermez.']},
@@ -59,7 +59,9 @@ const TX={tr:{
  day:'Günün vardiyası',dayP:'Bugün herkes {0} vardiyasını aynı valizlerle oynuyor. Günde tek denemen var.',dayName:'Oynamak için bir kullanıcı adı seç.',dayNet:'Günün vardiyası internet ister. Bağlanınca tekrar dene.',
  dayWait:'Puanın bu cihazda bekliyor. İnternet gelince sıralamaya gidecek.',dayUsed:'Bugünkü denemeni kullandın.',dayYou:'Bugün {0} puan aldın, {1}. sıradasın.',dayStreak:'<b>{0} gündür</b> üst üste oynuyorsun. En uzun serin {1} gün.',dayNone:'Her gün oyna, günlük serini uzat.',
  dayEmpty:'Bugün henüz oynayan yok. İlk sen ol.',dayNext:'Yeni vardiyaya {0} kaldı.',dayQuit:'Bırakırsan bugünkü denemen biter.',badges:['Stajyer','Rampa görevlisi','Vardiya amiri','Apron şefi'],streakH:' · <b>{0}</b> günlük seri',
- gift:'Günün hediyesi',giftP:'Her gün bir hediyen var. Günlük serin uzadıkça hediyeler büyür.',giftGo:'Hediyemi al',giftGot:'Bugünkü hediyen: <b>{0}</b>.',giftNext:'Yarınki hediyen: <b>{0}</b>.',giftPlay:'Bugün günün vardiyasını de bitir, yarın <b>{0}</b> gelsin.',giftUse:'Hediyeleri kariyerde kullanırsın. Eşya kullandığın vardiya sıralamaya sayılmaz.',
+ ach:'Başarılar',canHas:'{0}/5 canın var.',canFull:'Dolu',can:['Can','Kariyerde bir deneme hakkı daha.'],achP:'Her yıldız sana prim kazandırır, primini Market’te harcarsın. Rota ve Kusursuz için eşyasız oynaman gerekir.',achNext:'Sıradaki yıldız {0} prim',achAll:'Üç yıldız da senin.',achAnon:'Başarılar ve ödülleri için bir ad seç.',achOff:'Başarılar internet ister. Bağlanınca tekrar dene.',won:'{0} {1} · +{2} prim',
+ achs:{shift:['Mesai','Kariyerde {0} vardiya bitir.'],lv:['Rota','{0} havalimanını yıldızla geç.'],full:['Kusursuz','{0} havalimanında üç yıldız al.'],day:['Günlük seri','Günün vardiyasını {0} gün üst üste bitir.'],login:['Giriş serisi','Oyuna {0} gün üst üste gir.']},
+ gift:'Günün hediyesi',giftGot:'Bugünkü hediyen: <b>{0}</b>.',giftOne:'Üst üste girdikçe hediyen büyür.',giftDay:'{0} gündür üst üste giriyorsun.',giftNext:'Yarın da gir, <b>{0}</b> senin olsun.',giftUse:'Hediyeleri kariyerde kullanırsın. Eşya kullandığın vardiya sıralamaya sayılmaz.',
  hearts:'Canların',heartNo:'Canın kalmadı',heartAria:'{0} canın var',heartNext:'Sıradaki cana {0} kaldı.',heartFull:'Bütün canların dolu.',heartP:'Kariyerde bir vardiyayı bitiremezsen 1 can gider. Her 30 dakikada 1 can gelir. Diğer modlar can istemez.',heartLost:'1 can gitti, {0} canın kaldı.',heartQuit:'Bırakırsan ya da baştan başlarsan 1 can gider.',heartOne:'Canın yenilendi.',heartAll:'Bütün canların doldu.',bell:'Canım gelince haber ver',
  badge:'BİR YAZ GAMES OYUNU',homeBadge:'BİR YAZ GAMES OYUNUDUR',loading:'YÜKLENİYOR'
 },en:{
@@ -82,7 +84,7 @@ const TX={tr:{
  hgBase:'Basics',hgBags:'Special bags',hgBelt:'Switches and belts',hgItem:'Items and ranking',hgTwo:'Two players',hgDay:'Daily shift and hearts',
  pauseH:'Paused',pauseP:'The belts have stopped. Carry on when you are ready.',resume:'Resume',quit:'Leave the shift',restart:'Restart',settings:'Settings',homeStatsH:'<b>{0}</b> points · <b>{1}</b>/{2} stars · next airport {3}',about:'About',annItem:'Announcements: {0}',
  aboutTag:'Where\u2019s my bag?',aboutLead:'The curtain lifts on what happens behind the baggage ramp. Can you get every bag onto the right plane, or will you be one more reason bags go missing?',series:'The first game in the Ramp series.',fbLine:'Don\u2019t forget to leave your feedback wherever you like.',by:'Design and development',ver:'Version',verVal:'8 December 2026',
- fonts:'Fonts: Sofia Sans Condensed and Sofia Sans Extra Condensed (SIL Open Font License).',privacy:'Your progress and settings stay in this browser. The server keeps only the username you pick, your shift scores, your bonus, your items, your moves in challenges and your room scores.',
+ fonts:'Fonts: Sofia Sans Condensed and Sofia Sans Extra Condensed (SIL Open Font License).',privacy:'Your progress and settings stay in this browser. The server keeps only the username you pick, your shift scores, your streaks, your bonus, your items, your achievements, your moves in challenges and your room scores.',
  lb:'Leaderboard',share:'Share',shSave:'Download image',shAlt:'Share image',shHint:'Tap Share, pick Instagram or WhatsApp and post it to your story or status. The LinkedIn button shares the game’s link.',shHintPc:'Download the image and post it to your story from your phone. The LinkedIn button shares the game’s link.',shRank:'LEADERBOARD',shPts:'{0} career points',shPtsH:'CAREER POINTS',shSum:'{0}/{2} airports · {1}/{3} stars',shTry:'Your turn',shAnon:'A baggage handler',lbInfo:'The sum of your best shift score at each airport.',lbEmpty:'Nobody here yet. Be the first.',lbYou:'{0}: you are #{1} with {2} points.',lbNone:'{0}: finish a shift to get on the board.',lbAnon:'Pick a username to get on the leaderboard.',lbName:'Pick a username',nameP:'Pick the username others will see on the leaderboard.',namePh:'Username',nameGo:'Start',nameSkip:'Play without a name',nameTaken:'That name is taken, try another.',nameRude:'That name isn’t allowed, try another.',nameBad:'Use 3–16 letters, digits or _ . -',offline:'Could not reach the server. Play without a name, or try again in a moment.',wait:'Loading…',saving:'Sending your score to the leaderboard…',saved:'Saved to the leaderboard. Career score: {0}.',notSaved:'This shift could not be saved to the leaderboard.',
  feedback:'Ideas or bugs? Reach me on Reddit:',thanks:'Thanks for playing.',rights:'© 2026 YAZ Games. All rights reserved.',
  aOpen:'Ladies and gentlemen, baggage for flight {0} to {1} is now loading at gate {2}.',
@@ -91,7 +93,7 @@ const TX={tr:{
  
  
  
- market:'Shop',pickSw:'Now tap the switch you want to make smart.',shopPrim:'You have <b>{0}</b> bonus.',shopP:'Every shift you finish adds its score to your bonus. A shift where you use an item stays off the leaderboard, but you still get the bonus.',shopAnon:'You play without a name, so your bonus and items live only in this browser.',
+ market:'Shop',pickSw:'Now tap the switch you want to make smart.',shopPrim:'You have <b>{0}</b> bonus.',shopP:'Every shift you finish adds its score to your bonus. A shift where you use an item stays off the leaderboard, but you still get the bonus.',shopAnon:'You play without a name, so your bonus and items stay on this device only.',
  owned:'You have {0}',price:'{0} bonus',pack:'pack of {0}',primPlus:'Bonus +{0}',unranked:'You used an item, so this shift stays off the leaderboard. Your bonus is in.',surprise:'Surprise! You won {0}.',surpriseF:'Surprise!',
  it:{slow:['Extra slow','One more Slow in the shift.'],long:['Longer slow','Slow lasts 8 seconds instead of 5 for the shift.'],fix:['Quick repair','A stuck switch works again at once.'],xray:['X-ray jam','No bag sets off the alarm for 15 seconds.'],
   life:['Extra life','One more life in the shift.'],ins:['Combo insurance','Your next wrong bag keeps the combo.'],smart:['Smart switch','The switch you tap routes the bags by itself for 15 seconds.'],brk:['Desk break','The desks send no bags for 10 seconds.']},
@@ -119,7 +121,9 @@ const TX={tr:{
  day:'Daily shift',dayP:'Today everyone plays the {0} shift with the same bags. You get one try a day.',dayName:'Pick a username to play.',dayNet:'The daily shift needs the internet. Try again once you are online.',
  dayWait:'Your score is waiting on this device. It goes to the board once you are online.',dayUsed:'You have used today’s try.',dayYou:'You scored {0} today, you are #{1}.',dayStreak:'Your streak is <b>{0}</b>. Your longest is {1}.',dayNone:'Play every day to build a streak.',
  dayEmpty:'Nobody has played today yet. Be the first.',dayNext:'Next shift in {0}.',dayQuit:'If you leave, today’s try is over.',badges:['Trainee','Ramp agent','Shift lead','Apron chief'],streakH:' · <b>{0}</b>-day streak',
- gift:'Daily gift',giftP:'There is a gift for you every day. It grows with your daily streak.',giftGo:'Take my gift',giftGot:'Today’s gift: <b>{0}</b>.',giftNext:'Tomorrow’s gift: <b>{0}</b>.',giftPlay:'Finish the daily shift today too and tomorrow brings <b>{0}</b>.',giftUse:'Gifts are for the career. A shift where you use an item stays off the leaderboard.',
+ ach:'Achievements',canHas:'You have {0} of 5.',canFull:'Full',can:['Heart','One more try in the career.'],achP:'Every star pays bonus to spend in the shop. Route and Flawless only count shifts without items.',achNext:'Next star pays {0} bonus',achAll:'All three stars are yours.',achAnon:'Pick a name to earn achievements and their rewards.',achOff:'Achievements need the internet. Try again once you are online.',won:'{0} {1} · +{2} bonus',
+ achs:{shift:['On the job','Finish {0} career shifts.'],lv:['Route','Pass {0} airports with a star.'],full:['Flawless','Get three stars at {0} airports.'],day:['Daily streak','Finish the daily shift {0} days in a row.'],login:['Login streak','Open the game {0} days in a row.']},
+ gift:'Daily gift',giftGot:'Today’s gift: <b>{0}</b>.',giftOne:'Your gift grows every day you come back.',giftDay:'You have come back {0} days in a row.',giftNext:'Come back tomorrow for <b>{0}</b>.',giftUse:'Gifts are for the career. A shift where you use an item stays off the leaderboard.',
  hearts:'Your hearts',heartNo:'Out of hearts',heartAria:'You have {0} hearts',heartNext:'Next heart in {0}.',heartFull:'All your hearts are full.',heartP:'A career shift you don’t finish costs 1 heart. You get 1 back every 30 minutes. Other modes need no hearts.',heartLost:'You lost 1 heart, {0} left.',heartQuit:'Leaving or restarting costs 1 heart.',heartOne:'You got a heart back.',heartAll:'All your hearts are full.',bell:'Tell me when I get a heart',
  badge:'A YAZ GAMES GAME',homeBadge:'A YAZ GAMES GAME',loading:'LOADING'
 }};
@@ -144,7 +148,7 @@ const RULES={tr:[
  'Art arda 15 valizi doğru gönderince sürpriz bir eşya kazanırsın.',
  'Vardiyada bir eşyayı kullanmak için üst çubuktaki düğmesine dokun.',
  'Akıllı makas için önce eşyaya, sonra makasa dokun.',
- 'Bitirdiğin her vardiyanın puanı kadar prim kazanır, primi Market’te harcarsın.',
+ 'Bitirdiğin her vardiyanın puanı kadar prim kazanırsın. Primle Market’ten can ve eşya alırsın, kariyer puanın düşmez.',
  'Eşya kullandığın vardiya sıralamaya sayılmaz.',
  'İnternetsiz oynadığın vardiya bu cihazda bekler, sıralamada adının yanında ✈ görünür. İnternet gelince puanın gider, ✈ kalkar.',
  'İnternetsiz vardiyada eşya kullanılmaz. Orada kazandığın sürpriz eşya, kayıt gidince eşyalarına eklenir.',
@@ -176,9 +180,11 @@ const RULES={tr:[
  'Günün vardiyasında hakların biterse o ana kadarki puanın sayılır.',
  'Günün sıralamasında puanlar eşitse kısa sürede bitiren öne geçer. Süre de eşitse önce oynayan öndedir.',
  'Günün vardiyasını her gün bitirirsen günlük serin uzar. Bir gün kaçırırsan baştan başlar.',
- '3, 7, 30 ve 100 günlük serilerde rozet kazanırsın. Her gün bir hediyen var, serin uzadıkça hediyeler büyür.',
+ '3, 7, 30 ve 100 günlük serilerde rozet kazanırsın.',
  'Kariyerde 5 canın var. Bitiremediğin ya da yarıda bıraktığın vardiya 1 can götürür.',
- 'Her 30 dakikada 1 can gelir. Diğer modlar can istemez.'
+ 'Her 30 dakikada 1 can gelir. Diğer modlar can istemez.',
+ 'Oyuna girdiğin her gün bir hediye alırsın. Üst üste girdikçe hediye büyür, bir gün kaçırırsan baştan başlar.',
+ 'Beş başarının üçer yıldızı var. Her yeni yıldız prim kazandırır.'
 ],en:[
  'Bags leave the check-in desks and pass through the X-ray. Tap a black switch to flip its arrow.',
  'Each bag goes to the cart with the same code and colour. A cart leaves at the time on its sign, then a new flight takes the exit.',
@@ -196,7 +202,7 @@ const RULES={tr:[
  'Fifteen right in a row wins a surprise item.',
  'To use an item in a shift, tap its button in the top bar.',
  'For the smart switch, tap the item first and then a switch.',
- 'Every shift you finish adds its score to your bonus, and you spend it in the Shop.',
+ 'Every shift you finish adds its score to your bonus. Spend it in the shop on hearts and items. Your career score never drops.',
  'A shift where you use an item stays off the leaderboard.',
  'A shift you play offline waits on this device, with ✈ next to your name on the leaderboard. Once you are back online the score is sent and ✈ goes away.',
  'Items stay off in an offline shift. A surprise item you win there joins your items once the shift is sent.',
@@ -228,9 +234,11 @@ const RULES={tr:[
  'If you run out of lives in the daily shift, the points you had still count.',
  'When daily scores are equal, the shorter time wins. If that is equal too, whoever played first is ahead.',
  'Finish the daily shift every day and your streak grows. Miss a day and it starts over.',
- 'Streaks of 3, 7, 30 and 100 days earn a badge. There is a gift for you every day, and it grows with your streak.',
+ 'Streaks of 3, 7, 30 and 100 days earn a badge.',
  'You have 5 hearts in the career. A shift you don’t finish or leave halfway costs 1.',
- 'You get 1 heart back every 30 minutes. Other modes need no hearts.'
+ 'You get 1 heart back every 30 minutes. Other modes need no hearts.',
+ 'You get a gift every day you open the game. It grows with every day in a row and starts over if you miss one.',
+ 'There are five achievements with three stars each. Every new star pays bonus.'
 ]};
 const nm=o=>lang==='tr'?o.n:o.en;
 const itN=id=>(TX[lang]||TX.tr).it[id][0],itD=id=>(TX[lang]||TX.tr).it[id][1];
@@ -244,11 +252,11 @@ const coarse=matchMedia('(pointer:coarse)').matches;
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let scale=1,phase=0,last=0,banT=0,AC=null,redraw=null;
 const OLD=['Sinop','Kapadokya','Trabzon','Bodrum','Dalaman','Adana','İzmir','Antalya','Ankara','İstanbul'];
-let P={st:{},best:{},real:false,lang:'',muted:false,ann:true,prim:0,inv:{},full:0,off:0};
+let P={st:{},best:{},real:false,lang:'',muted:false,ann:true,prim:0,inv:{},ord:'',seen:'',full:0,off:0};
 function load(q){
   if(!q||!q.st||!q.best||typeof q.st!=='object'||typeof q.best!=='object')return;
   if(Array.isArray(q.st))OLD.forEach((n,i)=>{P.st[n]=q.st[i];P.best[n]=q.best[i]}); // saved by the 10-level version, which keyed progress by index
-  else P={st:q.st,best:q.best,real:!!q.real,lang:q.lang==='tr'||q.lang==='en'?q.lang:'',muted:!!q.muted,ann:q.ann!==false,prim:Math.max(0,q.prim|0),inv:q.inv&&typeof q.inv==='object'?q.inv:{},full:+q.full||0,off:+q.off||0};
+  else P={st:q.st,best:q.best,real:!!q.real,lang:q.lang==='tr'||q.lang==='en'?q.lang:'',muted:!!q.muted,ann:q.ann!==false,prim:Math.max(0,q.prim|0),inv:q.inv&&typeof q.inv==='object'?q.inv:{},ord:String(q.ord||''),seen:String(q.seen||''),full:+q.full||0,off:+q.off||0};
 }
 // saves moved from the old 'bagaj-seviye' key when the game was renamed
 try{load(JSON.parse(localStorage.getItem('ramp-airport')||localStorage.getItem('bagaj-seviye')))}catch(e){}
@@ -554,6 +562,12 @@ const bellAsk=()=>LN.requestPermissions().then(bells,()=>{});
 const GIFTS=[[['slow',1]],[['long',1]],[['fix',2]],[['ins',1]],[['brk',1]],[['xray',1]],[['life',1],['smart',1]]];
 const giftOf=n=>GIFTS[(n-1)%7].map(([id,k])=>[id,n>7?k*2:k]); // [[item, how many]]
 if(typeof module!=='undefined')module.exports={GIFTS,giftOf};
+// Market and Başarılar: prices and rewards in prim, shared by the game (market.js) and api/shop.js. U is about a seventh of a good shift's score;
+// every Ramp game has its own U and the same rules (yaz-games/basari-market/kurallar.md). The items' own prices are in ITEMS (sim.js).
+const U=150,HEART=2*U,REW=[2*U,6*U,20*U]; // REW: what the 1st, 2nd and 3rd star of an achievement pays
+const quarter=[13,25,50]; // a quarter, half and all of the 50 airports
+const ACH=[['shift',[10,50,200]],['lv',quarter],['full',quarter],['day',[3,7,30]],['login',[3,7,30]]]; // what each of the three stars takes
+if(typeof module!=='undefined')module.exports={U,HEART,REW,ACH};
 
 
 function beep(f,d,type){
@@ -587,20 +601,8 @@ function settle(){
   if(S.loc){P.prim+=done?S.score:0;P.inv={...S.have};save()}
   else if(run)queue(run,S.log,done&&!S.used);
 }
-// a nameless player's wallet is in this browser; a named one's comes from the server (null until it answers)
-let SHOP=null,shopErr=false;
-const wallet=()=>ME?SHOP:{prim:P.prim,inv:P.inv};
-function shopCard(){
-  const w=wallet();
-  show(`<h2>${t('market')}</h2><p>${w?t('shopPrim',w.prim):t(shopErr?'shopOff':'wait')}</p>${w?`<div class="shop">${ITEMS.map(([id,pr,n])=>{const no=w.prim<pr;return`<div class="it${no?' poor':''}"><div><b>${itN(id)}</b><span>${itD(id)}</span><i>${t('owned',w.inv[id]|0)}</i></div><button class="go" data-buy="${id}" type="button"${no?' disabled':''}>${t('price',pr)}${n>1?' · '+t('pack',n):''}</button></div>`}).join('')}</div>`:''}
-  <p class="small">${t('shopP')}${ME?'':' '+t('shopAnon')}</p><div class="row">${actBtn(S.mode==='demo'?'intro':'levels','alt',t('back'))}</div>`,true,shopCard);
-}
-function openShop(){shopErr=false;shopCard();if(ME)post('shop',{token:ME.token}).then(r=>{if(r.inv)SHOP=r;else shopErr=true},()=>{shopErr=true}).then(()=>{if(redraw===shopCard)shopCard()})}
-function buy(id){
-  const[,pr,n]=ITEMS.find(i=>i[0]===id),ok=()=>{beep(784,.15);if(redraw===shopCard)shopCard()};
-  if(!ME){if(P.prim<pr)return;P.prim-=pr;P.inv[id]=(P.inv[id]|0)+n;save();return ok()}
-  post('shop',{token:ME.token,buy:id}).then(r=>{if(r.inv){SHOP=r;ok()}},()=>{});
-}
+const PRICE=ITEMS; // Market (market.js) sells the sim's items
+const wide=(html,btns,again)=>show(html+`<div class="row">${btns}</div>`,true,again);
 // Sharing: a story-sized picture of the player's career for Instagram and WhatsApp, and the game's link for LinkedIn
 const GAME='https://ramp-airport.yazgames.app';
 const API=(location.protocol==='capacitor:'?GAME:'')+'/api/'; // the iOS app's page is capacitor://localhost; the web game asks its own site
@@ -659,7 +661,7 @@ function intro(){
   rmOff();redraw=intro;ov.hidden=true;document.body.classList.add('home');land();
   const hb='hb2';homeStats();
   $('hNav').innerHTML=actBtn('modes','go',t('playBtn'))
-    +[['levels','levels'],['shop','market'],['lb','lb'],['help','help'],['settings','settings'],['about','about']].map(([a,k])=>actBtn(a,hb,t(k))).join('');
+    +[['levels','levels'],['shop','market'],['ach','ach'],['lb','lb'],['help','help'],['settings','settings'],['about','about']].map(([a,k])=>actBtn(a,hb,t(k))).join('');
   if(!ME&&!anon){
     $('hStats').innerHTML=nameMsg?t(nameMsg):`<b class="what">${t('sub')}</b>${t('nameP')}`;
     $('hNav').innerHTML=nameForm(t('nameGo'),actBtn('anon','hb2',t('nameSkip'))+actBtn('code','hb2',t('codeBtn')));
@@ -725,7 +727,7 @@ function begin(i){
   if(!ME)return go(undefined,P.inv);
   // no answer in 2 s: the flight pack's next seed for this airport, played without items and ranked once it is sent; with none left it isn't ranked
   const off=()=>{S.fly=flySeed(i);go(S.fly?S.fly.seed:undefined,{})};
-  post('start',{token:ME.token,level:i},2000).then(r=>{if(r.status===401)forget();if(!r.run)return off();S.run=r.run;SHOP={prim:r.prim,inv:r.inv};go(r.seed,r.inv)},off);
+  post('start',{token:ME.token,level:i},2000).then(r=>{if(r.status===401)forget();if(!r.run)return off();S.run=r.run;SHOP={...SHOP,prim:r.prim,inv:r.inv};go(r.seed,r.inv)},off);
 }
 // Meydan Okuma, Co-op and the rooms: no items, no surprise packs, nothing for the career, the stars or the prim
 let CH=null,CO=null;
@@ -859,7 +861,7 @@ const HELP=()=>[[0,'hgBase',[[0,ARW,INK,PAPER,'o'],[1,'IST',tint('IST'),PAPER],[
  [2,'hgBelt',[[6,'!',RED,PAPER,'o'],[9,'',PAPER,INK,'f'],[10,'',PAPER,INK,'q'],[12,'½',SKY,INK]]],
  [3,'hgItem',[[13,'15',LIME,INK],[14,'1',tint('IST'),PAPER],[15,ARW,LIME,INK,'o'],[16,'+',tint('DXB'),INK],[17,'0',GREY,PAPER],[18,'✈',SKY,INK],[19,'✈',SKY,INK]]],
  [4,'hgTwo',RULES[lang].map((_,k)=>[k]).slice(22,43)],
- [5,'hgDay',[[43,'1',tint('IST'),PAPER],...[44,45,46].map(k=>[k]),[47,'7',LIME,INK],[48,'★',INK,LIME],[49,'♥',RED,PAPER],[50,'+♥',PAPER,RED,'l']]]];
+ [5,'hgDay',[[43,'1',tint('IST'),PAPER],...[44,45,46].map(k=>[k]),[47,'7',LIME,INK],[48,'★',INK,LIME],[51,'×2',PAPER,INK,'l'],[52,'★',LIME,INK],[49,'♥',RED,PAPER],[50,'+♥',PAPER,RED,'l']]]];
 function helpCard(){show(`<h2>${t('help')}</h2>${HELP().map(([k,h,rs])=>`<details${k<2?' open':''}><summary>${t(h)}</summary><ul class="hp">${rs.map(([i,s,c,f,x=''])=>`<li>${c?`<i class="ri ${x}" style="background:${c};color:${f}" aria-hidden="true">${s}</i>`:''}<span>${RULES[lang][i]}</span></li>`).join('')}</ul></details>`).join('')}<div class="row">${actBtn(S.mode==='demo'?'intro':'menu','go',t('back'))}</div>`,true,helpCard)}
 function aboutCard(){show(`<h2>${t('about')}</h2><p class="atag"><b>Ramp: Airport</b><br>${t('aboutTag')}</p><p>${t('aboutLead')}</p><p>${t('series')}</p>
   <dl class="about"><dt>${t('by')}</dt><dd>${AUTHOR}</dd>${REDDIT?`<dt>Reddit</dt><dd><a href="https://www.reddit.com/user/${REDDIT}" target="_blank" rel="noopener">u/${REDDIT}</a></dd>`:''}${LINKEDIN?`<dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/${LINKEDIN}/" target="_blank" rel="noopener">linkedin.com/in/${LINKEDIN}</a></dd>`:''}${GITHUB?`<dt>GitHub</dt><dd><a href="https://github.com/${GITHUB}" target="_blank" rel="noopener">github.com/${GITHUB}</a></dd>`:''}<dt>YAZ Games</dt><dd><a href="https://github.com/YAZ-Games" target="_blank" rel="noopener">github.com/YAZ-Games</a></dd></dl>
@@ -918,7 +920,7 @@ const onAct=e=>{
   else if(a==='ann'){P.ann=!P.ann;save();if(!P.ann)hush();if(redraw)redraw()}
   else if(a==='about')hop(aboutCard);
   else if(a==='lb')hop(lbCard);
-  else if(a==='shop')hop(openShop);
+  else if(MARKET[a])MARKET[a]();
   else if(a==='share')hop(shareCard);
   else if(a==='shGo')shareGo();
   else if(a==='shSave')shareSave();
@@ -1029,6 +1031,60 @@ Object.assign(fx,{
     if(p&&!(S.combo%5)&&RM&&RM.ch&&S.bare==='race'){RM.ch.send({e:'f'});banner(t('rcSent'),3)}
     hud();
   }});
+// Market and Başarılar (yaz-games/basari-market/kurallar.md): the wallet, the two cards and the strip that announces a new star.
+// The same file in Airport and Port. PRICE, HEART, ACH and REW are in shop.js; wide() opens a card with its buttons, in b.js.
+// A nameless player's prim and items are in P, on this device; a named player's come from the server and are null until it answers.
+let SHOP=null,shopErr=false;
+const wallet=()=>ME?SHOP&&SHOP.prim!=null?SHOP:null:{prim:P.prim,inv:P.inv};
+const cardBack=()=>actBtn(S.mode==='demo'?'intro':S.mode==='pause'?'menu':'levels','alt',t('back'));
+// every call to the shop also hands out the stars earned since the last one
+const shop=body=>{const token=ME.token;return post('shop',{token,...body},8000).then(r=>{
+  if(!ME||ME.token!==token)throw{};
+  if(r.status===401)forget();
+  if(!r.inv)throw r;
+  SHOP=r;shopErr=false;
+  // the heart bought on this device is added once, here, even when the answer to the buy itself got lost
+  if(P.ord&&r.ord===P.ord){P.ord='';heart(-1);homeStats()}
+  won.push(...r.won);toast();
+})};
+const shopDraw=()=>{if((redraw===shopCard||redraw===achCard)&&!ov.hidden)redraw()};
+const shopLoad=()=>ME?shop({}).catch(()=>{shopErr=true}).then(shopDraw):Promise.resolve();
+const ware=(name,what,has,btn)=>`<div class="it"><div><b>${name}</b><span>${what}</span><i>${has}</i></div>${btn}</div>`;
+function shopCard(){
+  const w=wallet(),n=hearts();
+  const row=(id,name,what,has,pr,k,no)=>ware(name,what,has,`<button class="go" data-buy="${id}" type="button"${no||w.prim<pr?' disabled':''}>${no||t('price',pr)+(k>1?' · '+t('pack',k):'')}</button>`);
+  wide(`<h2>${t('market')}</h2><p>${w?t('shopPrim',w.prim):t(shopErr?'shopOff':'wait')}</p>${w?`<div class="shop">${row('heart',...TX[lang].can,t('canHas',n),HEART,1,n<HEARTS?'':t('canFull'))
+    +PRICE.map(([id,pr,k])=>row(id,itN(id),itD(id),t('owned',w.inv[id]|0),pr,k,'')).join('')}</div>`:''}
+  <p class="small" id="net"></p><p class="small">${t('shopP')}${ME?'':' '+t('shopAnon')}</p>`,cardBack(),shopCard);
+}
+function buy(id){
+  const can=id==='heart',[,pr,k]=PRICE.find(i=>i[0]===id)||[id,HEART,1],ok=()=>{beep(784,.15);shopDraw()};
+  if(can&&hearts()>=HEARTS)return shopDraw();
+  if(!ME){
+    if(P.prim<pr)return;
+    P.prim-=pr;if(can)heart(-1);else P.inv[id]=(P.inv[id]|0)+k;
+    save();return ok();
+  }
+  // a heart's order number is kept until the server has answered it, so asking again never costs twice
+  if(can&&!P.ord){P.ord=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);save()}
+  shop(can?{buy:id,ord:P.ord}:{buy:id}).then(ok,r=>{if(r.status===402){P.ord='';save()}else if(redraw===shopCard)note(t('netErr'))});
+}
+function achCard(){
+  const a=ME&&SHOP&&SHOP.ach;
+  wide(`<h2>${t('ach')}</h2><p>${t(!ME?'achAnon':a?'achP':shopErr?'achOff':'wait')}</p>${!ME||a?`<div class="shop">${ACH.map(([id,at])=>{
+    const n=a?a[id]:0,k=at.filter(x=>n>=x).length,[name,what]=TX[lang].achs[id],x=at[Math.min(k,2)];
+    return ware(name,what.replace('{0}',x),k<3?t('achNext',REW[k]):t('achAll'),`<div class="ast"><b class="stars" aria-label="${t('starsAria',k)}">${starHtml(k)}</b><span>${Math.min(n,x)}/${x}</span></div>`)}).join('')}</div>`:''}`,
+    (ME?actBtn('shop','go',t('market')):actBtn('name','go',t('lbName')))+cardBack(),achCard);
+}
+// new stars show one at a time at the top of the screen, never over a shift
+let won=[],toastT=0;
+function toast(){
+  if(toastT||!won.length)return;
+  const e=$('toast'),wait=S.mode==='play'||S.mode==='pause';
+  if(!wait){const[id,k]=won.shift();e.textContent=t('won',TX[lang].achs[id][0],'★'.repeat(k),REW[k-1]);e.hidden=false;[659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.14,'triangle'),i*90))}
+  toastT=setTimeout(()=>{toastT=0;e.hidden=true;toast()},wait?1000:3500);
+}
+const MARKET={shop:()=>hop(()=>{shopCard();shopLoad()}),ach:()=>hop(()=>{achCard();shopLoad()})};
 // Günün vardiyası (api/daily.js): one shift a day, the same for everyone, one try, with the streak of days in a row and its badges.
 let DAY=null,dayErr=false; // the server's last answer, for the day it names
 let DY=null; // the daily shift being played: {token,day}
@@ -1043,15 +1099,15 @@ let dayRun=Promise.resolve();
 const dayLoad=()=>dayRun=dayRun.then(async()=>{
   try{
     while(DQ.length){const r=await post('daily',DQ[0],8000);if(!r.now&&r.status!==401)throw r;DQ.shift();daySave()}
-    const r=await post('daily',{token:ME&&ME.token},8000);
+    const r=await post('daily',ME?{token:ME.token,gift:true}:{},8000); // opening the game takes the day's gift
     if(r.status===401)forget();
     if(!r.now)throw r;
-    DAY=r;dayErr=false;P.off=r.now-Date.now();hearts();save();bells();
+    DAY=r;dayErr=false;P.off=r.now-Date.now();if(ME)SHOP={...SHOP,inv:r.inv};hearts();save();bells();
   }catch(e){dayErr=true}
   if((redraw===dayCard||redraw===giftCard)&&!ov.hidden)redraw();
-  // the day's gift greets a named player on a quiet home screen, never over a shift or another card
-  else if(DAY&&DAY.gift&&!DAY.gift.taken&&giftSeen!==DAY.day&&redraw===intro&&ov.hidden&&!$('home').classList.contains('go'))giftCard();
-  homeStats();
+  // the day's gift greets a named player once, on a quiet home screen, never over a shift or another card
+  else if(DAY&&DAY.gift&&DAY.gift.taken&&P.seen!==DAY.day&&redraw===intro&&ov.hidden&&!$('home').classList.contains('go')){giftCard();[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.16,'triangle'),i*90))}
+  homeStats();shopLoad();
 });
 function dayCard(){
   if(DAY&&DAY.day!==dayOf()){DAY=null;dayLoad()}
@@ -1062,7 +1118,7 @@ function dayCard(){
   ${ME?`<p>${d.streak?t('dayStreak',d.streak,d.best):t('dayNone')}</p>`:''}<ul class="bdg">${BADGE.map((n,k)=>`<li${d.best>=n?' class="on"':''}><b>${n}</b>${TX[lang].badges[k]}</li>`).join('')}</ul>
   <ol class="lb">${d.top.map(p=>`<li${m&&p.rank===m.rank?' class="me"':''}><span>${p.rank}. ${esc(p.name)}</span><b>${p.score} <i>${dur(Math.round(p.secs))}</i></b></li>`).join('')||`<li>${t('dayEmpty')}</li>`}</ol>
   <p class="small">${t('dayNext',cdB())}</p>`}<p class="small" id="net"></p>
-  <div class="row">${can?actBtn('dayGo','go',t('playBtn')):d&&!ME?actBtn('name','go',t('lbName')):''}${d&&d.gift?actBtn('gift','alt',t('gift')):''}${actBtn(S.mode==='pause'?'menu':'home','alt',t(S.mode==='pause'?'back':'home'))}</div>`,false,dayCard);
+  <div class="row">${can?actBtn('dayGo','go',t('playBtn')):d&&!ME?actBtn('name','go',t('lbName')):''}${d&&d.gift&&d.gift.taken?actBtn('gift','alt',t('gift')):''}${actBtn(S.mode==='pause'?'menu':'home','alt',t(S.mode==='pause'?'back':'home'))}</div>`,false,dayCard);
 }
 function dayGo(){
   const token=ME.token,b=card.querySelector('[data-act=dayGo]'),no=k=>{b.disabled=false;note(t(k))};b.disabled=true;note(t('wait'));
@@ -1077,33 +1133,23 @@ function dayDone(){
   if(S.mode==='done')fanfare();
   DQ.push({...DY,log:S.log});daySave();DY=null;dayCard();dayLoad();
 }
-// Günlük giriş hediyesi (gift.js): opens by itself once a day on the home screen, and from the daily card
-let giftSeen='',giftBusy=false;
+// Günlük giriş hediyesi (gift.js): the server hands it out when the game opens; the card shows once a day on the home screen, and from the daily card
 const giftTx=n=>giftOf(n).map(([id,k])=>itN(id)+(k>1?' ×'+k:'')).join(' + ');
-const played=()=>!!DAY.mine||DQ.some(q=>q.day===DAY.day);
 function giftCard(){
   const g=DAY&&DAY.gift;if(!g)return dayCard();
-  giftSeen=DAY.day;cdAt=0;const w=g.n-1-(g.n-1)%7;
-  show(`<h2>${t('gift')}</h2><p>${t(g.taken?'giftGot':'giftP',giftTx(g.n))}</p>
+  P.seen=DAY.day;save();cdAt=0;const w=g.n-1-(g.n-1)%7;
+  show(`<h2>${t('gift')}</h2><p>${t('giftGot',giftTx(g.n))} ${t(g.n>1?'giftDay':'giftOne',g.n)}</p>
   <ol class="gft">${GIFTS.map((_,k)=>w+k+1).map(n=>`<li${n===g.n?' class="on" aria-current="true"':n<g.n?' class="was"':''}><b>${n}</b>${giftTx(n)}</li>`).join('')}</ol>
-  ${g.taken?`<p>${t(played()?'giftNext':'giftPlay',giftTx(g.n+1))}</p>`:''}<p class="small">${t('giftUse')}</p><p class="small" id="net"></p>
-  <div class="row">${g.taken?DAY.tried?'':actBtn('day','go',t('day')):actBtn('giftGo','go',t('giftGo'))}${actBtn(S.mode==='pause'?'menu':'home','alt',t(S.mode==='pause'?'back':'home'))}</div>`,false,giftCard);
-}
-function giftGo(){
-  if(giftBusy)return;giftBusy=true;
-  post('daily',{token:ME.token,gift:true},8000).then(r=>{
-    if(!r.now){if(r.status===401)forget();throw r}
-    DAY=r;if(SHOP)SHOP.inv=r.inv;[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.16,'triangle'),i*90));
-    if(redraw===giftCard)giftCard();
-  }).catch(()=>{if(redraw===giftCard)note(t('netErr'))}).finally(()=>{giftBusy=false});
+  <p>${t('giftNext',giftTx(g.n+1))}</p><p class="small">${t('giftUse')}</p>
+  <div class="row">${DAY.tried?'':actBtn('day','go',t('day'))}${actBtn(S.mode==='pause'?'menu':'home','alt',t(S.mode==='pause'?'back':'home'))}</div>`,false,giftCard);
 }
 function heartCard(){
   const n=hearts();cdAt=n<HEARTS?performance.now()+heartIn():0;
   show(`<h2>${t(n?'hearts':'heartNo')}</h2><div class="stars hts" aria-label="${t('heartAria',n)}">${'♥'.repeat(n)}<s>${'♥'.repeat(HEARTS-n)}</s></div>
   <p>${n<HEARTS?t('heartNext',cdB()):t('heartFull')}</p><p>${t('heartP')}</p>
-  <div class="row">${n?'':actBtn('day','go',t('day'))}${LN&&bell==='prompt'&&n<HEARTS?actBtn('bell','alt',t('bell')):''}${actBtn(S.mode==='pause'?'menu':'home','alt',t(S.mode==='pause'?'back':'home'))}</div>`,false,heartCard);
+  <div class="row">${n?'':actBtn('day','go',t('day'))+actBtn('shop','alt',t('market'))}${LN&&bell==='prompt'&&n<HEARTS?actBtn('bell','alt',t('bell')):''}${actBtn(S.mode==='pause'?'menu':'home','alt',t(S.mode==='pause'?'back':'home'))}</div>`,false,heartCard);
 }
-const DAILY={gift:()=>hop(giftCard),giftGo,day:()=>hop(()=>{dayCard();dayLoad()}),dayGo,heart:()=>hop(heartCard),bell:()=>bellAsk().then(()=>{if(redraw===heartCard)heartCard()})};
+const DAILY={gift:()=>hop(giftCard),day:()=>hop(()=>{dayCard();dayLoad()}),dayGo,heart:()=>hop(heartCard),bell:()=>bellAsk().then(()=>{if(redraw===heartCard)heartCard()})};
 dayLoad();
 addEventListener('online',dayLoad);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)dayLoad()});
@@ -1133,10 +1179,10 @@ async function sync(){
       if(!r||r.status>=500){if(q.run===cardRun)note(t('flyWait'));break}
       if(q.run===cardRun)note(r.total==null?t('notSaved'):r.ranked?t('saved',r.total):t('unranked'));
       if(r.status===401){forget();break}
-      FL.q.shift();flySave();sent=1;if(r.inv)SHOP={prim:r.prim,inv:r.inv};
+      FL.q.shift();flySave();sent=1;if(r.inv)SHOP={...SHOP,prim:r.prim,inv:r.inv};
     }
     if(ME)await refill();
-  }finally{const again=busy===2;busy=0;if(sent&&redraw===lbCard)lbCard();if(again)sync()}
+  }finally{const again=busy===2;busy=0;if(sent){shopLoad();if(redraw===lbCard)lbCard()}if(again)sync()}
 }
 // tops up the pack; which airports are open is the server's call. A seed in a shift being played now isn't burnt.
 async function refill(){
@@ -1147,7 +1193,7 @@ async function refill(){
   FL.burn=FL.burn.filter(b=>!burn.includes(b));
   FL.pack=r.pack.filter(s=>!FL.burn.includes(s.run)&&!FL.q.some(q=>q.run===s.run));flySave();
 }
-function setMe(r){ME={name:r.name,token:r.token};try{localStorage.setItem(MEKEY,JSON.stringify(ME))}catch(e){}flyClear();sync()}
+function setMe(r){SHOP=null;ME={name:r.name,token:r.token};try{localStorage.setItem(MEKEY,JSON.stringify(ME))}catch(e){}flyClear();sync()}
 
 // Settings: deleting the name (App Store rule 5.1.1(v)) and moving it to another device with a short code. Both need the server.
 const ACC=()=>ME?actBtn('move','alt',t('moveBtn'))+actBtn('del','alt',t('delBtn')):actBtn('code','alt',t('codeBtn'));

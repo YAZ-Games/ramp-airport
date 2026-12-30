@@ -1,5 +1,5 @@
 // POST {token} -> {ok}. Deletes the player's name, scores, shifts, flight pack seeds, transfer codes, challenges, rooms and co-op scores. The name is free to take again.
-// A new table that keeps a player's data must be added here too. daily and gifts (docs/gunluk.sql) go with the players row: on delete cascade.
+// A new table that keeps a player's data must be added here too. daily, gifts and ach (docs/gunluk.sql) go with the players row: on delete cascade.
 const{api,player}=require('./_db');
 module.exports=api(async({token},sql)=>{
   const p=await player(sql,token);if(!p)return{status:401,error:'token'};

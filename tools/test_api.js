@@ -6,8 +6,11 @@ let hdr; // the last reply's headers
 const call=async(name,body,query={},headers={},method='POST')=>{let code,out;hdr={};const res={setHeader(k,v){hdr[k.toLowerCase()]=v},status(c){code=c;return this},json(o){out=o},end(){}};
   await require(`../api/${name}`)({body,query,headers,method},res);return{code,...out}};
 (async()=>{
-  await sql`drop table if exists gifts,daily,days,cobest,rruns,rooms,chscores,chruns,challenges,best,runs,moves,players`;
+  await sql`drop table if exists ach,gifts,daily,days,cobest,rruns,rooms,chscores,chruns,challenges,best,runs,moves,players`;
   const a=await call('claim',{name:' Furkan '});assert.equal(a.name,'Furkan');assert.match(a.token,/^[0-9a-f]{64}$/);
+  // docs/gunluk.sql runs before the release: until then the daily shift and the Market only answer an error
+  assert.equal((await call('daily',{})).code,500);
+  await sql.unsafe(require('fs').readFileSync(require('path').join(__dirname,'../docs/gunluk.sql'),'utf8'));
   assert.equal((await call('claim',{name:'furkan'})).code,409,'names are unique ignoring case');
   for(const bad of['ab','<script>','x'.repeat(17),42])assert.equal((await call('claim',{name:bad})).code,400,bad);
   for(const bad of['Orospu1','F.U.C.K','y4rr4k','SİKTİR','ass','sik_ben','nazi','Nazi_88','a55','4ss','Ahmet_4ss','0rospu_1'])assert.equal((await call('claim',{name:bad})).error,'rude',bad);
@@ -44,10 +47,10 @@ const call=async(name,body,query={},headers={},method='POST')=>{let code,out;hdr
   // market: prim comes from finished shifts, a buy needs enough of it, and a shift that used an item earns prim but isn't ranked
   const c=await call('claim',{name:'market'}),run=async log=>{const s=await call('start',{token:c.token,level:fx.li});
     await sql`update runs set seed=${fx.seed},started_at=now()-interval '2 minutes' where id=${s.run}`;return call('finish',{token:c.token,run:s.run,log})};
-  const life=[fx.log[0],[0,-2,'life'],...fx.log.slice(1)];
-  assert.deepEqual(await call('shop',{token:c.token}),{code:200,prim:0,inv:{}});
+  let m;const life=[fx.log[0],[0,-2,'life'],...fx.log.slice(1)];
+  m=await call('shop',{token:c.token});assert.deepEqual([m.code,m.prim,m.inv],[200,0,{}]);
   assert.equal((await run(life)).error,'log','an item the player does not have');
-  let m=await run(fx.log);assert.deepEqual([m.ranked,m.prim,m.total],[true,fx.score,fx.score],'a shift earns its score as prim');
+  m=await run(fx.log);assert.deepEqual([m.ranked,m.prim,m.total],[true,fx.score,fx.score],'a shift earns its score as prim');
   assert.equal((await call('shop',{token:c.token,buy:'life'})).code,402,'not enough prim');
   assert.equal((await call('shop',{token:c.token,buy:'toString'})).code,400);
   await sql`update players set prim=1000 where name='market'`;
@@ -293,9 +296,7 @@ const call=async(name,body,query={},headers={},method='POST')=>{let code,out;hdr
   assert.equal((await call('start',{token:a.token,level:0})).code,429,'start is rate limited');
   assert.ok((await call('pack',{token:a.token})).pack.length,'the pack does not care');
 
-  // the daily shift: before docs/gunluk.sql has run it only answers an error, and everything else works
-  assert.equal((await call('daily',{})).code,500);
-  await sql.unsafe(require('fs').readFileSync(require('path').join(__dirname,'../docs/gunluk.sql'),'utf8'));
+  // the daily shift
   const u=[];for(const n of['gun_a','gun_b','gun_c'])u.push(await call('claim',{name:n}));
   let y=await call('daily',{});
   assert.deepEqual([y.code,y.top,y.mine,y.tried,y.streak,y.best],[200,[],null,false,0,0],'anyone can look');
@@ -322,7 +323,7 @@ const call=async(name,body,query={},headers={},method='POST')=>{let code,out;hdr
   await past('gun_a',1,2,3,5,6,7,8,9);y=await call('daily',{token:u[0].token});assert.deepEqual([y.streak,y.best],[4,5]);
   await past('gun_c',1,2);y=await call('daily',{token:u[2].token});assert.deepEqual([y.streak,y.best],[2,2],'today is not over, so the streak is alive');
   await sql`delete from daily where day=${g1.day}::date-1`;y=await call('daily',{token:u[2].token});assert.deepEqual([y.streak,y.best],[0,1],'a missed day ends it');
-  // the login gift: one a day, bigger while the streak of finished daily shifts lives, back to the first after a missed day
+  // the login gift: one a day, bigger with every day in a row the player came back, back to the first after a missed day
   const{GIFTS,giftOf}=require('../parts/gift.js');for(const g of GIFTS)for(const[id]of g)assert(require('../parts/sim.js').ITEMS.map(i=>i[0]).includes(id),id);
   assert.deepEqual([giftOf(1),giftOf(8)],[[['slow',1]],[['slow',2]]]);
   assert.equal((await call('daily',{gift:true})).code,401);assert.equal((await call('daily',{})).gift,null,'a gift needs a name');
@@ -330,13 +331,29 @@ const call=async(name,body,query={},headers={},method='POST')=>{let code,out;hdr
   assert.deepEqual(await day(),{n:1,taken:false});
   const two=await Promise.all([gift(),gift()]);assert.deepEqual(two.map(r=>r.gift),[{n:1,taken:true},{n:1,taken:true}]);
   assert.deepEqual((await call('daily',{token:hg.token})).inv,{slow:1},'asked twice, handed out once');
-  const anew=()=>sql`delete from gifts where player=(select id from players where name='hediye')`;
-  await past('hediye',1,2,3,4,5,6);await anew();assert.deepEqual(await day(),{n:7,taken:false});
+  const came=(...ds)=>sql`delete from gifts where player=(select id from players where name='hediye')`.then(()=>Promise.all(ds.map(([d,n])=>
+    sql`insert into gifts select ${g1.day}::date-${d}::int,id,${n}::int from players where name='hediye'`)));
+  await came([1,6]);assert.deepEqual(await day(),{n:7,taken:false},'coming back is enough, no daily shift needed');
   const g7=await gift();assert.equal(g7.gift.n,7);for(const[id,k]of giftOf(7))assert.equal(g7.inv[id],k+(id==='slow'?1:0));assert.equal(g7.inv.slow,1,'the first gift is still there');
-  await sql`insert into daily(day,player,done_at,score) select ${g7.day}::date,id,now(),5 from players where name='hediye'`;
-  assert.deepEqual([(await day()).n,(await call('daily',{token:hg.token})).streak],[7,7],'playing today does not move the gift of today');
-  await anew();await sql`delete from daily where day=${g7.day}::date-1`;assert.equal((await day()).n,1,'a missed day starts over');
+  await came([2,6]);assert.equal((await day()).n,1,'a missed day starts over');
   assert.equal((await call('delete',{token:hg.token})).ok,true);
+  // Market and achievements: every star is paid once in prim, from what the server already keeps
+  const{HEART,REW}=require('../parts/shop.js'),mk=await call('claim',{name:'basari'}),shop=(more={})=>call('shop',{token:mk.token,...more});
+  const id=sql`(select id from players where name='basari')`;
+  assert.deepEqual(await shop(),{code:200,prim:0,inv:{},ord:null,ach:{shift:0,lv:0,full:0,day:0,login:0},won:[]});
+  await sql`insert into runs(player,level,seed,done_at,score) select ${id},0,1,now(),case when k<=10 then 5 else 0 end from generate_series(1,12) k`;
+  await sql`insert into best select ${id},k,5,case when k<13 then 3 else 1 end from generate_series(0,24) k`;
+  await sql`insert into gifts select ${g1.day}::date-k,${id},8-k from generate_series(1,7) k`;await past('basari',1,2,3,5);
+  const both=await Promise.all([shop(),shop()]),paid=5*REW[0]+2*REW[1]; // shift 1, lv 2, full 1, day 1, login 2 stars
+  assert.deepEqual(both.flatMap(r=>r.won).map(String).sort(),['day,1','full,1','login,1','login,2','lv,1','lv,2','shift,1'],'asked twice at once, paid once');
+  let k=await shop();assert.deepEqual([k.prim,k.won,k.ach],[paid,[],{shift:10,lv:25,full:13,day:3,login:7}]);
+  // a heart: one order costs once however often it is asked, and a new one costs again
+  assert.equal((await shop({buy:'heart'})).error,'item','a heart needs an order number');
+  k=await shop({buy:'heart',ord:'siparis-1'});assert.deepEqual([k.prim,k.ord],[paid-HEART,'siparis-1']);
+  k=await shop({buy:'heart',ord:'siparis-1'});assert.deepEqual([k.code,k.prim],[200,paid-HEART]);
+  assert.deepEqual((await Promise.all(['siparis-2','siparis-2'].map(ord=>shop({buy:'heart',ord})))).map(r=>r.prim).sort(),[paid-2*HEART,paid-2*HEART]);
+  await sql`update players set prim=1 where name='basari'`;assert.deepEqual([(await shop({buy:'slow'})).code,(await shop({buy:'heart',ord:'siparis-3'})).error],[402,'prim']);
+  assert.equal((await call('delete',{token:mk.token})).ok,true);assert.equal((await sql`select count(*)::int n from ach`)[0].n,0,'gone with the name');
   // deleting the name takes its daily shifts too, in the released version of delete.js as well (on delete cascade)
   assert.equal((await call('delete',{token:u[0].token})).ok,true);
   assert.deepEqual((await call('daily',{})).top.map(r=>r.name),['gun_b']);

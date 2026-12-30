@@ -46,6 +46,8 @@ Ramp: Airport'un iPhone ve iPad sürümü. Capacitor 9 ile yapıldı. Mac'te der
 | Kariyer, adı olan oyuncu | Paket tohumu varsa vardiya sıralamaya sayılır, kayıt internet gelince gider. Tohum yoksa oynanır, sayılmaz. Vardiya başındaki satır bunu söyler. |
 | Kariyer, isimsiz | Her zamanki gibi oynanır, sıralamaya sayılmaz. |
 | Market | Kapalı ("Market internet ister"). İnternetsiz vardiyada eşya düğmeleri görünmez. |
+| Başarılar | "Başarılar internet ister" der. Yıldızlar sunucudaki kayıtlardan sayıldığı için internetsiz vardiya da kayıt gidince sayılır. |
+| Giriş hediyesi | Gelmez, internetsiz geçen gün giriş sayılmaz. |
 | Sürpriz eşya | İnternetsiz vardiyada kazanılırsa kayıt kabul edilince eşyalara eklenir, var olanların üstüne yazılmaz. |
 | Meydan Okuma | Girişte "internet ister" der. |
 | Co-op Yerel | Çalışır, sunucu gerekmez. |

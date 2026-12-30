@@ -31,20 +31,8 @@ function settle(){
   if(S.loc){P.prim+=done?S.score:0;P.inv={...S.have};save()}
   else if(run)queue(run,S.log,done&&!S.used);
 }
-// a nameless player's wallet is in this browser; a named one's comes from the server (null until it answers)
-let SHOP=null,shopErr=false;
-const wallet=()=>ME?SHOP:{prim:P.prim,inv:P.inv};
-function shopCard(){
-  const w=wallet();
-  show(`<h2>${t('market')}</h2><p>${w?t('shopPrim',w.prim):t(shopErr?'shopOff':'wait')}</p>${w?`<div class="shop">${ITEMS.map(([id,pr,n])=>{const no=w.prim<pr;return`<div class="it${no?' poor':''}"><div><b>${itN(id)}</b><span>${itD(id)}</span><i>${t('owned',w.inv[id]|0)}</i></div><button class="go" data-buy="${id}" type="button"${no?' disabled':''}>${t('price',pr)}${n>1?' · '+t('pack',n):''}</button></div>`}).join('')}</div>`:''}
-  <p class="small">${t('shopP')}${ME?'':' '+t('shopAnon')}</p><div class="row">${actBtn(S.mode==='demo'?'intro':'levels','alt',t('back'))}</div>`,true,shopCard);
-}
-function openShop(){shopErr=false;shopCard();if(ME)post('shop',{token:ME.token}).then(r=>{if(r.inv)SHOP=r;else shopErr=true},()=>{shopErr=true}).then(()=>{if(redraw===shopCard)shopCard()})}
-function buy(id){
-  const[,pr,n]=ITEMS.find(i=>i[0]===id),ok=()=>{beep(784,.15);if(redraw===shopCard)shopCard()};
-  if(!ME){if(P.prim<pr)return;P.prim-=pr;P.inv[id]=(P.inv[id]|0)+n;save();return ok()}
-  post('shop',{token:ME.token,buy:id}).then(r=>{if(r.inv){SHOP=r;ok()}},()=>{});
-}
+const PRICE=ITEMS; // Market (market.js) sells the sim's items
+const wide=(html,btns,again)=>show(html+`<div class="row">${btns}</div>`,true,again);
 // Sharing: a story-sized picture of the player's career for Instagram and WhatsApp, and the game's link for LinkedIn
 const GAME='https://ramp-airport.yazgames.app';
 const API=(location.protocol==='capacitor:'?GAME:'')+'/api/'; // the iOS app's page is capacitor://localhost; the web game asks its own site
@@ -103,7 +91,7 @@ function intro(){
   rmOff();redraw=intro;ov.hidden=true;document.body.classList.add('home');land();
   const hb='hb2';homeStats();
   $('hNav').innerHTML=actBtn('modes','go',t('playBtn'))
-    +[['levels','levels'],['shop','market'],['lb','lb'],['help','help'],['settings','settings'],['about','about']].map(([a,k])=>actBtn(a,hb,t(k))).join('');
+    +[['levels','levels'],['shop','market'],['ach','ach'],['lb','lb'],['help','help'],['settings','settings'],['about','about']].map(([a,k])=>actBtn(a,hb,t(k))).join('');
   if(!ME&&!anon){
     $('hStats').innerHTML=nameMsg?t(nameMsg):`<b class="what">${t('sub')}</b>${t('nameP')}`;
     $('hNav').innerHTML=nameForm(t('nameGo'),actBtn('anon','hb2',t('nameSkip'))+actBtn('code','hb2',t('codeBtn')));
@@ -169,7 +157,7 @@ function begin(i){
   if(!ME)return go(undefined,P.inv);
   // no answer in 2 s: the flight pack's next seed for this airport, played without items and ranked once it is sent; with none left it isn't ranked
   const off=()=>{S.fly=flySeed(i);go(S.fly?S.fly.seed:undefined,{})};
-  post('start',{token:ME.token,level:i},2000).then(r=>{if(r.status===401)forget();if(!r.run)return off();S.run=r.run;SHOP={prim:r.prim,inv:r.inv};go(r.seed,r.inv)},off);
+  post('start',{token:ME.token,level:i},2000).then(r=>{if(r.status===401)forget();if(!r.run)return off();S.run=r.run;SHOP={...SHOP,prim:r.prim,inv:r.inv};go(r.seed,r.inv)},off);
 }
 // Meydan Okuma, Co-op and the rooms: no items, no surprise packs, nothing for the career, the stars or the prim
 let CH=null,CO=null;
@@ -303,7 +291,7 @@ const HELP=()=>[[0,'hgBase',[[0,ARW,INK,PAPER,'o'],[1,'IST',tint('IST'),PAPER],[
  [2,'hgBelt',[[6,'!',RED,PAPER,'o'],[9,'',PAPER,INK,'f'],[10,'',PAPER,INK,'q'],[12,'½',SKY,INK]]],
  [3,'hgItem',[[13,'15',LIME,INK],[14,'1',tint('IST'),PAPER],[15,ARW,LIME,INK,'o'],[16,'+',tint('DXB'),INK],[17,'0',GREY,PAPER],[18,'✈',SKY,INK],[19,'✈',SKY,INK]]],
  [4,'hgTwo',RULES[lang].map((_,k)=>[k]).slice(22,43)],
- [5,'hgDay',[[43,'1',tint('IST'),PAPER],...[44,45,46].map(k=>[k]),[47,'7',LIME,INK],[48,'★',INK,LIME],[49,'♥',RED,PAPER],[50,'+♥',PAPER,RED,'l']]]];
+ [5,'hgDay',[[43,'1',tint('IST'),PAPER],...[44,45,46].map(k=>[k]),[47,'7',LIME,INK],[48,'★',INK,LIME],[51,'×2',PAPER,INK,'l'],[52,'★',LIME,INK],[49,'♥',RED,PAPER],[50,'+♥',PAPER,RED,'l']]]];
 function helpCard(){show(`<h2>${t('help')}</h2>${HELP().map(([k,h,rs])=>`<details${k<2?' open':''}><summary>${t(h)}</summary><ul class="hp">${rs.map(([i,s,c,f,x=''])=>`<li>${c?`<i class="ri ${x}" style="background:${c};color:${f}" aria-hidden="true">${s}</i>`:''}<span>${RULES[lang][i]}</span></li>`).join('')}</ul></details>`).join('')}<div class="row">${actBtn(S.mode==='demo'?'intro':'menu','go',t('back'))}</div>`,true,helpCard)}
 function aboutCard(){show(`<h2>${t('about')}</h2><p class="atag"><b>Ramp: Airport</b><br>${t('aboutTag')}</p><p>${t('aboutLead')}</p><p>${t('series')}</p>
   <dl class="about"><dt>${t('by')}</dt><dd>${AUTHOR}</dd>${REDDIT?`<dt>Reddit</dt><dd><a href="https://www.reddit.com/user/${REDDIT}" target="_blank" rel="noopener">u/${REDDIT}</a></dd>`:''}${LINKEDIN?`<dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/${LINKEDIN}/" target="_blank" rel="noopener">linkedin.com/in/${LINKEDIN}</a></dd>`:''}${GITHUB?`<dt>GitHub</dt><dd><a href="https://github.com/${GITHUB}" target="_blank" rel="noopener">github.com/${GITHUB}</a></dd>`:''}<dt>YAZ Games</dt><dd><a href="https://github.com/YAZ-Games" target="_blank" rel="noopener">github.com/YAZ-Games</a></dd></dl>
@@ -362,7 +350,7 @@ const onAct=e=>{
   else if(a==='ann'){P.ann=!P.ann;save();if(!P.ann)hush();if(redraw)redraw()}
   else if(a==='about')hop(aboutCard);
   else if(a==='lb')hop(lbCard);
-  else if(a==='shop')hop(openShop);
+  else if(MARKET[a])MARKET[a]();
   else if(a==='share')hop(shareCard);
   else if(a==='shGo')shareGo();
   else if(a==='shSave')shareSave();

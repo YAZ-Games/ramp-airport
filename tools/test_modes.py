@@ -32,7 +32,7 @@ def shift(pg):
 def home(pg,u=url):
     pg.goto(u);pg.wait_for_timeout(1800);ungift(pg)
 def ungift(pg):  # the daily gift opens over the home screen when docs/gunluk.sql has run
-    if pg.locator('#card [data-act=giftGo]:visible').count():pg.click('#card [data-act=home]');pg.wait_for_timeout(900)
+    if pg.locator('#card .gft:visible').count():pg.click('#card [data-act=home]');pg.wait_for_timeout(900)
 def card(pg):return pg.inner_text('#card')
 
 try:
