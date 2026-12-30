@@ -27,7 +27,9 @@
 :root{color-scheme:light;--ink:#17171A;--paper:#FFFFFF;--mut:#4B4B52;--red:#E4382B;--blue:#2247C9;--lime:#D9F06B;--link:#2247C9;--soft:#EDF0EE;--soft2:#D9DEDB;--p:#0B7A55;--d:#075C41;--on:#FFFFFF;--ond:#FFFFFF;--hi:#D9F06B;--focus:#FFB000;--veil:rgba(7,52,38,.75);--bars:linear-gradient(90deg,#17171A 0px 6px,transparent 6px 8px,#17171A 8px 12px,transparent 12px 14px,#17171A 14px 16px,transparent 16px 22px,#17171A 22px 24px,transparent 24px 28px,#17171A 28px 36px,transparent 36px 38px,#17171A 38px 40px,transparent 40px 44px,#17171A 44px 50px,transparent 50px 52px,#17171A 52px 54px,transparent 54px 56px,#17171A 56px 60px,transparent 60px 68px,#17171A 68px 70px,transparent 70px 74px,#17171A 74px 76px,transparent 76px 82px);--barsw:linear-gradient(90deg,#fff 0px 6px,transparent 6px 8px,#fff 8px 12px,transparent 12px 14px,#fff 14px 16px,transparent 16px 22px,#fff 22px 24px,transparent 24px 28px,#fff 28px 36px,transparent 36px 38px,#fff 38px 40px,transparent 40px 44px,#fff 44px 50px,transparent 50px 52px,#fff 52px 54px,transparent 54px 56px,#fff 56px 60px,transparent 60px 68px,#fff 68px 70px,transparent 70px 74px,#fff 74px 76px,transparent 76px 82px)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-html{touch-action:manipulation} /* no double-tap zoom on fast taps */
+html{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} /* no double-tap zoom on fast taps, no text selection on a long press */
+input{-webkit-user-select:text;user-select:text}
+html:has(#ov:not([hidden])){overflow:hidden} /* the page behind an open card holds still */
 #cv{touch-action:none} /* two fingers on the board is play, not a pinch-zoom */
 @media(max-width:640px),(max-height:560px){body:not(.home) .sign{display:none}} /* phones: the shift gets the whole screen */
 .hm{overflow-y:auto} /* a short landscape phone scrolls the home menu instead of cutting it off */
@@ -113,7 +115,7 @@ button{font:900 21px "Sofia Sans Extra Condensed",sans-serif;white-space:nowrap;
 .alt:hover{background:var(--soft2)}
 button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .board{position:relative;background:var(--p);overflow:hidden}
-canvas{display:block;margin:0 auto;user-select:none;-webkit-user-select:none}
+canvas{display:block;margin:0 auto}
 .ov[hidden]{display:none}
 /* messages live in their own strip under the HUD, so they never cover the play */
 .msg{background:var(--bars) 0 0/82px 10px repeat-x,var(--paper);color:var(--ink);font-weight:700;font-size:19px;line-height:1.25;padding:18px 14px 8px;min-height:50px;transition:color .4s}
@@ -191,7 +193,7 @@ kbd{font:700 14px "Sofia Sans Condensed",sans-serif;border:1px solid;border-radi
 .msg{font-size:17px;line-height:1.1;padding:15px 10px 4px;min-height:0;height:58px;overflow:hidden}
 }
 /* a landscape phone: one row of HUD, the message floats over the foot of the board and leaves when it is old */
-@media(max-height:560px){.wrap{position:relative;padding-bottom:6px}.hud{flex-wrap:nowrap;padding:3px 10px 11px;border-radius:14px 14px 0 0;background:var(--bars) 0 100%/82px 8px repeat-x,var(--paper)}.stat{white-space:nowrap}.msg{position:absolute;z-index:5;left:10px;bottom:10px;max-width:46%;height:auto;padding:6px 12px;border-radius:8px;background:var(--paper);transition:opacity .4s;pointer-events:none}.msg.old{opacity:0}}
+@media(max-height:560px){.wrap{position:relative;padding-bottom:6px}.hud{flex-wrap:nowrap;padding:3px 10px 11px;border-radius:14px 14px 0 0;background:var(--bars) 0 100%/82px 8px repeat-x,var(--paper)}.stat,.btns{flex:none}.stat{white-space:nowrap}.msg{position:absolute;z-index:5;left:10px;bottom:10px;max-width:46%;height:auto;padding:6px 12px;border-radius:8px;background:var(--paper);transition:opacity .4s;pointer-events:none}.msg.old{opacity:0}}
 /* Market */
 .its{display:flex;gap:6px;flex-basis:100%;overflow-x:auto;scrollbar-width:none} /* one row that scrolls sideways, so items never take board height */.its:empty{display:none}
 .its button{flex:none;min-height:34px;padding:0 10px;font-size:16px;background:var(--blue)}.itph{height:34px}.its button:hover{background:#1B389F}.its button:disabled{background:#D5DAD7}
@@ -209,7 +211,7 @@ kbd{font:700 14px "Sofia Sans Condensed",sans-serif;border:1px solid;border-radi
 /* name transfer code */
 .card .code{font:900 56px/1 "Sofia Sans Extra Condensed",sans-serif;letter-spacing:.08em;text-align:center;margin:6px 0 14px}
 .cin{flex:1 1 150px;min-height:44px;padding:0 12px;font:700 20px "Sofia Sans Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink)}
-@media(min-width:900px) and (min-height:561px){.its{flex:0 1 auto;max-width:250px}.itph{height:0}}
+@media(min-width:900px),(max-height:560px){.its{flex:0 1 auto;max-width:250px}.itph{height:0}} /* a landscape phone too: a full-width row here squeezed the HUD and covered Menü */
 .alogo{background:#F4F2EE;border:2px solid var(--ink)}
 .tg{transform-origin:600px 381px;transform:translate(-22.7px,-1px) rotate(5deg)}#home.go .sc{animation:scan .3s linear}@keyframes scan{0%{opacity:1}99%{opacity:1;transform:translateY(600px)}}
 /* iPhone notch and home bar (viewport-fit=cover), the same in the iOS app and in Safari; every inset is 0 elsewhere */

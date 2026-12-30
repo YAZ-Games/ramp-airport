@@ -437,6 +437,7 @@ function toggle(n){
   const r=flip(n);if(!r)return;
   S.log.push(S.bare==='coop'?[S.tick,n,0]:[S.tick,n]);r===1?beep(300,.08,'square'):beep(520,.04,'square');
 }
+cv.addEventListener('touchstart',e=>e.preventDefault(),{passive:false}); // iOS opens its magnifier on a quick second press, even where nothing can be selected
 cv.addEventListener('pointerdown',e=>{if(S.mode!=='play')return;const n=hit(pos(e));if(n>=0){toggle(n);e.preventDefault()}});
 cv.addEventListener('pointermove',e=>{const n=S.mode==='play'?hit(pos(e)):-1;S.hover=n;cv.style.cursor=n>=0?'pointer':'default'});
 cv.addEventListener('pointerleave',()=>{S.hover=-1});
