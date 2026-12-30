@@ -154,4 +154,6 @@ Reddit sürümünden çıkan dersler claude.ai'daki Ramp projesinde (`claude/ram
 - **Yan duran telefonda Menü'ye basılmıyordu.** Boş eşya satırı bütün satırı istiyor, tek satırlık üst çubukta göstergeleri üst üste bindirip Menü'nün üstünü kapatıyordu. Eşyalar artık kalan yere sığıyor, sığmayan yana kayıyor.
 - **Öbür oyunlarda sayfa vardiya sırasında kayıyordu** (Furkan, iPhone). Burada tahta zaten sığıyordu. Sayfa yine de kilitlendi, Safari'de lastik gibi esnemesin.
 - **Basılı tutunca yazı seçiliyordu.** `html`'deki `user-select:none` seçmeyi ve uzun basınca çıkan büyüteci kapatıyor, ad kutusu seçilebiliyor. Bir dokunup hemen basılı tutunca çıkan büyüteç iOS'un kendi hatası, WebKit'te 3 Kasım 2026'da düzeldi. O sürüm gelene kadar tahtada `touchstart` engelleniyor.
+- **Pencereler esnemiyor.** Uygulamada ana sayfa zaten esnemez (Capacitor `scrollView.bounces=false`), ama içinde kayan her kutu iOS'ta ayrı bir kaydırıcıdır ve lastik gibi esner. `overscroll-behavior:none` bunu iOS 16'dan beri kapatıyor. Alçak yatay ekranda listede açık kaldı, yoksa listenin sonunda pencere kaymaz.
+- **Sonuç ve sıralama penceresi 4 piksel kayıyordu.** En alttaki düğme satırı pencerenin 22 piksellik payına göre taşıyor, telefonda pay 18.
 - **`isTextInteractionEnabled` kapatılmaz.** Büyüteci uygulama tarafında kapatır ama ad kutusuna da yazı yazdırmaz.
