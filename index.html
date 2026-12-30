@@ -29,10 +29,11 @@
 html,body{margin:0}
 html{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} /* no double-tap zoom on fast taps, no text selection on a long press */
 input{-webkit-user-select:text;user-select:text}
-html:has(#ov:not([hidden])){overflow:hidden} /* the page behind an open card holds still */
+html:has(.home,#ov:not([hidden])){overflow:hidden} /* the page behind the home screen or an open card holds still */
+html,.hm,.ov,.card{overscroll-behavior:none}@media(min-height:501px){.lb,.lvs{overscroll-behavior:none}} /* no rubber band on iOS. In a short landscape window a list still hands its scroll on to the card */
 #cv{touch-action:none} /* two fingers on the board is play, not a pinch-zoom */
 @media(max-width:640px),(max-height:560px){body:not(.home) .sign{display:none}} /* phones: the shift gets the whole screen */
-.hm{overflow-y:auto} /* a short landscape phone scrolls the home menu instead of cutting it off */
+.hm{overflow:hidden auto} /* a short landscape phone scrolls the home menu instead of cutting it off */
 body{background:var(--p);color:var(--on);font:17px/1.45 "Sofia Sans Condensed",system-ui,sans-serif;overflow-x:clip}
 .sign{background:var(--ink);color:var(--paper);padding:12px max(4vw,16px);display:flex;align-items:center;gap:14px}
 .pict{width:48px;height:48px;flex:none;display:grid;place-items:center}
@@ -177,7 +178,7 @@ kbd{font:700 14px "Sofia Sans Condensed",sans-serif;border:1px solid;border-radi
 .shimg{display:block;width:min(100%,230px);aspect-ratio:9/16;margin:4px auto 12px;border-radius:12px;background:var(--p)}
 .card.wide{max-width:540px}
 .card.lvcard{max-width:780px}
-@media(max-width:640px){.queue{margin-left:0}.ql{display:none}.lvs{grid-template-columns:repeat(3,minmax(0,1fr))}.lvb{min-height:54px;font-size:15px}.lvb span,.lvb i{margin:0 7px}.card{padding:18px}.card h2{font-size:44px}}
+@media(max-width:640px){.queue{margin-left:0}.ql{display:none}.lvs{grid-template-columns:repeat(3,minmax(0,1fr))}.lvb{min-height:54px;font-size:15px}.lvb span,.lvb i{margin:0 7px}.card{padding:18px}.card>.row:last-child{bottom:-18px;margin-bottom:-18px;padding-bottom:18px}.card h2{font-size:44px}}
 /* phones: a slimmer HUD so the board gets the height */
 @media(max-width:640px),(max-height:560px){
 .wrap{padding:6px 6px 12px}
