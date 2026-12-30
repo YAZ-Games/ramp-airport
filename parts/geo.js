@@ -8,6 +8,7 @@ function fit(force){
   if(force||!G||G.pt!==portrait||G.W!==W||G.H!==H){G=geo(S.L,portrait,W,H);if(S.mode==='play'||S.mode==='pause')S.log.push([S.tick,-1,+portrait,W,H])}
   const s=Math.min(w/W,maxH/H),cw=W*s,ch=H*s;
   cv.style.width=cw+'px';cv.style.height=ch+'px';
+  document.documentElement.style.overflow=ch>0?'hidden':''; // it all fits: the page holds still. A window too short for the board still scrolls
   const dpr=Math.min(2,devicePixelRatio||1);
   cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);scale=cv.width/G.W;
 }

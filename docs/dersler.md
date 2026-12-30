@@ -149,3 +149,8 @@ Reddit sürümünden çıkan dersler claude.ai'daki Ramp projesinde (`claude/ram
 - **Yeni görünüm eski bir şartı bozdu.** Geri sayım çıkışları görüp hazırlanmak içindi. 27 Aralık'ta kapaktaki etiket geri sayıma dönüşünce panonun ortasını kapladı, İstanbul'da sekiz çıkışın dördü görünmüyordu.
 - **Küçültmek çözüm olmadı.** Etiket köşeye çekilince çıkışlar açıldı ama sayı belli olmadı. Üstte duran bir şey ya örtüyor ya küçük kalıyor. Rakam zemine, her şeyin altına boyanınca hem dev hem engelsiz oldu.
 - **Şart yalnız belgede durursa unutuluyor.** `test_levels.js` artık rakamın bantlardan önce çizildiğini sınıyor.
+
+## Sabit ekran (31 Aralık)
+- **Öbür oyunlarda sayfa vardiya sırasında kayıyordu** (Furkan, iPhone). Burada tahta zaten sığıyordu. Sayfa yine de kilitlendi, Safari'de lastik gibi esnemesin.
+- **Basılı tutunca yazı seçiliyordu.** `html`'deki `user-select:none` seçmeyi ve uzun basınca çıkan büyüteci kapatıyor, ad kutusu seçilebiliyor. Bir dokunup hemen basılı tutunca çıkan büyüteç iOS'un kendi hatası, WebKit'te 3 Kasım 2026'da düzeldi. O sürüm gelene kadar tahtada `touchstart` engelleniyor.
+- **`isTextInteractionEnabled` kapatılmaz.** Büyüteci uygulama tarafında kapatır ama ad kutusuna da yazı yazdırmaz.
