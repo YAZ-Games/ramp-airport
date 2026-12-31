@@ -30,7 +30,9 @@ def shift(pg):
     pg.wait_for_function("T.S.mode==='play'",timeout=20000);pg.wait_for_function("T.S.mode!=='play'",timeout=120000)
     return pg.evaluate('T.S.mode'),pg.evaluate('T.S.score')
 def home(pg,u=url):
-    pg.goto(u);pg.wait_for_timeout(1800)
+    pg.goto(u);pg.wait_for_timeout(1800);ungift(pg)
+def ungift(pg):  # the daily gift opens over the home screen when docs/gunluk.sql has run
+    if pg.locator('#card .gft:visible').count():pg.click('#card [data-act=home]');pg.wait_for_timeout(900)
 def card(pg):return pg.inner_text('#card')
 
 try:
@@ -38,7 +40,7 @@ try:
     px=os.environ.get('HTTPS_PROXY');br=p.chromium.launch(**({'proxy':{'server':px,'bypass':'localhost'}} if px else {}))
     # a player without a name makes a challenge: every airport is open, the shift has no items, the name comes after
     a=context(br).new_page();home(a);a.click('[data-act=anon]');a.click('[data-act=modes]')
-    assert a.locator('#hNav button').count()==6 and a.locator('#hNav button:disabled').count()==0,'every mode is out'
+    assert a.locator('#hNav button').count()==7 and a.locator('#hNav button:disabled').count()==0,'every mode is out'
     a.click('[data-act=chal]');a.wait_for_selector('.lvs');assert a.locator('[data-ch]:disabled').count()==0
     a.click('[data-ch="0"]');mode,score=shift(a);assert mode=='done',mode
     assert not any(a.evaluate('T.S.have').values()),'no surprise packs in a challenge'
@@ -105,7 +107,7 @@ try:
     # local co-op: player 1, then player 2 on the same shift, then the next airport; a lost shift ends the game
     # (the home screen's name form still works the old way: a bad name is refused there, a good one opens the menu)
     c=context(br).new_page();home(c);c.fill('#hNav .hin','ab');c.click('[data-act=claim]');c.wait_for_function("document.getElementById('hStats').textContent.includes('3–16')")
-    c.fill('#hNav .hin','coop'+tag);c.click('[data-act=claim]');c.wait_for_selector('[data-act=modes]');c.click('[data-act=modes]');c.click('[data-act=coop]')
+    c.fill('#hNav .hin','coop'+tag);c.click('[data-act=claim]');c.wait_for_selector('[data-act=modes]');c.wait_for_timeout(1500);ungift(c);c.click('[data-act=modes]');c.click('[data-act=coop]')
     c.wait_for_selector('.lvs');assert c.locator('[data-co]:disabled').count()==0;c.click('[data-co="0"]')
     sc=[]
     for turn in (1,2):

@@ -24,10 +24,10 @@ async function sync(){
       if(!r||r.status>=500){if(q.run===cardRun)note(t('flyWait'));break}
       if(q.run===cardRun)note(r.total==null?t('notSaved'):r.ranked?t('saved',r.total):t('unranked'));
       if(r.status===401){forget();break}
-      FL.q.shift();flySave();sent=1;if(r.inv)SHOP={prim:r.prim,inv:r.inv};
+      FL.q.shift();flySave();sent=1;if(r.inv)SHOP={...SHOP,prim:r.prim,inv:r.inv};
     }
     if(ME)await refill();
-  }finally{const again=busy===2;busy=0;if(sent&&redraw===lbCard)lbCard();if(again)sync()}
+  }finally{const again=busy===2;busy=0;if(sent){shopLoad();if(redraw===lbCard)lbCard()}if(again)sync()}
 }
 // tops up the pack; which airports are open is the server's call. A seed in a shift being played now isn't burnt.
 async function refill(){
@@ -38,7 +38,7 @@ async function refill(){
   FL.burn=FL.burn.filter(b=>!burn.includes(b));
   FL.pack=r.pack.filter(s=>!FL.burn.includes(s.run)&&!FL.q.some(q=>q.run===s.run));flySave();
 }
-function setMe(r){ME={name:r.name,token:r.token};try{localStorage.setItem(MEKEY,JSON.stringify(ME))}catch(e){}flyClear();sync()}
+function setMe(r){SHOP=null;ME={name:r.name,token:r.token};try{localStorage.setItem(MEKEY,JSON.stringify(ME))}catch(e){}flyClear();sync()}
 
 // Settings: deleting the name (App Store rule 5.1.1(v)) and moving it to another device with a short code. Both need the server.
 const ACC=()=>ME?actBtn('move','alt',t('moveBtn'))+actBtn('del','alt',t('delBtn')):actBtn('code','alt',t('codeBtn'));

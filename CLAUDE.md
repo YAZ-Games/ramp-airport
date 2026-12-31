@@ -29,9 +29,13 @@ Read these first:
   - Market items are `ITEMS` (id, price, pack size) and `use()`. A use is logged as `[tick,-2,id]`, the smart switch as `[tick,-2,'smart',switch]`.
   - `bare` (in `setup()` and `replay()`): no items and no surprise packs. Meydan Okuma and Co-op Yerel play bare shifts (`true`), the rooms `'race'` and `'coop'`.
   - A race log also takes `[tick,-3]`, a fault the rival sent. Co-op Bulut moves are `[tick,switch,player]`, taking turns, the host (0) first.
+- `parts/heart.js`: the career's hearts (Can) and the iOS notices for them. The same file in every Ramp game, so change it in all of them.
+- `parts/gift.js`: Günlük giriş hediyesi: which items each day in a row gives, shared with `api/daily.js`. The streak grows by opening the game, not by the daily shift. Its card is in `parts/daily.js`.
+- `parts/shop.js` (prices, achievements, rewards; shared with `api/shop.js`) and `parts/market.js` (Market and Başarılar cards, the wallet, the strip for a new star; the same file in Airport and Port, so change it in both).
+- `parts/daily.js`: Günün vardiyası (one shift a day, its board, the streak and badges) and the hearts card. `api/daily.js` is its server side.
 - `parts/a.js` (texts, saves), `geo.js` (screen fit), `b.js` (screens, menus, network), `net.js` (flight pack, send queue, deleting and moving a name), `room.js` (rooms: the Supabase Realtime socket, the lobby, Gerçek Zamanlı Yarış, Co-op Bulut), `c.js` (drawing, main loop), `head.html` (CSS and markup).
 - `python3 build.py` builds `index.html` and `game.js` from `parts/`, then runs `node --check` on the result. Commit the built files too; Vercel does not build anything.
-- `api/*.js`: Vercel functions (`claim`, `start`, `finish`, `top`, `shop`, `challenge`, `pack`, `delete`, `move`, `room`). `challenge` and `room` never touch the career tables. CORS is open only to the app's origin, `capacitor://localhost`. `api/_db.js` holds the connection and creates the tables on the first request (`create table if not exists`). Schema changes must only add things, never drop or rename, because preview and production share one database.
+- `api/*.js`: Vercel functions (`claim`, `start`, `finish`, `top`, `shop`, `challenge`, `pack`, `delete`, `move`, `room`, `daily`). `challenge`, `room` and `daily` never touch the career tables. CORS is open only to the app's origin, `capacitor://localhost`. `api/_db.js` holds the connection and creates the tables on the first request (`create table if not exists`), except the daily shift's, the gifts' and the achievements', which Furkan makes by running `docs/gunluk.sql` once. Schema changes must only add things, never drop or rename, because preview and production share one database.
 - `tools/`: tests and a local server (`node tools/dev.js`).
 - `ios/`: the Xcode project (Capacitor 9). `npm run ios` builds and copies the game into it. The Capacitor CLI needs Node 24. The Xcode build runs on Furkan's Mac, not in a cloud session.
 
@@ -46,6 +50,7 @@ Read these first:
 
 ## Tests (run them all before pushing)
 - `python3 tools/test_replay.py`: plays 5 shifts in a real browser and checks the server's replay matches. It also refreshes `tools/fixture_run.json`. Needs Playwright.
+- `node tools/test_heart.js`: hearts and their notices on a fake clock.
 - `node tools/test_levels.js`: the autopilot. Every airport must finish without a wrong bag in both layouts on 20 seeds, faults included. Runs in Node in about 12 s.
 - `node tools/test_api.js`: the API against a local Postgres. Set `POSTGRES_URL` or use the default `postgres://postgres:pw@localhost/ramp`.
 - `python3 tools/test_modes.py`: Meydan Okuma (make, share, join, ghost, name after), Gerçek Zamanlı Yarış, Co-op Bulut and Co-op Yerel in a real browser against `tools/dev.js` and the same Postgres. The rooms use the real Supabase Realtime; in a cloud session the browser goes through `HTTPS_PROXY`, and the environment must allow `fbiclnctzehljwutfpnf.supabase.co`.
