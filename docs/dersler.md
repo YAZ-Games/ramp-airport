@@ -157,3 +157,7 @@ Reddit sürümünden çıkan dersler claude.ai'daki Ramp projesinde (`claude/ram
 - **Pencereler esnemiyor.** Uygulamada ana sayfa zaten esnemez (Capacitor `scrollView.bounces=false`), ama içinde kayan her kutu iOS'ta ayrı bir kaydırıcıdır ve lastik gibi esner. `overscroll-behavior:none` bunu iOS 16'dan beri kapatıyor. Alçak yatay ekranda listede açık kaldı, yoksa listenin sonunda pencere kaymaz.
 - **Sonuç ve sıralama penceresi 4 piksel kayıyordu.** En alttaki düğme satırı pencerenin 22 piksellik payına göre taşıyor, telefonda pay 18.
 - **`isTextInteractionEnabled` kapatılmaz.** Büyüteci uygulama tarafında kapatır ama ad kutusuna da yazı yazdırmaz.
+
+## Ekran kontrolü (1 Ocak)
+- **Yazı, Ayarlar'da ve yan duran telefonda sığmıyordu.** Ana ekranın düğmeleri tek satırlıktır, uzun ad taşar ya da yanındaki değerin altına girer. Yeni bir düğme ya da metin eklenince TR ve EN olarak dar telefonda (375 piksel) ve yan duran telefonda da bakılmalı.
+- **Sunucu hata verince sıralama "Yükleniyor…"da kalıyordu.** `fetch` 500 cevabını hata saymaz, `r.ok`'a bakmak gerekir.
