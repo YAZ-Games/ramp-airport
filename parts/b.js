@@ -269,7 +269,7 @@ function lbCard(){
   const l=$('lbl'),y=$('lbMe');
   if(w){l.insertAdjacentHTML('afterend',`<p class="small">${t('lbFly')}</p>`);sync()}
   // &w keeps the list read while waiting out of the server's 10 s cache for the one read after sending
-  fetch(API+'top'+(ME?'?me='+encodeURIComponent(ME.name)+(w?'&w=1':''):'')).then(r=>r.json()).then(d=>{
+  fetch(API+'top'+(ME?'?me='+encodeURIComponent(ME.name)+(w?'&w=1':''):'')).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
     l.innerHTML=d.top.map((p,k)=>{const me=ME&&p.name.toLowerCase()===ME.name.toLowerCase();return`<li${me?' class="me"':''}><span>${k+1}. ${esc(p.name)}${me&&w?' ✈':''}</span><b>${p.total}</b></li>`}).join('')||`<li>${t('lbEmpty')}</li>`;
     if(ME)y.textContent=d.me?t('lbYou',ME.name,d.me.rank,d.me.total):t('lbNone',ME.name);
   },()=>{l.innerHTML=(w?`<li class="me"><span>${esc(ME.name)} ✈</span><b>${total()}</b></li>`:'')+`<li>${t('netErr')}</li>`});

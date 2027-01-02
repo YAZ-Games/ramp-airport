@@ -42,7 +42,7 @@ const TX={tr:{
  coH:'Sıra {0}. oyuncuda',coP:'{0} vardiyası. Önce 1. oyuncu oynar, sonra 2. oyuncu aynı vardiyayı oynar.',coSc:'1. oyuncunun {0}, 2. oyuncunun {1} puanı var.',coLast:'{0}. oyuncu bu vardiyada {1} puan aldı.',coRule:'Biri bir vardiyada bütün haklarını kaybedince oyun biter. Eşya ve sürpriz yok.',
  coGo:'Başla',nameSave:'Kaydet',coEndH:'Oyun bitti',coEndP:'{0}. oyuncu {1} vardiyasında bütün haklarını kaybetti.',coAll:'Bütün havalimanları bitti.',coPl:'{0}. oyuncu',coWin:'Kazanan {0}. oyuncu!',coTie:'Berabere!',coAgain:'Yeniden yarış',coHome:'Ana menüye dön',turn:'Oyuncu',
  noName:'Adın olmadığı için bu vardiya sıralamaya sayılmaz.',noSeed:'Sunucuya ulaşılamadı, bu vardiya sıralamaya sayılmaz.',chNet:'Meydan Okuma internet ister. Bağlanınca tekrar dene.',flyWait:'Kayıt bu cihazda bekliyor. İnternet gelince sıralamaya gidecek.',shopOff:'Market internet ister. Bağlanınca tekrar dene.',lbFly:'✈ Puanın bu cihazda bekliyor. İnternet gelince sıralamaya gidecek.',privLink:'Gizlilik politikası',netErr:'Sunucuya ulaşılamadı. Biraz sonra tekrar dene.',cancel:'Vazgeç',
- delBtn:'Adımı ve kayıtlarımı sil',delP:'{0} adın, sıralamadaki puanların, vardiya kayıtların, meydan okumaların, odaların, primin ve eşyaların sunucudan silinir. Ad başkası tarafından alınabilir hale gelir. Bu cihazdaki ilerlemen kalır. Bu geri alınamaz.',delGo:'Evet, sil',delDone:'Adın ve kayıtların silindi.',
+ delBtn:'Adımı ve kayıtlarımı sil',delP:'{0} adın, sıralamadaki puanların, vardiya kayıtların, meydan okumaların, odaların, primin ve eşyaların sunucudan silinir. Ad başkası tarafından alınabilir hâle gelir. Bu cihazdaki ilerlemen kalır. Bu geri alınamaz.',delGo:'Evet, sil',delDone:'Adın ve kayıtların silindi.',
  moveBtn:'Adımı başka cihaza taşı',moveP:'Diğer cihazda ad ekranında ya da Ayarlar’da “Kodum var”a dokun ve bu kodu yaz. Kod {0} dakika geçerli ve bir kez çalışır.',moveNote:'Kod kullanılınca adın bu cihazdan çıkar.',codeBtn:'Kodum var',codeP:'Adını taşıdığın cihazda gördüğün kodu yaz.',codePh:'Kod',codeGo:'Taşı',codeBad:'Kod yanlış ya da süresi dolmuş.',moved:'{0} adın artık bu cihazda.',
  coPickP:'Bütün havalimanları açık. Başlayacağınız havalimanını seçin.',rcPickP:'Bütün havalimanları açık. Yarışacağınız havalimanını seç.',
  rmNet:'Bu mod internet ister. Bağlanınca tekrar dene.',rcP:'İkiniz aynı vardiyayı aynı anda oynarsınız. Havalimanını odayı açan seçer.',cbP:'İkiniz aynı panoda sırayla birer makas çevirirsiniz. Sinop’tan başlarsınız.',
@@ -187,7 +187,7 @@ const RULES={tr:[
  'Beş başarının üçer yıldızı var. Her yeni yıldız prim kazandırır.'
 ],en:[
  'Bags leave the check-in desks and pass through the X-ray. Tap a black switch to flip its arrow.',
- 'Each bag goes to the cart with the same code and colour. A cart leaves at the time on its sign, then a new flight takes the exit.',
+ 'Each bag goes to the cart with the same code and colour. A cart leaves at the time on its sign, then a new flight takes the gate.',
  'A bag that flashes red at the X-ray goes to Security.',
  "Gift boxes go to Santa's sleigh.",
  'Long bags (XL) go to the Oversize belt.',

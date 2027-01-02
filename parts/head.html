@@ -234,6 +234,12 @@ body:not(.home)::before{content:'';position:fixed;z-index:99;top:0;left:0;right:
 .card .gft{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 12px}.gft li{margin:0;padding:6px 4px 7px;border-radius:6px;background:var(--soft);color:var(--ink);text-align:center;font-size:14px;line-height:1.1}.gft li:last-child{grid-column:span 2}.gft b{display:block;font:900 28px/1 "Sofia Sans Extra Condensed",sans-serif}.gft .was{color:var(--mut)}.gft .on{background:var(--ink);color:var(--paper)}.gft .on b{color:var(--lime)}
 .card .bdg{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 12px}.bdg li{margin:0;padding:6px 4px 5px;border-radius:6px;background:var(--soft);color:var(--mut);text-align:center;font-size:14px;line-height:1.05}.bdg b{display:block;font:900 32px/1 "Sofia Sans Extra Condensed",sans-serif}.bdg .on{background:var(--ink);color:var(--paper)}.bdg .on b{color:var(--lime)}
 .ov{padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+/* the settings rows on the home screen: the long ones take the whole width, and on a phone the values never lie over the names */
+#hNav>:is([data-act=move],[data-act=del]){grid-column:1/-1}
+@media(max-width:700px),(max-height:500px){#hNav>button:has(>span+b){font-size:19px}.hm:has([data-act=snd]) .hs{display:none}}
+/* a landscape phone: the narrow menu's words fit their buttons, the settings take more of the screen, and the label before the next bags makes room for them */
+@media(min-width:701px) and (max-height:500px){.hn .hb2{font-size:19px;padding:0 8px}.hn .nf .hb2{font-size:18px;padding:0 5px}.hm:has([data-act=snd]){width:64%}}
+@media(max-height:560px){.ql{display:none}}
 </style>
 </head>
 <body>
